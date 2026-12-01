@@ -54,22 +54,23 @@ function tokens(d) {
     panel: d ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.03)',
     editor: d ? '#14141c' : '#fbfbfd',
     ac: 'var(--accent)',
-    acSoft: d ? 'rgba(167,139,250,0.12)' : 'rgba(124,58,237,0.08)',
-    acLine: d ? 'rgba(167,139,250,0.4)' : 'rgba(124,58,237,0.35)',
+    acSoft: 'var(--accent-light)',
+    acLine: 'var(--accent)',
+    onAc: 'var(--on-accent)',
     good: d ? '#34d399' : '#059669',
     bad: d ? '#ff6b6b' : '#dc2626',
     warn: d ? '#fbbf24' : '#b45309',
     info: d ? '#60a5fa' : '#2563eb',
-    grad: 'linear-gradient(135deg, #a78bfa, #818cf8)',
-    mono: "'Space Mono', ui-monospace, Menlo, Consolas, monospace",
+    grad: 'var(--accent)',
+    mono: "'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace",
   };
 }
 
 const SYNTAX_CSS = (d) => `
-.pgt-kw{color:${d ? '#c4a7ff' : '#7c3aed'};font-weight:600}.pgt-ty{color:${d ? '#67e8f9' : '#0e7490'}}.pgt-bi{color:${d ? '#7dd3fc' : '#0369a1'}}
+.pgt-kw{color:${d ? '#c4a7ff' : '#0d6e63'};font-weight:600}.pgt-ty{color:${d ? '#67e8f9' : '#0e7490'}}.pgt-bi{color:${d ? '#7dd3fc' : '#0369a1'}}
 .pgt-fn{color:${d ? '#93c5fd' : '#1d4ed8'}}.pgt-str{color:${d ? '#86efac' : '#15803d'}}.pgt-num{color:${d ? '#fdba74' : '#c2410c'}}
 .pgt-com{color:${d ? '#7b8294' : '#6b7280'};font-style:italic}.pgt-pp{color:${d ? '#f0abfc' : '#a21caf'}}
-.pg-ta::selection{background:${d ? 'rgba(167,139,250,0.35)' : 'rgba(124,58,237,0.25)'};color:transparent}
+.pg-ta::selection{background:${d ? 'rgba(60,197,173,0.35)' : 'rgba(13,110,99,0.25)'};color:transparent}
 .pg-ta{-webkit-text-fill-color:transparent}
 `;
 
@@ -150,13 +151,13 @@ function Btn({ tk, children, onClick, disabled, kind = 'soft', title, style, 'ar
   const kinds = {
     soft: { background: tk.soft, border: `1px solid ${tk.line}`, color: tk.sub },
     accent: { background: tk.acSoft, border: `1px solid ${tk.acLine}`, color: tk.ac },
-    primary: { background: tk.grad, border: 'none', color: '#000', fontWeight: 700 },
+    primary: { background: tk.grad, border: 'none', color: tk.onAc, fontWeight: 600 },
     danger: { background: 'transparent', border: `1px solid ${tk.bad}66`, color: tk.bad },
     good: { background: `${tk.good}1f`, border: `1px solid ${tk.good}66`, color: tk.good },
   };
   return (
     <button type="button" onClick={onClick} disabled={disabled} title={title} aria-label={aria} style={{
-      fontFamily: tk.mono, fontSize: '0.7rem', borderRadius: 8, padding: '7px 12px', cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.55 : 1,
+      fontFamily: 'inherit', fontSize: '0.76rem', fontWeight: 500, borderRadius: 8, padding: '7px 12px', cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.55 : 1,
       display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', minHeight: 34, ...kinds[kind], ...style,
     }}>{children}</button>
   );
@@ -166,7 +167,7 @@ function Markdown({ text, tk }) {
   const blocks = useMemo(() => parseMarkdown(text), [text]);
   const inl = (s) => inlineParts(s).map((p, i) => (p.t === 'bold' ? <strong key={i} style={{ color: tk.text }}>{p.v}</strong> : p.t === 'code' ? <code key={i} style={{ fontFamily: tk.mono, fontSize: '0.86em', background: tk.soft, padding: '1px 5px', borderRadius: 4 }}>{p.v}</code> : <span key={i}>{p.v}</span>));
   return (
-    <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.88rem', lineHeight: 1.7, color: tk.sub, display: 'grid', gap: 10 }}>
+    <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.88rem', lineHeight: 1.7, color: tk.sub, display: 'grid', gap: 10 }}>
       {blocks.map((b, i) => {
         if (b.type === 'heading') return <div key={i} style={{ fontFamily: tk.mono, fontSize: '0.74rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: tk.ac, marginTop: 6 }}>{b.text}</div>;
         if (b.type === 'para') return <div key={i}>{inl(b.text)}</div>;
@@ -199,7 +200,7 @@ function DiffView({ before, after, tk }) {
   );
 }
 
-const TABS = [['input', '⌨ Input'], ['output', '▤ Output'], ['tests', '✓ Tests'], ['ai', '🧠 AI']];
+const TABS = [['input', 'Input'], ['output', 'Output'], ['tests', 'Tests'], ['ai', 'AI help']];
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 /* ═════════════════════ main component ═════════════════════ */
@@ -401,30 +402,29 @@ export default function CodePlayground() {
     <div style={{ background: tk.panel, border: `1px solid ${tk.line}`, borderRadius: 16, overflow: 'hidden', minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 14px', borderBottom: `1px solid ${tk.line}`, background: tk.d ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.04)', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          {['#ff5f57', '#febc2e', '#28c840'].map((c) => <span key={c} style={{ width: 11, height: 11, borderRadius: '50%', background: c }} />)}
-          <span style={{ fontFamily: tk.mono, fontSize: '0.7rem', color: tk.mute, marginLeft: 8 }}>{lang.icon} {lang.label}</span>
+          <span style={{ fontFamily: tk.mono, fontSize: '0.75rem', color: tk.sub }}>{lang.label}</span>
         </div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ position: 'relative' }}>
-            <Btn tk={tk} kind="accent" onClick={() => setMenu(menu === 'examples' ? '' : 'examples')} aria-label="Examples">✨ Examples</Btn>
+            <Btn tk={tk} kind="accent" onClick={() => setMenu(menu === 'examples' ? '' : 'examples')} aria-label="Examples">Examples</Btn>
             {menu === 'examples' && (
               <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 230, maxWidth: '85vw', background: tk.d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
                 {examples.map((ex) => (
-                  <button key={ex.title} type="button" onClick={() => loadExample(ex)} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', color: tk.text, padding: '9px 10px', borderRadius: 8, cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", fontSize: '0.84rem' }}>
+                  <button key={ex.title} type="button" onClick={() => loadExample(ex)} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', color: tk.text, padding: '9px 10px', borderRadius: 8, cursor: 'pointer', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem' }}>
                     {ex.title}{ex.stdin ? <span style={{ color: tk.mute, fontSize: '0.7rem' }}>  · uses input</span> : null}
                   </button>
                 ))}
-                <button type="button" onClick={() => { setMenu(''); resetCode(); }} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', borderTop: `1px solid ${tk.line}`, marginTop: 4, color: tk.mute, padding: '9px 10px', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", fontSize: '0.8rem' }}>↺ Reset to starter</button>
+                <button type="button" onClick={() => { setMenu(''); resetCode(); }} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', borderTop: `1px solid ${tk.line}`, marginTop: 4, color: tk.mute, padding: '9px 10px', cursor: 'pointer', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem' }}>↺ Reset to starter</button>
               </div>
             )}
           </div>
           <Btn tk={tk} onClick={() => { const n = Math.max(11, fontSize - 1); setFontSize(n); lsSet(LS.fs, n); }} aria-label="Smaller text" title="Smaller text">A−</Btn>
           <Btn tk={tk} onClick={() => { const n = Math.min(22, fontSize + 1); setFontSize(n); lsSet(LS.fs, n); }} aria-label="Larger text" title="Larger text">A+</Btn>
-          <Btn tk={tk} onClick={download} title="Download as a file">💾</Btn>
-          <Btn tk={tk} onClick={share} title="Copy a short share link">🔗 Share</Btn>
-          <Btn tk={tk} kind="accent" onClick={openReplit} title="Copy code and open Replit">🚀</Btn>
+          <Btn tk={tk} onClick={download} title="Download as a file">Download</Btn>
+          <Btn tk={tk} onClick={share} title="Copy a short share link">Share</Btn>
+          <Btn tk={tk} onClick={openReplit} title="Copy code and open Replit">Replit</Btn>
           <div style={{ position: 'relative' }}>
-            <Btn tk={tk} kind={recent.length ? 'accent' : 'soft'} onClick={() => setMenu(menu === 'history' ? '' : 'history')} title="Recent runs">🕐{recent.length ? ` ${recent.length}` : ''}</Btn>
+            <Btn tk={tk} kind={recent.length ? 'accent' : 'soft'} onClick={() => setMenu(menu === 'history' ? '' : 'history')} title="Recent runs">History{recent.length ? ` (${recent.length})` : ''}</Btn>
             {menu === 'history' && (
               <div style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 30, width: 300, maxWidth: '85vw', maxHeight: 360, overflowY: 'auto', background: tk.d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
                 {recent.length === 0 && <div style={{ padding: 12, color: tk.mute, fontSize: '0.8rem' }}>No runs yet.</div>}
@@ -432,11 +432,11 @@ export default function CodePlayground() {
                 {recent.map((e) => (
                   <button key={e.id} type="button" onClick={() => loadFromHistory(e)} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', borderBottom: `1px solid ${tk.line}`, padding: '8px 8px', cursor: 'pointer', color: tk.text }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: tk.mono, fontSize: '0.7rem' }}>
-                      <span>{LANGUAGES.find((l) => l.value === e.language)?.icon} {LANGUAGES.find((l) => l.value === e.language)?.label || e.language}</span>
+                      <span>{LANGUAGES.find((l) => l.value === e.language)?.label || e.language}</span>
                       <span style={{ color: tk.mute }}>{new Date(e.timestamp).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
                     </div>
                     <div style={{ fontSize: '0.72rem', color: tk.mute, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{e.code.split('\n').find((l) => l.trim())?.slice(0, 48)}</div>
-                    {e.hasError && <span style={{ fontSize: '0.62rem', color: tk.bad }}>⚠ Error</span>}
+                    {e.hasError && <span style={{ fontSize: '0.62rem', color: tk.bad }}>Error</span>}
                   </button>
                 ))}
               </div>
@@ -461,7 +461,7 @@ export default function CodePlayground() {
         {TABS.map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} type="button" onClick={() => setTab(k)} style={{
             flex: '1 0 auto', padding: '11px 14px', cursor: 'pointer', background: tab === k ? tk.acSoft : 'transparent', border: 'none', borderBottom: `2px solid ${tab === k ? 'var(--accent)' : 'transparent'}`,
-            color: tab === k ? tk.ac : tk.sub, fontFamily: tk.mono, fontSize: '0.72rem', whiteSpace: 'nowrap',
+            color: tab === k ? tk.ac : tk.sub, fontSize: '0.8rem', fontWeight: tab === k ? 600 : 500, whiteSpace: 'nowrap',
           }}>
             {l}{k === 'input' && wantsInput && !stdin.trim() ? ' •' : ''}{k === 'tests' && cases.length ? ` ${passed}/${cases.length}` : ''}{k === 'output' && result ? (result.ok ? ' ✓' : ' ✗') : ''}
           </button>
@@ -469,12 +469,12 @@ export default function CodePlayground() {
       </div>
 
       <div style={{ padding: 16, display: 'grid', gap: 12, minHeight: 200 }}>
-        {sharedNote && <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.8rem', color: tk.info, background: `${tk.info}14`, border: `1px solid ${tk.info}44`, borderRadius: 10, padding: '8px 12px' }}>{sharedNote}</div>}
+        {sharedNote && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem', color: tk.info, background: `${tk.info}14`, border: `1px solid ${tk.info}44`, borderRadius: 10, padding: '8px 12px' }}>{sharedNote}</div>}
 
         {tab === 'input' && (
           <>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.84rem', color: tk.sub, lineHeight: 1.6 }}>Type what the program should read — one value per line, exactly as a user would type it.</div>
-            {wantsInput && !stdin.trim() && <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.8rem', color: tk.warn, background: `${tk.warn}14`, border: `1px solid ${tk.warn}44`, borderRadius: 10, padding: '8px 12px' }}>This program reads input. Add the values below before running, or it will stop with an end-of-input error.</div>}
+            <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.sub, lineHeight: 1.6 }}>Type what the program should read — one value per line, exactly as a user would type it.</div>
+            {wantsInput && !stdin.trim() && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem', color: tk.warn, background: `${tk.warn}14`, border: `1px solid ${tk.warn}44`, borderRadius: 10, padding: '8px 12px' }}>This program reads input. Add the values below before running, or it will stop with an end-of-input error.</div>}
             <textarea value={stdin} onChange={(e) => setStdin(e.target.value)} rows={7} placeholder={'10\nhello'} aria-label="Program input"
               onKeyDown={(e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runCode(); } }}
               style={{ width: '100%', boxSizing: 'border-box', background: tk.editor, border: `1px solid ${tk.line}`, borderRadius: 10, padding: 12, color: tk.text, fontFamily: tk.mono, fontSize: Math.max(16, 13), lineHeight: 1.6, resize: 'vertical', outline: 'none' }} />
@@ -488,7 +488,7 @@ export default function CodePlayground() {
         {tab === 'output' && (
           <>
             {runErr && <div role="alert" style={{ color: tk.bad, fontFamily: tk.mono, fontSize: '0.8rem' }}>⚠ {runErr}</div>}
-            {!result && !runErr && !running && <div style={{ color: tk.mute, fontFamily: "'DM Sans', sans-serif", fontSize: '0.88rem', lineHeight: 1.7 }}>Press <b>▶ Run</b> (or Ctrl+Enter) to see your program’s output here.{wantsInput && !stdin.trim() ? ' This program reads input — add it in the Input tab first.' : ''}</div>}
+            {!result && !runErr && !running && <div style={{ color: tk.mute, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.88rem', lineHeight: 1.7 }}>Press <b>▶ Run</b> (or Ctrl+Enter) to see your program’s output here.{wantsInput && !stdin.trim() ? ' This program reads input — add it in the Input tab first.' : ''}</div>}
             {running && <div style={{ color: tk.sub, display: 'flex', gap: 8, alignItems: 'center', fontFamily: tk.mono, fontSize: '0.8rem' }}><span className="spinner" style={{ width: 12, height: 12 }} /> Running…</div>}
             {result && !running && (
               <>
@@ -500,11 +500,11 @@ export default function CodePlayground() {
                   </div>
                 </div>
                 <pre style={{ margin: 0, padding: 14, background: tk.editor, border: `1px solid ${tk.line}`, borderRadius: 10, fontFamily: tk.mono, fontSize: 13, lineHeight: 1.65, color: result.ok ? tk.text : tk.bad, whiteSpace: 'pre-wrap', wordBreak: 'break-word', maxHeight: 420, overflow: 'auto' }}>{outText}</pre>
-                {result.ok && wantsInput && !stdin.trim() && <div style={{ color: tk.warn, fontFamily: "'DM Sans', sans-serif", fontSize: '0.8rem' }}>Tip: this program reads input but the Input tab is empty.</div>}
-                {hint && <div style={{ background: `${tk.warn}14`, border: `1px solid ${tk.warn}44`, borderRadius: 10, padding: '10px 12px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.84rem', color: tk.text, lineHeight: 1.6 }}><b style={{ color: tk.warn }}>Quick hint · </b>{hint}</div>}
+                {result.ok && wantsInput && !stdin.trim() && <div style={{ color: tk.warn, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem' }}>Tip: this program reads input but the Input tab is empty.</div>}
+                {hint && <div style={{ background: `${tk.warn}14`, border: `1px solid ${tk.warn}44`, borderRadius: 10, padding: '10px 12px', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.text, lineHeight: 1.6 }}><b style={{ color: tk.warn }}>Quick hint · </b>{hint}</div>}
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  {!result.ok && <Btn tk={tk} kind="primary" onClick={runFix} disabled={fixing}>{fixing ? 'Finding the fix…' : '🛠 Explain error & fix it'}</Btn>}
-                  <Btn tk={tk} kind="accent" onClick={runExplain} disabled={explaining}>{explaining ? 'Explaining…' : '🧠 Explain my code'}</Btn>
+                  {!result.ok && <Btn tk={tk} kind="primary" onClick={runFix} disabled={fixing}>{fixing ? 'Finding the fix…' : 'Explain error & fix it'}</Btn>}
+                  <Btn tk={tk} kind="accent" onClick={runExplain} disabled={explaining}>{explaining ? 'Explaining…' : 'Explain my code'}</Btn>
                   {result.ok && <Btn tk={tk} onClick={() => addCase(stdin, result.stdout.trim())} disabled={cases.length >= MAX_CASES}>+ Save as test case</Btn>}
                 </div>
               </>
@@ -514,8 +514,8 @@ export default function CodePlayground() {
 
         {tab === 'tests' && (
           <>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.84rem', color: tk.sub, lineHeight: 1.6 }}>Add inputs with the output you expect. Run them all to check your program before submitting an assignment. Extra spaces at line ends and a final blank line are ignored.</div>
-            {cases.length === 0 && <div style={{ color: tk.mute, fontFamily: "'DM Sans', sans-serif", fontSize: '0.84rem' }}>No test cases yet. Run your program, then press “Save as test case”, or add one below.</div>}
+            <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.sub, lineHeight: 1.6 }}>Add inputs with the output you expect. Run them all to check your program before submitting an assignment. Extra spaces at line ends and a final blank line are ignored.</div>
+            {cases.length === 0 && <div style={{ color: tk.mute, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem' }}>No test cases yet. Run your program, then press “Save as test case”, or add one below.</div>}
             {cases.map((c, i) => {
               const col = c.status === 'pass' ? tk.good : c.status === 'fail' || c.status === 'error' ? tk.bad : tk.mute;
               return (
@@ -540,7 +540,7 @@ export default function CodePlayground() {
               <Btn tk={tk} onClick={() => addCase()} disabled={cases.length >= MAX_CASES}>+ Add test case</Btn>
             </div>
             {cases.some((c) => c.status === 'pass' || c.status === 'fail') && !testsRunning && (
-              <div style={{ fontFamily: tk.mono, fontSize: '0.8rem', color: passed === cases.length ? tk.good : tk.warn }}>{passed === cases.length ? '🎉 All tests passed' : `${passed} of ${cases.length} passed`}</div>
+              <div style={{ fontFamily: tk.mono, fontSize: '0.8rem', color: passed === cases.length ? tk.good : tk.warn }}>{passed === cases.length ? 'All tests passed' : `${passed} of ${cases.length} passed`}</div>
             )}
           </>
         )}
@@ -552,29 +552,29 @@ export default function CodePlayground() {
                 <button key={k} type="button" onClick={() => setAiMode(k)} aria-pressed={aiMode === k} title={m.hint} style={{ cursor: 'pointer', padding: '7px 11px', borderRadius: 999, fontFamily: tk.mono, fontSize: '0.68rem', background: aiMode === k ? tk.acSoft : 'transparent', color: aiMode === k ? tk.ac : tk.sub, border: `1px solid ${aiMode === k ? tk.ac : tk.line}` }}>{m.label}</button>
               ))}
             </div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.78rem', color: tk.mute }}>{EXPLAIN_MODES[aiMode].hint}</div>
+            <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.78rem', color: tk.mute }}>{EXPLAIN_MODES[aiMode].hint}</div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <Btn tk={tk} kind="primary" onClick={runExplain} disabled={explaining}>{explaining ? <><span className="spinner" style={{ width: 10, height: 10 }} /> Explaining…</> : '🧠 Explain my code'}</Btn>
-              <Btn tk={tk} kind="accent" onClick={runFix} disabled={fixing || !result || result.ok} title={!result ? 'Run your code first' : result.ok ? 'Your last run had no error' : ''}>{fixing ? 'Finding the fix…' : '🛠 Explain error & fix it'}</Btn>
+              <Btn tk={tk} kind="primary" onClick={runExplain} disabled={explaining}>{explaining ? <><span className="spinner" style={{ width: 10, height: 10 }} /> Explaining…</> : 'Explain my code'}</Btn>
+              <Btn tk={tk} kind="accent" onClick={runFix} disabled={fixing || !result || result.ok} title={!result ? 'Run your code first' : result.ok ? 'Your last run had no error' : ''}>{fixing ? 'Finding the fix…' : 'Explain error & fix it'}</Btn>
             </div>
-            {aiErr && <div role="alert" style={{ color: tk.bad, fontFamily: "'DM Sans', sans-serif", fontSize: '0.84rem' }}>⚠ {aiErr}</div>}
+            {aiErr && <div role="alert" style={{ color: tk.bad, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem' }}>⚠ {aiErr}</div>}
 
             {fix && (
               <div style={{ border: `1px solid ${tk.acLine}`, borderRadius: 12, padding: 14, display: 'grid', gap: 10, background: tk.acSoft }}>
                 <div style={{ fontFamily: tk.mono, fontSize: '0.66rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: tk.ac }}>What went wrong</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.9rem', color: tk.text, lineHeight: 1.65 }}>{fix.cause}</div>
+                <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.9rem', color: tk.text, lineHeight: 1.65 }}>{fix.cause}</div>
                 {fix.fixed && fix.fixed.trim() !== fix.original.trim() ? (
                   <>
-                    {fix.summary && <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.84rem', color: tk.sub }}><b style={{ color: tk.text }}>Fix: </b>{fix.summary}</div>}
+                    {fix.summary && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.sub }}><b style={{ color: tk.text }}>Fix: </b>{fix.summary}</div>}
                     <DiffView before={fix.original} after={fix.fixed} tk={tk} />
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                       {!fix.applied ? <Btn tk={tk} kind="primary" onClick={applyFix}>✓ Apply fix</Btn> : <Btn tk={tk} kind="good" onClick={runCode}>▶ Run fixed code</Btn>}
                       {undoCode != null && <Btn tk={tk} onClick={undo}>↶ Undo</Btn>}
                     </div>
                   </>
-                ) : <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.84rem', color: tk.sub }}>No change to your code is needed for this.</div>}
-                {fix.tips.length > 0 && <ul style={{ margin: 0, paddingLeft: 18, fontFamily: "'DM Sans', sans-serif", fontSize: '0.84rem', color: tk.sub, lineHeight: 1.6 }}>{fix.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>}
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.72rem', color: tk.mute }}>AI suggestions can be wrong — read the change and run it before trusting it.</div>
+                ) : <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.sub }}>No change to your code is needed for this.</div>}
+                {fix.tips.length > 0 && <ul style={{ margin: 0, paddingLeft: 18, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.sub, lineHeight: 1.6 }}>{fix.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>}
+                <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.72rem', color: tk.mute }}>AI suggestions can be wrong — read the change and run it before trusting it.</div>
               </div>
             )}
             {!fix && undoCode != null && <div><Btn tk={tk} onClick={undo}>↶ Undo last code change</Btn></div>}
@@ -592,19 +592,19 @@ export default function CodePlayground() {
   );
 
   return (
-    <section id="playground" style={{ maxWidth: 1240, margin: '0 auto', padding: 'clamp(40px, 8vw, 80px) clamp(14px, 4vw, 32px)' }} onClick={() => menu && setMenu('')}>
-      <div style={{ marginBottom: 28, textAlign: 'center' }}>
-        <div style={{ fontFamily: tk.mono, fontSize: '0.7rem', color: tk.ac, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 14 }}>◆ Code Playground</div>
-        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, letterSpacing: '-0.03em', color: tk.text, margin: '0 0 10px' }}>Write. Run. Learn.</h2>
-        <p style={{ color: tk.mute, fontSize: '1rem', fontWeight: 300, margin: 0 }}>Browser-based editor · 6 languages · program input · test cases · AI that fixes your errors</p>
+    <section id="playground" style={{ maxWidth: 1240, margin: '0 auto', textAlign: 'left', padding: 'clamp(40px, 8vw, 80px) clamp(14px, 4vw, 32px)' }} onClick={() => menu && setMenu('')}>
+      <div className="section-head">
+        <div className="section-kicker">Code playground</div>
+        <h2 className="section-title">Run code in the browser</h2>
+        <p className="section-sub">Python, C, C++, Java, JavaScript and TypeScript. Add program input and test cases, and ask the AI to explain your code or fix an error.</p>
       </div>
 
       <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
         {LANGUAGES.map((l) => (
           <button key={l.value} type="button" onClick={() => switchLang(l)} aria-label={`Switch to ${l.label}`} aria-pressed={lang.value === l.value} style={{
-            background: lang.value === l.value ? tk.grad : tk.soft, border: lang.value === l.value ? 'none' : `1px solid ${tk.line}`, borderRadius: 10, padding: '9px 16px', cursor: 'pointer',
-            color: lang.value === l.value ? '#000' : tk.sub, fontFamily: tk.mono, fontSize: '0.78rem', fontWeight: lang.value === l.value ? 700 : 400, minHeight: 40,
-          }}>{l.icon} {l.label}</button>
+            background: lang.value === l.value ? tk.grad : 'transparent', border: `1px solid ${lang.value === l.value ? 'transparent' : tk.line}`, borderRadius: 8, padding: '8px 14px', cursor: 'pointer',
+            color: lang.value === l.value ? tk.onAc : tk.sub, fontSize: '0.85rem', fontWeight: lang.value === l.value ? 600 : 500, minHeight: 38,
+          }}>{l.label}</button>
         ))}
         <span aria-live="polite" style={{ marginLeft: 'auto', fontFamily: tk.mono, fontSize: '0.72rem', color: tk.good, minHeight: 16 }}>{flash}</span>
       </div>
@@ -614,9 +614,9 @@ export default function CodePlayground() {
         {panel}
       </div>
 
-      <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: tk.mono, fontSize: '0.62rem', color: tk.mute, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <span>⚡ Powered by OnlineCompiler.io</span><span>·</span><span>Standard library only</span><span>·</span>
+      <div style={{ marginTop: 14 }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: '0.75rem', color: tk.mute, flexWrap: 'wrap' }}>
+          <span>Runs on OnlineCompiler.io</span><span>·</span><span>Standard library only</span><span>·</span>
           <span onClick={() => window.open('https://colab.research.google.com', '_blank', 'noopener,noreferrer')} style={{ color: tk.ac, cursor: 'pointer' }}>Need pip packages? Try Google Colab →</span>
         </div>
       </div>

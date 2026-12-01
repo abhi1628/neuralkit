@@ -1,6 +1,5 @@
 // src/components/TriviaSection.jsx
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { useTheme } from '../ThemeContext';
 import { GROQ_API_URL, TOOL_MODELS } from '../constants';
 import { fireConfetti, fetchWithBackoff } from '../utils';
 
@@ -25,7 +24,6 @@ function safeParseTrivia(raw) {
 }
 
 export default function TriviaSection() {
-  const { theme } = useTheme();
   const [trivia,     setTrivia]     = useState(null);
   const [selected,   setSelected]   = useState(null);
   const [loading,    setLoading]    = useState(false);
@@ -126,53 +124,53 @@ export default function TriviaSection() {
     navigator.clipboard.writeText(text).then(() => { setShared(true); setTimeout(() => setShared(false), 2500); });
   }
 
-  const isDark    = theme === 'dark';
-  const ac        = 'var(--accent)';
   const isCorrect = selected && trivia && !trivia.error && selected.startsWith(trivia.answer);
 
   return (
-    <section className="trivia-section" style={{ borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.1)'}`, borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.1)'}`, padding: '60px 32px', background: isDark ? 'rgba(255,255,255,0.01)' : 'rgba(0,0,0,0.02)' }}>
-      <div style={{ maxWidth: '700px', margin: '0 auto', textAlign: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginBottom: '8px', flexWrap: 'wrap' }}>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.68rem', color: ac, letterSpacing: '0.2em', textTransform: 'uppercase' }}>◆ Daily AI Trivia</div>
-          {score.total > 0 && (
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.72rem', background: 'rgba(167,139,250,0.1)', border: `1px solid ${ac}33`, borderRadius: '100px', padding: '3px 12px', color: ac }}>Score: {score.score}/{score.total}</div>
-              <button onClick={shareScore} className="share-score-btn" aria-label="Copy score">{shared ? 'Copied!' : 'Share Score'}</button>
+    <section className="trivia-section" style={{ borderTop: '1px solid var(--border-medium)', borderBottom: '1px solid var(--border-medium)', padding: '48px 32px', background: 'var(--bg-tertiary)' }}>
+      <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '760px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '6px', flexWrap: 'wrap' }}>
+            <div className="section-kicker" style={{ marginBottom: 0 }}>AI trivia</div>
+            {score.total > 0 && (
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)' }}>Score: {score.score}/{score.total}</div>
+                <button onClick={shareScore} className="share-score-btn" aria-label="Copy score">{shared ? 'Copied!' : 'Share score'}</button>
+              </div>
+            )}
+          </div>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '20px' }}>A random question on AI and ML. Answer it, then get another.</p>
+          {loading && <div style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}><span className="spinner" style={{ marginRight: '10px' }} />Loading a question…</div>}
+          {trivia && !trivia.error && !loading && (
+            <div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '18px', lineHeight: 1.5 }}>{trivia.question}</div>
+              <div className="trivia-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '20px' }}>
+                {trivia.options.map((opt) => {
+                  const isThis = selected === opt, correct = opt.startsWith(trivia.answer);
+                  let bg = 'var(--bg-secondary)';
+                  let border = '1px solid var(--border-medium)';
+                  let color = 'var(--text-primary)';
+                  if (selected) {
+                    if (correct)      { bg = 'var(--accent-light)'; border = '1px solid var(--accent)'; color = 'var(--accent)'; }
+                    else if (isThis)  { bg = 'var(--error-bg)';     border = '1px solid var(--error)';  color = 'var(--error)'; }
+                  }
+                  return <button key={opt} onClick={() => handleAnswer(opt)} style={{ background: bg, border, borderRadius: '8px', padding: '12px 14px', color, fontSize: '0.88rem', cursor: selected ? 'default' : 'pointer', textAlign: 'left', transition: 'all 0.2s' }}>{opt}</button>;
+                })}
+              </div>
+              {selected && (
+                <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-medium)', borderLeft: `3px solid ${isCorrect ? 'var(--accent)' : 'var(--warning)'}`, borderRadius: '8px', padding: '14px 16px', marginBottom: '18px', fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+                  <strong style={{ color: 'var(--text-primary)' }}>{isCorrect ? 'Correct. ' : `Not quite — the answer is ${trivia.answer}. `}</strong>{trivia.fact}
+                </div>
+              )}
+              <button onClick={loadTrivia} className="new-question-btn">Next question</button>
+            </div>
+          )}
+          {trivia?.error && !loading && (
+            <div style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+              Couldn&apos;t load a question. <button onClick={loadTrivia} className="text-link">Try again</button>
             </div>
           )}
         </div>
-        <p style={{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.5)', fontSize: '0.8rem', marginBottom: '28px', fontFamily: "'Space Mono', monospace" }}>Test your AI knowledge — new question every time</p>
-        {loading && <div style={{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.6)', fontFamily: "'Space Mono', monospace", fontSize: '0.85rem' }}><span className="spinner" style={{ marginRight: '10px' }} />Generating question...</div>}
-        {trivia && !trivia.error && !loading && (
-          <div>
-            <div style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.15rem', fontWeight: 700, color: isDark ? '#fff' : '#1a1a1a', marginBottom: '24px', lineHeight: 1.5 }}>{trivia.question}</div>
-            <div className="trivia-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '24px' }}>
-              {trivia.options.map((opt) => {
-                const isThis = selected === opt, correct = opt.startsWith(trivia.answer);
-                let bg = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)';
-                let border = `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)'}`;
-                let color = isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.8)';
-                if (selected) {
-                  if (correct)      { bg = 'rgba(167,139,250,0.12)'; border = `1px solid ${ac}`; color = ac; }
-                  else if (isThis)  { bg = 'rgba(255,80,80,0.1)';  border = '1px solid #ff6b6b'; color = '#ff6b6b'; }
-                }
-                return <button key={opt} onClick={() => handleAnswer(opt)} style={{ background: bg, border, borderRadius: '10px', padding: '14px 16px', color, fontSize: '0.85rem', cursor: selected ? 'default' : 'pointer', fontFamily: "'DM Sans', sans-serif", textAlign: 'left', transition: 'all 0.2s' }}>{opt}</button>;
-              })}
-            </div>
-            {selected && (
-              <div style={{ background: isCorrect ? 'rgba(167,139,250,0.06)' : 'rgba(255,180,0,0.06)', border: `1px solid ${isCorrect ? `${ac}33` : 'rgba(255,180,0,0.2)'}`, borderRadius: '12px', padding: '16px', marginBottom: '20px', fontSize: '0.85rem', color: isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.75)', lineHeight: 1.7 }}>
-                {isCorrect ? 'Correct! ' : `Not quite. Answer: ${trivia.answer}. `}{trivia.fact}
-              </div>
-            )}
-            <button onClick={loadTrivia} className="new-question-btn">↻ New Question</button>
-          </div>
-        )}
-        {trivia?.error && !loading && (
-          <div style={{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.6)', fontSize: '0.85rem' }}>
-            Couldn&apos;t load trivia. <button onClick={loadTrivia} className="text-link">Try again</button>
-          </div>
-        )}
       </div>
     </section>
   );

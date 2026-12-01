@@ -1,13 +1,7 @@
 // src/components/UserFeedback.jsx
 import { useState, useEffect } from 'react';
-import { useTheme } from '../ThemeContext';
-import { escapeHtml } from '../utils';
 
 export default function UserFeedback() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-  const ac     = isDark ? '#a78bfa' : '#7c3aed';
-
   const [name,             setName]             = useState('');
   const [comment,          setComment]          = useState('');
   const [rating,           setRating]           = useState(0);
@@ -52,77 +46,76 @@ export default function UserFeedback() {
   }
 
   const inputStyle = {
-    width: '100%', background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)',
-    border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)'}`,
-    borderRadius: '10px', padding: '12px 16px', color: isDark ? '#fff' : '#1a1a1a',
-    fontFamily: "'DM Sans', sans-serif", fontSize: '0.85rem', outline: 'none', boxSizing: 'border-box',
+    width: '100%', background: 'var(--bg-primary)',
+    border: '1px solid var(--border-medium)',
+    borderRadius: '8px', padding: '12px 14px', color: 'var(--text-primary)',
+    fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box',
   };
+  const focusOn  = e => { e.target.style.borderColor = 'var(--accent)'; };
+  const focusOff = e => { e.target.style.borderColor = 'var(--border-medium)'; };
+  const disabled = rating === 0 || submitting;
 
   return (
-    <section style={{ maxWidth: '700px', margin: '0 auto', padding: '0 24px 80px' }}>
-      <div style={{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.03)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}`, borderRadius: '20px', padding: '36px' }}>
-        <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.68rem', color: ac, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '8px' }}>◆ Share Your Experience</div>
-        <p style={{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.5)', fontSize: '0.8rem', marginBottom: '24px' }}>How was your experience with ZeroAPI? Your feedback helps us improve.</p>
+    <section style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 32px 64px' }}>
+      <div className="panel" style={{ padding: '32px', maxWidth: '760px' }}>
+        <div className="section-kicker">Feedback</div>
+        <h2 className="section-title" style={{ fontSize: '1.3rem' }}>Tell me what to fix or build next</h2>
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: '6px 0 22px' }}>Ratings and comments appear below for everyone to read.</p>
 
         {!submitted ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginRight: '8px' }}>Rate us:</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginRight: '8px' }}>Your rating:</span>
               {[1,2,3,4,5].map(s => (
-                <button key={s} onClick={() => setRating(s)} onMouseEnter={() => setHoverRating(s)} onMouseLeave={() => setHoverRating(0)}
-                  style={{ background: 'none', border: 'none', fontSize: '1.4rem', cursor: 'pointer', padding: '0 2px', transition: 'transform 0.2s', transform: (hoverRating || rating) >= s ? 'scale(1.2)' : 'scale(1)' }}
+                <button key={s} type="button" onClick={() => setRating(s)} onMouseEnter={() => setHoverRating(s)} onMouseLeave={() => setHoverRating(0)}
+                  style={{ background: 'none', border: 'none', fontSize: '1.35rem', cursor: 'pointer', padding: '0 2px' }}
                   aria-label={`Rate ${s} stars`}>
-                  <span style={{ color: (hoverRating || rating) >= s ? '#febc2e' : (isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)') }}>★</span>
+                  <span style={{ color: (hoverRating || rating) >= s ? '#e8a317' : 'var(--border-strong)' }}>★</span>
                 </button>
               ))}
-              <span style={{ fontSize: '0.72rem', color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.4)', marginLeft: '8px' }}>{rating > 0 ? `${rating}/5` : ''}</span>
+              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginLeft: '8px' }}>{rating > 0 ? `${rating}/5` : ''}</span>
             </div>
             <input value={name} onChange={e => setName(e.target.value)} placeholder="Your name (optional)"
-              style={inputStyle}
-              onFocus={e => e.target.style.borderColor = `${ac}66`}
-              onBlur={e => e.target.style.borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)'}
-              aria-label="Your name" />
-            <textarea value={comment} onChange={e => setComment(e.target.value)} placeholder="Share your thoughts, suggestions, or what you liked..." rows={4}
-              style={{ ...inputStyle, resize: 'vertical' }}
-              onFocus={e => e.target.style.borderColor = `${ac}66`}
-              onBlur={e => e.target.style.borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)'}
-              aria-label="Your feedback" />
-            {error && <div style={{ color: '#ff6b6b', fontSize: '0.78rem', fontFamily: "'Space Mono',monospace" }}>⚠ {error}</div>}
-            <button onClick={submitFeedback} disabled={rating === 0 || submitting}
-              style={{ alignSelf: 'flex-start', background: rating === 0 || submitting ? (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)') : 'linear-gradient(135deg,#a78bfa,#818cf8)', border: 'none', borderRadius: '10px', padding: '10px 24px', color: rating === 0 || submitting ? (isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)') : '#000', fontWeight: 700, fontSize: '0.85rem', cursor: rating === 0 || submitting ? 'not-allowed' : 'pointer', fontFamily: "'Space Mono',monospace", display: 'flex', alignItems: 'center', gap: '8px' }}
+              style={inputStyle} onFocus={focusOn} onBlur={focusOff} aria-label="Your name" />
+            <textarea value={comment} onChange={e => setComment(e.target.value)} placeholder="What worked, what didn't, what you'd like added…" rows={4}
+              style={{ ...inputStyle, resize: 'vertical' }} onFocus={focusOn} onBlur={focusOff} aria-label="Your feedback" />
+            {error && <div style={{ color: 'var(--error)', fontSize: '0.82rem' }}>{error}</div>}
+            <button type="button" onClick={submitFeedback} disabled={disabled}
+              className="btn btn-primary btn-sm"
+              style={{ alignSelf: 'flex-start', opacity: disabled ? 0.5 : 1, cursor: disabled ? 'not-allowed' : 'pointer' }}
               aria-label="Submit feedback">
-              {submitting ? <><span className="spinner" style={{ width: '12px', height: '12px' }} />Submitting...</> : 'Submit Feedback →'}
+              {submitting ? <><span className="spinner" style={{ width: '12px', height: '12px' }} />Submitting…</> : 'Submit feedback'}
             </button>
           </div>
         ) : (
-          <div style={{ textAlign: 'center', padding: '20px' }}>
-            <div style={{ fontSize: '2rem', marginBottom: '10px' }}>🙏</div>
-            <div style={{ color: ac, fontSize: '1rem', fontWeight: 600, marginBottom: '6px' }}>Thank you for your feedback!</div>
-            <div style={{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.5)', fontSize: '0.8rem' }}>Your experience is now visible to everyone.</div>
+          <div style={{ padding: '16px 0' }}>
+            <div style={{ color: 'var(--accent)', fontSize: '1rem', fontWeight: 600, marginBottom: '4px' }}>Thanks — your feedback is posted.</div>
+            <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>It now shows in the list below.</div>
           </div>
         )}
 
-        <div style={{ marginTop: '32px', borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}`, paddingTop: '24px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.68rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.5)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>◆ Recent Feedback</div>
-            {feedbacks.length > 0 && <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.62rem', color: `${ac}88` }}>{feedbacks.length} review{feedbacks.length !== 1 ? 's' : ''} · live</div>}
+        <div style={{ marginTop: '28px', borderTop: '1px solid var(--border-subtle)', paddingTop: '22px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+            <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-secondary)' }}>Recent feedback</div>
+            {feedbacks.length > 0 && <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{feedbacks.length} review{feedbacks.length !== 1 ? 's' : ''}</div>}
           </div>
-          {loadingFeedbacks && <div style={{ textAlign: 'center', padding: '20px', color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.4)', fontFamily: "'Space Mono',monospace", fontSize: '0.78rem' }}><span className="spinner" style={{ marginRight: '8px' }} />Loading feedback...</div>}
-          {!loadingFeedbacks && feedbacks.length === 0 && <div style={{ textAlign: 'center', padding: '20px', color: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.35)', fontSize: '0.82rem' }}>No feedback yet. Be the first to share! 🌟</div>}
+          {loadingFeedbacks && <div style={{ padding: '16px 0', color: 'var(--text-muted)', fontSize: '0.85rem' }}><span className="spinner" style={{ marginRight: '8px' }} />Loading feedback…</div>}
+          {!loadingFeedbacks && feedbacks.length === 0 && <div style={{ padding: '16px 0', color: 'var(--text-muted)', fontSize: '0.85rem' }}>No feedback yet.</div>}
           {feedbacks.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '480px', overflowY: 'auto', paddingRight: '4px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '480px', overflowY: 'auto', paddingRight: '4px' }}>
               {feedbacks.map(fb => (
-                <div key={fb.id} style={{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.04)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}`, borderRadius: '12px', padding: '14px 18px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                <div key={fb.id} style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '12px 16px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontSize: '0.85rem', fontWeight: 600, color: isDark ? '#fff' : '#1a1a1a' }}>{fb.name}</span>
-                      <span style={{ color: '#febc2e', fontSize: '0.8rem' }}>{'★'.repeat(fb.rating)}{'☆'.repeat(5 - fb.rating)}</span>
+                      <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)' }}>{fb.name}</span>
+                      <span style={{ color: '#e8a317', fontSize: '0.8rem' }} aria-label={`${fb.rating} out of 5`}>{'★'.repeat(fb.rating)}{'☆'.repeat(5 - fb.rating)}</span>
                     </div>
-                    <span style={{ fontSize: '0.68rem', color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.4)', fontFamily: "'Space Mono',monospace" }}>
+                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                       {new Date(fb.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </span>
                   </div>
-                  {fb.message && <div style={{ fontSize: '0.82rem', color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)', lineHeight: 1.6 }}>{escapeHtml(fb.message)}</div>}
+                  {/* React already escapes text; escapeHtml here showed &amp; / &#39; literally */}
+                  {fb.message && <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{fb.message}</div>}
                 </div>
               ))}
             </div>
