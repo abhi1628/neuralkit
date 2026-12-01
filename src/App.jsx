@@ -1,7 +1,7 @@
 // src/App.jsx
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
-import { ThemeProvider, useTheme } from './ThemeContext';
+import { useTheme } from './ThemeContext';
 import { TOOLS, DEV_TOOLS, GA_ID } from './constants';
 import { loadGA, fetchVisitorCount, trackEvent } from './utils';
 import appStyles from './appStyles';
@@ -78,19 +78,14 @@ Be honest, specific, and constructive.`,
 ];
 
 function AIToolsSection({ activeTool, setActiveTool }) {
-  const navigate = useNavigate(); // FIXED: Added to allow direct routing on card actions
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-  const ac = isDark ? '#a78bfa' : '#7c3aed';
-
   const ALL_TOOL_CARDS = [
     ...TOOLS.map(t => ({ id: t.id, icon: t.icon, name: t.name, tagline: t.tagline })),
-    { id: 'summarizer-upload', icon: '📄', name: 'Document Summarizer',      tagline: 'Upload PDF or Word — instant AI structured summary' },
-    { id: 'resume-upload',     icon: '📋', name: 'Resume Analyzer & Enhancer', tagline: 'Upload your resume — expert feedback, ATS score & AI-improved download' },
-    { id: 'resume-builder',    icon: '🏗️', name: 'Resume Builder',            tagline: 'Build a professional ATS-optimized resume from scratch — step by step' },
-    { id: 'lablens',           icon: '🔬', name: 'LabLens',                     tagline: 'Paste your lab report — AI + fuzzy logic explains every value in plain English' },
-    { id: 'regex-tool',        icon: '🔍', name: 'AI Regex Generator', tagline: 'Describe in English → get regex + live tester with match highlighting' }, 
-    { id: 'citation-formatter', icon: '📖', name: 'Citation Formatter', tagline: 'Paste a DOI, arXiv link, or raw text → get APA, MLA, IEEE, Chicago instantly' },
+    { id: 'summarizer-upload',  icon: '📄', name: 'Document Summarizer',        tagline: 'Upload PDF or Word — instant AI structured summary' },
+    { id: 'resume-upload',      icon: '📋', name: 'Resume Analyzer & Enhancer', tagline: 'Upload your resume — expert feedback, ATS score & AI-improved download' },
+    { id: 'resume-builder',     icon: '🏗️', name: 'Resume Builder',             tagline: 'Build a professional ATS-optimized resume from scratch — step by step' },
+    { id: 'lablens',            icon: '🔬', name: 'LabLens',                    tagline: 'Paste your lab report — AI + fuzzy logic explains every value in plain English' },
+    { id: 'regex-tool',         icon: '🔍', name: 'AI Regex Generator',         tagline: 'Describe in English → get regex + live tester with match highlighting' },
+    { id: 'citation-formatter', icon: '📖', name: 'Citation Formatter',         tagline: 'Paste a DOI, arXiv link, or raw text → get APA, MLA, IEEE, Chicago instantly' },
   ];
 
   const activeInfo = ALL_TOOL_CARDS[activeTool] || ALL_TOOL_CARDS[0];
@@ -109,45 +104,35 @@ function AIToolsSection({ activeTool, setActiveTool }) {
   }, [activeTool]);
 
   return (
-    <section id="tools" style={{ maxWidth: '960px', margin: '0 auto', padding: '80px 32px 120px' }} className="tools-section">
-      <div style={{ marginBottom: '48px', textAlign: 'center' }}>
-        <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.7rem', color: ac, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '16px' }}>◆ AI Tools</div>
-        <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 800, letterSpacing: '-0.03em', color: isDark ? '#fff' : '#1a1a1a' }}>
-          Powerful. Free. No Login.
-        </h2>
-        <p style={{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.6)', marginTop: '14px', fontSize: '1rem', fontWeight: 300 }}>
-          Research tools, resume builder, code explainer — all powered by Groq AI.
-        </p>
+    <section id="tools" style={{ maxWidth: '1040px', margin: '0 auto', padding: '64px 32px 96px' }} className="tools-section">
+      <div className="section-head">
+        <div className="section-kicker">AI tools</div>
+        <h2 className="section-title">Pick a tool, paste your text, get a structured answer.</h2>
+        <p className="section-sub">Nine tools for coursework, research and placements. No login needed.</p>
       </div>
 
       {/* Tool selector grid */}
-      <div className="tool-row" style={{ display: 'flex', gap: '10px', marginBottom: '32px', flexWrap: 'wrap' }}>
+      <div className="tool-row" style={{ display: 'flex', gap: '10px', marginBottom: '24px', flexWrap: 'wrap' }}>
         {ALL_TOOL_CARDS.map((t, i) => (
-          <ToolCard 
-            key={t.id} 
-            icon={t.icon} 
-            name={t.name} 
-            tagline={t.tagline} 
+          <ToolCard
+            key={t.id}
+            icon={t.icon}
+            name={t.name}
+            tagline={t.tagline}
             active={activeTool === i}
-            onClick={() => { 
-              setActiveTool(i); 
+            onClick={() => {
+              setActiveTool(i);
               trackEvent('tool_selected', { tool_name: t.name });
-              
-              // OPTIONAL: Enforce explicit route jumps to dedicated SEO pages instantly on tap
-              // navigate(`/tools/${t.id}`); 
-            }} 
+            }}
           />
         ))}
       </div>
 
       {/* Active panel */}
-      <div className="tool-panel" style={{ background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.03)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.1)'}`, borderRadius: '20px', padding: '36px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '28px', paddingBottom: '20px', borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}` }}>
-          <span style={{ fontSize: '1.5rem' }}>{activeInfo.icon}</span>
-          <div>
-            <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: '1.1rem', color: isDark ? '#fff' : '#1a1a1a' }}>{activeInfo.name}</div>
-            <div style={{ fontSize: '0.8rem', color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.6)', marginTop: '2px' }}>{activeInfo.tagline}</div>
-          </div>
+      <div className="tool-panel panel" style={{ padding: '32px' }}>
+        <div style={{ marginBottom: '24px', paddingBottom: '18px', borderBottom: '1px solid var(--border-subtle)' }}>
+          <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>{activeInfo.name}</div>
+          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>{activeInfo.tagline}</div>
         </div>
         {renderPanel()}
       </div>
@@ -157,18 +142,14 @@ function AIToolsSection({ activeTool, setActiveTool }) {
 
 // ── Ask the Author section ────────────────────────────────────
 function AskAuthorSection() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-  const ac = isDark ? '#a78bfa' : '#7c3aed';
-
   return (
-    <section style={{ maxWidth: '700px', margin: '0 auto', padding: '80px 32px' }}>
-      <div style={{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.03)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}`, borderRadius: '20px', padding: '36px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-          <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: `linear-gradient(135deg, ${isDark ? '#a78bfa' : '#7c3aed'}, #818cf8)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', flexShrink: 0 }}>👨‍🏫</div>
+    <section style={{ maxWidth: '1040px', margin: '0 auto', padding: '64px 32px' }}>
+      <div className="panel" style={{ padding: '32px', maxWidth: '760px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '22px' }}>
+          <div aria-hidden="true" style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--accent-light)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '1rem', flexShrink: 0 }}>AS</div>
           <div>
-            <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: '1.05rem', color: isDark ? '#fff' : '#1a1a1a' }}>Ask Prof. Abhishek Singh</div>
-            <div style={{ fontSize: '0.78rem', color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.55)', marginTop: '2px' }}>M.Tech (Data Science) · Author of Agentic AI Systems · CSE Prof.</div>
+            <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-primary)' }}>Ask Prof. Abhishek Singh</div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '2px' }}>CSE faculty, BGIEM Jabalpur · Author of Agentic AI Systems</div>
           </div>
         </div>
         <AskAuthor />
@@ -179,46 +160,43 @@ function AskAuthorSection() {
 
 // ── About section ─────────────────────────────────────────────
 function AboutSection({ currentYear }) {
-  const navigate  = useNavigate();
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-  const ac = isDark ? '#a78bfa' : '#7c3aed';
+  const navigate = useNavigate();
 
   return (
-    <section id="about" className="about-section" style={{ maxWidth: '700px', margin: '0 auto', padding: '80px 32px', textAlign: 'center' }}>
-      <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.7rem', color: ac, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '24px' }}>◆ About ZeroAPI</div>
-      <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 800, letterSpacing: '-0.02em', color: isDark ? '#fff' : '#1a1a1a', marginBottom: '20px' }}>Built for Learners, by a Researcher</h2>
-      <p style={{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.65)', lineHeight: 1.8, marginBottom: '32px', fontSize: '0.95rem' }}>
-        ZeroAPI is a free platform for developers, students, and researchers. No keys, no accounts, no paywalls — just powerful AI tools and clear tutorials. Built by Prof. Abhishek Singh (M.Tech Data Science, M.Tech VLSI Design), CSE faculty at Baderia Global Institute of Engineering & Management, Jabalpur.
+    <section id="about" className="about-section" style={{ maxWidth: '1040px', margin: '0 auto', padding: '64px 32px 40px' }}>
+      <div className="section-head">
+        <div className="section-kicker">About</div>
+        <h2 className="section-title">Who runs ZeroAPI</h2>
+      </div>
+      <p style={{ color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: '28px', fontSize: '0.98rem', maxWidth: '64ch' }}>
+        ZeroAPI is a free platform for developers, students, and researchers. No keys, no accounts, no paywalls — just AI tools and clear tutorials. Built by Prof. Abhishek Singh (M.Tech Data Science, M.Tech VLSI Design), CSE faculty at Baderia Global Institute of Engineering &amp; Management, Jabalpur.
       </p>
-      <div className="about-buttons" style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '40px' }}>
-        <button onClick={() => window.open('https://www.youtube.com/@pyofpython9668', '_blank', 'noopener,noreferrer')}
-          style={{ background: 'linear-gradient(135deg, #ff0000, #cc0000)', border: 'none', borderRadius: '10px', padding: '12px 24px', color: '#fff', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          ▶ YouTube: pyofpython
+      <div className="about-buttons" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '36px' }}>
+        <button className="btn btn-secondary btn-sm" onClick={() => window.open('https://www.youtube.com/@pyofpython9668', '_blank', 'noopener,noreferrer')}>
+          YouTube: pyofpython
         </button>
-        <button onClick={() => window.open('https://www.linkedin.com/in/abhishek-singh-170726123', '_blank', 'noopener,noreferrer')}
-          style={{ background: '#0077b5', border: 'none', borderRadius: '10px', padding: '12px 24px', color: '#fff', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}>
+        <button className="btn btn-secondary btn-sm" onClick={() => window.open('https://www.linkedin.com/in/abhishek-singh-170726123', '_blank', 'noopener,noreferrer')}>
           LinkedIn
         </button>
-        <button onClick={() => navigate('/privacy')} style={{ background: 'transparent', border: `1px solid ${isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)'}`, borderRadius: '10px', padding: '12px 24px', color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', fontSize: '0.85rem', cursor: 'pointer' }}>
-          Terms & Privacy
+        <button className="btn btn-secondary btn-sm" onClick={() => navigate('/privacy')}>
+          Terms &amp; Privacy
         </button>
       </div>
       {/* Enterprise registration — homepage About section */}
-      <div style={{ marginBottom: '32px', padding: '22px 20px', borderRadius: '14px', background: isDark ? 'rgba(167,139,250,0.07)' : 'rgba(124,58,237,0.045)', border: `1px solid ${isDark ? 'rgba(167,139,250,0.24)' : 'rgba(124,58,237,0.18)'}` }}>
-        <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.7rem', color: ac, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '10px' }}>Business Registration</div>
-        <p style={{ margin: '0 0 8px', fontSize: '0.9rem', color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)' }}>
+      <div className="panel" style={{ marginBottom: '32px', padding: '20px 22px', maxWidth: '560px' }}>
+        <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '8px' }}>Business registration</div>
+        <p style={{ margin: '0 0 6px', fontSize: '0.9rem', color: 'var(--text-primary)' }}>
           ZeroAPI.in is operated by <strong>CodeWorksPress</strong>.
         </p>
-        <p style={{ margin: '0 0 10px', fontSize: '0.82rem', color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.65)', overflowWrap: 'anywhere' }}>
+        <p style={{ margin: '0 0 10px', fontSize: '0.85rem', color: 'var(--text-secondary)', overflowWrap: 'anywhere' }}>
           Udyam Registration No.: <strong>UDYAM-MP-24-0112722</strong>
         </p>
-        <a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener noreferrer" style={{ color: ac, fontSize: '0.8rem', textDecoration: 'underline' }}>
-          Verify via the official Udyam portal ↗
+        <a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontSize: '0.82rem', textDecoration: 'underline' }}>
+          Verify on the official Udyam portal ↗
         </a>
       </div>
-      <div style={{ borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}`, paddingTop: '24px', color: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.4)', fontSize: '0.75rem', fontFamily: "'Space Mono',monospace" }}>
-        © {currentYear} ZeroAPI · Free AI Tools · Built with ❤ in Jabalpur, India
+      <div style={{ borderTop: '1px solid var(--border-medium)', paddingTop: '20px', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+        © {currentYear} ZeroAPI · Made in Jabalpur, India
       </div>
     </section>
   );
@@ -226,7 +204,6 @@ function AboutSection({ currentYear }) {
 
 // ── Home page (AppInner) ──────────────────────────────────────
 function AppInner() {
-  const { theme } = useTheme();
   const [activeTool,     setActiveTool]     = useState(0);
   const [activeSection,  setActiveSection]  = useState('ai');
   const [visitorCount,   setVisitorCount]   = useState(null);
@@ -235,31 +212,21 @@ function AppInner() {
   useEffect(() => { loadGA(GA_ID); }, []);
   useEffect(() => { fetchVisitorCount().then(setVisitorCount); }, []);
 
-  const particles = useMemo(() => [
-    { width: 6,  height: 6,  left: '10%', top: '20%', animationDuration: '8s',  animationDelay: '0s',   opacity: 0.6 },
-    { width: 4,  height: 4,  left: '80%', top: '30%', animationDuration: '11s', animationDelay: '2s',   opacity: 0.4 },
-    { width: 8,  height: 8,  left: '55%', top: '15%', animationDuration: '9s',  animationDelay: '1s',   opacity: 0.3 },
-    { width: 3,  height: 3,  left: '30%', top: '70%', animationDuration: '14s', animationDelay: '3s',   opacity: 0.5 },
-    { width: 5,  height: 5,  left: '70%', top: '80%', animationDuration: '10s', animationDelay: '0.5s', opacity: 0.4 },
-  ], []);
-
-
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', fontFamily: "'DM Sans', sans-serif", overflowX: 'hidden' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', overflowX: 'hidden' }}>
       <style dangerouslySetInnerHTML={{ __html: appStyles }} />
 
       <Navbar setActiveSection={setActiveSection} />
-      <HeroSection visitorCount={visitorCount} particles={particles} />
+      <HeroSection visitorCount={visitorCount} />
       <TriviaSection />
 
       {activeSection === 'ai'  && <AIToolsSection  activeTool={activeTool} setActiveTool={setActiveTool} />}
       {activeSection === 'dev' && <DevToolsPanel />}
       {activeSection === 'ai'  && <CodePlayground />}
 
-      {/* FIXED/ADDED: Visible local handler layout fallback link for new visible sections */}
       {activeSection === 'analytics' && (
         <section id="analytics-section" style={{ maxWidth: '960px', margin: '0 auto', padding: '80px 32px' }}>
-          <div style={{ background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.03)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.1)'}`, borderRadius: '20px', padding: '36px' }}>
+          <div className="panel" style={{ padding: '32px' }}>
             <AnalyticsDashboardSnippet />
           </div>
         </section>
@@ -292,7 +259,6 @@ function TutorialPostPage() { const { theme } = useTheme(); return <TutorialPost
 
 // ── Root App ──────────────────────────────────────────────────
 export default function App() {
-  const { theme } = useTheme(); // FIXED: Pulled out state cleanly for wrapper padding definitions
   return (
     <ErrorBoundary>
       <Routes>
@@ -304,7 +270,7 @@ export default function App() {
         {/* ✅ REGISTERED: DEDICATED ADMIN STATS LOOKUP ROUTE LINK */}
         <Route path="/dashboard" element={
           <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '120px 32px' }}>
-            <div style={{ maxWidth: '960px', margin: '0 auto', background: theme === 'dark' ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.03)', border: `1px solid ${theme === 'dark' ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.1)'}`, borderRadius: '20px', padding: '36px' }}>
+            <div style={{ maxWidth: '960px', margin: '0 auto', background: 'var(--bg-secondary)', border: '1px solid var(--border-medium)', borderRadius: '12px', padding: '32px' }}>
               <AnalyticsDashboardSnippet />
             </div>
             <ChatWidget />

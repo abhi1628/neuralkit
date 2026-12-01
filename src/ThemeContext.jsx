@@ -31,42 +31,41 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
+// Mirrors the CSS variables in appStyles.js — keep the two in sync if you change the palette.
 export function useThemeStyles() {
   const { theme } = useTheme();
-  return useMemo(() => ({
-    isDark: theme === 'dark',
-    accent:      theme === 'dark' ? '#a78bfa'                   : '#7c3aed',
-    accentLight: theme === 'dark' ? 'rgba(167,139,250,0.1)'     : '#ede9fe',
-    accentGlow:  theme === 'dark' ? 'rgba(167,139,250,0.2)'     : 'rgba(124,58,237,0.15)',
-    gradient:    theme === 'dark'
-      ? 'linear-gradient(135deg, #a78bfa 0%, #818cf8 100%)'
-      : 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)',
-    gradientText: theme === 'dark'
-      ? 'linear-gradient(135deg, #c084fc 0%, #a78bfa 50%, #818cf8 100%)'
-      : 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 60%, #6366f1 100%)',
-    glow: theme === 'dark'
-      ? '0 0 40px rgba(167,139,250,0.4)'
-      : '0 0 32px rgba(124,58,237,0.35)',
-    error:   theme === 'dark' ? '#f87171'  : '#dc2626',
-    warning: theme === 'dark' ? '#fbbf24'  : '#b45309',
-    success: theme === 'dark' ? '#34d399'  : '#059669',
-    bg: {
-      primary:   theme === 'dark' ? '#08070f'                  : '#faf8ff',
-      secondary: theme === 'dark' ? 'rgba(167,139,250,0.04)'   : '#ffffff',
-      tertiary:  theme === 'dark' ? 'rgba(167,139,250,0.03)'   : '#f3f0ff',
-      elevated:  theme === 'dark' ? 'rgba(255,255,255,0.06)'   : '#ffffff',
-      code:      theme === 'dark' ? '#0d0b1a'                  : '#1e1b2e',
-    },
-    text: {
-      primary:   theme === 'dark' ? '#f1f5f9'                  : '#1e1b4b',
-      secondary: theme === 'dark' ? 'rgba(241,245,249,0.72)'   : '#3730a3',
-      muted:     theme === 'dark' ? 'rgba(241,245,249,0.45)'   : '#6d6a8a',
-      inverse:   theme === 'dark' ? '#1e1b4b'                  : '#ffffff',
-    },
-    border: {
-      subtle: theme === 'dark' ? 'rgba(167,139,250,0.1)'  : 'rgba(124,58,237,0.07)',
-      medium: theme === 'dark' ? 'rgba(167,139,250,0.16)' : 'rgba(124,58,237,0.14)',
-      strong: theme === 'dark' ? 'rgba(167,139,250,0.28)' : 'rgba(124,58,237,0.25)',
-    },
-  }), [theme]);
+  return useMemo(() => {
+    const d = theme === 'dark';
+    return {
+      isDark: d,
+      accent:      d ? '#3cc5ad'               : '#0d6e63',
+      accentLight: d ? 'rgba(60,197,173,0.12)' : '#e3f1ee',
+      accentGlow:  d ? 'rgba(60,197,173,0.2)'  : 'rgba(13,110,99,0.15)',
+      // Old names kept so nothing breaks; they are now flat colours, not gradients/glows.
+      gradient:     d ? '#3cc5ad' : '#0d6e63',
+      gradientText: d ? '#3cc5ad' : '#0d6e63',
+      glow: 'none',
+      error:   d ? '#f97066' : '#b42318',
+      warning: d ? '#fbbf24' : '#b45309',
+      success: d ? '#47cd89' : '#067647',
+      bg: {
+        primary:   d ? '#141413' : '#fbfaf7',
+        secondary: d ? '#1c1c1a' : '#ffffff',
+        tertiary:  d ? '#232321' : '#f3f1ec',
+        elevated:  d ? '#232321' : '#ffffff',
+        code:      d ? '#1a1a18' : '#1f1f1d',
+      },
+      text: {
+        primary:   d ? '#ecebe6' : '#1c1b19',
+        secondary: d ? '#c9c7c0' : '#3d3b37',
+        muted:     d ? '#9b9890' : '#6b6862',
+        inverse:   d ? '#141413' : '#ffffff',
+      },
+      border: {
+        subtle: d ? '#262624' : '#eeebe5',
+        medium: d ? '#2f2f2c' : '#e2ded6',
+        strong: d ? '#45443f' : '#cfc9bf',
+      },
+    };
+  }, [theme]);
 }
