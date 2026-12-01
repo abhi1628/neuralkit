@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
+import { Wordmark } from './Logo';
 
 const YT_URL = 'https://www.youtube.com/@pyofpython9668';
 
@@ -80,8 +81,7 @@ export default function Navbar({ setActiveSection }) {
     <>
       <nav className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
         <button type="button" className="logo" onClick={() => navigate('/')} aria-label="ZeroAPI home">
-          <span className="logo-mark" aria-hidden="true">0</span>
-          <span className="logo-word">ZeroAPI</span>
+          <Wordmark style={{ fontSize: '1.3rem' }} />
         </button>
 
         {/* Desktop nav links (hidden below 1100px — see appStyles.js) */}
