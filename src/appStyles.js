@@ -183,7 +183,8 @@ const appStyles = `
     .mcq-grid { grid-template-columns: 1fr !important; }
     .mcq-question { font-size: 0.9rem !important; }
     .trivia-grid { grid-template-columns: 1fr !important; }
-    .trivia-section { padding: 40px 16px !important; }
+    .trivia-section { padding: 40px 0 !important; }
+    .trivia-inner { padding: 0 16px !important; }
     #playground { padding: 56px 16px !important; }
     .about-section { padding: 56px 16px !important; }
     .footer-inner { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 16px !important; }
