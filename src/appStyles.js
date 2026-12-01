@@ -71,8 +71,6 @@ const appStyles = `
   .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 12px 32px; display: flex; align-items: center; gap: 20px; background: transparent; border-bottom: 1px solid transparent; transition: background-color 0.3s ease, border-color 0.3s ease; }
   .site-nav.is-scrolled { background: var(--nav-bg); border-bottom-color: var(--border-medium); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
   .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; background: none; border: none; color: var(--text-primary); }
-  .logo-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; }
-  .logo-word { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
   .nav-links { display: flex; gap: 22px; align-items: center; margin-left: auto; }
   .nav-link { background: none; border: none; padding: 4px 0; font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
   .nav-link:hover { color: var(--accent); }
