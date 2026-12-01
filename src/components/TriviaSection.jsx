@@ -1,7 +1,28 @@
 // src/components/TriviaSection.jsx
-import { useState, useEffect, useMemo, useRef } from 'react';
-import { GROQ_API_URL, TOOL_MODELS } from '../constants';
-import { fireConfetti, fetchWithBackoff } from '../utils';
+import { useState, useEffect, useMemo } from 'react';
+import { TOOL_MODELS } from '../constants';
+import { fireConfetti } from '../utils';
+import { aiCall } from '../resumeCore';
+
+const MAX_ATTEMPTS = 3;
+const SYSTEM = 'You write one multiple-choice trivia question. Output ONLY JSON, no markdown: ' +
+  '{"question":"...","options":["A) ...","B) ...","C) ...","D) ..."],"answer":"A","fact":"one interesting sentence about the answer"}. ' +
+  'Exactly one option is correct. "answer" is the letter of the correct option. Use only well-established facts.';
+
+/** Returns a clean trivia object or throws. */
+function validTrivia(t) {
+  if (!t || typeof t.question !== 'string' || t.question.trim().length < 8) throw new Error('bad question');
+  if (!Array.isArray(t.options) || t.options.length !== 4) throw new Error('bad options');
+  const letters = ['A', 'B', 'C', 'D'];
+  const options = t.options.map((o, i) => {
+    const text = String(o ?? '').trim().replace(/^\(?[A-Da-d][).:]\s*/, '');
+    if (!text) throw new Error('empty option');
+    return `${letters[i]}) ${text}`;
+  });
+  const answer = String(t.answer ?? '').trim().toUpperCase().match(/^\(?([A-D])(?![A-Z])/)?.[1];
+  if (!answer) throw new Error('bad answer');
+  return { question: t.question.trim(), options, answer, fact: String(t.fact ?? '').trim() };
+}
 
 // ── Robust JSON parser (handles thinking tags, markdown, truncation)
 function safeParseTrivia(raw) {
@@ -28,12 +49,10 @@ export default function TriviaSection() {
   const [selected,   setSelected]   = useState(null);
   const [loading,    setLoading]    = useState(false);
   const [shared,     setShared]     = useState(false);
-  const retryCount = useRef(0);
   const [score, setScore] = useState(() => {
     const saved = localStorage.getItem('zeroapi_trivia_score');
     return saved ? JSON.parse(saved) : { score: 0, total: 0 };
   });
-  const MAX_RETRIES = 3;
 
   const topics = useMemo(() => [
     'history of artificial intelligence and its pioneers',
@@ -64,45 +83,25 @@ export default function TriviaSection() {
 
   async function loadTrivia() {
     setLoading(true); setSelected(null); setTrivia(null);
-    const topic = topics[Math.floor(Math.random() * topics.length)];
-    const seed  = Math.floor(Math.random() * 10000);
-    try {
-      const res = await fetchWithBackoff(GROQ_API_URL, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: TOOL_MODELS.trivia,
-          max_tokens: 600,        // ↑ raised — thinking tokens burn ~200-300
-          temperature: 0.3,       // ↓ lowered — strict JSON needs predictability, not creativity
-          messages: [
-            { role: 'system', content: `You are a trivia generator. Respond ONLY in this exact JSON format with no extra text, no markdown, no thinking tags:\n{"question":"...","options":["A) ...","B) ...","C) ...","D) ..."],"answer":"A","fact":"one interesting sentence about the answer"}` },
-            { role: 'user',   content: `Generate a UNIQUE trivia question (seed:${seed}) specifically about: ${topic}. Make it different from common questions.` },
-          ],
-        }),
-      });
-      const data = await res.json();
-      const text = data?.choices?.[0]?.message?.content || '';
-      
-      let parsed;
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+      const topic = topics[Math.floor(Math.random() * topics.length)];
+      const seed  = Math.floor(Math.random() * 10000);
       try {
-        parsed = safeParseTrivia(text);
-        if (!parsed.question || !Array.isArray(parsed.options) || parsed.options.length !== 4) {
-          throw new Error('Invalid schema');
-        }
-      } catch {
-        if (retryCount.current < MAX_RETRIES) {
-          retryCount.current += 1;
-          setLoading(false);
-          loadTrivia();
-          return;
-        }
-        parsed = { error: true };
-      }
-      retryCount.current = 0;
-      setTrivia(parsed);
-    } catch (e) {
-      retryCount.current = 0;
-      setTrivia({ error: true });
+        // Same path as the other tools: JSON mode + low reasoning, so the model's thinking
+        // can't use up the whole token budget before the answer (that was why it failed so often).
+        const r = await aiCall({
+          toolId: 'trivia', model: TOOL_MODELS.trivia, json: true, reasoning: 'low', temperature: 0.6, maxTokens: 1200,
+          messages: [
+            { role: 'system', content: SYSTEM },
+            { role: 'user', content: `Write a UNIQUE question (seed ${seed}) about: ${topic}. Avoid the most common textbook questions.` },
+          ],
+        });
+        setTrivia(validTrivia(safeParseTrivia(r.text)));
+        setLoading(false);
+        return;
+      } catch { /* try another topic */ }
     }
+    setTrivia({ error: true });
     setLoading(false);
   }
 
@@ -127,8 +126,8 @@ export default function TriviaSection() {
   const isCorrect = selected && trivia && !trivia.error && selected.startsWith(trivia.answer);
 
   return (
-    <section className="trivia-section" style={{ borderTop: '1px solid var(--border-medium)', borderBottom: '1px solid var(--border-medium)', padding: '48px 32px', background: 'var(--bg-tertiary)' }}>
-      <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
+    <section className="trivia-section" style={{ borderTop: '1px solid var(--border-medium)', borderBottom: '1px solid var(--border-medium)', padding: '48px 0', background: 'var(--bg-tertiary)' }}>
+      <div className="trivia-inner" style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 32px' }}>
         <div style={{ maxWidth: '760px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '6px', flexWrap: 'wrap' }}>
             <div className="section-kicker" style={{ marginBottom: 0 }}>AI trivia</div>
