@@ -27,7 +27,7 @@ export default function HeroSection({ visitorCount }) {
       </div>
 
       {visitorCount ? (
-        <p className="hero-meta">{Number(visitorCount).toLocaleString('en-IN')} visitors so far</p>
+        <p className="hero-meta">{Number(visitorCount).toLocaleString('en-IN')} visits so far</p>
       ) : null}
 
       <nav className="hero-map" aria-label="What's on ZeroAPI">
