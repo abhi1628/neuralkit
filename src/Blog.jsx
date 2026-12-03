@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Fragment } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import ArticleSubscribe from "./components/ArticleSubscribe";
 import AffiliateBanner from "./components/AffiliateBanner";
+import AdSlot from "./components/AdSlot";
 
 import atsResume       from "./posts/ats-resume-2026";
 import python          from "./posts/python-312-313-314-differences";
@@ -864,7 +865,16 @@ export function BlogPost({ theme }) {
 
       {/* ── Article Body ── */}
       <div style={{ maxWidth: "800px", margin: "0 auto", padding: "48px 24px 80px", textAlign: "left" }}>
-        {post.content.map((block, i) => renderContent(block, i, theme))}
+        {post.content.map((block, i) => (
+          <Fragment key={i}>
+            {renderContent(block, i, theme)}
+            {/* one ad inside long articles, after the 4th block — never inside a code block or list */}
+            {i === 3 && post.content.length >= 8 && <AdSlot placement="inArticle" />}
+          </Fragment>
+        ))}
+
+        {/* one ad after the article, before Share / tools / comments */}
+        <AdSlot placement="endOfArticle" />
 
         {/* Share */}
         <div style={{ marginTop: "64px", paddingTop: "32px", borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}` }}>
