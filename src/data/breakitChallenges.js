@@ -1,0 +1,1480 @@
+// src/data/breakitChallenges.js
+// Every BreakIt challenge, in one place. Used by src/pages/BreakIt.jsx (the list),
+// src/pages/BreakItChallenge.jsx (each challenge) and scripts/prerender.js (static HTML + sitemap).
+//
+// Dec 2026 clean-up: 8 near-duplicate challenges were merged into their "Cloud & Architecture"
+// versions (same bug, same fix). Their old addresses redirect permanently — see "redirects" in
+// vercel.json. Don't re-add a challenge that teaches the same bug as an existing one.
+//
+// Each challenge: slug, title, level, time, description, setup, brokenCode, language, hints,
+// solution, explanation, lesson, related[]; optional theorySlug (a /learn article).
+// "solves" values are placeholders and are not shown on the site.
+
+export const CHALLENGE_CATEGORIES = [
+  {
+    id: "python",
+    name: "Python",
+    icon: "🐍",
+    color: "#3b82f6",
+    challenges: [
+      {
+        slug: "silent-data-killer",
+        title: "The Silent Data Killer",
+        level: "beginner",
+        time: "3 min",
+        solves: 1247,
+        description: "dropna() silently drops rows. Your revenue calculation is wrong but looks right.",
+        setup: "You're analyzing sales data for Q3. The CSV has columns: product, price, quantity. Some quantities are missing (NaN). You need total revenue. The code below seems correct — but the result is wrong.",
+        brokenCode: String.raw`import pandas as pd
+
+df = pd.read_csv("sales.csv")
+df.dropna(inplace=True)
+df["revenue"] = df["price"] * df["quantity"]
+
+print(f"Total revenue: \${df['revenue'].sum():.2f}")`,
+        language: "python",
+        hints: [
+          "Look at how missing values are handled. What does dropna() actually do?",
+          "Check what happens when quantity is 0 vs NaN. Are they treated the same?",
+          "dropna() drops ANY row with ANY NaN. What if price is missing too? How would you know?"
+        ],
+        solution: String.raw`import pandas as pd
+
+df = pd.read_csv("sales.csv")
+
+# Check what we dropped
+rows_before = len(df)
+df_clean = df.dropna(subset=["quantity"])  # Only drop where quantity is missing
+rows_after = len(df_clean)
+print(f"Dropped {rows_before - rows_after} rows with missing quantity")
+
+df_clean["revenue"] = df_clean["price"] * df_clean["quantity"]
+
+# Verify: any zero quantities?
+zero_qty = (df_clean["quantity"] == 0).sum()
+print(f"Rows with zero quantity: {zero_qty}")
+
+print(f"Total revenue: \${df_clean['revenue'].sum():.2f}")`,
+        explanation: "The bug: df.dropna() drops ANY row with ANY missing value. If even one column has NaN, the entire row is gone. This silently removes valid data where only non-critical columns are missing.\n\nThe fix: Use dropna(subset=[\"quantity\"]) to only drop rows where the specific column you need is missing. Also, check for zero vs NaN — 0 is valid data, NaN is missing data. The original code conflated them.\n\nThe lesson: \"Silent failures are worse than loud crashes.\"",
+        lesson: "Silent failures are worse than loud crashes.",
+        related: ["type-conversion-trap", "merge-mayhem"],
+      },
+      {
+        slug: "type-conversion-trap",
+        title: "The Type Conversion Trap",
+        level: "beginner",
+        time: "4 min",
+        solves: 892,
+        description: "String '123' vs int 123. When == works but === fails in data processing.",
+        setup: "You're processing user IDs from a form and from a database. The form returns strings. The database returns integers. Your merge seems to work in testing, but fails in production.",
+        brokenCode: `form_ids = ["101", "102", "103"]
+db_ids = [101, 102, 103]
+
+# Check if all form IDs exist in database
+for fid in form_ids:
+    if fid in db_ids:
+        print(f"ID {fid} found")
+    else:
+        print(f"ID {fid} MISSING — BUG!")`,
+        language: "python",
+        hints: [
+          "Check the types. What is type('101') vs type(101)?",
+          "In Python, '101' == 101 is False. But what about '101' in [101, 102, 103]?",
+          "The 'in' operator uses == for comparison. String '101' == int 101 is False."
+        ],
+        solution: `form_ids = ["101", "102", "103"]
+db_ids = [101, 102, 103]
+
+# Convert to same type before comparison
+form_ids_int = [int(x) for x in form_ids]
+
+for fid in form_ids_int:
+    if fid in db_ids:
+        print(f"ID {fid} found")
+    else:
+        print(f"ID {fid} MISSING — BUG!")
+
+# Or use set for O(1) lookup
+valid_ids = set(db_ids)
+for fid in form_ids_int:
+    if fid in valid_ids:
+        print(f"ID {fid} found")
+    else:
+        print(f"ID {fid} MISSING")`,
+        explanation: "The bug: String \"101\" and integer 101 are different types. In Python, \"101\" == 101 returns False. The 'in' operator uses equality comparison, so \"101\" in [101, 102, 103] is False for every element. The code silently reports all IDs as missing.\n\nThe fix: Convert to the same type before comparison. Using set() also gives O(1) lookup instead of O(n) list scan.\n\nThe lesson: \"Type safety isn't a preference — it's a requirement.\"",
+        lesson: "Type safety isn't a preference — it's a requirement.",
+        related: ["silent-data-killer", "merge-mayhem"],
+      },
+      {
+        slug: "merge-mayhem",
+        title: "Merge Mayhem",
+        level: "intermediate",
+        time: "6 min",
+        solves: 634,
+        description: "Pandas merge with how='left' creates duplicates you don't notice until production.",
+        setup: "You're joining customer data with order data. Left join should keep all customers, right? But your customer count doubled after the merge...",
+        brokenCode: `import pandas as pd
+
+customers = pd.DataFrame({
+    "id": [1, 2, 3],
+    "name": ["Alice", "Bob", "Charlie"]
+})
+
+orders = pd.DataFrame({
+    "customer_id": [1, 1, 2, 2, 2],
+    "amount": [100, 200, 150, 300, 400]
+})
+
+result = customers.merge(orders, left_on="id", right_on="customer_id", how="left")
+print(result)
+print(f"Total customers: {len(result)}")`,
+        language: "python",
+        hints: [
+          "Count the rows in result vs customers. What happened?",
+          "One customer has multiple orders. What does left join do with duplicates?",
+          "Check for duplicate customer IDs in orders. How would you validate before merge?"
+        ],
+        solution: `import pandas as pd
+
+customers = pd.DataFrame({
+    "id": [1, 2, 3],
+    "name": ["Alice", "Bob", "Charlie"]
+})
+
+orders = pd.DataFrame({
+    "customer_id": [1, 1, 2, 2, 2],
+    "amount": [100, 200, 150, 300, 400]
+})
+
+# Validate: check for duplicates in merge key
+dupes = orders["customer_id"].duplicated().sum()
+print(f"Duplicate customer_ids in orders: {dupes}")
+
+# Option 1: Aggregate before merge
+orders_agg = orders.groupby("customer_id")["amount"].sum().reset_index()
+result = customers.merge(orders_agg, left_on="id", right_on="customer_id", how="left")
+print(result)
+
+# Option 2: Keep all orders but validate row count
+result = customers.merge(orders, left_on="id", right_on="customer_id", how="left")
+assert len(result) == len(orders), "Unexpected row explosion!"
+print(f"Customers with orders: {result['customer_id'].notna().sum()}")`,
+        explanation: "The bug: A left join with duplicate keys in the right table creates duplicate rows in the result. Customer 1 has 2 orders → 2 rows. Customer 2 has 3 orders → 3 rows. Customer 3 has 0 orders → 1 row (with NaN). Total: 6 rows, not 3.\n\nThe fix: Aggregate (groupby) before merging if you only need one row per customer. Or validate row counts after merge to catch unexpected explosions.\n\nThe lesson: \"Joins multiply. Always validate your row count.\"",
+        lesson: "Joins multiply. Always validate your row count.",
+        related: ["silent-data-killer", "accuracy-trap"],
+      },
+      {
+        slug: "mutable-default-disaster",
+        title: "The Mutable Default Disaster",
+        level: "intermediate",
+        time: "5 min",
+        solves: 941,
+        description: "Using a mutable object as a default argument leads to state leakage across calls.",
+        setup: "You implemented a simple cart manager. For some reason, users are seeing items added by previous completely independent visitors during checkout.",
+        brokenCode: `def add_to_cart(item, cart=[]):
+    cart.append(item)
+    return cart
+
+user1_cart = add_to_cart("Laptop")
+print(f"User 1: {user1_cart}")
+
+user2_cart = add_to_cart("Smartphone")
+print(f"User 2: {user2_cart}") # Should only have Smartphone!`,
+        language: "python",
+        hints: [
+          "When is the default parameter list `[]` instantiated? On call, or when defined?",
+          "Python evaluates default arguments once when the function is defined, not on invocation.",
+          "How can you dynamicize a default variable inside a function scope?"
+        ],
+        solution: `def add_to_cart(item, cart=None):
+    if cart is None:
+        cart = []
+    cart.append(item)
+    return cart
+
+user1_cart = add_to_cart("Laptop")
+print(f"User 1: {user1_cart}")
+
+user2_cart = add_to_cart("Smartphone")
+print(f"User 2: {user2_cart}")`,
+        explanation: "The bug: Python functions evaluate default arguments exactly once at definition time. The list instantiation `[]` remains a single, persistent state entity across all calls that neglect to supply a custom pointer. User 2 mutates the same reference generated during user 1's processing cycle.\n\nThe fix: Set default state arguments to `None` and initialize mutables internally.",
+        lesson: "Never use mutable parameters as function defaults.",
+        related: ["type-conversion-trap", "api-that-works"]
+      },
+      {
+        slug: "floating-point-finance",
+        title: "Floating-Point FinTech Flaw",
+        level: "advanced",
+        time: "7 min",
+        solves: 512,
+        description: "Binary floats cannot represent currency fractions accurately. Rounding errors pile up.",
+        setup: "You are summing up millions of microtransaction adjustments. Auditing flags that your database values drift away from actual balances.",
+        brokenCode: `balance = 0.0
+increment = 0.1
+
+# Simulate adding 10 cents ten times
+for _ in range(10):
+    balance += increment
+
+print(f"Balance: {balance}")
+if balance == 1.0:
+    print("Audit Passed!")
+else:
+    print(f"Audit Failed! Drifted balance: {balance}")`,
+        language: "python",
+        hints: [
+          "Print out the balanced result with extreme float precision format `:.20f`.",
+          "Base-2 binary floats cannot cleanly represent base-10 fractional multiples like `0.1`.",
+          "What specialized math standard library does Python ship with for high-precision arithmetic?"
+        ],
+        solution: `from decimal import Decimal
+
+balance = Decimal('0.0')
+increment = Decimal('0.1')
+
+for _ in range(10):
+    balance += increment
+
+print(f"Balance: {balance}")
+if balance == Decimal('1.0'):
+    print("Audit Passed!")`,
+        explanation: "The bug: Computers store floating-point fractions using binary base-2 systems. Just as `1/3` results in an infinite repeating decimal string in base-10, `0.1` becomes an infinite repeating binary sequence. Compounding operations cause truncation errors to pile up.\n\nThe fix: Instantiate string-based arguments with the high-precision `decimal.Decimal` class for financial tasks.",
+        lesson: "Float is for physics; Decimal is for financial accounting.",
+        related: ["silent-data-killer", "optimized-query"]
+      }
+    ]
+  },
+  {
+    id: "machine-learning",
+    name: "Machine Learning",
+    icon: "🤖",
+    color: "#a855f7",
+    challenges: [
+      {
+        slug: "accuracy-trap",
+        title: "The Accuracy Trap",
+        level: "intermediate",
+        time: "5 min",
+        solves: 1567,
+        description: "You reported training accuracy. Your model is useless in production.",
+        setup: "You trained a Random Forest and got 99% accuracy. You proudly report this to your manager. The model goes to production and fails completely.",
+        brokenCode: String.raw`from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+model = RandomForestClassifier()
+model.fit(X_train, y_train)
+
+print(f"Accuracy: \${model.score(X_train, y_train):.2f}")`,
+        language: "python",
+        hints: [
+          "What dataset is model.score() using here? Training or test?",
+          "Training accuracy on acomplex model like Random Forest is almost always near 100%.",
+          "The real question is: how does it perform on UNSEEN data?"
+        ],
+        solution: String.raw`from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.ensemble import RandomForestClassifier
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+model = RandomForestClassifier(random_state=42)
+model.fit(X_train, y_train)
+
+# WRONG: Training accuracy (memorization)
+train_acc = model.score(X_train, y_train)
+print(f"Training accuracy: \${train_acc:.2f} — IGNORE THIS")
+
+# RIGHT: Test accuracy (generalization)
+test_acc = model.score(X_test, y_test)
+print(f"Test accuracy: \${test_acc:.2f}")
+
+# BETTER: Cross-validation (more robust)
+cv_scores = cross_val_score(model, X_train, y_train, cv=5)
+print(f"CV accuracy: \${cv_scores.mean():.2f} (+/- \${cv_scores.std():.2f})")`,
+        explanation: "The bug: model.score(X_train, y_train) evaluates on training data. A Random Forest with enough trees will memorize training data, giving ~99% accuracy. This tells you nothing about real-world performance.\n\nThe fix: Always evaluate on held-out test data. Better yet, use cross-validation for more robust estimates. Report test accuracy, not training accuracy.\n\nThe lesson: \"The metric you report is the metric you optimize. Choose wrong, optimize garbage.\"",
+        lesson: "The metric you report is the metric you optimize. Choose wrong, optimize garbage.",
+        related: ["leaky-validation", "silent-data-killer"],
+      },
+      {
+        slug: "leaky-validation",
+        title: "Leaky Validation",
+        level: "advanced",
+        time: "8 min",
+        solves: 423,
+        description: "Preprocessing before split. Your CV scores are lies.",
+        setup: "You scaled your features and handled missing values before train_test_split. Your cross-validation scores look amazing. Your test score is terrible.",
+        brokenCode: String.raw`from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score
+from sklearn.ensemble import RandomForestClassifier
+
+# Fill missing values and scale ALL data first
+df["age"] = df["age"].fillna(df["age"].mean())
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(df.drop("target", axis=1))
+y = df["target"]
+
+model = RandomForestClassifier()
+scores = cross_val_score(model, X_scaled, y, cv=5)
+print(f"CV accuracy: \${scores.mean():.2f}")`,
+        language: "python",
+        hints: [
+          "When you scale all data before splitting, what information leaks from test to train?",
+          "The mean imputation used ALL data including the test fold's future information.",
+          "In cross-validation, each fold should be treated as unseen during preprocessing."
+        ],
+        solution: String.raw`from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score, StratifiedKFold
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.pipeline import Pipeline
+import numpy as np
+
+# WRONG: Preprocessing before split causes data leakage
+# The scaler 'saw' test data during fit_transform
+
+# RIGHT: Use Pipeline — preprocessing happens INSIDE each CV fold
+pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('classifier', RandomForestClassifier(random_state=42))
+])
+
+# Pipeline ensures scaler only sees training folds
+scores = cross_val_score(pipeline, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=42))
+print(f"CV accuracy: \${scores.mean():.2f}")
+
+# For final evaluation: fit on full train, evaluate on held-out test
+pipeline.fit(X_train, y_train)
+test_score = pipeline.score(X_test, y_test)
+print(f"Test accuracy: \${test_score:.2f}")`,
+        explanation: "The bug: Preprocessing (scaling, imputation) on ALL data before splitting leaks information from test folds into training. The scaler learns the global mean (including test data). The imputer uses global statistics. Your model effectively \"cheats\" by seeing test data patterns during preprocessing.\n\nThe fix: Use sklearn Pipeline. Preprocessing steps execute inside each CV fold, only seeing training data. This simulates real production where new data arrives unscaled.\n\nThe lesson: \"Preprocessing is part of training. Not a pre-step.\"",
+        lesson: "Preprocessing is part of training. Not a pre-step.",
+        related: ["accuracy-trap", "cache-invalidation"],
+      },
+      {
+        slug: "imbalanced-metrics-mirage",
+        title: "The Imbalanced Class Mirage",
+        level: "intermediate",
+        time: "5 min",
+        solves: 1104,
+        description: "Evaluating highly skewed data distributions with metric parameters unsuited for rare detections.",
+        setup: "You built an AI medical screening tool targeting a rare anomaly present in 1% of patients. Your raw metrics flash 99% accuracy, but it misses every single patient containing the real disease condition.",
+        brokenCode: String.raw`from sklearn.metrics import accuracy_score
+import numpy as np
+
+ y_true = np.array([0]*990 + [1]*10)
+y_pred = np.zeros(1000) # Broken dummy prediction
+
+print(f"Deployment Accuracy Check: \${accuracy_score(y_true, y_pred)*100:.1f}%")`,
+        language: "python",
+        hints: [
+          "If an algorithm blindly labels every entry as zero, does that signify intelligence or a statistical loop?",
+          "Look at alternative metrics like Precision, Recall, and the F1-Score.",
+          "How can you evaluate the true positive detection capabilities of rare subsets?"
+        ],
+        solution: String.raw`from sklearn.metrics import classification_report, confusion_matrix
+import numpy as np
+
+y_true = np.array([0]*990 + [1]*10)
+y_pred = np.zeros(1000)
+
+print("Confusion Matrix Layout:")
+print(confusion_matrix(y_true, y_pred))
+
+print("\nComprehensive Analytics Matrix Report:")
+print(classification_report(y_true, y_pred, zero_division=0))`,
+        explanation: "The bug: When data distributions show heavy structural skewing, simple Accuracy metrics become misleading dashboards. An entirely static output vector returning zero hits an organic 99% success rating despite failing the entire diagnostic capability mission.\n\nThe fix: Pivot critical evaluation tracking away from baseline accuracy metrics toward Precision, Recall, Confusion Matrices, and specialized Area Under Curve (AUC) scores.",
+        lesson: "Accuracy on imbalanced datasets is a metric of comfort, not performance.",
+        related: ["accuracy-trap", "leaky-validation"]
+      },
+      {
+        slug: "data-leakage-temporal",
+        title: "The Chrono-Leakage Paradox",
+        level: "advanced",
+        time: "6 min",
+        solves: 489,
+        description: "Using standard cross-validation methods on time-series datasets leaks future values into history sets.",
+        setup: "You train an asset prediction model scoring high backtesting returns. As soon as it runs live on real trading feeds, accuracy falls apart.",
+        brokenCode: String.raw`import numpy as np
+from sklearn.model_selection import KFold
+from sklearn.linear_model import LinearRegression
+
+time_series_data = np.random.randn(1000, 5)
+asset_returns = np.random.randn(1000)
+
+kf = KFold(n_splits=5, shuffle=True)
+scores = []
+
+for train_idx, test_idx in kf.split(time_series_data):
+    X_tr, X_te = time_series_data[train_idx], time_series_data[test_idx]
+    y_tr, y_te = asset_returns[train_idx], asset_returns[test_idx]
+    
+    model = LinearRegression().fit(X_tr, y_tr)
+    scores.append(model.score(X_te, y_te))
+
+print(f"Average R2 Backtest Validation Result: \${np.mean(scores):.3f}")`,
+        language: "python",
+        hints: [
+          "Can a model safely look forward into tomorrow's trends when evaluating yesterday's entries?",
+          "Shuffling sequential data samples breaks time causality strings.",
+          "Check Scikit-Learn's specialized time-series splitting structures."
+        ],
+        solution: String.raw`import numpy as np
+from sklearn.model_selection import TimeSeriesSplit
+from sklearn.linear_model import LinearRegression
+
+time_series_data = np.random.randn(1000, 5)
+asset_returns = np.random.randn(1000)
+
+tscv = TimeSeriesSplit(n_splits=5)
+scores = []
+
+for train_idx, test_idx in tscv.split(time_series_data):
+    X_tr, X_te = time_series_data[train_idx], time_series_data[test_idx]
+    y_tr, y_te = asset_returns[train_idx], asset_returns[test_idx]
+    
+    model = LinearRegression().fit(X_tr, y_tr)
+    scores.append(model.score(X_te, y_te))
+
+print(f"Causally Secure Time Validation Array Score: \${np.mean(scores):.3f}")`,
+        explanation: "The bug: Shuffled validation routines cross-contaminate chronological matrices. They insert elements from futures directly into historical baseline models.",
+        lesson: "Never let your data look forward in time.",
+        related: ["leaky-validation", "optimized-query"]
+      },
+      {
+        slug: "vanishing-gradient-activation",
+        title: "The Deep Freeze",
+        level: "advanced",
+        time: "9 min",
+        solves: 312,
+        description: "Staking long Sigmoid stacks inside deeply nested neural network systems triggers gradient attenuation blocks.",
+        setup: "You stack up an 8-layer custom deep network to process computer vision features. Training starts, but layer weight updates for the early nodes drop directly to absolute zero.",
+        brokenCode: String.raw`import torch
+import torch.nn as nn
+
+layers = []
+for _ in range(8):
+    layers.append(nn.Linear(64, 64))
+    layers.append(nn.Sigmoid())
+
+model = nn.Sequential(*layers)
+inputs = torch.randn(32, 64)
+outputs = model(inputs)
+
+loss = outputs.sum()
+loss.backward()
+
+print(f"Gradient profile depth zero: {model[0].weight.grad.abs().mean().item()}")`,
+        language: "python",
+        hints: [
+          "Differentiate the Sigmoid function. What is its maximum possible slope outcome value?",
+          "The maximum derivative of Sigmoid is 0.25. Chaining eight together dampens gradients exponentially.",
+          "Consider using activations that prevent gradient attenuation, such as ReLU structures."
+        ],
+        solution: String.raw`import torch
+import torch.nn as nn
+
+layers = []
+for _ in range(8):
+    layers.append(nn.Linear(64, 64))
+    layers.append(nn.ReLU())
+
+model = nn.Sequential(*layers)
+inputs = torch.randn(32, 64)
+outputs = model(inputs)
+
+loss = outputs.sum()
+loss.backward()
+
+print(f"Healthy Gradient profile depth zero: {model[0].weight.grad.abs().mean().item()}")`,
+        explanation: "The bug: The derivative ceiling for a Sigmoid function caps tightly at 0.25. Multiplying these fractional chains together causes early network weights to stall out entirely.",
+        lesson: "Sigmoids belong in the output layer; ReLUs belong in the hidden layer.",
+        related: ["leaky-validation", "cache-invalidation"]
+      }
+    ]
+  },
+  {
+    id: "sql",
+    name: "SQL",
+    icon: "🗄️",
+    color: "#f59e0b",
+    challenges: [
+      {
+        slug: "optimized-query",
+        title: "The 'Optimized' Query",
+        level: "advanced",
+        time: "7 min",
+        solves: 789,
+        description: "SELECT * with IN subquery. O(n²) disaster on million-row tables.",
+        setup: "Your analyst wrote this 'simple' query. It works fine on the dev database with 100 rows. Production has 2 million orders. The query never returns.",
+        brokenCode: `SELECT * FROM orders 
+WHERE customer_id IN (
+    SELECT customer_id FROM customers 
+    WHERE country = 'IN'
+)
+ORDER BY order_date DESC;`,
+        language: "sql",
+        hints: [
+          "IN with a subquery can be O(n×m) in worst case. What's the complexity?",
+          "Does the database optimize IN to a JOIN automatically? Not always.",
+          "SELECT * pulls every column. How many do you actually need?"
+        ],
+        solution: `-- EXPLAIN first — always
+EXPLAIN ANALYZE
+SELECT o.order_id, o.order_date, o.total_amount
+FROM orders o
+INNER JOIN customers c ON o.customer_id = c.customer_id
+WHERE c.country = 'IN'
+ORDER BY o.order_date DESC
+LIMIT 100;
+
+-- Add covering index
+CREATE INDEX idx_orders_customer_date ON orders(customer_id, order_date DESC);
+
+-- If you need all orders, paginate
+SELECT o.order_id, o.order_date, o.total_amount
+FROM orders o
+INNER JOIN customers c ON o.customer_id = c.customer_id
+WHERE c.country = 'IN'
+ORDER BY o.order_date DESC
+LIMIT 100 OFFSET 0;`,
+        explanation: "The bug: IN with a correlated subquery is O(n²) — for every row in orders, scan all matching customers. SELECT * pulls unnecessary columns, increasing I/O. No LIMIT means sorting ALL matching rows. No index means full table scan.\n\nThe fix: Use JOIN with proper indexing. Select only needed columns. Add LIMIT for pagination. Always EXPLAIN ANALYZE before deploying.\n\nThe lesson: \"Performance is a feature you ship on day one, or a bug you discover on day 100.\"",
+        lesson: "Performance is a feature you ship on day one, or a bug you discover on day 100.",
+        related: ["merge-mayhem", "cache-invalidation"],
+      },
+      {
+        slug: "null-in-subquery-trap",
+        title: "The Empty Set Trap",
+        level: "intermediate",
+        time: "5 min",
+        solves: 843,
+        description: "Using NOT IN with a subquery containing any NULL records causes the entire query engine to return zero rows.",
+        setup: "You want to find all customers who have not placed any orders yet. You run this query, and it returns zero rows—even though you know there are hundreds of newly registered users with empty order histories.",
+        brokenCode: `SELECT customer_id, name 
+FROM customers 
+WHERE customer_id NOT IN (
+    SELECT customer_id FROM orders
+);`,
+        language: "sql",
+        hints: [
+          "What happens if even a single order record has an unassigned, anonymous `NULL` in its `customer_id` column?",
+          "SQL uses Three-Valued Logic (True, False, Unknown). How does `NOT IN` expand with `NULL` inputs?",
+          "Try rewriting the query using `NOT EXISTS` or a clean `LEFT JOIN` strategy."
+        ],
+        solution: `SELECT c.customer_id, c.name 
+FROM customers c
+WHERE NOT EXISTS (
+    SELECT 1 FROM orders o 
+    WHERE o.customer_id = c.customer_id
+);`,
+        explanation: "The bug: Under standard SQL logic parameters, NOT IN expansions yield Unknown evaluations if any constituent element contains an unassigned NULL, causing the return stack to evaluate completely empty.",
+        lesson: "Never use NOT IN if the underlying subquery column can contain NULL values.",
+        related: ["optimized-query", "silent-data-killer"]
+      },
+      {
+        slug: "count-falsy-trap",
+        title: "The Aggregation Mirage",
+        level: "beginner",
+        time: "3 min",
+        solves: 1421,
+        description: "COUNT(column) skips NULL parameters, but COUNT(*) counts every single record shape.",
+        setup: "You want to evaluate an activity ratio report showing how many users filled out optional profiles. Your calculations return an unexpected 100% completion rate.",
+        brokenCode: `SELECT 
+    COUNT(*) as total_users,
+    COUNT(profile_bio) as filled_bios,
+    (COUNT(*) / COUNT(*)) * 100 as metrics_ratio
+FROM users;`,
+        language: "sql",
+        hints: [
+          "Does `COUNT(*)` care about the difference between missing column entries vs active field shapes?",
+          "How can you make a count conditional based on the presence of values?",
+          "Target specific columns inside your completion metrics."
+        ],
+        solution: `SELECT 
+    COUNT(*) as total_users,
+    COUNT(profile_bio) as filled_bios,
+    (COUNT(profile_bio) * 100.0 / COUNT(*)) as true_completion_percentage
+FROM users;`,
+        explanation: "The bug: COUNT(*) counts raw layout boundaries regardless of missing internals. Evaluating fields requires explicit specific arguments.",
+        lesson: "Understand the subtle differences in row evaluation behavior between COUNT(*) and COUNT(column).",
+        related: ["silent-data-killer", "type-conversion-trap"]
+      },
+      {
+        slug: "havings-vs-where-mixup",
+        title: "The Pre-Filter Failure",
+        level: "intermediate",
+        time: "4 min",
+        solves: 1120,
+        description: "Filtering huge datasets using HAVING instead of WHERE forces full tables to evaluate inside costly aggregations.",
+        setup: "You want a revenue breakdown for European stores. The query processes successfully, but it takes 45 seconds to scan a basic regional subset.",
+        brokenCode: `SELECT store_id, SUM(revenue) 
+FROM sales
+GROUP BY store_id, region
+HAVING region = 'EU';`,
+        language: "sql",
+        hints: [
+          "Does `HAVING` run its evaluation operations before or after row aggregation completes?",
+          "Grouping millions of global rows just to discard non-European data moments later wastes significant memory.",
+          "Move non-aggregated row matching operations up into a standard clause."
+        ],
+        solution: `SELECT store_id, SUM(revenue) 
+FROM sales
+WHERE region = 'EU'
+GROUP BY store_id;`,
+        explanation: "The bug: HAVING forces global sorting matrices to construct inside memory tiers before evaluation filtering takes place, starving query execution pipelines.",
+        lesson: "Use WHERE to filter individual rows; reserve HAVING strictly for aggregated group metrics.",
+        related: ["optimized-query", "merge-mayhem"]
+      },
+      {
+        slug: "un-parameterized-injection",
+        title: "The open Doorway",
+        level: "advanced",
+        time: "6 min",
+        solves: 932,
+        description: "Direct string string interpolation within execution scripts opens injection vulnerabilities.",
+        setup: "You write a secure profile search feature. An automated penetration scanner flags that input variations can scrub or reveal the entire internal dataset.",
+        brokenCode: `def get_user_profile(user_input_id):
+    query = f"SELECT * FROM accounts WHERE id = '{user_input_id}'"
+    return db.execute(query)`,
+        language: "sql",
+        hints: [
+          "What happens if an attacker inputs a string containing structural quotes like `' OR '1'='1`?",
+          "Never treat user inputs as structural elements of your query strings.",
+          "Look up parameterized query execution patterns for your database drivers."
+        ],
+        solution: `def get_user_profile(user_input_id):
+    query = "SELECT * FROM accounts WHERE id = ?"
+    return db.execute(query, (user_input_id,))`,
+        explanation: "The bug: Mixing raw variable string builders with structural commands lets third-party inputs manipulate logic syntax directly.",
+        lesson: "Always decouple code logic from user data inputs using parameterized queries.",
+        related: ["secure-api-key", "api-that-works"]
+      }
+    ]
+  },
+  {
+    id: "apis",
+    name: "APIs & Backend",
+    icon: "🔌",
+    color: "#10b981",
+    challenges: [
+      {
+        slug: "api-that-works",
+        title: "The API That Works Until It Doesn't",
+        level: "intermediate",
+        time: "5 min",
+        solves: 1123,
+        description: "No status check. No retry. No logging. Script crashes at user 847.",
+        setup: "You're fetching user data from an API in a loop. It works for 846 users. Then the API hiccups. Your script crashes. No error log. No resume point. Start over from user 1.",
+        brokenCode: `import requests
+
+def get_user_data(user_id):
+    response = requests.get(f"https://api.example.com/users/{user_id}")
+    return response.json()
+
+for uid in range(1, 1000):
+    data = get_user_data(uid)
+    print(data["name"])`,
+        language: "python",
+        hints: [
+          "What happens if the API returns 500 or 404? response.json() will throw.",
+          "There's no timeout. The request could hang forever.",
+          "If it crashes at user 847, how do you resume without re-fetching 1-846?"
+        ],
+        solution: String.raw`import requests
+import time
+import json
+
+def get_user_data(user_id, max_retries=3):
+    url = f"https://api.example.com/users/\${user_id}"
+    
+    for attempt in range(max_retries):
+        try:
+            response = requests.get(url, timeout=10)
+            response.raise_for_status()  # Raises for 4xx/5xx
+            return response.json()
+        except requests.exceptions.Timeout:
+            print(f"Timeout for user {user_id}, attempt {attempt + 1}")
+            time.sleep(2 ** attempt)  # Exponential backoff
+        except requests.exceptions.HTTPError as e:
+            print(f"HTTP error for user {user_id}: {e}")
+            return None  # Don't retry client errors
+        except requests.exceptions.RequestException as e:
+            print(f"Request failed for user {user_id}: {e}")
+            time.sleep(2 ** attempt)
+    
+    return None
+
+# Save progress to resume
+results = []
+for uid in range(1, 1000):
+    data = get_user_data(uid)
+    if data:
+        results.append(data)
+        print(data.get("name", "Unknown"))
+    else:
+        print(f"Failed to fetch user {uid}")
+    
+    # Save checkpoint every 100 users
+    if uid % 100 == 0:
+        with open("checkpoint.json", "w") as f:
+            json.dump({"last_processed": uid, "results": results}, f)
+
+print(f"Successfully fetched \${len(results)}/999 users")`,
+        explanation: "The bug: No status check means any non-200 response crashes on response.json(). No timeout means requests hang indefinitely. No retry means transient failures are fatal. No logging means you can't debug. No checkpoint means you restart from scratch.\n\nThe fix: Check status with raise_for_status(). Add timeout. Exponential backoff for retries. Log every failure. Save checkpoints to resume.\n\nThe lesson: \"Code that works in your notebook is not production code. The difference is what happens when things break.\"",
+        lesson: "Code that works in your notebook is not production code. The difference is what happens when things break.",
+        related: ["secure-api-key", "optimized-query"],
+      },
+      {
+        slug: "async-race-condition",
+        title: "The Phantom Inventory Race",
+        level: "advanced",
+        time: "6 min",
+        solves: 612,
+        description: "Concurrent non-atomic API updates cause state data overwrites under load.",
+        setup: "You deploy a high-speed ticket booking endpoint. Under flash sale traffic conditions, your systems oversell single available seats to multiple users simultaneously.",
+        brokenCode: `async def buy_ticket(user_id, ticket_id):
+    ticket = await db.fetch_row("SELECT * FROM tickets WHERE id = ?", ticket_id)
+    if ticket["owned_by"] is None:
+        await db.execute("UPDATE tickets SET owned_by = ? WHERE id = ?", user_id, ticket_id)
+        return {"status": "success"}
+    return {"status": "sold_out"}`,
+        language: "python",
+        hints: [
+          "What happens if two async events evaluate the `if` block condition simultaneously before either has run the update statement?",
+          "You need your read-and-write operations to be unified into a single atomic action.",
+          "Look into using optimistic concurrency controls, select-for-update flags, or atomic updates."
+        ],
+        solution: `async def buy_ticket(user_id, ticket_id):
+    updated_rows = await db.execute(
+        "UPDATE tickets SET owned_by = ? WHERE id = ? AND owned_by IS NULL", 
+        user_id, ticket_id
+    )
+    if updated_rows > 0:
+        return {"status": "success"}
+    return {"status": "sold_out"}`,
+        explanation: "The bug: Chaining async tasks without transactional row locking creates an unsafe race condition window. Two parallel workers can read a ticket's state as unowned simultaneously, leading them to both execute overwrites and confirm the sale to both users.",
+        lesson: "Never check state in one database operation and update it in another without locks or atomicity.",
+        related: ["api-that-works", "cache-invalidation"]
+      },
+      {
+        slug: "payload-limit-flood",
+        title: "The JSON Payload Flood",
+        level: "beginner",
+        time: "3 min",
+        solves: 1391,
+        description: "Accepting inbound body arguments without string volume controls leaves servers vulnerable to memory exhaustion attacks.",
+        setup: "You publish a micro-blog registration endpoint. A basic automated attack script sends a massive 50MB string to the endpoint, which overwhelms your server and causes it to freeze.",
+        brokenCode: `const express = require('express');
+const app = express();
+
+app.use(express.json()); 
+
+app.post('/api/submit', (req, res) => {
+    res.send({ status: "received" });
+});`,
+        language: "javascript",
+        hints: [
+          "Does a normal, 200-character comment ever require reading 50 Megabytes of string space?",
+          "How can you instruct your parsing middleware to reject large payloads early?",
+          "Set restrictive sizing parameters on inbound JSON payloads using options like `limit: '10kb'`."
+        ],
+        solution: `const express = require('express');
+const app = express();
+
+app.use(express.json({ limit: '10kb' })); 
+
+app.post('/api/submit', (req, res) => {
+    res.send({ status: "received" });
+});`,
+        explanation: "The bug: Processing generic input allocations without enforcing a payload threshold allows excessive memory buffers to flood memory channels, starving system threads.",
+        lesson: "Always restrict inbound payload limits at the gateway or middleware layer.",
+        related: ["api-that-works", "secure-api-key"]
+      }
+    ]
+  },
+  {
+    id: "devops",
+    name: "DevOps & MLOps",
+    icon: "⚙️",
+    color: "#ef4444",
+    challenges: [
+      {
+        slug: "secure-api-key",
+        title: "The 'Secure' API Key",
+        level: "advanced",
+        time: "6 min",
+        solves: 567,
+        description: "os.getenv returns None silently. Key leaks to Git. $500 bill.",
+        setup: "You used environment variables for your API key. It works locally. You deploy to production. The key is missing. But the code doesn't fail — it passes None to the API. Worse: someone 'temporarily' hardcoded it for testing.",
+        brokenCode: `import os
+from groq import Groq
+
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+response = client.chat.completions.create(
+    model="llama-3.3-70b-versatile",
+    messages=[{"role": "user", "content": "Hello"}]
+)
+print(response.choices[0].message.content)`,
+        language: "python",
+        hints: [
+          "What does os.getenv return if the variable doesn't exist? Not an error.",
+          "None gets passed to Groq. What does the API do with a None key?",
+          "How do you prevent a hardcoded key from being committed to Git?"
+        ],
+        solution: String.raw`import os
+from groq import Groq
+
+api_key = os.getenv("GROQ_API_KEY")
+if not api_key:
+    raise ValueError(
+        "GROQ_API_KEY not found!\n"
+        "Set it with: export GROQ_API_KEY='your-key'\n"
+        "Or create a .env file (and add .env to .gitignore!)"
+    )
+
+if not api_key.startswith("gsk_"):
+    raise ValueError("GROQ_API_KEY looks invalid. Should start with 'gsk_'")
+
+client = Groq(api_key=api_key)
+
+response = client.chat.completions.create(
+    model="llama-3.3-70b-versatile",
+    messages=[{"role": "user", "content": "Hello"}]
+)
+print(response.choices[0].message.content)`,
+        explanation: "The bug: os.getenv returns None silently if the variable is missing. This None propagates to the API client, which may fail with a cryptic error or worse — use a default/demo key that racks up charges. Hardcoded \"temporary\" keys get committed to Git and leak.\n\nThe fix: Validate immediately. Fail fast with a clear message. Check key format. Use .env files with .gitignore. Never let None propagate.\n\nThe lesson: \"Security isn't a feature. It's the absence of a class of bugs you don't know you have yet.\"",
+        lesson: "Security isn't a feature. It's the absence of a class of bugs you don't know you have yet.",
+        related: ["api-that-works", "leaky-validation"],
+      },
+      {
+        slug: "latest-tag-instability",
+        title: "The 'Latest' Tag Chaos",
+        level: "beginner",
+        time: "3 min",
+        solves: 1543,
+        description: "Relying on floating image target definitions breaks configuration reproducibility across servers.",
+        setup: "Your automated CI/CD pipeline builds perfectly in your staging cluster. A few hours later, a routine production auto-scaling event triggers, and the new instances immediately crash because of breaking changes in an upstream package.",
+        brokenCode: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-engine
+spec:
+  template:
+    spec:
+      containers:
+      - name: processor
+        image: python:latest`,
+        language: "yaml",
+        hints: [
+          "What concrete version guarantees do tags like `:latest` actually provide when pulled across different environments?",
+          "An upstream update can silently modify the underlying system dependencies overnight.",
+          "Lock your container configurations down to specific, immutable version tags or unique SHA-256 hashes."
+        ],
+        solution: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-engine
+spec:
+  template:
+    spec:
+      containers:
+      - name: processor
+        image: python:3.10.12-slim-bullseye`,
+        explanation: "The bug: Treating dynamic keyword tags like `:latest` as baseline environment versions exposes nodes to hidden changes whenever underlying dependencies are compiled.",
+        lesson: "Production infrastructure definitions must lock down explicitly immutable image versions or SHA hashes.",
+        related: ["cloud-docker-root", "api-that-works"]
+      }
+    ]
+  },
+  {
+    id: "system-design",
+    name: "System Design",
+    icon: "🏗️",
+    color: "#ec4899",
+    challenges: [
+      {
+        slug: "cache-invalidation",
+        title: "Cache Invalidation Nightmare",
+        level: "advanced",
+        time: "10 min",
+        solves: 345,
+        description: "Redis cache never expires. Users see 3-day-old data. 'It works on my machine.'",
+        setup: "You added Redis caching to speed up your API. It worked great in dev. After 3 days in production, users started reporting stale data. Prices were wrong. Inventory counts were off. But 'it works on your machine' because you restarted the server.",
+        brokenCode: String.raw`import redis
+import json
+
+r = redis.Redis(host='localhost', port=6379, db=0)
+
+def get_product_price(product_id):
+    cached = r.get(f"price:\${product_id}")
+    if cached:
+        return json.loads(cached)
+    
+    price = db.query(f"SELECT price FROM products WHERE id = \${product_id}")
+    r.set(f"price:\${product_id}", json.dumps(price))
+    return price`,
+        language: "python",
+        hints: [
+          "What happens when the price changes in the database? Is the cache updated?",
+          "How long does the cache live? Forever? What's Redis's default TTL?",
+          "When you restart your dev server, does the cache persist? What about production?"
+        ],
+        solution: String.raw`import redis
+import json
+from datetime import timedelta
+
+r = redis.Redis(host='localhost', port=6379, db=0, decode_responses=True)
+
+def get_product_price(product_id):
+    cache_key = f"price:\${product_id}"
+    
+    cached = r.get(cache_key)
+    if cached:
+        ttl = r.ttl(cache_key)
+        print(f"Cache hit! TTL remaining: \${ttl}s")
+        return json.loads(cached)
+    
+    price = db.query("SELECT price FROM products WHERE id = ?", (product_id,))
+    r.setex(cache_key, timedelta(hours=1), json.dumps(price))
+    
+    r.publish("price_updates", json.dumps({
+        "product_id": product_id,
+        "new_price": price,
+        "timestamp": time.time()
+    }))
+    
+    return price`,
+        explanation: "The bug: r.set() without TTL means cache lives forever. Database updates never reflect in cache. Dev server restarts clear Redis (flush), masking the bug. Production Redis persists across deploys. Stale data accumulates indefinitely.\n\nThe fix: Always set TTL (r.setex). Implement cache invalidation on data changes. Use pub/sub for cross-service invalidation. Monitor cache hit rates and TTL effectiveness.\n\nThe lesson: \"There are only two hard things in Computer Science: cache invalidation and naming things.\"",
+        lesson: "There are only two hard things in Computer Science: cache invalidation and naming things.",
+        related: ["optimized-query", "leaky-validation"],
+      },
+      {
+        slug: "read-your-own-writes-gap",
+        title: "The Mirror Dimension Gap",
+        level: "intermediate",
+        time: "6 min",
+        solves: 712,
+        description: "Querying asynchronous read-replicas immediately after writing to a master database serves stale data to users.",
+        setup: "You build an update profile bio feature. A user updates their bio, hits refresh, and gets confused because the page still displays their old text.",
+        brokenCode: `def update_and_show_profile(user_id, new_bio):
+    primary_db.execute("UPDATE users SET bio = ? WHERE id = ?", new_bio, user_id)
+    profile = replica_db.fetch_row("SELECT bio FROM users WHERE id = ?", user_id)
+    return profile`,
+        language: "python",
+        hints: [
+          "Database replication across primary nodes and secondary replica nodes takes time.",
+          "How can you ensure critical user read requests are routed to the source of truth immediately after a write operation?",
+          "Route read requests for a user's own updates directly to the primary database for a short window after a write."
+        ],
+        solution: `def update_and_show_profile(user_id, new_bio):
+    primary_db.execute("UPDATE users SET bio = ? WHERE id = ?", new_bio, user_id)
+    profile = primary_db.fetch_row("SELECT bio FROM users WHERE id = ?", user_id)
+    return profile`,
+        explanation: "The bug: Secondary replication arrays operate on asynchronous cycles. Fetching state vectors right after a primary update returns old parameters before sync tasks settle.",
+        lesson: "Always route 'read-your-own-writes' requests directly through your primary database.",
+        related: ["cache-invalidation", "merge-mayhem"]
+      }
+    ]
+  },
+  {
+    id: "cisco-ideathon",
+    name: "Cisco Ideathon Sprint",
+    icon: "🌐",
+    color: "#00bce4",
+    challenges: [
+      {
+        slug: "cisco-async-leak",
+        title: "The Dangling Thread Pool Leak",
+        level: "advanced",
+        time: "6 min",
+        solves: 2405,
+        description: "[Cisco Ideathon 2025] Telemetry thread workers leak memory across connection refreshes during router monitoring simulations.",
+        theorySlug: "python-network-concurrency",
+        setup: "You are designing a core telemetry monitoring service in Python tracking Cisco router clusters. The system spawns a background thread executor for every incoming device connection. While testing under network volatility, the host machine crashes with an Out-of-Memory (OOM) error due to un-recycled worker threads.",
+        brokenCode: `import threading\nimport socket\nimport time\n\ndef handle_device_telemetry(device_socket):\n    while True:\n        try:\n            # TRAP: If the socket hangs without a timeout loop, the thread \n            # blocks here forever, leaking system memory resources!\n            data = device_socket.recv(1024)\n            if not data:\n                break\n            process_metrics(data)\n        except Exception:\n            pass\n\ndef start_server():\n    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    server.bind(('0.0.0.0', 8080))\n    server.listen(5)\n    while True:\n        client_sock, _ = server.accept()\n        t = threading.Thread(target=handle_device_telemetry, args=(client_sock,))\n        t.start()`,
+        language: "python",
+        hints: [
+          "Threads in Python don't automatically terminate when a client disconnects if the read loop is stuck blocking on a dead socket.",
+          "You must implement an explicit connection socket timeout using `device_socket.settimeout(5.0)` to break out of the infinite while loop.",
+          "Ensure that your `except` block cleanly executes a `break` or `close()` action when a network anomaly occurs."
+        ],
+        solution: `import threading\nimport socket\n\ndef handle_device_telemetry(device_socket):\n    # FIX: Enforce an explicit connection timeout ceiling\n    device_socket.settimeout(5.0)\n    try:\n        while True:\n            try:\n                data = device_socket.recv(1024)\n                if not data:\n                    break\n                process_metrics(data)\n            except socket.timeout:\n                print("Connection dead. Exiting thread.")\n                break\n    finally:\n        device_socket.close() # Clean up resource allocations`,
+        explanation: "The Bug: Cisco evaluations strictly screen for resource leaks. Firing persistent execution loops without timeout bounds traps the runtime workers in a zombie state inside memory blocks when remote network interfaces go down silently.\n\nThe Fix: Configure a definitive network read timeout parameter (`settimeout`), catch the resulting connection exception, and execute an explicit breakdown sequence (`close()`) to free kernel resources.",
+        lesson: "Never spawn network worker threads without establishing strict socket read execution timeouts.",
+        related: ["cisco-packet-race", "cisco-deadlock-queue"],
+        preparationGuide: "/learn/python-network-concurrency"
+      },
+      {
+        slug: "cisco-packet-race",
+        title: "The Packet Buffer Out-Of-Bounds",
+        level: "advanced",
+        time: "8 min",
+        solves: 1102,
+        description: "[Cisco Ideathon 2025] High-throughput async routers process packet fragments out of sequence under micro-burst traffic loads.",
+        theorySlug: "defensive-cpp-memory-management",
+        setup: "You are optimizing a low-latency network frame assembler in C++. Incoming packet payloads contain a sequential header index tracking where they belong. Your buffer script writes frames to memory registers as they arrive, but drops transactions or overflows bounds when packet IDs arrive out of sequence.",
+        brokenCode: `#include <iostream>\n#include <string>\n\nstd::string globalPacketBuffer[5];\n\n// TRAP: Blindly uses incoming sequence IDs as direct indices for fixed-size arrays \n// without conducting any boundary validation checks!\nvoid insertPacketChunk(int sequenceId, std::string chunkText) {\n    globalPacketBuffer[sequenceId] = chunkText;\n}`,
+        language: "cpp",
+        hints: [
+          "Network frames can arrive completely out of sequence. What happens if a corrupted header carries an index of -5 or 100?",
+          "Writing to `globalPacketBuffer[100]` breaks memory boundaries, corrupts adjacent data blocks, and triggers a Segmentation Fault.",
+          "Implement defensive guard blocks to verify that the incoming sequence index sits safely within the boundaries of the allocated array tracking range."
+        ],
+        solution: `#include <iostream>\n#include <string>\n\nstd::string globalPacketBuffer[5];\n\nvoid insertPacketChunk(int sequenceId, std::string chunkText) {\n    // FIX: Restrict transactions within safe layout tracking ranges\n    if (sequenceId < 0 || sequenceId >= 5) {\n        std::cerr << "Alert: Malformed network frame index dropped safely." << std::endl;\n        return; \n    }\n    globalPacketBuffer[sequenceId] = chunkText;\n}`,
+        explanation: "The Bug: Hardcoded routing structures do not natively protect memory banks from out-of-order data floods. Processing dynamic network inputs directly as array markers without bounds enforcement exposes your system to deep security vulnerabilities and stability crashes.",
+        lesson: "Never write an incoming network parameter to a memory array without enforcing a strict boundary limit validation.",
+        related: ["cisco-subnet-overflow", "cisco-deadlock-queue"],
+        preparationGuide: "/learn/defensive-cpp-memory-management"
+      },
+      {
+        slug: "cisco-subnet-overflow",
+        title: "The Classless Subnet Overflow",
+        level: "intermediate",
+        time: "5 min",
+        solves: 1890,
+        description: "[Cisco Ideathon 2024] A custom bitwise IP configuration parser crashes completely on specific edge-case subnet masks.",
+        theorySlug: "low-level-bitwise-networking",
+        setup: "You are writing a core bitwise subnet analyzer utility in C++ to compute available host capacities within CIDR ranges. When evaluated against boundary masks like /32 or /31, your bitwise left-shift calculations exceed integer register storage maximums, inducing structural compiler errors.",
+        brokenCode: `#include <iostream>\n\nunsigned int getAvailableHosts(int cidrSuffix) {\n    // TRAP: Shifting bit strings by 32 places or more on standard \n    // 32-bit integer layouts induces undefined behavioral compilation loops!\n    int bitsRemaining = 32 - cidrSuffix;\n    return (1 << bitsRemaining) - 2;\n}`,
+        language: "cpp",
+        hints: [
+          "In C++, shifting a 32-bit integer by 32 positions or a negative index triggers undefined behavior.",
+          "If the `cidrSuffix` is 32, `bitsRemaining` is 0. `1 << 0` is 1, yielding `1 - 2 = -1` which wraps to `4294967295` on an unsigned int.",
+          "Add protective guard blocks to handle point-to-point router links (/31 and /32) explicitly before running shifting masks."
+        ],
+        solution: `#include <iostream>\n\nunsigned int getAvailableHosts(int cidrSuffix) {\n    // FIX: Add strict validation barriers to handle boundary conditions safely\n    if (cidrSuffix >= 31) {\n        return 0; // /31 and /32 subnets contain 0 usable host addresses\n    }\n    if (cidrSuffix == 0) {\n        return 4294967294; // Global default routing space maximum\n    }\n    return (1UL << (32 - cidrSuffix)) - 2;\n}`,
+        explanation: "The Bug: Low-level architecture questions are a favorite of Cisco interviewers. Standard signed 32-bit shift manipulations overreach register boundaries when computing full network sizes, throwing arithmetic overflows or negative numbers into execution registers.",
+        lesson: "Always implement explicit input guard assertions before processing low-level bitwise operations.",
+        related: ["cisco-async-leak", "cisco-packet-race"],
+        preparationGuide: "/learn/low-level-bitwise-networking"
+      },
+      {
+        slug: "cisco-unhandled-rejection",
+        title: "The Python Connection Hang",
+        level: "intermediate",
+        time: "4 min",
+        solves: 3120,
+        description: "[Interview Technical Round] Backend automation scripts hang forever when a physical networking device drops connections abruptly.",
+        theorySlug: "handling-hardware-network-timeouts",
+        setup: "You write a Python script that polls hardware data metrics from field routing switches. If a switch loses connection power and drops offline, your synchronization loop hangs indefinitely, freezing your dashboard monitoring daemon.",
+        brokenCode: `import urllib.request\n\ndef fetch_switch_status():\n    # TRAP: Calling connection requests without defining an explicit timeout variable\n    # allows socket streams to wait indefinitely on dropped connections!\n    url = "http://192.168.1.50/api/v1/telemetry"\n    response = urllib.request.urlopen(url)\n    return response.read()`,
+        language: "python",
+        hints: [
+          "By default, standard python connection engines wait forever for socket state maps if a host goes silent without cleanly shutting down.",
+          "Pass a strict numerical timeout threshold constraint argument to the `.urlopen()` execution query.",
+          "Wrap the logic execution stream within explicit try/except safety containers to catch network connectivity issues gracefully."
+        ],
+        solution: `import urllib.request\nimport urllib.error\n\ndef fetch_switch_status():\n    url = "http://192.168.1.50/api/v1/telemetry"\n    try:\n      # FIX: Bind the request transaction to an explicit 3-second timeout window\n      response = urllib.request.urlopen(url, timeout=3.0)\n      return response.read()\n    except urllib.error.URLError as e:\n      print(f"Isolated connection failure safely: {e.reason}")\n      return None`,
+        explanation: "The Bug: Assuming target endpoints stay stable introduces vulnerability loops. If a physical hardware switch fails mid-transmission, the un-timed blocking socket hangs the entire execution loop pipeline.",
+        lesson: "Every outbound network transaction must enforce an explicit execution timeout ceiling.",
+        related: ["cisco-async-leak", "cisco-slowloris-timeout"],
+        preparationGuide: "/learn/handling-hardware-network-timeouts"
+      },
+      {
+        slug: "cisco-deadlock-queue",
+        title: "The Thread Lock Deadlock",
+        level: "advanced",
+        time: "7 min",
+        solves: 894,
+        description: "[Cisco Ideathon 2023] Parallel packet analytical components lock up indefinitely trying to access shared telemetry streams.",
+        theorySlug: "concurrency-deadlock-prevention",
+        setup: "Two tracking sub-threads inside a low-level Python packet controller application process real-time statistics. When high connection volumes hit the router, both tracks lock up simultaneously, freezing your engine process logs.",
+        brokenCode: `import threading\n\nlockA = threading.Lock()\nlockB = threading.Lock()\n\n# Thread 1 task runtime channel\ndef process_channel_one():\n    with lockA:\n        with lockB: # TRAP: Waits indefinitely on Thread 2 to drop lockB!\n            print("Channel 1 metrics mapped.")\n\n# Thread 2 task runtime channel\ndef process_channel_two():\n    with lockB:\n        with lockA: # TRAP: Waits indefinitely on Thread 1 to drop lockA!\n            print("Channel 2 metrics mapped.")`,
+        language: "python",
+        hints: [
+          "This condition forms the classic cross-dependency design flaw known as a Deadlock.",
+          "Deadlocks occur when independent concurrent processes try to acquire shared resource locks in conflicting orders.",
+          "Fix the lock synchronization state by standardizing the acquisition sequence uniformly across both executing threads."
+        ],
+        solution: `import threading\n\nlockA = threading.Lock()\nlockB = threading.Lock()\n\ndef process_channel_one():\n    with lockA:\n        with lockB:\n            print("Channel 1 metrics mapped.")\n\ndef process_channel_two():\n    # FIX: Standardize locking chain alignment order sequence\n    with lockA:\n        with lockB:\n            print("Channel 2 metrics mapped.")`,
+        explanation: "The Bug: Inverted resource acquisition structures inside high-concurrency systems create a circular wait chain. Thread 1 locks A and blocks waiting for B, while Thread 2 locks B and blocks waiting for A, locking up your background execution workers indefinitely.",
+        lesson: "Always acquire system multi-resource resource locks in a consistent, standardized global sequence.",
+        related: ["cisco-async-leak", "cisco-unhandled-rejection"],
+        preparationGuide: "/learn/concurrency-deadlock-prevention"
+      },
+      {
+        slug: "cisco-slowloris-timeout",
+        title: "The Un-Timed Socket Starvation",
+        level: "intermediate",
+        time: "5 min",
+        solves: 1450,
+        description: "[Cisco Ideathon 2024] Network load balancer keeps connections open forever when attackers send partial HTTP headers.",
+        theorySlug: "resilient-socket-programming",
+        setup: "You are programming a high-speed network parser tracking socket traffic frames in C++. While inspecting telemetry traffic under heavy load conditions, your server runs out of file descriptors because slow, malicious client nodes hold connection sockets open endlessly without transmitting data.",
+        brokenCode: `#include <iostream>\n#include <sys/socket.h>\n#include <unistd.h>\n\nvoid listenToIncomingConnection(int serverSocket) {\n    int clientSocket = accept(serverSocket, nullptr, nullptr);\n    char buffer[1024];\n    \n    // TRAP: Raw recv calls block the engine thread indefinitely until data arrives, \n    // letting bad actors starve the socket pool by opening connection loops and sending nothing!\n    int bytesRead = recv(clientSocket, buffer, sizeof(buffer), 0);\n    close(clientSocket);\n}`,
+        language: "cpp",
+        hints: [
+          "By default, standard `recv` implementations block thread execution structures forever until an input packet arrives.",
+          "You must configure an explicit timeout value on your socket descriptors using `setsockopt` with the `SO_RCVTIMEO` flag parameter.",
+          "This ensures that if a client node fails to send data within a target threshold window, the socket terminates safely."
+        ],
+        solution: `#include <iostream>\n#include <sys/socket.h>\n#include <unistd.h>\n#include <sys/time.h>\n\nvoid listenToIncomingConnection(int serverSocket) {\n    int clientSocket = accept(serverSocket, nullptr, nullptr);\n    \n    // FIX: Attach an explicit kernel level read timeout to the socket interface descriptor\n    struct timeval tv;\n    tv.tv_sec = 4; // Force a strict 4-second timeout\n    tv.tv_usec = 0;\n    setsockopt(clientSocket, SOL_SOCKET, SO_RCVTIMEO, (const char*)&tv, sizeof(tv));\n    \n    char buffer[1024];\n    int bytesRead = recv(clientSocket, buffer, sizeof(buffer), 0);\n    close(clientSocket);\n}`,
+        explanation: "The Bug: Allowing sockets to block indefinitely lets slow connection streams consume your system's file descriptor allocation pool. This exposes your routing gateway to denial-of-service starvation vulnerabilities.",
+        lesson: "Always set strict socket-level timeout flags (`SO_RCVTIMEO`) on low-level network processing systems.",
+        related: ["cisco-unhandled-rejection", "cisco-subnet-overflow"],
+        preparationGuide: "/learn/resilient-socket-programming"
+      },
+      {
+        slug: "cisco-checksum-failure",
+        title: "The Malformed Checksum Matcher",
+        level: "beginner",
+        time: "3 min",
+        solves: 4120,
+        description: "[Cisco Track] Base-16 hexadecimal frame verification returns false due to un-trimmed string allocations.",
+        theorySlug: "data-sanitization-techniques",
+        setup: "Your system reads packet integrity keys from a raw hardware networking log file in Python. Even when the payload values are mathematically correct, your checksum validation loop flags them as corrupted due to hidden carriage return characters (`\\r\\n`) trailing inside your file line readers.",
+        brokenCode: `def verify_packet_checksum(log_line, expected_hex_hash):\n    # TRAP: Splitting data entries over string arrays leaves trailing whitespaces\n    # and line breaks intact, causing strict equality checks to fail!\n    data_tokens = log_line.split(",")\n    extracted_hash = data_tokens[2]\n    \n    if extracted_hash == expected_hex_hash:\n        return "CHECKSUM_OK"\n    return "CHECKSUM_CORRUPTED"`,
+        language: "python",
+        hints: [
+          "Network logging logs and raw terminal outputs frequently append invisible line breaks like `\\n` or `\\r` to strings.",
+          "Use `print(repr(extracted_hash))` to reveal any hidden whitespace characters sitting inside your variable.",
+          "Sanitize the extracted hash variable using the native `.strip()` method before comparing strings."
+        ],
+        solution: `def verify_packet_checksum(log_line, expected_hex_hash):\n    if not log_line or not expected_hex_hash:\n        return "CHECKSUM_CORRUPTED"\n        \n    data_tokens = log_line.split(",")\n    extracted_hash = data_tokens[2]\n    \n    # FIX: Strip trailing whitespaces and normalize casing structures\n    if extracted_hash.strip().lower() == expected_hex_hash.strip().lower():\n        return "CHECKSUM_OK"\n    return "CHECKSUM_CORRUPTED"`,
+        explanation: "The Bug: String parsing routines running on raw system logs pass invisible carriage return characters into your tracking variables. These hidden tokens cause strict equality checks to fail, leading your script to drop valid data packets.",
+        lesson: "Always strip trailing whitespace and match text casing when validating strings parsed from external system logs.",
+        related: ["cisco-packet-race", "cisco-dns-cache-poison"],
+        preparationGuide: "/learn/data-sanitization-techniques"
+      },
+      {
+        slug: "cisco-token-bucket",
+        title: "The Racing Rate Limiter",
+        level: "advanced",
+        time: "6 min",
+        solves: 978,
+        description: "[Cisco Ideathon 2025] High-speed gateway bypass lets traffic slip past strict packet-per-second constraints.",
+        theorySlug: "thread-safety-in-python",
+        setup: "You implement a Token Bucket mechanism in Python to prevent high-speed traffic flooding. Under heavy multi-threaded stress tests, bursts of parallel client packets successfully bypass your protection ceilings, exposing your application to traffic drops.",
+        brokenCode: `import time\n\ntokens_available = 50\n\ndef throttle_traffic_stream():\n    global tokens_available\n    # TRAP: Reading and updating state variables across concurrent operations \n    // without synchronization wrappers lets parallel requests bypass safety limits!\n    if tokens_available > 0:\n        time.sleep(0.001) # Simulate minor internal routing overhead\n        tokens_available -= 1\n        return "FORWARD_PACKET"\n    return "DROP_PACKET"`,
+        language: "python",
+        hints: [
+          "This issue highlights a non-atomic state operation bug known as a Race Condition.",
+          "Multiple asynchronous threads can evaluate the condition `tokens_available > 0` simultaneously before any single thread updates the counter.",
+          "Wrap your check-and-modify step inside a `threading.Lock()` container to ensure atomicity."
+        ],
+        solution: `import threading\nimport time\n\ntokens_available = 50\nbucket_lock = threading.Lock()\n\ndef throttle_traffic_stream():\n    global tokens_available\n    # FIX: Wrap state modifications inside a mutual exclusion lock to guarantee atomicity\n    with bucket_lock:\n        if tokens_available > 0:\n            tokens_available -= 1\n            return "FORWARD_PACKET"\n        return "DROP_PACKET"`,
+        explanation: "The Bug: Decoupling condition checking steps from variable assignment updates opens an execution window. Under high concurrency, hundreds of operations can slip through this gap before your application updates its state variables.",
+        lesson: "State modifications that govern rate-limiting or security filtering blocks must execute as a single, atomic operation.",
+        related: ["cisco-deadlock-queue", "cisco-packet-race"],
+        preparationGuide: "/learn/thread-safety-in-python"
+      },
+      {
+        slug: "cisco-dangling-pool",
+        title: "The Orphaned Process Leak",
+        level: "advanced",
+        time: "9 min",
+        solves: 531,
+        description: "[Interview System Round] Background packet analyzer sub-processes remain allocated without releasing system process tracks.",
+        theorySlug: "advanced-python-multiprocessing",
+        setup: "To handle expensive deep packet inspection tasks without blocking your main application loop, you spawn sub-processes using Python's `multiprocessing` library. Everything runs fine initially, but the host system crashes after a few hours because of thousands of uncollected zombie processes.",
+        brokenCode: `import multiprocessing\nimport time\n\ndef run_packet_analysis(packet_data):\n    # Simulate deep processing logic layout\n    time.sleep(0.5)\n\ndef on_packet_received(packet_payload):\n    # TRAP: Spawning standalone sub-processes dynamically inside an active loop \n    # without calling join() or terminate() leaves dead tracks in the process table!\n    p = multiprocessing.Process(target=run_packet_analysis, args=(packet_payload,))\n    p.start()`,
+        language: "python",
+        hints: [
+          "Operating systems do not automatically clear down sub-processes when they finish execution if the parent task doesn't acknowledge them.",
+          "To clean up finished sub-processes, you must explicitly call `.join()` or leverage a managed process pool.",
+          "Refactor your logic to run tasks within a fixed-size `multiprocessing.Pool` structure to recycle system workers automatically."
+        ],
+        solution: `import multiprocessing\nimport time\n\ndef run_packet_analysis(packet_data):\n    time.sleep(0.5)\n\n# FIX: Initialize a fixed size managed process execution pool canvas\nprocess_pool = multiprocessing.Pool(processes=4)\n\ndef on_packet_received(packet_payload):\n    # Forward tracking components to your managed process pool worker array safely\n    process_pool.apply_async(run_packet_analysis, args=(packet_payload,))`,
+        explanation: "The Bug: Spawning unmanaged processes dynamically inside high-volume loops leads to resource leaks. Once the child tasks exit, they remain in the operating system's process table as zombie processes, eventually exhausting the host's process ID allocation limit.",
+        lesson: "Always run high-frequency background worker tasks inside a managed process execution pool.",
+        related: ["cisco-async-leak", "cisco-deadlock-queue"],
+        preparationGuide: "/learn/advanced-python-multiprocessing"
+      },
+      {
+        slug: "cisco-dns-cache-poison",
+        title: "The Un-Indexed Array Lookup Bottleneck",
+        level: "intermediate",
+        time: "6 min",
+        solves: 1340,
+        description: "[Cisco Ideathon 2024] Sequential routing configuration table scans cause high latency on high-throughput data gateways.",
+        theorySlug: "cpp-data-structure-performance",
+        setup: "You are programming an internal routing lookup module in C++. Every packet carrying a target device destination ID must match an active port assignment index. Under simulation testing, your lookup engine experiences high processing latency, dropping packet volumes.",
+        brokenCode: `#include <iostream>\n#include <vector>\n#include <string>\n\nstruct RouteRule { std::string targetIP; int portMapping; };\nstd::vector<RouteRule> globalRoutingTable;\n\n// TRAP: Linear loop searching through an un-indexed vector layout \n// forces a slow O(N) scan bottleneck for every single passing packet!\nint findTargetPort(std::string destinationIP) {\n    for (const auto& rule : globalRoutingTable) {\n        if (rule.targetIP == destinationIP) return rule.portMapping;\n    }\n    return -1;\n}`,
+        language: "cpp",
+        hints: [
+          "A sequential `for` loop must inspect every element one by one, dropping performance to a slow $O(N)$ runtime complexity curve.",
+          "If your routing table scales to thousands of entry markers, matching data fields becomes an expensive operation.",
+          "Replace the un-indexed vector storage framework with a highly optimized associative hash structure like `std::unordered_map` to achieve constant-time $O(1)$ lookups."
+        ],
+        solution: `#include <iostream>\n#include <unordered_map>\n\n// FIX: Migrate your storage infrastructure to a high speed associative hash index mapping layout\nstd::unordered_map<std::string, int> optimizedRoutingTable;\n\nint findTargetPort(std::string destinationIP) {\n    // Conduct lookups at constant O(1) velocity bounds regardless of table volume sizes\n    auto matchPointer = optimizedRoutingTable.find(destinationIP);\n    if (matchPointer != optimizedRoutingTable.end()) {\n        return matchPointer->second;\n    }\n    return -1;\n}`,
+        explanation: "The Bug: Employing sequential search metrics inside high-throughput packet processing channels introduces an architectural bottleneck. Scaling table capacities forces your routing engine to burn extensive CPU cycles, lowering data transmission speeds.",
+        lesson: "Always use associative hash data structures (`std::unordered_map`) to handle high-frequency system lookups.",
+        related: ["cisco-packet-race", "cisco-token-bucket"],
+        preparationGuide: "/learn/cpp-data-structure-performance"
+      }
+    ]
+  },
+    // ── 2. PASTE THE NEW EXTENDED TCS TRACK HERE ──
+    {
+      id: "tcs-digital-ninja",
+      name: "TCS Digital / Ninja",
+      icon: "💻",
+      color: "#6366f1",
+      challenges: [
+        {
+          slug: "tcs-time-complexity",
+          title: "Optimizing the Subarray Sum",
+          level: "advanced",
+          time: "6 min",
+          solves: 4210,
+          description: "[TCS Digital 2025] A brute-force nested loop times out on large input profiles ($N > 10^5$) inside the compiler.",
+          setup: "Given an array of integers, you must calculate the maximum sum of a contiguous subarray of size K. The brute-force code below passes small test cases but fails with a Time Limit Exceeded (TLE) error on large evaluation profiles ($N > 10^5$). Refactor the algorithm to achieve optimal linear performance.",
+          brokenCode: `function maxSubarraySum(arr, k) {\n  let maxVolumeSum = -Infinity;\n  for (let i = 0; i <= arr.length - k; i++) {\n    let currentWindowSum = 0;\n    for (let j = 0; j < k; j++) {\n      currentWindowSum += arr[i + j];\n    }\n    if (currentWindowSum > maxVolumeSum) maxVolumeSum = currentWindowSum;\n  }\n  return maxVolumeSum;\n}`,
+          language: "javascript",
+          hints: [
+            "TCS Digital advanced tracks use large test inputs to deliberately break nested loops ($O(N^2)$ or $O(N \times K)$).",
+            "Instead of recalculating the entire window sum from scratch, can you reuse the sum from the previous window?",
+            "Subtract the element leaving the window and add the new element entering it. This is the Sliding Window technique."
+          ],
+          solution: `function maxSubarraySum(arr, k) {\n  if (arr.length < k) return 0;\n  let maxVolumeSum = 0, currentWindowSum = 0;\n  for (let i = 0; i < k; i++) currentWindowSum += arr[i];\n  maxVolumeSum = currentWindowSum;\n  for (let i = k; i < arr.length; i++) {\n    currentWindowSum += arr[i] - arr[i - k];\n    if (currentWindowSum > maxVolumeSum) maxVolumeSum = currentWindowSum;\n  }\n  return maxVolumeSum;\n}`,
+          explanation: "The Bug: Re-summing overlapping window segments inside a nested loop structure forces the compiler to re-process identical data elements repeatedly. This drops performance to an inefficient $O(N \times K)$ time complexity, triggering TLE failures on large datasets.\n\nThe Fix: Convert the algorithm to a Sliding Window pattern. Reusing the previous window's sum reduces your runtime complexity to a highly efficient, single-pass linear $O(N)$ execution path.",
+          lesson: "When dealing with continuous array slices, replace nested loops with a Sliding Window approach.",
+          related: ["tcs-integer-overflow", "tcs-hash-collision"],
+          preparationGuide: "/learn/cracking-tcs-digital-time-complexity-bottlenecks"
+        },
+        {
+          slug: "tcs-integer-overflow",
+          title: "The Product Array Overflow",
+          level: "intermediate",
+          time: "5 min",
+          solves: 2980,
+          description: "[TCS Digital 2025] Accumulator scripts break and output negative numbers when running extreme test configurations.",
+          setup: "You are writing a factorial accumulator function to compute large dataset combinations. Your logic works fine for low number ranges, but outputs corrupted negative values when processing larger test cases in the compiler environment.",
+          brokenCode: `function accumulateProduct(numArray) {\n  let productResult = 1;\n  for (let i = 0; i < numArray.length; i++) {\n    productResult = productResult * numArray[i];\n  }\n  return productResult;\n}`,
+          language: "javascript",
+          hints: [
+            "JavaScript's default Number type loses precision above Number.MAX_SAFE_INTEGER ($2^{53} - 1$).",
+            "Use the native BigInt data type to safely store arbitrarily large integer products."
+          ],
+          solution: `function accumulateProduct(numArray) {\n  if (numArray.length === 0) return 0n;\n  let productResult = 1n;\n  for (let i = 0; i < numArray.length; i++) {\n    productResult = productResult * BigInt(numArray[i]);\n  }\n  return productResult;\n}`,
+          explanation: "The Bug: Standard JavaScript numeric types wrap around into invalid negative values when bitwise multiplications overflow the 32-bit signed integer boundary limit, corrupting your calculation results.",
+          lesson: "Always use BigInt arrays when multiplying large factors that can exceed standard integer boundaries.",
+          related: ["tcs-time-complexity", "tcs-float-precision"],
+          preparationGuide: "/learn/handling-integer-overflow"
+        },
+        {
+          slug: "tcs-string-leak",
+          title: "The Silent String Churn",
+          level: "beginner",
+          time: "4 min",
+          solves: 5120,
+          description: "[TCS Ninja 2024] Repeated character string concatenation runs out of memory on standard compiler environments.",
+          setup: "You are building a custom report formatting engine that processes large text data streams. Appending single text characters in a standard loop causes memory usage to skyrocket, crashing the compiler with an out-of-memory error.",
+          brokenCode: `function constructReportString(characterList) {\n  let outputReport = \"\";\n  for (let i = 0; i < characterList.length; i++) {\n    outputReport += characterList[i];\n  }\n  return outputReport;\n}`,
+          language: "javascript",
+          hints: [
+            "Because strings are immutable, `+=` allocates a brand new string copy in memory every single time it runs.",
+            "Collect your character array components in a mutable array list first, then combine them in a single operation using `.join('')`."
+          ],
+          solution: `function constructReportString(characterList) {\n  let trackingArrayBuffer = [];\n  for (let i = 0; i < characterList.length; i++) trackingArrayBuffer.push(characterList[i]);\n  return trackingArrayBuffer.join('');\n}`,
+          explanation: "The Bug: Because strings are immutable primitives, appending data inside a loop forces your application to allocate memory for a brand new string copy on every single iteration. This churn quickly triggers memory exhaustion crashes on large inputs.",
+          lesson: "Avoid string concatenation inside loops; collect elements in an array buffer and apply .join() instead.",
+          related: ["tcs-matrix-boundary", "tcs-type-evaluation"],
+          preparationGuide: "/learn/javascript-memory-optimization"
+        },
+        {
+          slug: "tcs-matrix-boundary",
+          title: "The Empty Matrix Search Collapse",
+          level: "beginner",
+          time: "3 min",
+          solves: 6410,
+          description: "[TCS Ninja 2025] Grid tracking calculations trigger unexpected index errors when processing dynamic empty array inputs.",
+          setup: "You are writing a grid search algorithm to locate targets inside a 2D coordinate space. Your logic handles populated coordinates perfectly but throws fatal runtime exceptions when evaluated against empty or missing row configurations.",
+          brokenCode: `function locateMatrixTarget(matrixGrid, targetValue) {\n  const totalRows = matrixGrid.length;\n  const totalCols = matrixGrid[0].length;\n  return false;\n}`,
+          language: "javascript",
+          hints: [
+            "Before checking column dimensions, you must verify that your matrix array actually contains valid data rows.",
+            "Implement early-exit validation guards to gracefully catch empty matrices before querying internal indices."
+          ],
+          solution: `function locateMatrixTarget(matrixGrid, targetValue) {\n  if (!matrixGrid || matrixGrid.length === 0 || matrixGrid[0].length === 0) return false;\n  const totalRows = matrixGrid.length;\n  const totalCols = matrixGrid[0].length;\n  return false;\n}`,
+          explanation: "The Bug: Accessing properties like `.length` on unverified array indices (`matrixGrid[0]`) will crash your application with a `TypeError` if the parent array wrapper structure is empty.",
+          lesson: "Always implement explicit boundary check guards before querying nested multi-dimensional array indices.",
+          related: ["tcs-string-leak", "tcs-binary-search-edge"],
+          preparationGuide: "/learn/defensive-programming-basics"
+        },
+        {
+          slug: "tcs-float-precision",
+          title: "The Broken Currency Rounder",
+          level: "intermediate",
+          time: "4 min",
+          solves: 3205,
+          description: "[TCS Digital 2024] Base-2 float accumulator logic drifts and miscalculates salary metrics during high-volume loops.",
+          setup: "Your system loops through and adds up micro-bonus percentage distributions for corporate payroll accounts. Due to underlying floating-point arithmetic tracking limits, your final calculations drift and fail strict compiler equality assertions.",
+          brokenCode: `function calculatePayrollTotal(baseBonus, employeeCount) {\n  let payrollAccumulator = 0.0;\n  for (let i = 0; i < employeeCount; i++) payrollAccumulator += baseBonus;\n  return payrollAccumulator;\n}`,
+          language: "javascript",
+          hints: [
+            "Computers represent fractional numbers using binary base-2 floating-point storage formats.",
+            "Fix the issue by rounding your final result using functions like `.toFixed()`."
+          ],
+          solution: `function calculatePayrollTotal(baseBonus, employeeCount) {\n  let payrollAccumulator = 0.0;\n  for (let i = 0; i < employeeCount; i++) payrollAccumulator += baseBonus;\n  return parseFloat(payrollAccumulator.toFixed(2));\n}`,
+          explanation: "The Bug: Computers store floating-point fractions using binary base-2 structures. Compounding fractional operations introduces subtle precision truncation errors that accumulate over time and cause code to fail exact data matches.",
+          lesson: "Always apply precise epsilon thresholds or use .toFixed() formatting when evaluating floating-point arithmetic values.",
+          related: ["tcs-integer-overflow", "tcs-recursion-stack"],
+          preparationGuide: "/learn/floating-point-math-quirks"
+        },
+        {
+          slug: "tcs-hash-collision",
+          title: "The Plunging Hash Retrieval",
+          level: "advanced",
+          time: "7 min",
+          solves: 1150,
+          description: "[Interview Advanced Track] Custom lookup logic drops from $O(1)$ to a linear $O(N)$ lookup speed because of collision leaks.",
+          setup: "You implement a custom hashing algorithm designed to index user tokens into bucketing arrays at constant $O(1)$ speeds. However, under load testing, lookup speeds plunge to a slow, linear $O(N)$ retrieval loop.",
+          brokenCode: `class BasicHashBucket {\n  constructor() { this.storageSlots = new Array(16).fill(null).map(() => []); }\n  getHashIndex(tokenKey) {\n    return tokenKey.length % 16;\n  }\n  insertToken(key, value) {\n    const slotId = this.getHashIndex(key);\n    this.storageSlots[slotId].push({ key, value });\n  }\n}`,
+          language: "javascript",
+          hints: [
+            "If multiple distinct keys generate the exact same index remainder hash value, they get lumped into the same storage bucket.",
+            "Implement a more robust hashing algorithm (like DJB2 style) to distribute keys evenly."
+          ],
+          solution: `class BasicHashBucket {\n  constructor() { this.storageSlots = new Array(1024).fill(null).map(() => []); }\n  getHashIndex(tokenKey) {\n    let generatedHash = 5381;\n    for (let i = 0; i < tokenKey.length; i++) generatedHash = (generatedHash * 33) ^ tokenKey.charCodeAt(i);\n    return Math.abs(generatedHash) % 1024;\n  }\n  insertToken(key, value) {\n    const slotId = this.getHashIndex(key);\n    this.storageSlots[slotId].push({ key, value });\n  }\n}`,
+          explanation: "The Bug: Simplistic hashing operations frequently cluster completely distinct keys into identical storage buckets. This behavior degrades your constant-time lookups into a slow, sequential linear search loop.",
+          lesson: "Always implement robust, high-entropy distribution keys to prevent performance-degrading hash collisions.",
+          related: ["tcs-time-complexity", "tcs-graph-cycle"],
+          preparationGuide: "/learn/advanced-data-structure-optimization"
+        },
+        {
+          slug: "tcs-binary-search-edge",
+          title: "The Missing End Index",
+          level: "intermediate",
+          time: "4 min",
+          solves: 2890,
+          description: "[TCS Ninja 2025] Custom optimized binary search logic fails to check the final array boundary element correctly.",
+          setup: "You implement a custom binary search algorithm to scan sorted data arrays quickly. Your logic successfully finds middle values but consistently fails to locate elements stored at the very end of your data arrays.",
+          brokenCode: `function executeBinarySearch(sortedArray, targetItem) {\n  let leftIdx = 0, rightIdx = sortedArray.length - 1;\n  while (leftIdx < rightIdx) {\n    let midPoint = Math.floor((leftIdx + rightIdx) / 2);\n    if (sortedArray[midPoint] === targetItem) return midPoint;\n    if (sortedArray[midPoint] < targetItem) leftIdx = midPoint + 1;\n    else rightIdx = midPoint - 1;\n  }\n  return -1;\n}`,
+          language: "javascript",
+          hints: [
+            "When both pointers converge, the strict leftIdx < rightIdx condition evaluates to false, causing the loop to terminate without checking that position.",
+            "Fix the issue by updating your loop condition to use an inclusive less-than-or-equal-to check (leftIdx <= rightIdx)."
+          ],
+          solution: `function executeBinarySearch(sortedArray, targetItem) {\n  let leftIdx = 0, rightIdx = sortedArray.length - 1;\n  while (leftIdx <= rightIdx) {\n    let midPoint = Math.floor((leftIdx + rightIdx) / 2);\n    if (sortedArray[midPoint] === targetItem) return midPoint;\n    if (sortedArray[midPoint] < targetItem) leftIdx = midPoint + 1;\n    else rightIdx = midPoint - 1;\n  }\n  return -1;\n}`,
+          explanation: "The Bug: Employing a strict less-than check terminates your binary search loop the moment your array boundary pointers converge. This cuts the search short, completely missing target items stored at the final index position.",
+          lesson: "Always use a less-than-or-equal-to condition (<=) when writing standard binary search loops.",
+          related: ["tcs-matrix-boundary", "tcs-type-evaluation"],
+          preparationGuide: "/learn/binary-search-edge-cases"
+        },
+        {
+          slug: "tcs-recursion-stack",
+          title: "The Un-Memoized Fibonacci Stack",
+          level: "intermediate",
+          time: "5 min",
+          solves: 3760,
+          description: "[Interview Logic Round] Recursive dynamic programming functions hit maximum stack size limits without memoization buffers.",
+          setup: "You write a recursive function to compute values in a Fibonacci sequence. When testing larger values, the massive explosion of redundant sub-calls quickly exhausts the engine's call stack limits, triggering a crash.",
+          brokenCode: `function calculateFibonacci(n) {\n  if (n <= 1) return n;\n  return calculateFibonacci(n - 1) + calculateFibonacci(n - 2);\n}`,
+          language: "javascript",
+          hints: [
+            "Without caching, calculating fib(5) forces your code to recompute the same values multiple times from scratch.",
+            "Implement a simple memoization object hash map to store and reuse previous calculations."
+          ],
+          solution: `function calculateFibonacci(n, calculationCache = {}) {\n  if (n <= 1) return n;\n  if (calculationCache[n] !== undefined) return calculationCache[n];\n  calculationCache[n] = calculateFibonacci(n - 1, calculationCache) + calculateFibonacci(n - 2, calculationCache);\n  return calculationCache[n];\n}`,
+          explanation: "The Bug: Branching recursive functions without internal state caching trigger an exponential explosion of redundant processing cycles. This quickly overwhelms the compiler engine's call stack allocation limits.",
+          lesson: "Always implement memoization caching filters when writing deep recursive branching functions.",
+          related: ["tcs-float-precision", "tcs-graph-cycle"],
+          preparationGuide: "/learn/mastering-dynamic-programming"
+        },
+        {
+          slug: "tcs-graph-cycle",
+          title: "The Infinite Dependency Loop",
+          level: "advanced",
+          time: "8 min",
+          solves: 945,
+          description: "[TCS Digital 2024] Route analytical loops hang indefinitely when mapping components containing cyclic nodes.",
+          setup: "You are writing a dependency graph parsing script to sequence software module compilations. If the codebase contains a circular dependency loop, your traversal function spins endlessly and freezes the compiler.",
+          brokenCode: `function discoverDependencyTree(currentNode, adjacencyList) {\n  const connectedNodes = adjacencyList[currentNode] || [];\n  for (let i = 0; i < connectedNodes.length; i++) {\n    discoverDependencyTree(connectedNodes[i], adjacencyList);\n  }\n}`,
+          language: "javascript",
+          hints: [
+            "Pass a tracking Set or hash map along with your recursive function calls to maintain a history of visited nodes.",
+            "If your traversal encounters a node that is already marked in your visited set, exit early."
+          ],
+          solution: `function discoverDependencyTree(currentNode, adjacencyList, visitedSet = new Set()) {\n  if (visitedSet.has(currentNode)) return;\n  visitedSet.add(currentNode);\n  const connectedNodes = adjacencyList[currentNode] || [];\n  for (let i = 0; i < connectedNodes.length; i++) {\n    discoverDependencyTree(connectedNodes[i], adjacencyList, visitedSet);\n  }\n}`,
+          explanation: "The Bug: Graph traversal algorithms that operate without state tracking sets are completely blind to circular paths. When they encounter cyclic dependencies, they re-process identical nodes endlessly, freezing the thread runtime.",
+          lesson: "Always use a tracking set to log visited elements when writing graph traversal algorithms.",
+          related: ["tcs-hash-collision", "tcs-recursion-stack"],
+          preparationGuide: "/learn/graph-traversal-fundamentals"
+        },
+        {
+          slug: "tcs-type-evaluation",
+          title: "The Loose Type Validation Slip",
+          level: "beginner",
+          time: "3 min",
+          solves: 4890,
+          description: "[TCS Ninja 2024] Dynamic input comparisons evaluate invalid user data models safely instead of throwing errors.",
+          setup: "Your code validates user identification entry numbers passed from a frontend form. Because it uses loose equality operators, string versions slip past validation parameters, leading to data type corruption in downstream operations.",
+          brokenCode: `function validateSystemCode(inputCodeId) {\n  if (inputCodeId == false) return \"INVALID_CODE_FORMAT\";\n  return \"VALID_PROCEED_LOGIC\";\n}`,
+          language: "javascript",
+          hints: [
+            "JavaScript's loose equality operator performs automatic type coercion behind the scenes.",
+            "Replace loose equality checks with strict equality operators (===) to enforce precise value and type verification."
+          ],
+          solution: `function validateSystemCode(inputCodeId) {\n  if (inputCodeId === false) return \"INVALID_CODE_FORMAT\";\n  return \"VALID_PROCEED_LOGIC\";\n}`,
+          explanation: "The Bug: Loose equality operators run implicit type coercion filters before evaluating statements. This allows mismatched input types to bypass security validations, leading to type pollution errors down the line.",
+          lesson: "Always employ strict equality operators (===) to protect the data integrity of validation routines.",
+          related: ["tcs-string-leak", "tcs-binary-search-edge"],
+          preparationGuide: "/learn/javascript-type-coercion-pitfalls"
+        }
+      ]
+    },
+  {
+    id: "cloud-architecture",
+    name: "Cloud & Architecture",
+    icon: "🏗️",
+    color: "#ec4899",
+    challenges: [
+      {
+        slug: "cloud-iam-exposure",
+        title: "The Over-Privileged S3 Bucket",
+        level: "intermediate",
+        time: "5 min",
+        solves: 1420,
+        description: "[AWS Cloud Track] A misconfigured resource policy exposes proprietary system assets to anonymous external domains.",
+        theorySlug: "iam-security-best-practices",
+        setup: "You are setting up an AWS S3 bucket access policy to share pre-trained ML model weights with a trusted third-party data analytics cluster. The configuration passes validation checks, but security auditing metrics immediately flag the deployment for violating global compliance parameters.",
+        brokenCode: `{\n  "Version": "2012-10-17",\n  "Statement": [\n    {\n      "Sid": "CrossAccountModelSharing",\n      "Effect": "Allow",\n      "Principal": "*",\n      "Action": "s3:GetObject",\n      "Resource": "arn:aws:s3:::zeroapi-model-weights/*"\n    }\n  ]\n}`,
+        language: "json",
+        hints: [
+          "Setting Principal to a wildcard '*' grants read access to any client or domain across the entire public internet.",
+          "To secure the configuration, you must restrict the Principal value to your trusted partner's explicit AWS Account ARN.",
+          "Change Principal from '*' to an object mapping directly to an explicit root AWS Account ID structure."
+        ],
+        solution: `{\n  "Version": "2012-10-17",\n  "Statement": [\n    {\n      "Sid": "CrossAccountModelSharingSecure",\n      "Effect": "Allow",\n      "Principal": {\n        "AWS": "arn:aws:iam::123456789012:root"\n      },\n      "Action": "s3:GetObject",\n      "Resource": "arn:aws:s3:::zeroapi-model-weights/*"\n    }\n  ]\n}`,
+        explanation: "The Bug: Utilizing wildcards within public cloud resource policy definitions creates an unintentional public disclosure gateway. Anyone on the internet can read or scrape your proprietary model weights, introducing severe security compliance failures.\n\nThe Fix: Restrict resource accessibility rules by assigning the Principal property directly to explicit, authorized cross-account AWS identifiers or individual IAM roles.",
+        lesson: "Never use public wildcards in access policies unless the resource is genuinely meant to be public.",
+        related: ["cloud-ssrf-metadata", "cloud-cors-wildcard"],
+        preparationGuide: "/learn/iam-security-best-practices"
+      },
+      {
+        slug: "cloud-cors-wildcard",
+        title: "The Open Vault Gateway",
+        level: "intermediate",
+        time: "4 min",
+        solves: 1980,
+        description: "[Production Gateway] Combining global origin wildcards with active credential configurations triggers browser blocks.",
+        theorySlug: "mastering-cors-architectures",
+        setup: "An engineer configures a production backend middleware layout to handle cross-origin traffic easily. However, frontend web users report that user dashboard requests fail with critical browser console authorization blocks.",
+        brokenCode: `const express = require('express');\nconst cors = require('cors');\nconst app = express();\n\n// TRAP: Combining wildcard origin rules with credentials allowed flags\n// forces security rejections inside modern browser runtimes!\napp.use(cors({\n  origin: '*',\n  credentials: true\n}));`,
+        language: "javascript",
+        hints: [
+          "Modern web browsers strictly block cross-origin calls that combine wildcard origins with active credentials flags.",
+          "To allow credentials safely, you must replace the wildcard origin with an explicit list of trusted web domains.",
+          "Enforce strict array checking or absolute string origin maps to allow user cookies to pass through securely."
+        ],
+        solution: `const express = require('express');\nconst cors = require('cors');\nconst app = express();\n\nconst productionAllowlist = ['https://zeroapi.in', 'https://app.zeroapi.in'];\n\napp.use(cors({\n  origin: (origin, callback) => {\n    if (!origin || productionAllowlist.indexOf(origin) !== -1) {\n      callback(null, true);\n    } else {\n      callback(new Error('CORS Policy Rejection. Origin Unauthorized.'));\n    }\n  },\n  credentials: true\n}));`,
+        explanation: "The Bug: Combining standard wildcards with active cookie credentials introduces a dangerous cross-origin vulnerability. To prevent automated authentication scraping, browser engines explicitly reject requests where these configurations are combined.\n\nThe Fix: Define an explicit domain allowlist and map incoming requests to verified origin markers before issuing approval headers.",
+        lesson: "Universal wildcards and credential processing are mutually exclusive in secure production environments.",
+        related: ["cloud-iam-exposure", "cloud-stateless-bypass"],
+        preparationGuide: "/learn/mastering-cors-architectures"
+      },
+      {
+        slug: "cloud-ssrf-metadata",
+        title: "The Metadata Siphon",
+        level: "advanced",
+        time: "7 min",
+        solves: 890,
+        description: "[Systems Security] Un-sanitized proxy parameters allow attackers to extract internal server credentials.",
+        theorySlug: "preventing-ssrf-vulnerabilities",
+        setup: "You implement an optimization service that pulls user-submitted image links to generate thumbnail assets. A security review flags that malicious actors can pass specific local parameters to scrape your internal cloud environment credentials.",
+        brokenCode: `const express = require('express');\nconst axios = require('axios');\nconst app = express();\n\napp.get('/api/proxy/thumbnail', async (req, res) => {\n  // TRAP: Accepting raw, un-sanitized user inputs directly into your system's \n  // internal HTTP client opens the door to Server-Side Request Forgery (SSRF)!\n  const targetUrl = req.query.url;\n  const response = await axios.get(targetUrl);\n  res.send(response.data);\n});`,
+        language: "javascript",
+        hints: [
+          "What happens if an attacker supplies an internal address like `http://169.254.169.254/latest/meta-data/`?",
+          "That IP maps directly to the AWS EC2 Instance Metadata Service, which can leak temporary server keys.",
+          "Implement a protective validation regex check or an absolute allowlist to restrict calls strictly to public web protocols."
+        ],
+        solution: `const express = require('express');\nconst axios = require('axios');\nconst app = express();\nconst { URL } = require('url');\n\napp.get('/api/proxy/th
