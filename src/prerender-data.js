@@ -5,3 +5,4 @@
 export { BLOG_POSTS } from './Blog.jsx';
 export * as PRIVACY from './data/privacyContent.js';
 export * as ABOUT from './data/aboutContent.js';
+export { CHALLENGE_CATEGORIES as BREAKIT } from './data/breakitChallenges.js';
