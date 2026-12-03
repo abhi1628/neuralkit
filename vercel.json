@@ -1,7 +1,59 @@
 {
+  "redirects": [
+    {
+      "source": "/breakit/root-container-vulnerability",
+      "destination": "/breakit/cloud-docker-root",
+      "permanent": true
+    },
+    {
+      "source": "/breakit/zombie-process-leak",
+      "destination": "/breakit/cloud-zombie-pid",
+      "permanent": true
+    },
+    {
+      "source": "/breakit/thundering-herd-crash",
+      "destination": "/breakit/cloud-thundering-herd",
+      "permanent": true
+    },
+    {
+      "source": "/breakit/retry-storm-cascade",
+      "destination": "/breakit/cloud-retry-storm",
+      "permanent": true
+    },
+    {
+      "source": "/breakit/rate-limit-stateless-bypass",
+      "destination": "/breakit/cloud-stateless-bypass",
+      "permanent": true
+    },
+    {
+      "source": "/breakit/unhandled-promise-leak",
+      "destination": "/breakit/cloud-promise-leak",
+      "permanent": true
+    },
+    {
+      "source": "/breakit/cors-wildcard-exposure",
+      "destination": "/breakit/cloud-cors-wildcard",
+      "permanent": true
+    },
+    {
+      "source": "/breakit/cors-wildcard-ml-exposure",
+      "destination": "/breakit/cloud-iam-exposure",
+      "permanent": true
+    },
+    {
+      "source": "/breakit/count-falsy-%E9%99%B7%E9%98%B1",
+      "destination": "/breakit/count-falsy-trap",
+      "permanent": true
+    },
+    {
+      "source": "/breakit/count-falsy-陷阱",
+      "destination": "/breakit/count-falsy-trap",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!api/|learn/).*)",
+      "source": "/((?!api/|learn/|breakit/).*)",
       "destination": "/index.html"
     }
   ],
