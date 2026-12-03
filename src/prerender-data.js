@@ -1,0 +1,7 @@
+// src/prerender-data.js
+// Build-time only. Vite compiles this (npm run build → "vite build --ssr") so that
+// scripts/prerender.js can read the site's REAL content — the same BLOG_POSTS array the
+// site uses — instead of a hand-typed copy that drifts out of date.
+export { BLOG_POSTS } from './Blog.jsx';
+export * as PRIVACY from './data/privacyContent.js';
+export * as ABOUT from './data/aboutContent.js';
