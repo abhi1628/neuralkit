@@ -1,421 +1,286 @@
+// scripts/prerender.js — runs after the Vite builds (see "build" in package.json).
+//
+// What it does
+//  • Writes every /learn article as a real HTML page with its FULL text, inside the site's own
+//    built index.html — so each page keeps the AdSense code, fonts, favicon, social image and
+//    analytics, and search engines / the AdSense reviewer can read the article without JavaScript.
+//  • Writes /learn (article list), /about, /privacy, /contact, /tutorials and the ML Foundations parts.
+//  • Writes 404.html and rebuilds sitemap.xml: /learn URLs come from the real posts (correct
+//    addresses + lastmod dates); every other URL in public/sitemap.xml is kept as it is.
+//
+// Content comes from dist-ssr/prerender-data.js, which Vite compiles from src/prerender-data.js,
+// so this script always sees exactly the BLOG_POSTS the site uses. No hand-typed copy to drift.
+//
+// When the app loads, React replaces this static markup with the normal interactive page.
+
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(__dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const SITE = 'https://zeroapi.in';
+const AUTHOR = 'Prof. Abhishek Singh';
+const OG_IMAGE = `${SITE}/og-image.png`;
 
-// Read the built index.html
-const distPath = path.join(__dirname, '../dist');
-const indexPath = path.join(distPath, 'index.html');
-const indexHtml = fs.readFileSync(indexPath, 'utf-8');
-
-// Dynamically find the actual built asset filenames
-const assetsDir = path.join(distPath, 'assets');
-const assetFiles = fs.readdirSync(assetsDir);
-const jsFile = assetFiles.find(f => f.startsWith('index') && f.endsWith('.js'));
-const cssFile = assetFiles.find(f => f.startsWith('index') && f.endsWith('.css'));
-
-if (!jsFile || !cssFile) {
-  console.error('❌ Could not find built assets. Run `npm run build` first.');
+/* ───────── load the real content ───────── */
+const dataFile = path.join(ROOT, 'dist-ssr', 'prerender-data.js');
+if (!fs.existsSync(dataFile)) {
+  console.error('❌ dist-ssr/prerender-data.js not found. Run `npm run build` (it builds it first).');
+  process.exit(1);
+}
+const { BLOG_POSTS, PRIVACY, ABOUT } = await import(pathToFileURL(dataFile).href);
+if (!Array.isArray(BLOG_POSTS) || BLOG_POSTS.length === 0) {
+  console.error('❌ BLOG_POSTS is empty — refusing to publish a site with no articles.');
   process.exit(1);
 }
 
-console.log(`Using JS:  /assets/${jsFile}`);
-console.log(`Using CSS: /assets/${cssFile}`);
+const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
+if (!template.includes('<div id="root"></div>')) {
+  console.error('❌ dist/index.html has no empty <div id="root"></div> to fill.');
+  process.exit(1);
+}
 
-// Your blog posts data (hardcoded to match Blog.jsx)
-const posts = [
-  {
-    slug: 'ats-resume-2026',
-    title: 'How to Write an ATS-Friendly Resume in 2026',
-    excerpt: '90% of large companies use Applicant Tracking Systems to filter resumes before a human ever sees them. Here\'s exactly how to beat the algorithm and get your resume in front of real people.'
-  },
-  {
-    slug: 'python-312-313-314-differences',
-    title: 'Python 3.12 vs 3.13 vs 3.14: What Actually Changed and Why It Matters',
-    excerpt: 'Three major Python releases in quick succession brought significant changes — better error messages, a free-threaded mode, experimental JIT compilation, and major typing improvements.'
-  },
-  {
-    slug: 'git-github-first-job',
-    title: 'Git & GitHub for Your First Job: Beyond git push',
-    excerpt: 'You know git add, commit, and push. But your first week at work will hit you with rebase, merge conflicts, squash commits, and PR reviews.'
-  },
-  {
-    slug: 'system-design-interview-patterns',
-    title: 'System Design for Interviews: The 5 Patterns You Actually Need',
-    excerpt: 'Every MAANG interview now includes system design — even for 2 YOE candidates. Skip the 500-page books. These 5 patterns cover 80% of interview questions.'
-  },
-  {
-    slug: 'ai-coding-assistants-2026',
-    title: 'AI Coding Assistants in 2026: How to Use Them Without Becoming Replaceable',
-    excerpt: 'Every student uses Cursor, Copilot, or Claude Code. But interviewers are asking: \'How do you know this code is correct?\''
-  },
-  {
-  slug: 'sql-window-functions-ctes-2026',
-  title: 'SQL in 2026: Window Functions, CTEs, and the Queries That Actually Get Asked in Interviews',
-  excerpt: 'Stop writing SELECT * and hoping for the best. These are the SQL patterns that separate backend engineers from database wizards — and the exact questions Uber, Stripe, and Meta are asking in 2026.'
-},
-  {
-  slug: 'cisco-ideathon-2026',
-  title: 'Cisco Ideathon 2026: How to Build a Winning Project (Even If You\'re a Beginner)',
-  excerpt: 'Cisco Ideathon 2026 registrations are opening soon. Here is the complete playbook — from cracking the online assessment to building an idea that impresses Cisco engineers.'
-},
-  {
-  slug: 'model-swapping-ai-engineering-2026',
-  title: 'Model Swapping: The One-Line Change That Breaks Production (And Nobody Talks About It)',
-  excerpt: 'You changed one line — model = \'gpt-5\' to model = \'gemini-3\' — and everything broke. Not the API. Not the prompt. The model itself. Here is why model swapping is the most underestimated skill in AI engineering.'
-},
-  {
-  slug: 'fullstack-roadmap-2026',
-  title: 'The 2026 Full-Stack Roadmap: What to Learn (And What to Skip)',
-  excerpt: 'The full-stack definition changed in 2026. It is no longer just React + Node. Here is the exact stack that gets you hired — and the technologies you should stop wasting time on.'
-},
-  {
-  slug: "how-agentic-ai-actually-works-simple-python",
-  title: "How Agentic AI Actually Works: The Simple Python Nobody Shows You",
-  excerpt: "Strip away the buzzwords. Under the hood, multi-agent systems are just async functions sharing state. Here is the 40-line Python implementation nobody talks about."
-  },
-  {
-  slug: "agentic-ai-roadmap-from-zero-to-production",
-  title: "The No-BS Roadmap to Learning Agentic AI: From Zero to Production",
-  excerpt: "Stop chasing every new framework. Agentic AI has a clear skill stack, and most people are learning it backwards. Here is the exact path from first principles to shipping production multi-agent systems."
-  },
-  {
-  slug: "30-data-science-interview-questions-2026-faang",
-  title: "30 Data Science Interview Questions That Actually You Should Know In 2026.",
-  excerpt: "Forget generic prep lists. These are the exact questions Google, Meta, Amazon, Netflix, and Stripe asked candidates this year — with answers that separate the hire from the almost-hire."
-  },
-  {
-    slug: "python-network-concurrency",
-    title: "Mastering Python Network Concurrency: Diagnosing and Eliminating Thread Pool Leaks",
-    excerpt: "Concurrency speeds up telemetry dashboards, but blocking network sockets can trap background worker threads in memory loops forever. Learn how to implement strict socket timeouts and clean breakdown routines."
-  },
-  {
-    slug: "defensive-cpp-memory-management",
-    title: "Defensive C++ Memory Management: Safeguarding Packet Buffers Against Out-of-Bounds Faults",
-    excerpt: "High-throughput asynchronous routing pipelines process network frames completely out of sequence. Discover how un-guarded array indexing triggers segmentation faults, and how to build strict boundary walls."
-  },
-  {
-    slug: "low-level-bitwise-networking",
-    title: "Low-Level Bitwise Networking: Preventing Undefined Behavior and Integer Wrap-Around",
-    excerpt: "Bitwise shifts process network subnets at the hardware register level. Learn why shifting data past a 32-bit register width triggers undefined behavior, and how to write explicit guard clauses for boundary masks."
-  },
-  {
-    slug: "handling-hardware-network-timeouts",
-    title: "Handling Hardware Network Timeouts: Defending Python Scripts Against Indefinite Sockets Hangs",
-    excerpt: "Physical field switches drop offline or lose power without a clean TCP teardown. Discover why standard request managers freeze indefinitely when connections stall, and how to enforce absolute time limits."
-  },
-  {
-    slug: "concurrency-deadlock-prevention",
-    title: "Concurrency Deadlock Prevention: Eliminating Circular Wait Chains in Thread Operations",
-    excerpt: "Parallel telemetry logging engines accelerate processing speeds, but inverted lock acquisition paths can easily freeze multi-threaded runtimes. Learn how to identify and break circular wait deadlocks."
-  },
-  {
-    slug: "resilient-socket-programming",
-    title: "Resilient Socket Programming: Defending Network Gateways Against Socket Starvation Attacks",
-    excerpt: "Low-level C++ socket interfaces maximize throughput but leave systems exposed to connection exhaustion if clients go silent. Learn how to utilize setsockopt to enforce rigid kernel-level read windows."
-  },
-  {
-    slug: "data-sanitization-techniques",
-    title: "Data Sanitization Techniques: Eradicating Hidden Spacing Tokens in System Log Parsing",
-    excerpt: "Raw network log command pipelines frequently append invisible cross-platform line breaks like carriage returns (\\r). Discover how to implement strict string trimming and casing normalization."
-  },
-  {
-    slug: "thread-safety-in-python",
-    title: "Thread Safety in Python: Preventing High-Speed Race Conditions in Shared Memory States",
-    excerpt: "Multi-threaded token bucket limiters speed up gateway traffic management, but non-atomic read-modify-write sequences introduce bypass gaps. Learn how to enforce thread safety using mutual exclusion locks."
-  },
-  {
-    slug: "advanced-python-multiprocessing",
-    title: "Advanced Python Multiprocessing: Eliminating Zombie Sub-Processes and Resource Leaks",
-    excerpt: "Spawning independent sub-processes bypasses the GIL for heavy data inspection, but unmanaged tasks leak entries into the OS kernel table. Discover how to transition to managed process pools."
-  },
-  {
-    slug: "cpp-data-structure-performance",
-    title: "C++ Data Structure Performance: Eliminating Sequential Lookups in Data Gateways",
-    excerpt: "Searching through sequential array configurations drops high-throughput packet routing down to a slow linear O(N) complexity curve. Learn how to achieve lightning-fast O(1) speeds using unordered hash maps."
-  },
-  {
-    slug: "iam-security-best-practices",
-    title: "AWS IAM Security Best Practices: Eliminating Over-Privileged Wildcard Resource Exposures",
-    excerpt: "A single '*' wildcard in an S3 or IAM bucket policy can expose proprietary enterprise assets to the public internet. Learn how to architect strict, cross-account least-privilege validation frameworks."
-  },
-  {
-    slug: "mastering-cors-architectures",
-    title: "Mastering CORS Architectures: Fixing Cross-Origin Authorization Browser Blocks",
-    excerpt: "Combining universal origin wildcards with active credentials flags triggers immediate browser security blocks. Here is how to configure a dynamic, production-ready origin allowlist middleware."
-  },
-  {
-    slug: "preventing-ssrf-vulnerabilities",
-    title: "Preventing SSRF Vulnerabilities: Hardening Internal Proxies Against Metadata Exploits",
-    excerpt: "Allowing users to supply raw routing URLs opens the door to Server-Side Request Forgery. Discover how to isolate internal cloud server metadata blocks and drop private subnet connection requests."
-  },
-  {
-    slug: "hardening-docker-containers",
-    title: "Hardening Docker Containers: Dropping Root Permissions for Low-Privilege Isolation",
-    excerpt: "Defaulting container runtime contexts to root execution leaves your entire host node vulnerable to isolation breaks. Learn the explicit user allocation steps needed to satisfy enterprise security audits."
-  },
-  {
-    slug: "container-process-lifecycles",
-    title: "Container Process Lifecycles: Preventing PID 1 Thread Starvation and Process Leaks",
-    excerpt: "Standard language runtimes lack system init capabilities and leave finished background sub-processes trapped as zombies inside memory maps. Discover how to regulate lifecycles using tiny init daemons."
-  },
-  {
-    slug: "kubernetes-probe-orchestration",
-    title: "Kubernetes Probe Orchestration: Defending Applications Against Liveness Death Spirals",
-    excerpt: "Pointing automated cluster monitoring to heavy database synchronization lanes turns localized traffic surges into terminal pod restart loops. Here is how to decouple your orchestration health checks."
-  },
-  {
-    slug: "caching-strategies-at-scale",
-    title: "Caching Strategies at Scale: Mitigating Thundering Herd Traffic Avalanches",
-    excerpt: "Simultaneous global cache key expirations send millions of concurrent requests crashing straight into downstream databases. Learn how to implement mutual exclusion locks and time-based expiration jitter."
-  },
-  {
-    slug: "resilient-microservice-architectures",
-    title: "Resilient Microservice Architectures: Implementing Circuit Breakers and Exponential Backoff",
-    excerpt: "Immediate network retry loops turn minor downstream timeouts into total, cascading system outages. Learn how to protect recovery windows using exponential backoff delays and randomized jitter offsets."
-  },
-  {
-    slug: "scaling-stateless-gateways",
-    title: "Scaling Stateless Gateways: Migrating In-Memory Rate Limiters to Centralized Distributed States",
-    excerpt: "Tracking rate limit thresholds inside local server memory variables breaks completely behind a load balancer cluster. Discover how to enforce global traffic limits cleanly using shared, atomic distributed caches."
-  },
-  {
-    slug: "asynchronous-resource-management",
-    title: "Asynchronous Resource Management: Eliminating Heap Leaks in Un-Timed Background Promises",
-    excerpt: "Firing un-timed background workers without exception catch blocks causes memory leak build-ups when external endpoints drop connections. Learn how to wrap execution traces using strict timeout race conditions."
-  },
-  {
-    "slug": "cuda-gpu-programming-deep-dive",
-    "title": "CUDA: The Parallel Computing Engine That Built the AI Empire — And Why NVIDIA Rules It",
-    "excerpt": "Why does NVIDIA own 90% of the AI accelerator market? The answer isn't just silicon — it's CUDA. Learn why this parallel computing platform became the most valuable software moat in tech history, and how to master it before abstraction layers make direct GPU programming a lost art."
-  },
-  {
-    "slug": "50-python-interview-questions-2026",
-    "title": "50 Python Interview Questions You Must Know in 2026 — From FAANG to Startups",
-    "excerpt": "The 50 most-asked Python interview questions in 2026, complete with clean code, real company names, and battle-tested explanations. Whether you're interviewing at Google, Meta, Amazon, or a fast-growing startup, this guide has you covered."
-  },
-    {
-  slug: 'ml-foundations',
-  title: 'ML Foundations: The Zero-Restart Series',
-  excerpt: 'The complete prerequisite guide for machine learning. Master every fundamental theory in one structured path — so you never have to restart from scratch again.'
-},
-{
-  slug: 'ml-foundations/part-1-linear-algebra',
-  title: 'Linear Algebra for Machine Learning: The Language of Data (Part 1)',
-  excerpt: 'Vectors, matrices, dot products, eigenvalues, and SVD — explained with Python code and real ML connections. This is the foundation everything else builds on.'
-},
-  {
-  slug: 'ml-foundations/part-2-calculus-optimization',
-  title: 'Calculus & Optimization: How Gradient Descent Actually Works (Part 2)',
-  excerpt: 'Derivatives, partial derivatives, the chain rule, and gradient descent — from first principles to training your first neural network. No black boxes. Every line of math connected to code.'
-},
-  {
-  slug: 'ml-foundations/part-3-probability-information',
-  title: 'Probability & Information Theory: The Math Behind Loss Functions (Part 3)',
-  excerpt: 'Bayes theorem, probability distributions, expectation, MLE, entropy, and cross-entropy — the statistical toolkit every ML engineer needs.'
-},
-  {
-  slug: 'ml-foundations/part-4-ml-pipeline',
-  title: 'The ML Pipeline: From Raw Data to Trained Model (Part 4)',
-  excerpt: 'Complete pipeline: data loading, preprocessing, feature engineering, model selection, evaluation, and prediction API. Uses all four parts.'
-},
-  {
-  slug: "prompt-architecture-2026",
-  title: "Your Model Isn't Dumb — Your Prompt Is: The Hidden Architecture of AI Reasoning",
-  excerpt: "A 70 billion parameter model with a lazy prompt thinks like a confused intern. A 3 billion parameter model with a structured prompt thinks like a senior engineer. Here's the hidden architecture that makes the difference — no PhD required."
-},
-  {
-  slug: "india-datacenters-tropical-computing-2026",
-  title: "Why India Builds Datacenters Differently: The Architecture of Tropical Computing",
-  excerpt: "A datacenter in Oregon and a datacenter in Mumbai face the same problem — keep servers cool and powered. But the solutions are radically different. Here's how tropical heat, monsoon humidity, and an unreliable grid force Indian engineers to rethink everything."
-  },
-  {
-  slug: "upi-mdr-explained-data-2026",
-  title: "UPI's New MDR, Explained With Data: What the Fee Is, What UPI Actually Costs, and Who Has Been Paying",
-  excerpt: "From October 15, 2026, some UPI merchant payments carry a 0.4% fee. Not a tax, not a charge on you — but not nothing either. Here is what MDR is, what a UPI transaction really costs to run, who has been absorbing that cost since 2020, and what the numbers can and cannot tell us."
+/* ───────── helpers ───────── */
+const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const isoDate = (d) => { // the date as written ("Oct 20, 2026" → 2026-10-20), without a timezone shift
+  const t = new Date(d); if (Number.isNaN(t.getTime())) return null;
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+};
+const clip = (s, n = 160) => { const t = String(s ?? '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1).replace(/\s+\S*$/, '')}…` : t; };
+const safeHref = (h) => (/^(https?:\/\/|\/|#|mailto:)/i.test(String(h || '')) ? String(h) : '#');
+
+/** Set (or add) one <meta> tag in the head. */
+function setMeta(html, attr, key, value) {
+  const tag = `<meta ${attr}="${key}" content="${esc(value)}" />`;
+  const re = new RegExp(`<meta\\s+${attr}="${reEsc(key)}"\\s+content="[^"]*"\\s*/?>`);
+  return re.test(html) ? html.replace(re, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
+}
+
+/** Build one page from the site's own index.html. */
+function page({ urlPath, title, description, type = 'website', body, jsonLd, noindex = false, extraHead = '' }) {
+  const url = `${SITE}${urlPath}`;
+  let html = template;
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+  html = setMeta(html, 'name', 'description', description);
+  html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}" />`);
+  if (!/rel="canonical"/.test(html)) html = html.replace('</head>', `    <link rel="canonical" href="${url}" />\n  </head>`);
+  html = setMeta(html, 'property', 'og:type', type);
+  html = setMeta(html, 'property', 'og:url', url);
+  html = setMeta(html, 'property', 'og:title', title);
+  html = setMeta(html, 'property', 'og:description', description);
+  html = setMeta(html, 'property', 'og:image', OG_IMAGE);
+  html = setMeta(html, 'name', 'twitter:url', url);
+  html = setMeta(html, 'name', 'twitter:title', title);
+  html = setMeta(html, 'name', 'twitter:description', description);
+  if (noindex) html = setMeta(html, 'name', 'robots', 'noindex, follow');
+  const ld = jsonLd ? `    <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>\n` : '';
+  html = html.replace('</head>', `${ld}    <style>${STATIC_CSS}</style>\n${extraHead}  </head>`);
+  return html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+}
+
+function write(urlPath, html) {
+  const file = urlPath === '/404' ? path.join(DIST, '404.html') : path.join(DIST, ...urlPath.split('/').filter(Boolean), 'index.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
+
+// Readable styling for the static HTML (what crawlers and no-JS readers see, and the split second
+// before React takes over). Same palette as the site.
+const STATIC_CSS = [
+  '.pr{max-width:760px;margin:0 auto;padding:96px 24px 80px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#1c1b19;line-height:1.7}',
+  '.pr a{color:#0d6e63}.pr h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px}',
+  '.pr h2{font-size:1.35rem;line-height:1.3;margin:40px 0 12px}.pr h3{font-size:1.05rem;margin:20px 0 6px}',
+  '.pr .meta{font-size:.85rem;color:#6b6862}.pr .lede{font-size:1.1rem;color:#3d3b37}',
+  '.pr pre{background:#1f1f1d;color:#ecebe6;padding:16px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.6}',
+  '.pr table{border-collapse:collapse;width:100%;font-size:.9rem}.pr th,.pr td{border:1px solid #e2ded6;padding:8px 10px;text-align:left;vertical-align:top}',
+  '.pr aside,.pr .box{border:1px solid #e2ded6;border-radius:8px;padding:14px 16px;margin:20px 0;background:#fff}',
+  '.pr .list a{display:block;font-weight:600}.pr .list li{margin-bottom:18px}',
+  '[data-theme="dark"] .pr{color:#ecebe6}[data-theme="dark"] .pr .lede{color:#c9c7c0}',
+].join('');
+
+/* ───────── article blocks → HTML (mirrors renderContent in Blog.jsx) ───────── */
+function block(b) {
+  if (!b || typeof b !== 'object') return '';
+  const items = Array.isArray(b.items) ? b.items : [];
+  switch (b.type) {
+    case 'intro': return `<p class="lede">${esc(b.text)}</p>`;
+    case 'h2': return `<h2>${esc(b.text)}</h2>`;
+    case 'p': return `<p>${esc(b.text)}</p>`;
+    case 'callout': return `<aside><p>${esc(b.text)}</p></aside>`;
+    case 'code-block':
+      return `<figure>${b.label ? `<figcaption><strong>${esc(b.label)}</strong></figcaption>` : ''}<pre><code>${esc(b.code)}</code></pre></figure>`;
+    case 'code-compare':
+      return `<figure>${b.label ? `<figcaption><strong>${esc(b.label)}</strong></figcaption>` : ''}`
+        + `<p><strong>Before — ${esc(b.before?.version)}</strong></p><pre><code>${esc(b.before?.code)}</code></pre>`
+        + `<p><strong>After — ${esc(b.after?.version)}</strong></p><pre><code>${esc(b.after?.code)}</code></pre></figure>`;
+    case 'versions-table':
+      return `<table><thead><tr><th>Version</th><th>Released</th><th>Status</th><th>Key highlights</th></tr></thead><tbody>${
+        (b.rows || []).map((r) => `<tr><td>${esc(r.version)}</td><td>${esc(r.released)}</td><td>${esc(r.status)}</td><td>${esc(r.highlight)}</td></tr>`).join('')
+      }</tbody></table>`;
+    case 'version-guide':
+      return items.map((it) => `<h3>${esc(it.version)}</h3><ul>${(it.points || []).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('');
+    case 'do-dont':
+      return `<table><thead><tr><th>Do</th><th>Don’t</th></tr></thead><tbody>${items.map((it) => `<tr><td>${esc(it.do)}</td><td>${esc(it.dont)}</td></tr>`).join('')}</tbody></table>`;
+    case 'steps':
+      return `<ol>${items.map((s) => `<li><strong>${esc(s.title)}</strong> — ${esc(s.text)}</li>`).join('')}</ol>`;
+    case 'sections-list':
+      return `<dl>${items.map((it) => `<dt><strong>${esc(it.title)}</strong></dt><dd>${esc(it.desc)}</dd>`).join('')}</dl>`;
+    case 'example-box':
+      return `<div class="box"><p><strong>Weak:</strong> ${esc(b.bad)}</p><p><strong>Strong:</strong> ${esc(b.good)}</p></div>`;
+    case 'mistakes':
+      return `<ul>${items.map((it) => `<li><strong>${esc(it.title)}</strong> — ${esc(it.text)}</li>`).join('')}</ul>`;
+    case 'checklist':
+      return `<ul>${items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>`;
+    case 'cta':
+      return `<p><a href="${esc(safeHref(b.href))}">${esc(b.text)}</a>${b.note ? ` <span class="meta">${esc(b.note)}</span>` : ''}</p>`;
+    default:
+      return b.text ? `<p>${esc(b.text)}</p>` : '';
   }
-  ];
+}
 
-// Generate static HTML for each blog post
-posts.forEach(post => {
-  const postDir = path.join(distPath, 'learn', post.slug);
-  fs.mkdirSync(postDir, { recursive: true });
-  
-  // Create HTML with proper meta tags for SEO
-  const postHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${post.title} | ZeroAPI Learn</title>
-  <meta name="description" content="${post.excerpt}">
-  <meta property="og:title" content="${post.title}">
-  <meta property="og:description" content="${post.excerpt}">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://zeroapi.in/learn/${post.slug}">
-  <link rel="canonical" href="https://zeroapi.in/learn/${post.slug}">
-  <link rel="stylesheet" href="/assets/${cssFile}">
-  <style>
-    body { font-family: 'DM Sans', sans-serif; background: #060a0f; color: #fff; margin: 0; padding: 40px 20px; }
-    .container { max-width: 800px; margin: 0 auto; }
-    h1 { font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 16px; }
-    p { font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
-    .loading { text-align: center; padding: 60px 20px; color: #00ffe0; font-family: 'Space Mono', monospace; }
-  </style>
-</head>
-<body>
-  <div id="root">
-    <div class="container">
-      <div style="margin-bottom: 32px;">
-        <a href="/learn" style="color: #0891b2; text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.85rem;">← All Articles</a>
-      </div>
-      <h1>${post.title}</h1>
-      <p>${post.excerpt}</p>
-      <p style="color: #00ffe0; font-family: 'Space Mono', monospace; font-size: 0.85rem;">Loading full article...</p>
-      <noscript>
-        <p>This article requires JavaScript to view the full interactive version. Please enable JavaScript or visit <a href="/" style="color: #00ffe0;">zeroapi.in</a>.</p>
-      </noscript>
-    </div>
-  </div>
-  <script type="module" src="/assets/${jsFile}"></script>
-</body>
-</html>`;
+/* ───────── /learn/<slug> ───────── */
+const seen = new Set();
+const learnUrls = [];
+let warnings = 0;
+for (const post of BLOG_POSTS) {
+  if (!post?.slug || !post?.title) { console.warn('⚠ skipped a post with no slug/title'); warnings++; continue; }
+  if (seen.has(post.slug)) { console.warn(`⚠ duplicate slug skipped: ${post.slug}`); warnings++; continue; }
+  seen.add(post.slug);
+  const content = Array.isArray(post.content) ? post.content : [];
+  if (!content.length) { console.warn(`⚠ ${post.slug}: no content blocks — page will only have the summary`); warnings++; }
+  const published = isoDate(post.date);
+  const urlPath = `/learn/${post.slug}`;
+  const description = clip(post.excerpt);
+  const body = `<main class="pr"><article>
+<p class="meta"><a href="/learn">← All articles</a></p>
+<p class="meta">${esc(post.category)}${post.date ? ` · ${esc(post.date)}` : ''}${post.readTime ? ` · ${esc(post.readTime)}` : ''} · By ${esc(AUTHOR)}</p>
+<h1>${esc(post.title)}</h1>
+<p class="lede">${esc(post.excerpt)}</p>
+${content.map(block).join('\n')}
+${Array.isArray(post.tags) && post.tags.length ? `<p class="meta">Tags: ${post.tags.map(esc).join(', ')}</p>` : ''}
+</article></main>`;
+  write(urlPath, page({
+    urlPath, title: `${post.title} | ZeroAPI Learn`, description, type: 'article', body,
+    extraHead: published ? `    <meta property="article:published_time" content="${published}" />\n` : '',
+    jsonLd: {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: clip(post.title, 110), description,
+      ...(published ? { datePublished: published, dateModified: published } : {}),
+      author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` },
+      publisher: { '@type': 'Organization', name: 'ZeroAPI', logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } },
+      mainEntityOfPage: `${SITE}${urlPath}`, image: OG_IMAGE,
+      ...(Array.isArray(post.tags) ? { keywords: post.tags.join(', ') } : {}),
+    },
+  }));
+  learnUrls.push({ loc: `${SITE}${urlPath}`, lastmod: published });
+}
+console.log(`✓ ${learnUrls.length} articles written with full text`);
 
-  fs.writeFileSync(path.join(postDir, 'index.html'), postHtml);
-  console.log(`✓ Generated /learn/${post.slug}/index.html`);
-});
+/* ───────── /learn ───────── */
+write('/learn', page({
+  urlPath: '/learn', title: 'Guides & Tutorials | ZeroAPI Learn',
+  description: 'Practical guides on Python, SQL, AI engineering, system design and careers for developers and engineering students.',
+  body: `<main class="pr"><h1>Guides &amp; Tutorials</h1>
+<p class="lede">Practical guides for developers, students and job seekers, by ${esc(AUTHOR)}.</p>
+<ul class="list">${BLOG_POSTS.filter((p) => p?.slug).map((p) => `<li><a href="/learn/${esc(p.slug)}">${esc(p.title)}</a><span class="meta">${esc(p.category)}${p.date ? ` · ${esc(p.date)}` : ''}</span><br>${esc(p.excerpt)}</li>`).join('')}</ul></main>`,
+}));
+console.log('✓ /learn');
 
-// Generate /learn/index.html
-const learnDir = path.join(distPath, 'learn');
-fs.mkdirSync(learnDir, { recursive: true });
+/* ───────── /privacy (same text as the React page) ───────── */
+if (PRIVACY?.SECTIONS) {
+  const linkify = (t) => esc(t).replace(/(https:\/\/[^\s)<]+)/g, '<a href="$1" rel="noopener">$1</a>');
+  write('/privacy', page({
+    urlPath: '/privacy', title: 'Privacy Policy | ZeroAPI',
+    description: 'How ZeroAPI handles your data, cookies, Google Analytics and Google AdSense advertising, and how to opt out.',
+    body: `<main class="pr"><h1>Privacy Policy</h1><p class="meta">Last updated: ${esc(PRIVACY.UPDATED)}</p>
+<h2>In short</h2><ul>${PRIVACY.SUMMARY.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+${PRIVACY.SECTIONS.map((s) => `<h2>${esc(s.title)}</h2>${s.body.map((p) => `<p>${linkify(p)}</p>`).join('')}`).join('\n')}
+<h2>10. Contact</h2><p>For anything about your data, email <a href="mailto:${esc(PRIVACY.CONTACT)}">${esc(PRIVACY.CONTACT)}</a>.</p></main>`,
+  }));
+  console.log('✓ /privacy');
+}
 
-const learnHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guides & Tutorials | ZeroAPI Learn</title>
-  <meta name="description" content="Practical guides for developers, students, and job seekers. New articles every week.">
-  <link rel="canonical" href="https://zeroapi.in/learn">
-  <style>
-    body { font-family: 'DM Sans', sans-serif; background: #060a0f; color: #fff; margin: 0; padding: 40px 20px; }
-    .container { max-width: 860px; margin: 0 auto; }
-    h1 { font-family: 'Syne', sans-serif; font-size: 2.5rem; margin-bottom: 16px; }
-    .article { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
-    .article h2 { font-size: 1.25rem; margin: 0 0 8px 0; }
-    .article p { font-size: 0.9rem; color: rgba(255,255,255,0.6); margin: 0; }
-    a { color: #00ffe0; text-decoration: none; }
-  </style>
-</head>
-<body>
-  <div id="root">
-    <div class="container">
-      <h1>Guides & Tutorials</h1>
-      <p style="color: rgba(255,255,255,0.5); margin-bottom: 40px;">Practical guides for developers, students, and job seekers.</p>
-      ${posts.map(post => `
-      <div class="article">
-        <h2><a href="/learn/${post.slug}">${post.title}</a></h2>
-        <p>${post.excerpt}</p>
-      </div>
-      `).join('')}
-    </div>
-  </div>
-  <script type="module" src="/assets/${jsFile}"></script>
-</body>
-</html>`;
+/* ───────── /about (same text as the React page) ───────── */
+if (ABOUT?.TITLE) {
+  write('/about', page({
+    urlPath: '/about', title: 'About ZeroAPI | Built by Prof. Abhishek Singh',
+    description: clip(ABOUT.INTRO.join(' ')),
+    body: `<main class="pr"><h1>${esc(ABOUT.TITLE)}</h1>
+${ABOUT.INTRO.map((t) => `<p>${esc(t)}</p>`).join('')}
+<h2>Why ZeroAPI exists</h2>${ABOUT.MISSION.map((t) => `<p>${esc(t)}</p>`).join('')}
+<h2>Credentials</h2><ul>${ABOUT.CREDENTIALS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+<h2>Contact</h2><p>Email: <a href="mailto:${esc(ABOUT.EMAIL)}">${esc(ABOUT.EMAIL)}</a><br>Location: ${esc(ABOUT.LOCATION)}</p>
+<h2>Business registration</h2><p>ZeroAPI is operated by ${esc(ABOUT.BUSINESS.name)}. Udyam Registration No.: ${esc(ABOUT.BUSINESS.udyam)}. <a href="${esc(ABOUT.BUSINESS.verifyUrl)}" rel="noopener">Verify on the Udyam portal</a></p>
+<p><a href="${esc(ABOUT.BOOK_URL)}" rel="noopener">Agentic AI Systems on Amazon</a> · <a href="${esc(ABOUT.YOUTUBE_URL)}" rel="noopener">pyofpython on YouTube</a></p></main>`,
+    jsonLd: {
+      '@context': 'https://schema.org', '@type': 'AboutPage', url: `${SITE}/about`,
+      mainEntity: { '@type': 'Person', name: AUTHOR, jobTitle: 'Assistant Professor, Computer Science & Engineering',
+        worksFor: { '@type': 'CollegeOrUniversity', name: 'Baderia Global Institute of Engineering and Management' },
+        sameAs: [ABOUT.YOUTUBE_URL, ABOUT.BOOK_URL] },
+    },
+  }));
+  console.log('✓ /about');
+}
 
-fs.writeFileSync(path.join(learnDir, 'index.html'), learnHtml);
-console.log('✓ Generated /learn/index.html');
+/* ───────── /contact ───────── */
+write('/contact', page({
+  urlPath: '/contact', title: 'Contact | ZeroAPI',
+  description: 'Contact Prof. Abhishek Singh, who builds and runs ZeroAPI, a free AI tools and learning site for engineering students.',
+  body: `<main class="pr"><h1>Contact</h1>
+<p><strong>${esc(AUTHOR)}</strong><br>Assistant Professor, CSE Department<br>Baderia Global Institute of Engineering and Management<br>Jabalpur, Madhya Pradesh, India</p>
+<p>Email: <a href="mailto:abhi16.2007@gmail.com">abhi16.2007@gmail.com</a></p>
+<p>YouTube: <a href="https://www.youtube.com/@pyofpython9668" rel="noopener">pyofpython</a></p>
+<p class="meta">ZeroAPI is operated by CodeWorksPress (Udyam Registration No. UDYAM-MP-24-0112722).</p></main>`,
+}));
+console.log('✓ /contact');
 
+/* ───────── /tutorials (ML Foundations — summaries only for now) ───────── */
+const TUTORIALS = [
+  { slug: 'ml-foundations', title: 'ML Foundations: The Zero-Restart Series', excerpt: 'The complete prerequisite guide for machine learning. Master every fundamental theory in one structured path — so you never have to restart from scratch again.' },
+  { slug: 'ml-foundations/part-1-linear-algebra', title: 'Linear Algebra for Machine Learning: The Language of Data (Part 1)', excerpt: 'Vectors, matrices, dot products, eigenvalues, and SVD — explained with Python code and real ML connections. This is the foundation everything else builds on.' },
+  { slug: 'ml-foundations/part-2-calculus-optimization', title: 'Calculus & Optimization: How Gradient Descent Actually Works (Part 2)', excerpt: 'Derivatives, partial derivatives, the chain rule, and gradient descent — from first principles to training your first neural network. No black boxes. Every line of math connected to code.' },
+  { slug: 'ml-foundations/part-3-probability-information', title: 'Probability & Information Theory: The Math Behind Loss Functions (Part 3)', excerpt: 'Bayes theorem, probability distributions, expectation, MLE, entropy, and cross-entropy — the statistical toolkit every ML engineer needs.' },
+  { slug: 'ml-foundations/part-4-ml-pipeline', title: 'The ML Pipeline: From Raw Data to Trained Model (Part 4)', excerpt: 'Complete pipeline: data loading, preprocessing, feature engineering, model selection, evaluation, and prediction API. Uses all four parts.' },
+];
+for (const t of TUTORIALS) {
+  write(`/tutorials/${t.slug}`, page({
+    urlPath: `/tutorials/${t.slug}`, title: `${t.title} | ZeroAPI Tutorials`, description: clip(t.excerpt), type: 'article',
+    body: `<main class="pr"><p class="meta"><a href="/tutorials">← All tutorials</a></p><h1>${esc(t.title)}</h1><p class="lede">${esc(t.excerpt)}</p></main>`,
+  }));
+}
+write('/tutorials', page({
+  urlPath: '/tutorials', title: 'Tutorials | ZeroAPI',
+  description: 'Structured, multi-part learning paths for developers and engineering students, with code and projects.',
+  body: `<main class="pr"><h1>Structured learning paths</h1><ul class="list">${TUTORIALS.map((t) => `<li><a href="/tutorials/${esc(t.slug)}">${esc(t.title)}</a>${esc(t.excerpt)}</li>`).join('')}</ul></main>`,
+}));
+console.log(`✓ /tutorials + ${TUTORIALS.length} tutorial pages (summaries only)`);
 
-// Generate tutorial pages
-const tutorialPosts = posts.filter(p => p.slug.includes('ml-foundations'));
-tutorialPosts.forEach(post => {
-  const postDir = path.join(distPath, 'tutorials', post.slug);
-  fs.mkdirSync(postDir, { recursive: true });
+/* ───────── 404 ───────── */
+write('/404', page({
+  urlPath: '/404', title: 'Page not found | ZeroAPI', description: 'This page does not exist on ZeroAPI.', noindex: true,
+  body: '<main class="pr"><h1>Page not found</h1><p>This page doesn’t exist, or it has moved.</p><p><a href="/learn">Browse all articles</a> · <a href="/">Go to ZeroAPI</a></p></main>',
+}));
+console.log('✓ 404.html');
 
-  const postHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${post.title} | ZeroAPI Tutorials</title>
-  <meta name="description" content="${post.excerpt}">
-  <meta property="og:title" content="${post.title}">
-  <meta property="og:description" content="${post.excerpt}">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://zeroapi.in/tutorials/${post.slug}">
-  <link rel="canonical" href="https://zeroapi.in/tutorials/${post.slug}">
-  <link rel="stylesheet" href="/assets/${cssFile}">
-  <style>
-    body { font-family: 'DM Sans', sans-serif; background: #060a0f; color: #fff; margin: 0; padding: 40px 20px; }
-    .container { max-width: 800px; margin: 0 auto; }
-    h1 { font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 16px; }
-    p { font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
-    .loading { text-align: center; padding: 60px 20px; color: #10b981; font-family: 'Space Mono', monospace; }
-  </style>
-</head>
-<body>
-  <div id="root">
-    <div class="container">
-      <div style="margin-bottom: 32px;">
-        <a href="/tutorials" style="color: #10b981; text-decoration: none; font-family: 'Space Mono', monospace; font-size: 0.85rem;">← All Tutorials</a>
-      </div>
-      <h1>${post.title}</h1>
-      <p>${post.excerpt}</p>
-      <p style="color: #10b981; font-family: 'Space Mono', monospace; font-size: 0.85rem;">Loading tutorial...</p>
-      <noscript>
-        <p>This tutorial requires JavaScript. Please enable JavaScript or visit <a href="/" style="color: #10b981;">zeroapi.in</a>.</p>
-      </noscript>
-    </div>
-  </div>
-  <script type="module" src="/assets/${jsFile}"></script>
-</body>
-</html>`;
+/* ───────── sitemap.xml ───────── */
+const sitemapPath = path.join(DIST, 'sitemap.xml');
+const existing = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf-8') : '';
+const kept = [...existing.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0])
+  .filter((u) => { const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1] || ''; return loc && !loc.startsWith(`${SITE}/learn`); });
+const today = new Date().toISOString().slice(0, 10);
+const newest = learnUrls.map((u) => u.lastmod).filter(Boolean).sort().pop() || today;
+const urlXml = (loc, lastmod, priority) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<priority>${priority}</priority></url>`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${kept.map((u) => `  ${u.trim()}`).join('\n')}
+${urlXml(`${SITE}/learn`, newest, '0.9')}
+${learnUrls.map((u) => urlXml(u.loc, u.lastmod, '0.8')).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(sitemapPath, sitemap);
+console.log(`✓ sitemap.xml: ${kept.length} kept + ${learnUrls.length + 1} learn URLs`);
 
-  fs.writeFileSync(path.join(postDir, 'index.html'), postHtml);
-  console.log(`✓ Generated /tutorials/${post.slug}/index.html`);
-});
-
-// Generate /tutorials/index.html
-const tutorialsDir = path.join(distPath, 'tutorials');
-fs.mkdirSync(tutorialsDir, { recursive: true });
-
-const tutorialsHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tutorials | ZeroAPI</title>
-  <meta name="description" content="Structured learning paths for developers. Multi-part series with code, quizzes, and real projects.">
-  <link rel="canonical" href="https://zeroapi.in/tutorials">
-  <style>
-    body { font-family: 'DM Sans', sans-serif; background: #060a0f; color: #fff; margin: 0; padding: 40px 20px; }
-    .container { max-width: 860px; margin: 0 auto; }
-    h1 { font-family: 'Syne', sans-serif; font-size: 2.5rem; margin-bottom: 16px; }
-    .series { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
-    .series h2 { font-size: 1.25rem; margin: 0 0 8px 0; }
-    .series p { font-size: 0.9rem; color: rgba(255,255,255,0.6); margin: 0; }
-    a { color: #10b981; text-decoration: none; }
-  </style>
-</head>
-<body>
-  <div id="root">
-    <div class="container">
-      <h1>Structured Learning Paths</h1>
-      <p style="color: rgba(255,255,255,0.5); margin-bottom: 40px;">Multi-part series with code, quizzes, and real projects. Master topics from zero to production.</p>
-      <div class="series">
-        <h2><a href="/tutorials/ml-foundations">ML Foundations: The Zero-Restart Series</a></h2>
-        <p>The complete prerequisite guide for machine learning. 4 parts: Linear Algebra, Calculus, Probability, and the ML Pipeline.</p>
-      </div>
-    </div>
-  </div>
-  <script type="module" src="/assets/${jsFile}"></script>
-</body>
-</html>`;
-
-fs.writeFileSync(path.join(tutorialsDir, 'index.html'), tutorialsHtml);
-console.log('✓ Generated /tutorials/index.html');
-
-console.log('\n✅ Prerender complete!');
+console.log(`\n✅ Prerender complete${warnings ? ` with ${warnings} warning(s) — see ⚠ lines above` : ''}.`);
