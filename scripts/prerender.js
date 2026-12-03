@@ -4,9 +4,11 @@
 //  • Writes every /learn article as a real HTML page with its FULL text, inside the site's own
 //    built index.html — so each page keeps the AdSense code, fonts, favicon, social image and
 //    analytics, and search engines / the AdSense reviewer can read the article without JavaScript.
+//  • Writes every /breakit challenge (setup, broken code, hints, fix, explanation) and the /breakit list.
 //  • Writes /learn (article list), /about, /privacy, /contact, /tutorials and the ML Foundations parts.
 //  • Writes 404.html and rebuilds sitemap.xml: /learn URLs come from the real posts (correct
-//    addresses + lastmod dates); every other URL in public/sitemap.xml is kept as it is.
+//    addresses + lastmod dates), /breakit URLs come from the real challenge data; every other URL
+//    in public/sitemap.xml (roadmaps, tutorials) is kept as it is.
 //
 // Content comes from dist-ssr/prerender-data.js, which Vite compiles from src/prerender-data.js,
 // so this script always sees exactly the BLOG_POSTS the site uses. No hand-typed copy to drift.
@@ -30,7 +32,7 @@ if (!fs.existsSync(dataFile)) {
   console.error('❌ dist-ssr/prerender-data.js not found. Run `npm run build` (it builds it first).');
   process.exit(1);
 }
-const { BLOG_POSTS, PRIVACY, ABOUT } = await import(pathToFileURL(dataFile).href);
+const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT } = await import(pathToFileURL(dataFile).href);
 if (!Array.isArray(BLOG_POSTS) || BLOG_POSTS.length === 0) {
   console.error('❌ BLOG_POSTS is empty — refusing to publish a site with no articles.');
   process.exit(1);
@@ -203,6 +205,52 @@ ${PRIVACY.SECTIONS.map((s) => `<h2>${esc(s.title)}</h2>${s.body.map((p) => `<p>$
   console.log('✓ /privacy');
 }
 
+/* ───────── /breakit/<slug> ───────── */
+const breakitUrls = [];
+if (Array.isArray(BREAKIT)) {
+  const titleOf = new Map(BREAKIT.flatMap((c) => c.challenges.map((ch) => [ch.slug, ch.title])));
+  for (const cat of BREAKIT) {
+    for (const ch of cat.challenges) {
+      if (!ch?.slug) continue;
+      const urlPath = `/breakit/${ch.slug}`;
+      const theory = ch.theorySlug && seen.has(ch.theorySlug) ? ch.theorySlug : null;
+      const body = `<main class="pr"><article>
+<p class="meta"><a href="/breakit">← All challenges</a></p>
+<p class="meta">BreakIt · ${esc(cat.name)} · ${esc(ch.level)}${ch.time ? ` · ${esc(ch.time)}` : ''}</p>
+<h1>${esc(ch.title)}</h1>
+<p class="lede">${esc(ch.description)}</p>
+<h2>The setup</h2><p>${esc(ch.setup)}</p>
+<h2>The broken code</h2><pre><code>${esc(ch.brokenCode)}</code></pre>
+${Array.isArray(ch.hints) && ch.hints.length ? `<h2>Hints</h2><ol>${ch.hints.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}
+<h2>The fix</h2><pre><code>${esc(ch.solution)}</code></pre>
+${ch.explanation ? `<h2>Why it breaks</h2>${String(ch.explanation).split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join('')}` : ''}
+${ch.lesson ? `<aside><p><strong>The lesson:</strong> ${esc(ch.lesson)}</p></aside>` : ''}
+${theory ? `<p>Theory guide: <a href="/learn/${esc(theory)}">${esc(BLOG_POSTS.find((p) => p.slug === theory)?.title || theory)}</a></p>` : ''}
+${Array.isArray(ch.related) && ch.related.length ? `<p class="meta">Related challenges: ${ch.related.filter((r) => titleOf.has(r)).map((r) => `<a href="/breakit/${esc(r)}">${esc(titleOf.get(r))}</a>`).join(' · ')}</p>` : ''}
+</article></main>`;
+      write(urlPath, page({
+        urlPath, title: `${ch.title} — BreakIt ${cat.name} challenge | ZeroAPI`,
+        description: clip(`${ch.description} Find the bug, then see the fix and why it happens.`), type: 'article', body,
+        jsonLd: {
+          '@context': 'https://schema.org', '@type': 'LearningResource', name: ch.title, description: clip(ch.description),
+          learningResourceType: 'Coding exercise', educationalLevel: ch.level, inLanguage: 'en',
+          ...(ch.language ? { teaches: `Debugging ${ch.language}` } : {}),
+          author: { '@type': 'Person', name: AUTHOR }, url: `${SITE}${urlPath}`,
+        },
+      }));
+      breakitUrls.push(`${SITE}${urlPath}`);
+    }
+  }
+  write('/breakit', page({
+    urlPath: '/breakit', title: 'BreakIt: find and fix real-world bugs | ZeroAPI',
+    description: 'Short debugging challenges in Python, SQL, machine learning, APIs, DevOps, cloud and Java. Read the broken code, find the bug, see the fix.',
+    body: `<main class="pr"><h1>BreakIt: find the bug, fix the bug</h1>
+<p class="lede">Short debugging challenges based on mistakes that break real systems. No signup.</p>
+${BREAKIT.map((cat) => `<h2>${esc(cat.name)}</h2><ul class="list">${cat.challenges.map((ch) => `<li><a href="/breakit/${esc(ch.slug)}">${esc(ch.title)}</a>${esc(ch.description)}</li>`).join('')}</ul>`).join('\n')}</main>`,
+  }));
+  console.log(`✓ /breakit + ${breakitUrls.length} challenges`);
+}
+
 /* ───────── /about (same text as the React page) ───────── */
 if (ABOUT?.TITLE) {
   write('/about', page({
@@ -269,7 +317,7 @@ console.log('✓ 404.html');
 const sitemapPath = path.join(DIST, 'sitemap.xml');
 const existing = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf-8') : '';
 const kept = [...existing.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0])
-  .filter((u) => { const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1] || ''; return loc && !loc.startsWith(`${SITE}/learn`); });
+  .filter((u) => { const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1] || ''; return loc && !loc.startsWith(`${SITE}/learn`) && !(BREAKIT && loc.startsWith(`${SITE}/breakit`)); });
 const today = new Date().toISOString().slice(0, 10);
 const newest = learnUrls.map((u) => u.lastmod).filter(Boolean).sort().pop() || today;
 const urlXml = (loc, lastmod, priority) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<priority>${priority}</priority></url>`;
@@ -278,9 +326,10 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${kept.map((u) => `  ${u.trim()}`).join('\n')}
 ${urlXml(`${SITE}/learn`, newest, '0.9')}
 ${learnUrls.map((u) => urlXml(u.loc, u.lastmod, '0.8')).join('\n')}
+${breakitUrls.length ? `${urlXml(`${SITE}/breakit`, null, '0.8')}\n${breakitUrls.map((u) => urlXml(u, null, '0.7')).join('\n')}` : ''}
 </urlset>
 `;
 fs.writeFileSync(sitemapPath, sitemap);
-console.log(`✓ sitemap.xml: ${kept.length} kept + ${learnUrls.length + 1} learn URLs`);
+console.log(`✓ sitemap.xml: ${kept.length} kept + ${learnUrls.length + 1} learn + ${breakitUrls.length ? breakitUrls.length + 1 : 0} breakit URLs`);
 
 console.log(`\n✅ Prerender complete${warnings ? ` with ${warnings} warning(s) — see ⚠ lines above` : ''}.`);
