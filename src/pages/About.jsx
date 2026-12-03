@@ -1,77 +1,56 @@
+// src/pages/About.jsx — the text lives in src/data/aboutContent.js
 import { useNavigate } from "react-router-dom";
+import { TITLE, INTRO, MISSION, CREDENTIALS, BOOK_URL, YOUTUBE_URL, EMAIL, LOCATION, BUSINESS } from "../data/aboutContent";
 
-export default function About({ theme }) {
+export default function About() {
   const navigate = useNavigate();
-  const isDark = theme === "dark";
+  const text1 = "var(--text-primary, #1c1b19)";
+  const text2 = "var(--text-secondary, #3d3b37)";
+  const text3 = "var(--text-muted, #6b6862)";
+  const accent = "var(--accent, #0d6e63)";
+  const line = "var(--border-medium, #e2ded6)";
+  const p = { fontSize: "1rem", lineHeight: 1.8, color: text2, margin: "0 0 14px" };
+  const h2 = { fontSize: "1.25rem", fontWeight: 600, color: text1, margin: "36px 0 12px" };
+  const btn = { display: "inline-flex", alignItems: "center", gap: "8px", padding: "11px 20px", borderRadius: "8px", fontSize: "0.92rem", fontWeight: 600, textDecoration: "none" };
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#060a0f" : "#f5f5f5", color: isDark ? "#fff" : "#1a1a1a", fontFamily: "'DM Sans', sans-serif" }}>
-      <div style={{ maxWidth: "800px", margin: "0 auto", padding: "100px 24px 80px" }}>
-        <button onClick={() => navigate("/")} style={{ background: "transparent", border: "none", color: isDark ? "rgba(255,255,255,0.45)" : "rgba(0,0,0,0.45)", fontSize: "0.78rem", cursor: "pointer", fontFamily: "'Space Mono',monospace", marginBottom: "48px", display: "flex", alignItems: "center", gap: "6px", padding: 0 }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-primary, #fbfaf7)", color: text1 }}>
+      <main style={{ maxWidth: "760px", margin: "0 auto", padding: "96px 24px 80px" }}>
+        <button onClick={() => navigate("/")} style={{ background: "none", border: "none", padding: 0, color: text3, fontSize: "0.88rem", cursor: "pointer", marginBottom: "32px" }}>
           ← Back to ZeroAPI
         </button>
 
-        <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.65rem", color: "#0891b2", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "16px" }}>◆ About</div>
-        <h1 style={{ fontFamily: "'Syne',sans-serif", fontSize: "clamp(2rem,5vw,3rem)", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "32px", lineHeight: 1.1 }}>Built by an AI Researcher for Everyone</h1>
+        <div style={{ fontSize: "0.8rem", fontWeight: 600, color: accent, marginBottom: "8px" }}>About</div>
+        <h1 style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.15, margin: "0 0 24px" }}>{TITLE}</h1>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "24px", fontSize: "1rem", lineHeight: 1.85, color: isDark ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.75)" }}>
-          <p><strong style={{ color: isDark ? "#fff" : "#1a1a1a" }}>ZeroAPI</strong> is built by <strong style={{ color: isDark ? "#fff" : "#1a1a1a" }}>Prof. Abhishek Singh</strong>, Assistant Professor of Computer Science & Engineering at Baderia Global Institute of Engineering and Management, Jabalpur, Madhya Pradesh, India.</p>
+        {INTRO.map((t) => <p key={t} style={p}>{t}</p>)}
 
-          <p>With an M.Tech in Data Science and VLSI Design, and as author of <em style={{ color: "#0891b2" }}>"Agentic AI Systems: Design & Engineering"</em>, Prof. Singh created ZeroAPI as the practical companion to his book — real AI tools, real code, zero gatekeeping.</p>
+        <h2 style={h2}>Why ZeroAPI exists</h2>
+        {MISSION.map((t) => <p key={t} style={p}>{t}</p>)}
 
-          <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.4rem", fontWeight: 700, marginTop: "16px", marginBottom: "8px", color: isDark ? "#fff" : "#1a1a1a" }}>Mission</h2>
-          <p>Powerful AI tools shouldn't be locked behind paywalls or API keys. Everything here runs free, instantly, with zero signup. ZeroAPI exists because students, developers, and researchers in India deserve access to the same tools as Silicon Valley engineers.</p>
+        <h2 style={h2}>Credentials</h2>
+        <ul style={{ margin: 0, paddingLeft: "20px", display: "grid", gap: "8px" }}>
+          {CREDENTIALS.map((c) => <li key={c} style={{ fontSize: "1rem", lineHeight: 1.6, color: text2 }}>{c}</li>)}
+        </ul>
 
-          <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.4rem", fontWeight: 700, marginTop: "16px", marginBottom: "8px", color: isDark ? "#fff" : "#1a1a1a" }}>Credentials</h2>
-          <ul style={{ paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <li>Assistant Professor, CSE Department, Baderia Global Institute</li>
-            <li>M.Tech — Data Science & VLSI Design</li>
-            <li>Author: <em>Agentic AI Systems: Design & Engineering</em></li>
-            <li>YouTube: <a href="https://www.youtube.com/@pyofpython9668" target="_blank" rel="noopener noreferrer" style={{ color: "#0891b2" }}>@pyofpython</a> — 1.4K+ subscribers</li>
-          </ul>
+        <h2 style={h2}>Contact</h2>
+        <p style={p}>Email: <a href={`mailto:${EMAIL}`} style={{ color: accent }}>{EMAIL}</a><br />Location: {LOCATION}</p>
 
-          <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.4rem", fontWeight: 700, marginTop: "16px", marginBottom: "8px", color: isDark ? "#fff" : "#1a1a1a" }}>Contact</h2>
-          <p>Email: <a href="mailto:abhi16.2007@gmail.com" style={{ color: "#0891b2" }}>abhi16.2007@gmail.com</a></p>
-          <p>Location: Jabalpur, Madhya Pradesh, India</p>
+        <section style={{ marginTop: "28px", padding: "20px 22px", border: `1px solid ${line}`, borderRadius: "12px", background: "var(--bg-secondary, #fff)" }}>
+          <h2 style={{ ...h2, margin: "0 0 10px", fontSize: "1.05rem" }}>Business registration</h2>
+          <p style={{ ...p, margin: "0 0 6px" }}>ZeroAPI is operated by <strong style={{ color: text1 }}>{BUSINESS.name}</strong>.</p>
+          <p style={{ ...p, margin: "0 0 10px", overflowWrap: "anywhere" }}>Udyam Registration No.: <strong style={{ color: text1 }}>{BUSINESS.udyam}</strong></p>
+          <a href={BUSINESS.verifyUrl} target="_blank" rel="noopener noreferrer" style={{ color: accent, fontSize: "0.9rem" }}>Verify on the official Udyam portal ↗</a>
+        </section>
 
-          <div style={{
-            marginTop: "24px",
-            padding: "20px 22px",
-            border: `1px solid ${isDark ? "rgba(8,145,178,0.35)" : "rgba(8,145,178,0.25)"}`,
-            borderRadius: "12px",
-            background: isDark ? "rgba(8,145,178,0.07)" : "rgba(8,145,178,0.04)"
-          }}>
-            <h2 style={{
-              fontFamily: "'Syne',sans-serif",
-              fontSize: "1.2rem",
-              fontWeight: 700,
-              marginTop: 0,
-              marginBottom: "12px",
-              color: isDark ? "#fff" : "#1a1a1a"
-            }}>Business Registration</h2>
-            <p style={{ margin: "0 0 8px" }}>
-              <strong style={{ color: isDark ? "#fff" : "#1a1a1a" }}>Enterprise:</strong> CodeWorksPress
-            </p>
-            <p style={{ margin: "0 0 10px" }}>
-              <strong style={{ color: isDark ? "#fff" : "#1a1a1a" }}>Udyam Registration Number:</strong> UDYAM-MP-24-0112722
-            </p>
-            <a
-              href="https://udyamregistration.gov.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "#0891b2", textDecoration: "underline", textUnderlineOffset: "3px" }}
-            >Official Udyam Registration Portal ↗</a>
-          </div>
-
-          <div style={{ marginTop: "32px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <a href="https://www.amazon.com/Agentic-Systems-Engineering-intelligent-collaborate/dp/B0GX5FBCSM" target="_blank" rel="noopener noreferrer" style={{ background: "linear-gradient(135deg,#00ffe0,#0af)", color: "#000", fontWeight: 700, padding: "12px 24px", borderRadius: "10px", textDecoration: "none", fontFamily: "'Space Mono',monospace", fontSize: "0.85rem" }}>📘 Explore the Book →</a>
-            <a href="https://www.youtube.com/@pyofpython9668" target="_blank" rel="noopener noreferrer" style={{ background: "transparent", border: `1px solid ${isDark ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.15)"}`, color: isDark ? "rgba(255,255,255,0.7)" : "rgba(0,0,0,0.7)", padding: "12px 24px", borderRadius: "10px", textDecoration: "none", fontFamily: "'Space Mono',monospace", fontSize: "0.85rem", display: "flex", alignItems: "center", gap: "8px" }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#ff0000"/><polygon points="9.5,7.5 9.5,16.5 17,12" fill="white"/></svg>
-              pyofpython
-            </a>
-          </div>
+        <div style={{ marginTop: "32px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
+          <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: accent, color: "var(--on-accent, #fff)" }}>See the book on Amazon</a>
+          <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" style={{ ...btn, border: `1px solid ${line}`, color: text1 }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#ff0000" /><polygon points="9.5,7.5 9.5,16.5 17,12" fill="#fff" /></svg>
+            pyofpython on YouTube
+          </a>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
