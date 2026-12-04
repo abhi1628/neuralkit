@@ -41,6 +41,7 @@ import pythonInterview from "./posts/50-python-interview-questions-2026";
 import promptArch from "./posts/prompt-architecture-2026";
 import dataCenterIndia from "./posts/india-datacenters-tropical-computing-2026";
 import mdrCharges from "./posts/upi-mdr-explained-data-2026";
+import llmBill from "./posts/llm-bill-too-high-7-fixes";
 
 export const BLOG_POSTS = [
   atsResume, python, gitGuide, systemDesign, aiCoding,
@@ -53,6 +54,7 @@ export const BLOG_POSTS = [
   hardeningDockerContainers, containerProcessLifecycles, kubernetesProbeOrchestration,
   cachingStrategiesAtScale, resilientMicroserviceArchitectures, scalingStatelessGateways,
   asynchronousResourceManagement, cudaGpu, pythonInterview, promptArch, dataCenterIndia,mdrCharges,
+  llmBill,
 ].sort((a, b) => new Date(b.date) - new Date(a.date));
 
 // ── renderContent (unchanged) ─────────────────────────────────
