@@ -46,7 +46,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/polymorphism.png",
+      "src": "/images/roadmaps/polymorphism.webp",
       "alt": "Types of Polymorphism in OOP",
       "caption": "Diagram showing Compile-Time (Static) and Run-Time (Dynamic) Polymorphism with examples"
     },

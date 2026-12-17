@@ -5,7 +5,10 @@
 //    built index.html — so each page keeps the AdSense code, fonts, favicon, social image and
 //    analytics, and search engines / the AdSense reviewer can read the article without JavaScript.
 //  • Writes every /breakit challenge (setup, broken code, hints, fix, explanation) and the /breakit list.
-//  • Writes /learn (article list), /about, /privacy, /contact, /tutorials and the ML Foundations parts.
+//  • Writes /learn (article list), /about, /privacy, /contact.
+//  • Writes the homepage, every /tools/<slug> page, /roadmaps + each roadmap, /playground, and every
+//    tutorial series and chapter (/tutorials/<series>/<part>) with FULL text.
+//  • Keeps an untouched copy of the app shell as app.html: vercel.json sends app-only routes there.
 //  • Writes 404.html and rebuilds sitemap.xml: /learn URLs come from the real posts (correct
 //    addresses + lastmod dates), /breakit URLs come from the real challenge data; every other URL
 //    in public/sitemap.xml (roadmaps, tutorials) is kept as it is.
@@ -32,7 +35,7 @@ if (!fs.existsSync(dataFile)) {
   console.error('❌ dist-ssr/prerender-data.js not found. Run `npm run build` (it builds it first).');
   process.exit(1);
 }
-const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT } = await import(pathToFileURL(dataFile).href);
+const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS } = await import(pathToFileURL(dataFile).href);
 if (!Array.isArray(BLOG_POSTS) || BLOG_POSTS.length === 0) {
   console.error('❌ BLOG_POSTS is empty — refusing to publish a site with no articles.');
   process.exit(1);
@@ -136,6 +139,20 @@ function block(b) {
       return `<ul>${items.map((it) => `<li><strong>${esc(it.title)}</strong> — ${esc(it.text)}</li>`).join('')}</ul>`;
     case 'checklist':
       return `<ul>${items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>`;
+    case 'h3': return `<h3>${esc(b.text)}</h3>`;
+    case 'code':
+      return `<pre><code>${esc(b.code)}</code></pre>`;
+    case 'table':
+      return `<table>${Array.isArray(b.headers) ? `<thead><tr>${b.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${
+        (b.rows || []).map((r) => `<tr>${(Array.isArray(r) ? r : Object.values(r || {})).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')
+      }</tbody></table>`;
+    case 'image':
+      return /^\/[\w/.-]+$/.test(String(b.src || ''))
+        ? `<figure><img src="${esc(b.src)}" alt="${esc(b.alt)}" loading="lazy" style="max-width:100%;height:auto">${b.caption ? `<figcaption class="meta">${esc(b.caption)}</figcaption>` : ''}</figure>`
+        : '';
+    case 'quiz':
+    case 'programs':
+      return b.text ? `<h2>${esc(b.text)}</h2>` : '';
     case 'cta':
       return `<p><a href="${esc(safeHref(b.href))}">${esc(b.text)}</a>${b.note ? ` <span class="meta">${esc(b.note)}</span>` : ''}</p>`;
     default:
@@ -285,26 +302,177 @@ write('/contact', page({
 }));
 console.log('✓ /contact');
 
-/* ───────── /tutorials (ML Foundations — summaries only for now) ───────── */
-const TUTORIALS = [
-  { slug: 'ml-foundations', title: 'ML Foundations: The Zero-Restart Series', excerpt: 'The complete prerequisite guide for machine learning. Master every fundamental theory in one structured path — so you never have to restart from scratch again.' },
-  { slug: 'ml-foundations/part-1-linear-algebra', title: 'Linear Algebra for Machine Learning: The Language of Data (Part 1)', excerpt: 'Vectors, matrices, dot products, eigenvalues, and SVD — explained with Python code and real ML connections. This is the foundation everything else builds on.' },
-  { slug: 'ml-foundations/part-2-calculus-optimization', title: 'Calculus & Optimization: How Gradient Descent Actually Works (Part 2)', excerpt: 'Derivatives, partial derivatives, the chain rule, and gradient descent — from first principles to training your first neural network. No black boxes. Every line of math connected to code.' },
-  { slug: 'ml-foundations/part-3-probability-information', title: 'Probability & Information Theory: The Math Behind Loss Functions (Part 3)', excerpt: 'Bayes theorem, probability distributions, expectation, MLE, entropy, and cross-entropy — the statistical toolkit every ML engineer needs.' },
-  { slug: 'ml-foundations/part-4-ml-pipeline', title: 'The ML Pipeline: From Raw Data to Trained Model (Part 4)', excerpt: 'Complete pipeline: data loading, preprocessing, feature engineering, model selection, evaluation, and prediction API. Uses all four parts.' },
-];
-for (const t of TUTORIALS) {
-  write(`/tutorials/${t.slug}`, page({
-    urlPath: `/tutorials/${t.slug}`, title: `${t.title} | ZeroAPI Tutorials`, description: clip(t.excerpt), type: 'article',
-    body: `<main class="pr"><p class="meta"><a href="/tutorials">← All tutorials</a></p><h1>${esc(t.title)}</h1><p class="lede">${esc(t.excerpt)}</p></main>`,
+/* ───────── /tutorials: every series + every chapter, full text ───────── */
+const extraUrls = []; // generated URLs for the sitemap: { loc, lastmod, priority }
+const SERIES = Array.isArray(TUTORIAL_SERIES) ? TUTORIAL_SERIES : [];
+let chapterCount = 0;
+for (const { series, landing, parts } of SERIES) {
+  if (!series?.slug) continue;
+  const base = `/tutorials/${series.slug}`;
+  const partList = (Array.isArray(parts) ? parts : []).filter((p) => p?.slug);
+  const toc = `<ol>${partList.map((p) => `<li><a href="${base}/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('')}</ol>`;
+
+  // Series landing page
+  write(base, page({
+    urlPath: base, title: `${series.title} | ZeroAPI Tutorials`, description: clip(series.description), type: 'website',
+    body: `<main class="pr"><article>
+<p class="meta"><a href="/tutorials">← All tutorials</a></p>
+<p class="meta">${esc(series.category)}${series.totalParts ? ` · ${esc(series.totalParts)} parts` : ''}${series.difficulty ? ` · ${esc(series.difficulty)}` : ''} · By ${esc(AUTHOR)}</p>
+<h1>${esc(series.title)}</h1>
+<p class="lede">${esc(series.description)}</p>
+<h2>All parts</h2>${toc}
+${(landing?.content || []).map(block).join('\n')}
+</article></main>`,
+    jsonLd: {
+      '@context': 'https://schema.org', '@type': 'Course', name: series.title, description: clip(series.description),
+      provider: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` }, url: `${SITE}${base}`, inLanguage: 'en', isAccessibleForFree: true,
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: series.estimatedTime || undefined },
+    },
   }));
+  extraUrls.push({ loc: `${SITE}${base}`, lastmod: isoDate(landing?.date), priority: '0.8' });
+
+  // Chapters
+  partList.forEach((post, i) => {
+    const urlPath = `${base}/${post.slug}`;
+    const prev = partList[i - 1];
+    const next = partList[i + 1];
+    const published = isoDate(post.date);
+    const description = clip(post.excerpt);
+    const body = `<main class="pr"><article>
+<p class="meta"><a href="${base}">← ${esc(series.title)}</a></p>
+<p class="meta">Part ${esc(post.partNumber ?? i + 1)} of ${esc(partList.length)}${post.readTime ? ` · ${esc(post.readTime)}` : ''} · By ${esc(AUTHOR)}</p>
+<h1>${esc(post.title)}</h1>
+<p class="lede">${esc(post.excerpt)}</p>
+${(post.content || []).map(block).join('\n')}
+<p class="meta">${prev ? `<a href="${base}/${esc(prev.slug)}">← ${esc(prev.title)}</a>` : ''}${prev && next ? ' · ' : ''}${next ? `<a href="${base}/${esc(next.slug)}">${esc(next.title)} →</a>` : ''}</p>
+</article></main>`;
+    write(urlPath, page({
+      urlPath, title: `${post.title} | ZeroAPI Tutorials`, description, type: 'article', body,
+      extraHead: published ? `    <meta property="article:published_time" content="${published}" />\n` : '',
+      jsonLd: {
+        '@context': 'https://schema.org', '@type': 'Article', headline: clip(post.title, 110), description,
+        ...(published ? { datePublished: published, dateModified: published } : {}),
+        author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` },
+        publisher: { '@type': 'Organization', name: 'ZeroAPI', logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } },
+        isPartOf: { '@type': 'Course', name: series.title, url: `${SITE}${base}` },
+        mainEntityOfPage: `${SITE}${urlPath}`, image: OG_IMAGE,
+      },
+    }));
+    extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: published, priority: '0.7' });
+    chapterCount++;
+  });
 }
 write('/tutorials', page({
-  urlPath: '/tutorials', title: 'Tutorials | ZeroAPI',
-  description: 'Structured, multi-part learning paths for developers and engineering students, with code and projects.',
-  body: `<main class="pr"><h1>Structured learning paths</h1><ul class="list">${TUTORIALS.map((t) => `<li><a href="/tutorials/${esc(t.slug)}">${esc(t.title)}</a>${esc(t.excerpt)}</li>`).join('')}</ul></main>`,
+  urlPath: '/tutorials', title: 'Free Programming & ML Tutorials | ZeroAPI',
+  description: 'Free multi-part tutorials: Python from zero, OOP in C++, machine learning exam preparation and ML math foundations. Full text, code and projects.',
+  body: `<main class="pr"><h1>Structured learning paths</h1>
+<p class="lede">Free, multi-part tutorials by ${esc(AUTHOR)}, written for engineering students and self-learners.</p>
+${SERIES.map(({ series, parts }) => `<h2><a href="/tutorials/${esc(series.slug)}">${esc(series.title)}</a></h2><p>${esc(series.description)}</p><ol>${(parts || []).map((p) => `<li><a href="/tutorials/${esc(series.slug)}/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('')}</ol>`).join('\n')}</main>`,
 }));
-console.log(`✓ /tutorials + ${TUTORIALS.length} tutorial pages (summaries only)`);
+extraUrls.push({ loc: `${SITE}/tutorials`, lastmod: null, priority: '0.8' });
+console.log(`✓ /tutorials + ${SERIES.length} series + ${chapterCount} chapters (full text)`);
+
+/* ───────── /tools/<slug>: one page per tool ───────── */
+const TOOLS_LIST = Array.isArray(TOOL_PAGES) ? TOOL_PAGES : [];
+for (const t of TOOLS_LIST) {
+  const urlPath = `/tools/${t.slug}`;
+  const others = TOOLS_LIST.filter((o) => o.slug !== t.slug);
+  write(urlPath, page({
+    urlPath, title: `${t.seoTitle} | ZeroAPI`, description: clip(t.description),
+    body: `<main class="pr">
+<p class="meta"><a href="/">ZeroAPI</a> / <a href="/#tools">Tools</a> / ${esc(t.name)}</p>
+<h1>${esc(t.name)}</h1>
+<p class="lede">${esc(t.intro)}</p>
+<p><em>The interactive tool loads here when JavaScript is on.</em></p>
+<h2>How to use it</h2><ol>${t.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+<h2>Good for</h2><ul>${t.good.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<h2>Questions</h2>${t.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}
+<h2>More free tools</h2><ul>${others.map((o) => `<li><a href="/tools/${esc(o.slug)}">${esc(o.name)}</a></li>`).join('')}<li><a href="/playground">Code Playground</a></li></ul>
+</main>`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebApplication', name: t.name, description: clip(t.description), url: `${SITE}${urlPath}`,
+          applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+          author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` } },
+        { '@type': 'FAQPage', mainEntity: t.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+      ],
+    },
+  }));
+  extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: null, priority: '0.9' });
+}
+console.log(`✓ /tools: ${TOOLS_LIST.length} tool pages`);
+
+/* ───────── /playground ───────── */
+write('/playground', page({
+  urlPath: '/playground', title: 'Free Online Code Playground: Python, C, C++, Java, JavaScript | ZeroAPI',
+  description: 'Write and run Python, C, C++, Java, JavaScript and TypeScript in your browser, with AI explanations and fixes. Free, no signup.',
+  body: `<main class="pr"><h1>Code Playground</h1>
+<p class="lede">Write and run Python, C, C++, Java, JavaScript and TypeScript in your browser. Ask the AI to explain an error or suggest a fix. No signup.</p>
+<p><em>The editor loads here when JavaScript is on.</em></p>
+<h2>What you can do</h2><ul><li>Run programs with custom input</li><li>Compare your output with the expected output</li><li>Get an explanation of your code or of an error message</li><li>Share code with a link</li></ul>
+<p>Practise debugging with <a href="/breakit">BreakIt challenges</a> or learn Python step by step in <a href="/tutorials/python-unlocked">Python Unlocked</a>.</p></main>`,
+}));
+extraUrls.push({ loc: `${SITE}/playground`, lastmod: null, priority: '0.8' });
+console.log('✓ /playground');
+
+/* ───────── /roadmaps ───────── */
+const RM = Array.isArray(ROADMAPS) ? ROADMAPS : [];
+for (const r of RM) {
+  if (!r?.slug) continue;
+  const urlPath = `/roadmaps/${r.slug}`;
+  const img = /^\/[\w/.-]+$/.test(String(r.image || '')) ? r.image : null;
+  write(urlPath, page({
+    urlPath, title: `${r.title}: Free Step-by-Step Learning Path | ZeroAPI`, description: clip(r.description), type: 'article',
+    body: `<main class="pr"><article>
+<p class="meta"><a href="/roadmaps">← All roadmaps</a></p>
+<p class="meta">${esc(r.difficulty || '')}${r.estimatedHours ? ` · about ${esc(r.estimatedHours)} hours` : ''} · By ${esc(AUTHOR)}</p>
+<h1>${esc(r.title)}</h1>
+<p class="lede">${esc(r.description)}</p>
+${img ? `<figure><img src="${esc(img)}" alt="${esc(r.imageAlt || r.title)}" loading="lazy" style="max-width:100%;height:auto"></figure>` : ''}
+${(r.phases || []).map((ph) => `<h2>${esc(ph.title)}</h2><ul>${(ph.topics || []).map((tp) => `<li>${esc(tp.name)}</li>`).join('')}</ul>${
+      Array.isArray(ph.resources) && ph.resources.length ? `<p class="meta">Resources: ${ph.resources.map((rs) => `<a href="${esc(safeHref(rs.url))}" rel="noopener">${esc(rs.name)}</a>`).join(' · ')}</p>` : ''}`).join('\n')}
+${Array.isArray(r.softSkills) && r.softSkills.length ? `<h2>Soft skills</h2><ul>${r.softSkills.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+</article></main>`,
+    jsonLd: {
+      '@context': 'https://schema.org', '@type': 'LearningResource', name: r.title, description: clip(r.description),
+      learningResourceType: 'Learning path', educationalLevel: r.difficulty, isAccessibleForFree: true,
+      author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` }, url: `${SITE}${urlPath}`,
+    },
+  }));
+  extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: null, priority: '0.8' });
+}
+write('/roadmaps', page({
+  urlPath: '/roadmaps', title: 'Free Career Roadmaps 2026: Data Science, ML, DevOps, GenAI, SDE | ZeroAPI',
+  description: 'Free, step-by-step career roadmaps for data scientists, ML engineers, data analysts, DevOps, Python, GenAI, agentic AI and software engineers.',
+  body: `<main class="pr"><h1>Career roadmaps</h1><p class="lede">Step-by-step learning paths with topics, resources and an estimate of the time each one takes.</p>
+<ul class="list">${RM.map((r) => `<li><a href="/roadmaps/${esc(r.slug)}">${esc(r.title)}</a>${esc(r.description)}</li>`).join('')}</ul></main>`,
+}));
+extraUrls.push({ loc: `${SITE}/roadmaps`, lastmod: null, priority: '0.8' });
+console.log(`✓ /roadmaps + ${RM.length} roadmaps`);
+
+/* ───────── homepage ───────── */
+// Keep the untouched app shell first: vercel.json serves app.html for routes that exist only in the app.
+fs.writeFileSync(path.join(DIST, 'app.html'), template.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, follow" />'));
+const latest = BLOG_POSTS.filter((p) => p?.slug).slice().sort((x, y) => (isoDate(y.date) || '').localeCompare(isoDate(x.date) || '')).slice(0, 8);
+const homeHtml = page({
+  urlPath: '/', title: 'ZeroAPI: Free AI Tools, Tutorials & Coding Practice for Students',
+  description: 'Free AI tools for students and developers: research and PDF summarizer, code explainer, MCQ generator, resume analyzer, regex and citation generators, plus tutorials and debugging challenges. No signup.',
+  body: `<main class="pr">
+<h1>Free AI tools and tutorials for engineering students and developers</h1>
+<p class="lede">No signup, no API key, no paywall. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>
+<h2 id="tools">Free tools</h2>
+<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li></ul>
+<h2>Learn</h2>
+<ul class="list"><li><a href="/tutorials">Tutorials</a>Python from zero, OOP in C++, ML exam prep and ML maths.</li><li><a href="/breakit">BreakIt</a>Find and fix real-world bugs in short challenges.</li><li><a href="/roadmaps">Career roadmaps</a>Step-by-step paths for data, ML, DevOps and software roles.</li></ul>
+<h2>Latest articles</h2>
+<ul class="list">${latest.map((p) => `<li><a href="/learn/${esc(p.slug)}">${esc(p.title)}</a>${esc(p.excerpt)}</li>`).join('')}</ul>
+<p><a href="/learn">All articles →</a> · <a href="/about">About ZeroAPI</a></p>
+</main>`,
+});
+fs.writeFileSync(path.join(DIST, 'index.html'), homeHtml);
+console.log('✓ / (homepage)');
 
 /* ───────── 404 ───────── */
 write('/404', page({
@@ -317,7 +485,12 @@ console.log('✓ 404.html');
 const sitemapPath = path.join(DIST, 'sitemap.xml');
 const existing = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf-8') : '';
 const kept = [...existing.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0])
-  .filter((u) => { const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1] || ''; return loc && !loc.startsWith(`${SITE}/learn`) && !(BREAKIT && loc.startsWith(`${SITE}/breakit`)); });
+  .filter((u) => {
+    const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
+    if (!loc) return false;
+    if (loc.startsWith(`${SITE}/learn`) || (BREAKIT && loc.startsWith(`${SITE}/breakit`))) return false;
+    return !['/tools', '/tutorials', '/roadmaps', '/playground'].some((p) => loc === `${SITE}${p}` || loc.startsWith(`${SITE}${p}/`));
+  });
 const today = new Date().toISOString().slice(0, 10);
 const newest = learnUrls.map((u) => u.lastmod).filter(Boolean).sort().pop() || today;
 const urlXml = (loc, lastmod, priority) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<priority>${priority}</priority></url>`;
@@ -327,9 +500,10 @@ ${kept.map((u) => `  ${u.trim()}`).join('\n')}
 ${urlXml(`${SITE}/learn`, newest, '0.9')}
 ${learnUrls.map((u) => urlXml(u.loc, u.lastmod, '0.8')).join('\n')}
 ${breakitUrls.length ? `${urlXml(`${SITE}/breakit`, null, '0.8')}\n${breakitUrls.map((u) => urlXml(u, null, '0.7')).join('\n')}` : ''}
+${extraUrls.map((u) => urlXml(u.loc, u.lastmod, u.priority)).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(sitemapPath, sitemap);
-console.log(`✓ sitemap.xml: ${kept.length} kept + ${learnUrls.length + 1} learn + ${breakitUrls.length ? breakitUrls.length + 1 : 0} breakit URLs`);
+console.log(`✓ sitemap.xml: ${kept.length} kept + ${learnUrls.length + 1} learn + ${breakitUrls.length ? breakitUrls.length + 1 : 0} breakit + ${extraUrls.length} tools/tutorials/roadmaps URLs`);
 
 console.log(`\n✅ Prerender complete${warnings ? ` with ${warnings} warning(s) — see ⚠ lines above` : ''}.`);

@@ -83,7 +83,7 @@ export async function fetchWithBackoff(url, options, maxRetries = 5) {
 }
 
 // ── Analytics ─────────────────────────────────────────────────
-export function loadGA(id) {
+export function loadGA(id, { sendPageView = true } = {}) {
   if (document.getElementById('ga-script')) return;
   const s = document.createElement('script');
   s.id  = 'ga-script';
@@ -94,7 +94,8 @@ export function loadGA(id) {
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', id);
+  // RouteTracker sends page_view itself on every route change, so the automatic one is switched off there.
+  gtag('config', id, sendPageView ? {} : { send_page_view: false });
 }
 
 export function trackEvent(name, params = {}) {

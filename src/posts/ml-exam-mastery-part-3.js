@@ -92,7 +92,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/logistic.png",
+      "src": "/images/roadmaps/logistic.webp",
       "alt": "Detailed Logistic Regression infographic",
       "caption": "Logistic Regression: sigmoid function, decision boundary, training, extensions, and key concepts."
     },
@@ -271,7 +271,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/decisiont.png",
+      "src": "/images/roadmaps/decisiont.webp",
       "alt": "Detailed Decision Tree classification infographic",
       "caption": "Decision Tree: tree construction, entropy, information gain, classification, regression, and stopping criteria."
     },
@@ -443,7 +443,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/neuralnetworks.png",
+      "src": "/images/roadmaps/neuralnetworks.webp",
       "alt": "Detailed Neural Networks infographic",
       "caption": "Neural Networks: neurons, activation functions, forward propagation, loss, backpropagation, and training."
     },
@@ -610,7 +610,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/knn.png",
+      "src": "/images/roadmaps/knn.webp",
       "alt": "Detailed K-Nearest Neighbors infographic",
       "caption": "K-NN: choosing k, distance calculation, nearest neighbors, voting, scaling, and the effect of k."
     },
@@ -762,7 +762,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/svm.png",
+      "src": "/images/roadmaps/svm.webp",
       "alt": "Detailed Support Vector Machine infographic",
       "caption": "SVM: maximum margin, support vectors, soft margin, kernels, C and gamma, and nonlinear classification."
     },
@@ -891,7 +891,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/naive.png",
+      "src": "/images/roadmaps/naive.webp",
       "alt": "Detailed Naive Bayes infographic",
       "caption": "Naive Bayes: Bayes' theorem, conditional independence, Gaussian, Multinomial, and Bernoulli variants."
     },
@@ -1147,7 +1147,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/confusionm.png",
+      "src": "/images/roadmaps/confusionm.webp",
       "alt": "Detailed Confusion Matrix infographic",
       "caption": "Confusion Matrix: TP, TN, FP, FN and the main classification performance measures."
     },

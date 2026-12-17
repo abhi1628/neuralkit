@@ -103,7 +103,7 @@ const post = {
     },
     {
       type: "p",
-      text: "Cisco technical interviewers pay close attention to code precision and defensive handling of external data streams. Expect detailed questions regarding stream processing, string representation, and cross-platform formatting variations."
+      text: "Interviewers for systems and networking roles pay close attention to code precision and defensive handling of external data streams. Expect detailed questions regarding stream processing, string representation, and cross-platform formatting variations."
     },
     {
       type: "checklist",

@@ -101,7 +101,7 @@ def throttle_traffic_stream():
     },
     {
       type: "p",
-      text: "Cisco technical panels prioritize questions regarding system stability and resource safety under concurrent loads. Expect deep technical inquiries regarding data consistency, thread synchronization, and lock management inside core automation systems."
+      text: "Interviewers for systems and networking roles prioritize questions regarding system stability and resource safety under concurrent loads. Expect deep technical inquiries regarding data consistency, thread synchronization, and lock management inside core automation systems."
     },
     {
       type: "checklist",

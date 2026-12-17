@@ -98,7 +98,7 @@ def fetch_switch_status():
     },
     {
       type: "p",
-      text: "Cisco evaluators regularly ask candidates how their automation scripts handle real-world physical infrastructure challenges. Expect to discuss network topology failures, resource exhaustion, and fault isolation techniques during your technical interviews."
+      text: "Interviewers for systems and networking roles ask candidates how their automation scripts handle real-world physical infrastructure challenges. Expect to discuss network topology failures, resource exhaustion, and fault isolation techniques during your technical interviews."
     },
     {
       type: "checklist",

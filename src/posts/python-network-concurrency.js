@@ -118,7 +118,7 @@ def handle_device_telemetry(device_socket):
     },
     {
       type: "p",
-      text: "Cisco Ideathon technical evaluators frequently focus on edge-case networking stability scenarios. If you present a project handling multi-device telemetry tracking, expect questions about memory stability, connection resilience, and scaling limits. Be prepared to defend your code choices with technical precision."
+      text: "Networking interviews frequently focus on edge-case networking stability scenarios. If you present a project handling multi-device telemetry tracking, expect questions about memory stability, connection resilience, and scaling limits. Be prepared to defend your code choices with technical precision."
     },
     {
       type: "checklist",

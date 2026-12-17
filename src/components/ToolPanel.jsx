@@ -1,5 +1,5 @@
 // src/components/ToolPanel.jsx
-import { useState, useRef, useMemo } from 'react';
+import { useState, useRef, useMemo, useEffect } from 'react';
 import { useTheme } from '../ThemeContext';
 import { GROQ_API_URL, WORD_LIMIT, EXAMPLES, MODELS } from '../constants';
 import { sanitizeInput, sanitizeOutput, trackEvent, countWords, formatOutput, fetchWithBackoff } from '../utils';
@@ -18,7 +18,7 @@ export default function ToolPanel({ tool }) {
   const isOverLimit = useMemo(() => countWords(input) > WORD_LIMIT, [input]);
 
   // Reset when tool changes
-  useMemo(() => { setInput(''); setOutput(''); setError(''); }, [tool.id]);
+  useEffect(() => { setInput(''); setOutput(''); setError(''); }, [tool.id]);
 
   async function runTool() {
     if (!input.trim() || isOverLimit) return;

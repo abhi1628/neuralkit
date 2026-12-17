@@ -1,81 +1,35 @@
 // src/App.jsx
-import { useState, useEffect, useCallback } from 'react';
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { useState, useEffect, useCallback, Suspense } from 'react';
+import { Routes, Route, useNavigate, Link } from 'react-router-dom';
 import { useTheme } from './ThemeContext';
-import { TOOLS, DEV_TOOLS, GA_ID } from './constants';
-import { loadGA, fetchVisitorCount, trackEvent } from './utils';
+import { TOOLS } from './constants';
+import { fetchVisitorCount, trackEvent } from './utils';
 import appStyles from './appStyles';
 
-// ── Page imports (ALL AT TOP) ───────────────────────────────
-import { BlogList, BlogPost } from './Blog';
-import Privacy from './pages/Privacy';
-import Contact from './pages/Contact';
-import About from './pages/About';
-import TutorialList from './pages/TutorialList.jsx';
-import TutorialSeries from './pages/TutorialSeries.jsx';
-import TutorialPost from './pages/TutorialPost.jsx';
-import BreakIt from './pages/BreakIt';
-import BreakItChallenge from './pages/BreakItChallenge';
-import RoadmapList from './pages/RoadmapList';
-import RoadmapDetail from './pages/RoadmapDetail';
+// ── Pages and heavy tools are code-split (see lazyPages.jsx) ──
+import {
+  BlogList, BlogPost, Privacy, Contact, About, BreakIt, BreakItChallenge, RoadmapList, RoadmapDetail,
+  TutorialList, TutorialSeries, TutorialPost, ToolDetailView, CodePlayground, MCQPanel, UploadTool,
+  ResumeBuilderTool, LabLens, RegexTool, CitationFormatter, DevToolsPanel, AnalyticsDashboard,
+} from './lazyPages';
+import { UPLOAD_TOOLS } from './data/uploadTools';
+import { slugForCard } from './data/toolPages';
+import RouteTracker from './components/RouteTracker';
 
-// ── Components ────────────────────────────────────────────────
 import ErrorBoundary from './components/ErrorBoundary';
 import ScrollToTop from './components/ScrollToTop';
-import Modal from './components/Modal';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import TriviaSection from './components/TriviaSection';
 import ToolCard from './components/ToolCard';
 import ToolPanel from './components/ToolPanel';
-import MCQPanel from './components/MCQPanel';
-import UploadTool from './components/UploadTool';
-import ResumeBuilderTool from './components/ResumeBuilderTool';
-import LabLens from './components/LabLens';
-import DevToolsPanel, { AnalyticsDashboardSnippet } from './components/DevToolsPanel'; // FIXED: Imported analytics block
-import CodePlayground from './components/CodePlayground';
 import AskAuthor from './components/AskAuthor';
 import ChatWidget from './components/ChatWidget';
 import PageWrapper from './components/PageWrapper';
 import UserFeedback from './components/UserFeedback';
-import ToolDetailView from './pages/ToolDetailView';
-import RegexTool from './components/RegexTool';
-import CitationFormatter from './components/CitationFormatter';
 
 // ── AI Tools section ──────────────────────────────────────────
-const UPLOAD_TOOLS = [
-  {
-    icon: '📄', label: 'Summarize Document', filename: 'doc-summary',
-    prompt: `You are an expert research analyst. Produce a thorough structured summary:
-🎯 Document Type & Purpose (1-2 sentences)
-🔍 Key Points (5-7 bullet points with specifics)
-📊 Methodology (approach, techniques, algorithms, datasets used — be specific)
-💡 Main Conclusions (2-3 points)
-📌 Important Details (dates, names, figures)
-⚠️ Limitations or Gaps
-Keep under 400 words.`,
-  },
-  {
-    icon: '📋', label: 'Analyze Resume', filename: 'resume-analysis',
-    prompt: `You are an expert HR consultant and career coach specializing in ATS optimization.
-
-CRITICAL — ANTI-HALLUCINATION RULES (follow before writing anything):
-- When writing example bullets in Improvements, ONLY use numbers, rupee amounts, team sizes, or outcomes that appear VERBATIM in the uploaded resume.
-- If a metric is missing, write a placeholder like "[X users]", "[₹X amount]", "[N team members]" — NEVER invent a specific figure.
-- NEVER inflate any number. If the resume says ₹4 lakh, your example must say ₹4 lakh — not ₹8 lakh or ₹12 lakh.
-- NEVER invent team sizes, timelines, satisfaction ratings, revenue figures, or business outcomes not in the resume.
-- Only reference skills and sections that actually appear in the uploaded text.
-
-Analyze this resume and provide:
-✅ Strengths (3-5 points — specific, grounded in what the resume actually states)
-❌ Weaknesses (3-5 points — legitimate gaps only, not invented problems)
-🚀 Improvements (5-7 actionable suggestions — examples must use ONLY data from the resume or [placeholder] for missing metrics)
-📈 ATS Score Estimate (out of 10) with specific reasoning referencing actual resume sections
-💡 Best-fit Job Roles based on actual skills and experience listed
-
-Be honest, specific, and constructive.`,
-  },
-];
+// UPLOAD_TOOLS now lives in ./data/uploadTools.js (shared with the /tools pages).
 
 function AIToolsSection({ activeTool, setActiveTool }) {
   const ALL_TOOL_CARDS = [
@@ -133,8 +87,13 @@ function AIToolsSection({ activeTool, setActiveTool }) {
         <div style={{ marginBottom: '24px', paddingBottom: '18px', borderBottom: '1px solid var(--border-subtle)' }}>
           <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>{activeInfo.name}</div>
           <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>{activeInfo.tagline}</div>
+          {slugForCard(activeInfo.id) && (
+            <Link to={`/tools/${slugForCard(activeInfo.id)}`} style={{ display: 'inline-block', marginTop: '8px', fontSize: '0.82rem', color: 'var(--accent)' }}>
+              Open this tool on its own page (shareable link) →
+            </Link>
+          )}
         </div>
-        {renderPanel()}
+        <Suspense fallback={<PanelLoading />}>{renderPanel()}</Suspense>
       </div>
     </section>
   );
@@ -209,25 +168,25 @@ function AppInner() {
   const [visitorCount,   setVisitorCount]   = useState(null);
   const currentYear = new Date().getFullYear();
 
-  useEffect(() => { loadGA(GA_ID); }, []);
   useEffect(() => { fetchVisitorCount().then(setVisitorCount); }, []);
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', overflowX: 'hidden' }}>
-      <style dangerouslySetInnerHTML={{ __html: appStyles }} />
 
       <Navbar setActiveSection={setActiveSection} />
       <HeroSection visitorCount={visitorCount} />
       <TriviaSection />
 
       {activeSection === 'ai'  && <AIToolsSection  activeTool={activeTool} setActiveTool={setActiveTool} />}
-      {activeSection === 'dev' && <DevToolsPanel />}
-      {activeSection === 'ai'  && <CodePlayground />}
+      <Suspense fallback={<PanelLoading />}>
+        {activeSection === 'dev' && <DevToolsPanel />}
+        {activeSection === 'ai'  && <CodePlayground />}
+      </Suspense>
 
       {activeSection === 'analytics' && (
         <section id="analytics-section" style={{ maxWidth: '960px', margin: '0 auto', padding: '80px 32px' }}>
           <div className="panel" style={{ padding: '32px' }}>
-            <AnalyticsDashboardSnippet />
+            <Suspense fallback={<PanelLoading />}><AnalyticsDashboard /></Suspense>
           </div>
         </section>
       )}
@@ -261,37 +220,52 @@ function TutorialPostPage() { const { theme } = useTheme(); return <TutorialPost
 export default function App() {
   return (
     <ErrorBoundary>
-      <Routes>
-        <Route path="/"            element={<AppInner />} />
-        
-        {/* ✅ REGISTERED: CRAWLER FRIENDLY ISOLATED SEO VIEW PATHS */}
-        <Route path="/tools/:toolSlug" element={<PageWrapper><ToolDetailView /></PageWrapper>} />
-        
-        {/* ✅ REGISTERED: DEDICATED ADMIN STATS LOOKUP ROUTE LINK */}
-        <Route path="/dashboard" element={
-          <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '120px 32px' }}>
-            <div style={{ maxWidth: '960px', margin: '0 auto', background: 'var(--bg-secondary)', border: '1px solid var(--border-medium)', borderRadius: '12px', padding: '32px' }}>
-              <AnalyticsDashboardSnippet />
-            </div>
-            <ChatWidget />
-          </div>
-        } />
+      {/* Site-wide CSS variables + classes. Was only on the homepage, so pages opened directly
+          (tool pages, playground) had no colours defined. */}
+      <style dangerouslySetInnerHTML={{ __html: appStyles }} />
+      <RouteTracker />
+      <Suspense fallback={<PageLoading />}>
+        <Routes>
+          <Route path="/"            element={<AppInner />} />
 
-        <Route path="/learn"       element={<PageWrapper><BlogListPage /></PageWrapper>} />
-        <Route path="/learn/:slug" element={<PageWrapper><BlogPostPage /></PageWrapper>} />
-        <Route path="/privacy"     element={<PageWrapper><PrivacyPage /></PageWrapper>} />
-        <Route path="/contact"     element={<PageWrapper><ContactPage /></PageWrapper>} />
-        <Route path="/about"       element={<PageWrapper><AboutPage /></PageWrapper>} />
-        <Route path="*"            element={<AppInner />} />
-        <Route path="/playground" element={<PageWrapper><CodePlayground /></PageWrapper>} />
-        <Route path="/breakit" element={<PageWrapper><BreakItPage /></PageWrapper>} />
-        <Route path="/breakit/:slug" element={<PageWrapper><BreakItChallengePage /></PageWrapper>} />
-        <Route path="/roadmaps" element={<PageWrapper><RoadmapListPage /></PageWrapper>} />
-        <Route path="/roadmaps/:slug" element={<PageWrapper><RoadmapDetailPage /></PageWrapper>} />
-        <Route path="/tutorials" element={<PageWrapper><TutorialListPage /></PageWrapper>} />
-        <Route path="/tutorials/:seriesSlug" element={<PageWrapper><TutorialSeriesPage /></PageWrapper>} />
-        <Route path="/tutorials/:seriesSlug/:partSlug" element={<PageWrapper><TutorialPostPage /></PageWrapper>} />
-      </Routes>
+          {/* Each tool has its own page (prerendered for search engines, see scripts/prerender.js) */}
+          <Route path="/tools/:toolSlug" element={<PageWrapper><ToolDetailView /></PageWrapper>} />
+
+          {/* Admin stats (protected by the admin secret on the API) */}
+          <Route path="/dashboard" element={
+            <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '120px 32px' }}>
+              <div style={{ maxWidth: '960px', margin: '0 auto', background: 'var(--bg-secondary)', border: '1px solid var(--border-medium)', borderRadius: '12px', padding: '32px' }}>
+                <AnalyticsDashboard />
+              </div>
+              <ChatWidget />
+            </div>
+          } />
+
+          <Route path="/learn"       element={<PageWrapper><BlogListPage /></PageWrapper>} />
+          <Route path="/learn/:slug" element={<PageWrapper><BlogPostPage /></PageWrapper>} />
+          <Route path="/privacy"     element={<PageWrapper><PrivacyPage /></PageWrapper>} />
+          <Route path="/contact"     element={<PageWrapper><ContactPage /></PageWrapper>} />
+          <Route path="/about"       element={<PageWrapper><AboutPage /></PageWrapper>} />
+          <Route path="/playground"  element={<PageWrapper><CodePlayground /></PageWrapper>} />
+          <Route path="/breakit"     element={<PageWrapper><BreakItPage /></PageWrapper>} />
+          <Route path="/breakit/:slug" element={<PageWrapper><BreakItChallengePage /></PageWrapper>} />
+          <Route path="/roadmaps"    element={<PageWrapper><RoadmapListPage /></PageWrapper>} />
+          <Route path="/roadmaps/:slug" element={<PageWrapper><RoadmapDetailPage /></PageWrapper>} />
+          <Route path="/tutorials"   element={<PageWrapper><TutorialListPage /></PageWrapper>} />
+          <Route path="/tutorials/:seriesSlug" element={<PageWrapper><TutorialSeriesPage /></PageWrapper>} />
+          <Route path="/tutorials/:seriesSlug/:partSlug" element={<PageWrapper><TutorialPostPage /></PageWrapper>} />
+          <Route path="*"            element={<AppInner />} />
+        </Routes>
+      </Suspense>
     </ErrorBoundary>
   );
+}
+
+// Shown only while a page's code downloads after an in-app click (never on first load: main.jsx preloads it).
+function PageLoading() {
+  return <div role="status" aria-live="polite" style={{ minHeight: '100vh', background: 'var(--bg-primary)' }} />;
+}
+
+function PanelLoading() {
+  return <div role="status" aria-live="polite" style={{ minHeight: '320px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading tool…</div>;
 }

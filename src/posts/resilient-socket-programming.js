@@ -74,7 +74,7 @@ const post = {
     },
     {
       type: "p",
-      text: "Cisco technical evaluators focus heavily on low-level system design and network reliability. When discussing socket architectures or API gateways, expect deep questions regarding resource optimization, connection management, and handling high-volume traffic anomalies."
+      text: "Interviewers for systems and networking roles focus heavily on low-level system design and network reliability. When discussing socket architectures or API gateways, expect deep questions regarding resource optimization, connection management, and handling high-volume traffic anomalies."
     },
     {
       type: "checklist",

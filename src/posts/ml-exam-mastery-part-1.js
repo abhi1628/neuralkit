@@ -55,7 +55,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/ml_lifecycle.png",
+      "src": "/images/roadmaps/ml_lifecycle.webp",
       "alt": "The Machine Learning Lifecycle",
       "caption": "The ML lifecycle: problem definition, data collection, preparation, model building, evaluation, deployment, monitoring and feedback loop"
     },
@@ -390,7 +390,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/datapreprocessing.png",
+      "src": "/images/roadmaps/datapreprocessing.webp",
       "alt": "Machine Learning Data Preprocessing Pipeline",
       "caption": "Data preprocessing pipeline: collection, cleaning, transformation, feature engineering, feature selection and data splitting"
     },
@@ -544,7 +544,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/bias_variance.png",
+      "src": "/images/roadmaps/bias_variance.webp",
       "alt": "The Bias-Variance Tradeoff",
       "caption": "Bullseye plots, the tradeoff curve and summary table for bias, variance, underfitting and overfitting"
     },
@@ -603,7 +603,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/aimldl.png",
+      "src": "/images/roadmaps/aimldl.webp",
       "alt": "Hierarchical relationship of AI, ML and DL",
       "caption": "AI contains ML, which contains DL (Data Science overlaps all three)"
     },

@@ -106,7 +106,7 @@ def process_channel_two():
     },
     {
       type: "p",
-      text: "Cisco interview panels closely evaluate a candidate's mastery of concurrent programming principles. Expect challenging questions regarding thread safety, resource contention, and synchronization patterns inside highly concurrent network nodes."
+      text: "Interviewers for systems and networking roles evaluate a candidate's mastery of concurrent programming principles. Expect challenging questions regarding thread safety, resource contention, and synchronization patterns inside highly concurrent network nodes."
     },
     {
       type: "checklist",

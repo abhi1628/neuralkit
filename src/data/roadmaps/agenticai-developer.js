@@ -7,7 +7,7 @@ export const agenticaiDeveloperRoadmap = {
   shortDesc: 'Build autonomous AI agents',
   icon: '🤖',
   category: 'Career',
-  image: '/images/roadmaps/agenticai-developer.png',
+  image: '/images/roadmaps/agenticai-developer.webp',
   imageAlt: 'Comprehensive Agentic AI Developer Roadmap from Foundations to Scaling Agents',
   estimatedHours: 850,
   difficulty: 'Advanced',
@@ -226,6 +226,6 @@ export const agenticaiDeveloperRoadmap = {
   relatedTools: ['codePlayground', 'codeExplainer', 'documentSummarizer', 'askAuthor'],
   meta: {
     keywords: 'agentic ai developer roadmap 2026, ai agents, autonomous agents, langchain, crewai, multi-agent systems',
-    ogImage: '/images/roadmaps/agenticai-developer.png'
+    ogImage: '/images/roadmaps/agenticai-developer.webp'
   }
 };

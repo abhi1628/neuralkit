@@ -7,7 +7,7 @@ export const dataAnalystRoadmap = {
   shortDesc: 'Excel to BI to insights',
   icon: '📈',
   category: 'Career',
-  image: '/images/roadmaps/data-analyst-roadmap.png',
+  image: '/images/roadmaps/data-analyst-roadmap.webp',
   imageAlt: 'Comprehensive Data Analyst Roadmap from Foundations to Business Impact',
   estimatedHours: 600,
   difficulty: 'Beginner',
@@ -154,6 +154,6 @@ export const dataAnalystRoadmap = {
   relatedTools: ['codePlayground', 'documentSummarizer'],
   meta: {
     keywords: 'data analyst roadmap 2026, excel to power bi, learn data analysis, sql for analysts',
-    ogImage: '/images/roadmaps/data-analyst-roadmap.png'
+    ogImage: '/images/roadmaps/data-analyst-roadmap.webp'
   }
 };

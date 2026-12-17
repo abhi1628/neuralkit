@@ -100,7 +100,7 @@ def on_packet_received(packet_payload):
     },
     {
       type: "p",
-      text: "Cisco evaluators heavily test a candidate's grasp of operating system fundamentals, resource safety, and parallel processing. Expect detailed technical questions regarding process structures, memory isolation, and kernel constraints during systems engineering interviews."
+      text: "Interviewers for systems and networking roles test a candidate's grasp of operating system fundamentals, resource safety, and parallel processing. Expect detailed technical questions regarding process structures, memory isolation, and kernel constraints during systems engineering interviews."
     },
     {
       type: "checklist",

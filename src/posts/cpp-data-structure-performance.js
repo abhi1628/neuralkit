@@ -107,7 +107,7 @@ int findTargetPort(std::string destinationIP) {
     },
     {
       type: "p",
-      text: "Cisco technical evaluators place high emphasis on algorithmic complexity, data layout optimization, and core system efficiency. Expect deep questions during your technical rounds regarding Big-O scaling, container internals, and performance tuning under data pressure."
+      text: "Interviewers for systems and networking roles place high emphasis on algorithmic complexity, data layout optimization, and core system efficiency. Expect deep questions during your technical rounds regarding Big-O scaling, container internals, and performance tuning under data pressure."
     },
     {
       type: "checklist",

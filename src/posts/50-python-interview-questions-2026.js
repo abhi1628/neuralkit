@@ -5,7 +5,7 @@ const post = {
   "readTime": "25 min read",
   "category": "Python",
   "categoryColor": "#306998",
-  "excerpt": "The 50 most-asked Python interview questions in 2026, complete with clean code, real company names, and battle-tested explanations. Whether you're interviewing at Google, Meta, Amazon, or a fast-growing startup, this guide has you covered.",
+  "excerpt": "The 50 most-asked Python interview questions in 2026, complete with clean code and clear explanations. Whether you're interviewing at Google, Meta, Amazon, or a fast-growing startup, this guide has you covered.",
   "coverEmoji": "🐍",
   "tags": [
     "Python",
@@ -19,7 +19,7 @@ const post = {
   "content": [
     {
       "type": "intro",
-      "text": "Python is the most interviewed language in tech — and also the most underestimated. Candidates walk into interviews thinking they know Python because they can write a for-loop, then get demolished by questions about the GIL, decorator internals, or why mutable default arguments are a trap. In 2026, Python interviews have evolved. Companies don't just test syntax; they test your mental model of how Python actually works under the hood. This guide covers 50 questions that have been asked at Google, Meta, Amazon, Netflix, Spotify, Stripe, and hundreds of startups. Each question includes clean, runnable code and a clear explanation of why the answer matters."
+      "text": "Python is the most interviewed language in tech — and also the most underestimated. Candidates walk into interviews thinking they know Python because they can write a for-loop, then get demolished by questions about the GIL, decorator internals, or why mutable default arguments are a trap. In 2026, Python interviews have evolved. Companies don't just test syntax; they test your mental model of how Python actually works under the hood. This guide covers 50 questions that come up again and again in Python interviews, at large tech companies and startups alike. Each question includes clean, runnable code and a clear explanation of why the answer matters."
     },
     {
       "type": "h2",
@@ -35,7 +35,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Amazon, Stripe. This is the #1 trick question in Python interviews. `==` checks value equality. `is` checks identity — whether two variables point to the exact same object in memory. For small integers and short strings, Python caches objects, so `is` might accidentally work. But for lists, dicts, or custom objects, it will fail."
+      "text": "This is the #1 trick question in Python interviews. `==` checks value equality. `is` checks identity — whether two variables point to the exact same object in memory. For small integers and short strings, Python caches objects, so `is` might accidentally work. But for lists, dicts, or custom objects, it will fail."
     },
     {
       "type": "code-block",
@@ -48,7 +48,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Netflix, Spotify. This is the most famous Python gotcha. Default arguments are evaluated once when the function is defined, not each time it's called. So a mutable default (like a list or dict) is shared across all calls."
+      "text": "This is the most famous Python gotcha. Default arguments are evaluated once when the function is defined, not each time it's called. So a mutable default (like a list or dict) is shared across all calls."
     },
     {
       "type": "code-block",
@@ -61,7 +61,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Google, Uber. `*args` collects positional arguments into a tuple. `**kwargs` collects keyword arguments into a dict. This pattern is essential for building flexible APIs, decorators, and wrapper functions."
+      "text": "`*args` collects positional arguments into a tuple. `**kwargs` collects keyword arguments into a dict. This pattern is essential for building flexible APIs, decorators, and wrapper functions."
     },
     {
       "type": "code-block",
@@ -74,7 +74,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Google, Stripe, Airbnb. A decorator is a function that takes another function as input, adds behavior, and returns a new function. They're used for logging, authentication, caching, and rate limiting."
+      "text": "A decorator is a function that takes another function as input, adds behavior, and returns a new function. They're used for logging, authentication, caching, and rate limiting."
     },
     {
       "type": "code-block",
@@ -87,7 +87,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Netflix, Dropbox. The Global Interpreter Lock (GIL) is a mutex that prevents multiple native threads from executing Python bytecode simultaneously. It means threads in Python are great for I/O-bound tasks (network, file) but useless for CPU-bound parallelism. For true CPU parallelism, you need multiprocessing or C extensions."
+      "text": "The Global Interpreter Lock (GIL) is a mutex that prevents multiple native threads from executing Python bytecode simultaneously. It means threads in Python are great for I/O-bound tasks (network, file) but useless for CPU-bound parallelism. For true CPU parallelism, you need multiprocessing or C extensions."
     },
     {
       "type": "code-block",
@@ -100,7 +100,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Spotify, Robinhood. List comprehensions create the entire list in memory. Generator expressions yield items one at a time, making them memory-efficient for large datasets."
+      "text": "List comprehensions create the entire list in memory. Generator expressions yield items one at a time, making them memory-efficient for large datasets."
     },
     {
       "type": "code-block",
@@ -113,7 +113,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Every company. This tests whether you understand the trade-offs between mutability, ordering, and lookup speed."
+      "text": "This tests whether you understand the trade-offs between mutability, ordering, and lookup speed."
     },
     {
       "type": "checklist",
@@ -131,7 +131,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Bloomberg. A shallow copy creates a new outer object but shares references to inner objects. A deep copy recursively copies everything, creating fully independent objects."
+      "text": "A shallow copy creates a new outer object but shares references to inner objects. A deep copy recursively copies everything, creating fully independent objects."
     },
     {
       "type": "code-block",
@@ -144,7 +144,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Microsoft, Palantir. These control flow statements are basic but frequently misused in interviews."
+      "text": "These control flow statements are basic but frequently misused in interviews."
     },
     {
       "type": "code-block",
@@ -157,7 +157,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Stripe, Netflix, Airbnb. Context managers ensure resources are properly acquired and released, even if exceptions occur. They're used for files, database connections, locks, and network sessions."
+      "text": "Context managers ensure resources are properly acquired and released, even if exceptions occur. They're used for files, database connections, locks, and network sessions."
     },
     {
       "type": "code-block",
@@ -178,7 +178,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Amazon, Stripe. This is the most common OOP question in Python interviews."
+      "text": "This is the most common OOP question in Python interviews."
     },
     {
       "type": "code-block",
@@ -191,7 +191,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Dropbox. Metaclasses are the 'classes of classes.' They control how classes are created. 99% of developers never need them, but knowing they exist signals deep Python knowledge."
+      "text": "Metaclasses are the 'classes of classes.' They control how classes are created. 99% of developers never need them, but knowing they exist signals deep Python knowledge."
     },
     {
       "type": "code-block",
@@ -204,7 +204,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Netflix. `__new__` creates the instance. `__init__` initializes it. You rarely override `__new__`, but it's essential for immutable types (like subclasses of tuple or str) or singleton patterns."
+      "text": "`__new__` creates the instance. `__init__` initializes it. You rarely override `__new__`, but it's essential for immutable types (like subclasses of tuple or str) or singleton patterns."
     },
     {
       "type": "code-block",
@@ -217,7 +217,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Bloomberg. Double-underscore attributes (not single) trigger name mangling: `__attr` becomes `_ClassName__attr`. This prevents accidental name clashes in subclasses. It does NOT make attributes truly private."
+      "text": "Double-underscore attributes (not single) trigger name mangling: `__attr` becomes `_ClassName__attr`. This prevents accidental name clashes in subclasses. It does NOT make attributes truly private."
     },
     {
       "type": "code-block",
@@ -230,7 +230,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Spotify, Stripe. Dunder methods let your classes behave like built-in types. They're the key to Pythonic OOP."
+      "text": "Dunder methods let your classes behave like built-in types. They're the key to Pythonic OOP."
     },
     {
       "type": "code-block",
@@ -243,7 +243,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Amazon, Microsoft. Class variables are shared across all instances. Instance variables are unique to each object. This is a common source of bugs when developers mutate class variables thinking they're instance-specific."
+      "text": "Class variables are shared across all instances. Instance variables are unique to each object. This is a common source of bugs when developers mutate class variables thinking they're instance-specific."
     },
     {
       "type": "code-block",
@@ -256,7 +256,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Dropbox. Python uses C3 linearization for MRO. You can inspect it with `ClassName.__mro__`. The `super()` function follows the MRO, not just the parent class."
+      "text": "Python uses C3 linearization for MRO. You can inspect it with `ClassName.__mro__`. The `super()` function follows the MRO, not just the parent class."
     },
     {
       "type": "code-block",
@@ -269,7 +269,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Stripe, Robinhood. `@property` lets you define methods that are accessed like attributes, enabling computed properties, validation, and encapsulation without changing the public API."
+      "text": "`@property` lets you define methods that are accessed like attributes, enabling computed properties, validation, and encapsulation without changing the public API."
     },
     {
       "type": "code-block",
@@ -282,7 +282,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Google. A closure is a function that remembers variables from its enclosing scope. Late binding means closures capture variables by name, not by value, which creates a classic trap with loops."
+      "text": "A closure is a function that remembers variables from its enclosing scope. Late binding means closures capture variables by name, not by value, which creates a classic trap with loops."
     },
     {
       "type": "code-block",
@@ -295,7 +295,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Spotify. `__repr__` is for developers — it should be unambiguous and ideally valid Python code. `__str__` is for users — it should be readable and pretty. If `__str__` is missing, `__repr__` is used as fallback."
+      "text": "`__repr__` is for developers — it should be unambiguous and ideally valid Python code. `__str__` is for users — it should be readable and pretty. If `__str__` is missing, `__repr__` is used as fallback."
     },
     {
       "type": "code-block",
@@ -316,7 +316,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Amazon, Meta, Apple, Netflix. The classic. Use a hash map for O(n) time."
+      "text": "The classic. Use a hash map for O(n) time."
     },
     {
       "type": "code-block",
@@ -329,7 +329,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Amazon, Microsoft. Tests pointer manipulation and understanding of iterative vs recursive approaches."
+      "text": "Tests pointer manipulation and understanding of iterative vs recursive approaches."
     },
     {
       "type": "code-block",
@@ -342,7 +342,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Amazon, Apple. The tortoise and hare algorithm. O(n) time, O(1) space."
+      "text": "The tortoise and hare algorithm. O(n) time, O(1) space."
     },
     {
       "type": "code-block",
@@ -355,7 +355,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Microsoft, Stripe. Two-pointer technique: advance fast by N steps, then move both together."
+      "text": "Two-pointer technique: advance fast by N steps, then move both together."
     },
     {
       "type": "code-block",
@@ -368,7 +368,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Amazon, Google, Bloomberg. Classic stack problem. Match opening and closing brackets."
+      "text": "Classic stack problem. Match opening and closing brackets."
     },
     {
       "type": "code-block",
@@ -381,7 +381,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Amazon, Netflix, Uber. The most famous system design + data structure hybrid question. Use OrderedDict or a custom doubly-linked list + hash map."
+      "text": "The most famous system design + data structure hybrid question. Use OrderedDict or a custom doubly-linked list + hash map."
     },
     {
       "type": "code-block",
@@ -394,7 +394,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Microsoft, Apple. Two-pointer technique. O(n+m) time, O(1) extra space if modifying in-place."
+      "text": "Two-pointer technique. O(n+m) time, O(1) extra space if modifying in-place."
     },
     {
       "type": "code-block",
@@ -407,7 +407,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Google, Stripe. Two passes: count frequencies, then find first with count 1."
+      "text": "Two passes: count frequencies, then find first with count 1."
     },
     {
       "type": "code-block",
@@ -420,7 +420,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Amazon, Facebook. In-place with two pointers."
+      "text": "In-place with two pointers."
     },
     {
       "type": "code-block",
@@ -433,7 +433,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Amazon, Google. Use sorted string as key in a hash map."
+      "text": "Use sorted string as key in a hash map."
     },
     {
       "type": "code-block",
@@ -446,7 +446,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Amazon, Microsoft, Apple. The algorithm every developer must know by heart."
+      "text": "The algorithm every developer must know by heart."
     },
     {
       "type": "code-block",
@@ -459,7 +459,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Meta, Netflix. Use QuickSelect for O(n) average, or a min-heap for O(n log k)."
+      "text": "Use QuickSelect for O(n) average, or a min-heap for O(n log k)."
     },
     {
       "type": "code-block",
@@ -472,7 +472,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Amazon, Google. Use prefix and suffix products. O(n) time, O(1) extra space (excluding output)."
+      "text": "Use prefix and suffix products. O(n) time, O(1) extra space (excluding output)."
     },
     {
       "type": "code-block",
@@ -485,7 +485,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Amazon, Meta, Apple. Sliding window with a hash set. O(n) time."
+      "text": "Sliding window with a hash set. O(n) time."
     },
     {
       "type": "code-block",
@@ -498,7 +498,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Google, Amazon. Sliding window with character counts. O(n) time."
+      "text": "Sliding window with character counts. O(n) time."
     },
     {
       "type": "code-block",
@@ -519,7 +519,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Netflix, Dropbox, Spotify. This is the concurrency triad every senior Python developer must master."
+      "text": "This is the concurrency triad every senior Python developer must master."
     },
     {
       "type": "checklist",
@@ -540,7 +540,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Dropbox. Python uses reference counting as the primary mechanism, with a generational cyclic garbage collector as backup."
+      "text": "Python uses reference counting as the primary mechanism, with a generational cyclic garbage collector as backup."
     },
     {
       "type": "code-block",
@@ -553,7 +553,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Spotify, Robinhood. Generators use lazy evaluation — they yield one item at a time instead of building the entire sequence in memory."
+      "text": "Generators use lazy evaluation — they yield one item at a time instead of building the entire sequence in memory."
     },
     {
       "type": "code-block",
@@ -566,7 +566,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Meta, Netflix, Stripe, FastAPI companies. Asyncio uses cooperative multitasking: coroutines yield control at `await` points, allowing the event loop to run other tasks."
+      "text": "Asyncio uses cooperative multitasking: coroutines yield control at `await` points, allowing the event loop to run other tasks."
     },
     {
       "type": "code-block",
@@ -579,7 +579,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Amazon, Stripe. A semaphore limits concurrent access to a resource. In async Python, `asyncio.Semaphore` prevents overwhelming external APIs or databases."
+      "text": "A semaphore limits concurrent access to a resource. In async Python, `asyncio.Semaphore` prevents overwhelming external APIs or databases."
     },
     {
       "type": "code-block",
@@ -592,7 +592,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Dropbox, Uber. JSON is text-based, human-readable, and secure. Pickle is binary, Python-specific, and can execute arbitrary code during unpickling — never unpickle untrusted data."
+      "text": "JSON is text-based, human-readable, and secure. Pickle is binary, Python-specific, and can execute arbitrary code during unpickling — never unpickle untrusted data."
     },
     {
       "type": "code-block",
@@ -605,7 +605,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Stripe, Robinhood, FastAPI companies. Type hints (PEP 484) don't enforce types at runtime — they're for static analysis, IDE autocomplete, and documentation."
+      "text": "Type hints (PEP 484) don't enforce types at runtime — they're for static analysis, IDE autocomplete, and documentation."
     },
     {
       "type": "code-block",
@@ -626,7 +626,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Stripe, Google, Amazon, Meta. Rate limiting prevents abuse and ensures fair resource allocation. The token bucket algorithm is the most common interview answer."
+      "text": "Rate limiting prevents abuse and ensures fair resource allocation. The token bucket algorithm is the most common interview answer."
     },
     {
       "type": "code-block",
@@ -639,7 +639,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Amazon, Netflix. The key is streaming — never load the entire file into memory."
+      "text": "The key is streaming — never load the entire file into memory."
     },
     {
       "type": "code-block",
@@ -652,7 +652,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Bloomberg. The singleton pattern ensures only one instance exists. Thread safety requires locks."
+      "text": "The singleton pattern ensures only one instance exists. Thread safety requires locks."
     },
     {
       "type": "code-block",
@@ -665,7 +665,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Amazon, Meta, Stripe. This is the classic system design question. The Python-specific angle is handling high concurrency and choosing the right database."
+      "text": "This is the classic system design question. The Python-specific angle is handling high concurrency and choosing the right database."
     },
     {
       "type": "code-block",
@@ -678,7 +678,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Netflix, Spotify, Stripe. Production exception handling is about graceful degradation, not just try/except blocks."
+      "text": "Production exception handling is about graceful degradation, not just try/except blocks."
     },
     {
       "type": "code-block",
@@ -691,7 +691,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Amazon, Spotify. `__repr__` is for developers — it should be unambiguous and ideally valid Python code. `__str__` is for users — it should be readable and pretty. If `__str__` is missing, `__repr__` is used as fallback."
+      "text": "`__repr__` is for developers — it should be unambiguous and ideally valid Python code. `__str__` is for users — it should be readable and pretty. If `__str__` is missing, `__repr__` is used as fallback."
     },
     {
       "type": "code-block",
@@ -704,7 +704,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Netflix, Spotify, Uber. Performance optimization is about profiling first, then optimizing the right bottlenecks."
+      "text": "Performance optimization is about profiling first, then optimizing the right bottlenecks."
     },
     {
       "type": "checklist",
@@ -729,7 +729,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Dropbox. `__slots__` pre-declares attributes, eliminating the per-instance `__dict__`. This reduces memory usage by ~50% and speeds up attribute access. Use it when creating millions of simple objects."
+      "text": "`__slots__` pre-declares attributes, eliminating the per-instance `__dict__`. This reduces memory usage by ~50% and speeds up attribute access. Use it when creating millions of simple objects."
     },
     {
       "type": "code-block",
@@ -742,7 +742,7 @@ const post = {
     },
     {
       "type": "p",
-      "text": "Asked at: Google, Meta, Bloomberg, Palantir. This is the question that separates people who 'know Python syntax' from people who 'understand Python's soul.' Every other language has fixed integer ranges. Python doesn't. Here's why — and why `print(type(int))` produces an answer that breaks every newcomer's brain."
+      "text": "This is the question that separates people who 'know Python syntax' from people who 'understand Python's soul.' Every other language has fixed integer ranges. Python doesn't. Here's why — and why `print(type(int))` produces an answer that breaks every newcomer's brain."
     },
     {
       "type": "h2",

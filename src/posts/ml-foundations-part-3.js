@@ -78,7 +78,7 @@ const post = {
 },
 {
   "type": "image",
-  "src": "/images/roadmaps/naive-bayes.png",
+  "src": "/images/roadmaps/naive-bayes.webp",
   "alt": "Complete Naive Bayes infographic showing Bayes theorem, naive assumption, model formula, types, pipeline, example, advantages, disadvantages, and applications",
   "caption": "Naive Bayes: The complete reference — from P(C|X) = P(X|C)P(C)/P(X) to Gaussian, Multinomial, Bernoulli, and Complement variants. Save this."
 },

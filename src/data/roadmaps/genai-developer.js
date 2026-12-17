@@ -7,7 +7,7 @@ export const genaiDeveloperRoadmap = {
   shortDesc: 'Build with LLMs, RAG, and agents',
   icon: '✨',
   category: 'Career',
-  image: '/images/roadmaps/genai-developer.png',
+  image: '/images/roadmaps/genai-developer.webp',
   imageAlt: 'Comprehensive Generative AI Engineer Roadmap from Foundations to Production Deployment',
   estimatedHours: 900,
   difficulty: 'Advanced',
@@ -209,6 +209,6 @@ export const genaiDeveloperRoadmap = {
   relatedTools: ['codePlayground', 'codeExplainer', 'documentSummarizer', 'askAuthor'],
   meta: {
     keywords: 'generative ai engineer roadmap 2026, gen ai, llm engineer, rag, fine-tuning, ai applications',
-    ogImage: '/images/roadmaps/genai-developer.png'
+    ogImage: '/images/roadmaps/genai-developer.webp'
   }
 };

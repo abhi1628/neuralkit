@@ -1,110 +1,76 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import mlSeriesData from "../posts/ml-foundations-series";
-import part1Content from "../posts/ml-foundations-part-1";
-import part2Content from "../posts/ml-foundations-part-2";
-import part3Content from "../posts/ml-foundations-part-3";
-import part4Content from "../posts/ml-foundations-part-4";
 import pythonSeriesData from "../posts/python-unlocked-series";
-import pyPart1 from "../posts/python-unlocked-part-1";
-import pyPart2 from "../posts/python-unlocked-part-2";
-import pyPart3 from "../posts/python-unlocked-part-3";
-import pyPart4 from "../posts/python-unlocked-part-4";
-import pyPart5 from "../posts/python-unlocked-part-5";
-import pyPart6 from "../posts/python-unlocked-part-6";
-import pyPart7 from "../posts/python-unlocked-part-7";
-import pyPart8 from "../posts/python-unlocked-part-8";
-import pyPart9 from "../posts/python-unlocked-part-9";
-import pyPart10 from "../posts/python-unlocked-part-10";
-import pyPart11 from "../posts/python-unlocked-part-11";
-import pyPart12 from "../posts/python-unlocked-part-12";
-import pyPart13 from "../posts/python-unlocked-part-13";
-import pyPart14 from "../posts/python-unlocked-part-14";
-import pyPart15 from "../posts/python-unlocked-part-15";
-import pyPart16 from "../posts/python-unlocked-part-16";
-import pyPart17 from "../posts/python-unlocked-part-17";
-import pyPart18 from "../posts/python-unlocked-part-18";
-import pyPart19 from "../posts/python-unlocked-part-19";
-import pyPart20 from "../posts/python-unlocked-part-20";
-import pyPart21 from "../posts/python-unlocked-part-21";
-import pyPart22 from "../posts/python-unlocked-part-22";
-import pyPart23 from "../posts/python-unlocked-part-23";
-import pyPart24 from "../posts/python-unlocked-part-24";
-import pyPart25 from "../posts/python-unlocked-part-25";
-import pyPart26 from "../posts/python-unlocked-part-26";
-import pyPart27 from "../posts/python-unlocked-part-27";
-import pyPart28 from "../posts/python-unlocked-part-28";
-import pyPart29 from "../posts/python-unlocked-part-29";
-import pyPart30 from "../posts/python-unlocked-part-30";
 import oopCppSeriesData from "../posts/oop-cpp-mastery-series";
-import oopPart1 from "../posts/oop-cpp-mastery-part-1";
-import oopPart2 from "../posts/oop-cpp-mastery-part-2";
-import oopPart3 from "../posts/oop-cpp-mastery-part-3";
-import oopPart4 from "../posts/oop-cpp-mastery-part-4";
-import oopPart5 from "../posts/oop-cpp-mastery-part-5";
-import oopPart6 from "../posts/oop-cpp-mastery-part-6";
 import mlExamSeriesData from "../posts/ml-exam-mastery-series";
-import mlExamPart1 from "../posts/ml-exam-mastery-part-1";
-import mlExamPart2 from "../posts/ml-exam-mastery-part-2";
-import mlExamPart3 from "../posts/ml-exam-mastery-part-3";
-import mlExamPart4 from "../posts/ml-exam-mastery-part-4";
-import mlExamPart5 from "../posts/ml-exam-mastery-part-5";
 
+// Each chapter is its own file, downloaded only when opened (was: all ~45 chapters in one 1.7 MB file).
 const CONTENT_MAP = {
   "ml-foundations": {
-    "part-1-linear-algebra": part1Content,
-    "part-2-calculus-optimization": part2Content,
-    "part-3-probability-information": part3Content,
-    "part-4-ml-pipeline": part4Content
+    "part-1-linear-algebra": () => import("../posts/ml-foundations-part-1"),
+    "part-2-calculus-optimization": () => import("../posts/ml-foundations-part-2"),
+    "part-3-probability-information": () => import("../posts/ml-foundations-part-3"),
+    "part-4-ml-pipeline": () => import("../posts/ml-foundations-part-4")
   },
   "python-unlocked": {
-    "part-1-philosophy-origin": pyPart1,
-    "part-2-environment-craft": pyPart2,
-    "part-3-hello-world-anatomy": pyPart3,
-    "part-4-variables-memory": pyPart4,
-    "part-5-numbers-math": pyPart5,
-    "part-6-strings-unicode": pyPart6,
-    "part-7-string-formatting": pyPart7,
-    "part-8-boolean-operators": pyPart8,
-    "part-9-conditionals-match": pyPart9,
-    "part-10-lists-workhorse": pyPart10,
-    "part-11-tuples-immutability": pyPart11,
-    "part-12-dictionaries-hash-tables": pyPart12,
-    "part-13-sets-set-theory": pyPart13,
-    "part-14-range-enumerate-zip": pyPart14,
-    "part-15-for-while-loops": pyPart15,
-    "part-16-functions-building-blocks": pyPart16,
-    "part-17-recursion-advanced-functions": pyPart17,
-    "part-18-lambda-functional": pyPart18,
-    "part-19-closures-lexical": pyPart19,
-    "part-20-decorators-superpower": pyPart20,
-    "part-21-generators-iterators": pyPart21,
-    "part-22-file-handling": pyPart22,
-    "part-23-exception-handling": pyPart23,
-    "part-24-modules-packages": pyPart24,
-    "part-25-oop-foundations": pyPart25,
-    "part-26-oop-inheritance": pyPart26,
-    "part-27-magic-methods": pyPart27,
-    "part-28-metaclasses-descriptors": pyPart28,
-    "part-29-standard-library": pyPart29,
-    "part-30-final-project": pyPart30
+    "part-1-philosophy-origin": () => import("../posts/python-unlocked-part-1"),
+    "part-2-environment-craft": () => import("../posts/python-unlocked-part-2"),
+    "part-3-hello-world-anatomy": () => import("../posts/python-unlocked-part-3"),
+    "part-4-variables-memory": () => import("../posts/python-unlocked-part-4"),
+    "part-5-numbers-math": () => import("../posts/python-unlocked-part-5"),
+    "part-6-strings-unicode": () => import("../posts/python-unlocked-part-6"),
+    "part-7-string-formatting": () => import("../posts/python-unlocked-part-7"),
+    "part-8-boolean-operators": () => import("../posts/python-unlocked-part-8"),
+    "part-9-conditionals-match": () => import("../posts/python-unlocked-part-9"),
+    "part-10-lists-workhorse": () => import("../posts/python-unlocked-part-10"),
+    "part-11-tuples-immutability": () => import("../posts/python-unlocked-part-11"),
+    "part-12-dictionaries-hash-tables": () => import("../posts/python-unlocked-part-12"),
+    "part-13-sets-set-theory": () => import("../posts/python-unlocked-part-13"),
+    "part-14-range-enumerate-zip": () => import("../posts/python-unlocked-part-14"),
+    "part-15-for-while-loops": () => import("../posts/python-unlocked-part-15"),
+    "part-16-functions-building-blocks": () => import("../posts/python-unlocked-part-16"),
+    "part-17-recursion-advanced-functions": () => import("../posts/python-unlocked-part-17"),
+    "part-18-lambda-functional": () => import("../posts/python-unlocked-part-18"),
+    "part-19-closures-lexical": () => import("../posts/python-unlocked-part-19"),
+    "part-20-decorators-superpower": () => import("../posts/python-unlocked-part-20"),
+    "part-21-generators-iterators": () => import("../posts/python-unlocked-part-21"),
+    "part-22-file-handling": () => import("../posts/python-unlocked-part-22"),
+    "part-23-exception-handling": () => import("../posts/python-unlocked-part-23"),
+    "part-24-modules-packages": () => import("../posts/python-unlocked-part-24"),
+    "part-25-oop-foundations": () => import("../posts/python-unlocked-part-25"),
+    "part-26-oop-inheritance": () => import("../posts/python-unlocked-part-26"),
+    "part-27-magic-methods": () => import("../posts/python-unlocked-part-27"),
+    "part-28-metaclasses-descriptors": () => import("../posts/python-unlocked-part-28"),
+    "part-29-standard-library": () => import("../posts/python-unlocked-part-29"),
+    "part-30-final-project": () => import("../posts/python-unlocked-part-30")
   },
   "oop-cpp-mastery": {
-    "part-1-oop-fundamentals": oopPart1,
-    "part-2-encapsulation-abstraction": oopPart2,
-    "part-3-inheritance-relationships": oopPart3,
-    "part-4-polymorphism": oopPart4,
-    "part-5-strings-exceptions-threads-collections": oopPart5,
-    "part-6-previous-year-solved-papers": oopPart6
+    "part-1-oop-fundamentals": () => import("../posts/oop-cpp-mastery-part-1"),
+    "part-2-encapsulation-abstraction": () => import("../posts/oop-cpp-mastery-part-2"),
+    "part-3-inheritance-relationships": () => import("../posts/oop-cpp-mastery-part-3"),
+    "part-4-polymorphism": () => import("../posts/oop-cpp-mastery-part-4"),
+    "part-5-strings-exceptions-threads-collections": () => import("../posts/oop-cpp-mastery-part-5"),
+    "part-6-previous-year-solved-papers": () => import("../posts/oop-cpp-mastery-part-6")
   },
   "ml-exam-mastery": {
-    "part-1-ml-foundations": mlExamPart1,
-    "part-2-clustering": mlExamPart2,
-    "part-3-classification": mlExamPart3,
-    "part-4-ensemble-learning": mlExamPart4,
-    "part-5-dimensionality-reduction": mlExamPart5
+    "part-1-ml-foundations": () => import("../posts/ml-exam-mastery-part-1"),
+    "part-2-clustering": () => import("../posts/ml-exam-mastery-part-2"),
+    "part-3-classification": () => import("../posts/ml-exam-mastery-part-3"),
+    "part-4-ensemble-learning": () => import("../posts/ml-exam-mastery-part-4"),
+    "part-5-dimensionality-reduction": () => import("../posts/ml-exam-mastery-part-5")
   }
 };
+
+// Chapters already downloaded (filled by preloadPart before the first render, see lazyPages.jsx).
+const loadedParts = new Map();
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function preloadPart(seriesSlug, partSlug) {
+  const loader = CONTENT_MAP[seriesSlug]?.[partSlug];
+  if (!loader) return Promise.resolve(null);
+  return loader().then((m) => { loadedParts.set(`${seriesSlug}/${partSlug}`, m.default); return m.default; });
+}
 
 const SERIES_DATA_MAP = {
   "ml-foundations": mlSeriesData,
@@ -280,39 +246,34 @@ export default function TutorialPost({ theme }) {
   const series = SERIES_DATA_MAP[seriesSlug] || null;
   const seriesColor = series?.categoryColor || "#10b981";
 
-  const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const cached = loadedParts.get(`${seriesSlug}/${partSlug}`) || null;
+  const [post, setPost] = useState(cached);
+  const [loading, setLoading] = useState(!cached);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    setLoading(true);
+    let cancelled = false;
     setError(null);
+    const key = `${seriesSlug}/${partSlug}`;
 
-    try {
-      // Look up content in static map
-      const seriesContent = CONTENT_MAP[seriesSlug];
-      if (!seriesContent) {
-        setError("Series not found");
-        setLoading(false);
-        return;
-      }
+    if (!CONTENT_MAP[seriesSlug]) { setError("Series not found"); setLoading(false); return; }
+    if (!CONTENT_MAP[seriesSlug][partSlug]) { setError("Part not found"); setLoading(false); return; }
 
-      const content = seriesContent[partSlug];
-      if (!content) {
-        setError("Part not found");
-        setLoading(false);
-        return;
-      }
-
-      setPost(content);
+    if (loadedParts.has(key)) {
+      setPost(loadedParts.get(key));
       setLoading(false);
-    } catch (err) {
-      console.error("TutorialPost error:", err);
-      setError("Failed to load content");
-      setLoading(false);
+    } else {
+      setLoading(true);
+      preloadPart(seriesSlug, partSlug)
+        .then((content) => { if (!cancelled) { setPost(content); setLoading(false); } })
+        .catch((err) => {
+          console.error("TutorialPost error:", err);
+          if (!cancelled) { setError("Failed to load content"); setLoading(false); }
+        });
     }
 
     window.scrollTo(0, 0);
+    return () => { cancelled = true; };
   }, [seriesSlug, partSlug]);
 
   // Loading state

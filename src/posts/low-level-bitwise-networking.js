@@ -101,7 +101,7 @@ unsigned int getAvailableHosts(int cidrSuffix) {
     },
     {
       type: "p",
-      text: "Cisco interview panels highly value low-level bit awareness. When discussing routing algorithms, data structures, or optimization challenges, expect the conversation to focus closely on memory constraints, platform register limits, and compilation edge cases."
+      text: "Interviewers for systems and networking roles highly value low-level bit awareness. When discussing routing algorithms, data structures, or optimization challenges, expect the conversation to focus closely on memory constraints, platform register limits, and compilation edge cases."
     },
     {
       type: "checklist",

@@ -49,12 +49,62 @@
       "source": "/breakit/count-falsy-陷阱",
       "destination": "/breakit/count-falsy-trap",
       "permanent": true
+    },
+    {
+      "source": "/tools/summarizer",
+      "destination": "/tools/research-summarizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/codeExplainer",
+      "destination": "/tools/code-explainer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mcqGenerator",
+      "destination": "/tools/mcq-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/summarizer-upload",
+      "destination": "/tools/document-summarizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/resume-upload",
+      "destination": "/tools/resume-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/regex-tool",
+      "destination": "/tools/regex-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/citation-formatter",
+      "destination": "/tools/citation-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/schema",
+      "destination": "/tools/sql-schema-visualizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv",
+      "destination": "/tools/csv-visualizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/interview",
+      "destination": "/tools/mock-interview",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|learn/|breakit/).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/|assets/|images/|learn/|breakit/|tools/|tutorials/|roadmaps/).*)",
+      "destination": "/app.html"
     }
   ],
   "headers": [
@@ -92,16 +142,16 @@
       ]
     },
     {
-      "source": "/((?!assets/).*)",
+      "source": "/((?!assets/|images/).*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate, private"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
     {
-      "source": "/index.html",
+      "source": "/(index.html|app.html)",
       "headers": [
         {
           "key": "Pragma",
@@ -128,6 +178,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
     }

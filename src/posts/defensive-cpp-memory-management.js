@@ -99,7 +99,7 @@ void insertPacketChunk(int sequenceId, std::string chunkText) {
     },
     {
       type: "p",
-      text: "Cisco technical evaluators look closely at how candidates handle system memory stability under volatile conditions. Expect tough questions during your technical panels regarding resource protection, buffer overflow prevention, and memory-safe coding patterns."
+      text: "Interviewers for systems and networking roles look closely at how candidates handle system memory stability under volatile conditions. Expect tough questions during your technical panels regarding resource protection, buffer overflow prevention, and memory-safe coding patterns."
     },
     {
       type: "checklist",

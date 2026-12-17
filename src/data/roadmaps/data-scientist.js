@@ -7,7 +7,7 @@ export const dataScientistRoadmap = {
   shortDesc: 'From math to production ML',
   icon: '📊',
   category: 'Career',
-  image: '/images/roadmaps/data-scientist-roadmap.png',
+  image: '/images/roadmaps/data-scientist-roadmap.webp',
   imageAlt: 'Comprehensive Data Scientist Roadmap showing phases from Foundations to MLOps',
   estimatedHours: 800,
   difficulty: 'Intermediate',
@@ -214,6 +214,6 @@ export const dataScientistRoadmap = {
   relatedTools: ['codePlayground', 'mcqGenerator', 'documentSummarizer'],
   meta: {
     keywords: 'data scientist roadmap 2026, learn data science, python data science, ml engineer path, data science career',
-    ogImage: '/images/roadmaps/data-scientist-roadmap.png'
+    ogImage: '/images/roadmaps/data-scientist-roadmap.webp'
   }
 };
