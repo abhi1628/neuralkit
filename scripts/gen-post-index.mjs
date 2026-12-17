@@ -9,8 +9,9 @@
 // Tutorial files (…-part-N, …-series, …-landing) are skipped; they belong to /tutorials.
 //
 // Optional per-post fields: `hidden: true` keeps a post out of the list and sitemap (its file stays).
+// A post whose address has a /learn/<slug> redirect in vercel.json is skipped automatically.
 
-import { readdir, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -18,6 +19,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS = join(ROOT, 'src', 'posts');
 const OUT = join(ROOT, 'src', 'data', 'postIndex.js');
 const META = ['slug', 'title', 'date', 'readTime', 'category', 'categoryColor', 'excerpt', 'coverEmoji', 'tags'];
+
+// Articles whose /learn/<slug> address is redirected in vercel.json were merged or retired:
+// skip them even if their file is still in src/posts (e.g. not deleted after an upload).
+const vercel = JSON.parse(await readFile(join(ROOT, 'vercel.json'), 'utf8'));
+const RETIRED = new Set((vercel.redirects || [])
+  .map((r) => /^\/learn\/([^/]+)$/.exec(r.source || '')?.[1])
+  .filter(Boolean));
 
 const isTutorial = (f) => /-part-\d+\.js$|-series\.js$|-landing\.js$/.test(f);
 const time = (d) => { const t = new Date(d).getTime(); return Number.isFinite(t) ? t : 0; };
@@ -36,7 +44,7 @@ for (const file of files) {
     process.exit(1);
   }
   seen.set(post.slug, file);
-  if (post.hidden) continue;
+  if (post.hidden || RETIRED.has(post.slug)) continue;
   const meta = Object.fromEntries(META.filter((k) => post[k] !== undefined).map((k) => [k, post[k]]));
   entries.push({ meta, file: file.replace(/\.js$/, ''), t: time(post.date) });
 }
@@ -52,4 +60,4 @@ ${entries.map((e) => `  ${JSON.stringify(e.meta.slug)}: () => import("../posts/$
 };
 `;
 await writeFile(OUT, out);
-console.log(`✓ postIndex.js: ${entries.length} articles`);
+console.log(`✓ postIndex.js: ${entries.length} articles${RETIRED.size ? ` (${RETIRED.size} retired addresses skipped)` : ''}`);
