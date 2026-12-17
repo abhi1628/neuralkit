@@ -15,6 +15,7 @@ import {
 import { UPLOAD_TOOLS } from './data/uploadTools';
 import { slugForCard } from './data/toolPages';
 import RouteTracker from './components/RouteTracker';
+import SiteFooter from './components/SiteFooter';
 
 import ErrorBoundary from './components/ErrorBoundary';
 import ScrollToTop from './components/ScrollToTop';
@@ -118,7 +119,7 @@ function AskAuthorSection() {
 }
 
 // ── About section ─────────────────────────────────────────────
-function AboutSection({ currentYear }) {
+function AboutSection() {
   const navigate = useNavigate();
 
   return (
@@ -154,9 +155,6 @@ function AboutSection({ currentYear }) {
           Verify on the official Udyam portal ↗
         </a>
       </div>
-      <div style={{ borderTop: '1px solid var(--border-medium)', paddingTop: '20px', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
-        © {currentYear} ZeroAPI · Made in Jabalpur, India
-      </div>
     </section>
   );
 }
@@ -166,7 +164,6 @@ function AppInner() {
   const [activeTool,     setActiveTool]     = useState(0);
   const [activeSection,  setActiveSection]  = useState('ai');
   const [visitorStats,   setVisitorStats]   = useState(null);
-  const currentYear = new Date().getFullYear();
 
   useEffect(() => { fetchVisitorStats().then(setVisitorStats); }, []);
 
@@ -193,7 +190,7 @@ function AppInner() {
 
       <AskAuthorSection />
       <UserFeedback />
-      <AboutSection currentYear={currentYear} />
+      <AboutSection />
 
       <ChatWidget />
 
@@ -257,6 +254,7 @@ export default function App() {
           <Route path="*"            element={<AppInner />} />
         </Routes>
       </Suspense>
+      <SiteFooter />
     </ErrorBoundary>
   );
 }

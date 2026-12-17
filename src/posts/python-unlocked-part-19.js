@@ -1,5 +1,5 @@
 const post = {
-  "slug": "part-19-closures",
+  "slug": "part-19-closures-lexical",
   "seriesSlug": "python-unlocked",
   "partNumber": 19,
   "totalParts": 30,
@@ -1079,7 +1079,7 @@ if __name__ == "__main__":
     {
       "type": "cta",
       "text": "Start Part 20: Decorators — The Python Superpower →",
-      "href": "/tutorials/python-unlocked/part-20-decorators",
+      "href": "/tutorials/python-unlocked/part-20-decorators-superpower",
       "note": "30 min read · @syntax · functools.wraps · Decorators with args · Built-in decorators"
     }
   ]

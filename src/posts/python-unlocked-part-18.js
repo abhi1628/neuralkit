@@ -1088,7 +1088,7 @@ if __name__ == "__main__":
     {
       "type": "cta",
       "text": "Start Part 19: Closures & Lexical Scoping →",
-      "href": "/tutorials/python-unlocked/part-19-closures",
+      "href": "/tutorials/python-unlocked/part-19-closures-lexical",
       "note": "24 min read · Closure definition · Factory functions · nonlocal · Late binding trap"
     }
   ]

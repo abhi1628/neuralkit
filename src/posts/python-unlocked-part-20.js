@@ -1,5 +1,5 @@
 const post = {
-  "slug": "part-20-decorators",
+  "slug": "part-20-decorators-superpower",
   "seriesSlug": "python-unlocked",
   "partNumber": 20,
   "totalParts": 30,
@@ -1036,7 +1036,7 @@ if __name__ == "__main__":
     {
       "type": "cta",
       "text": "Start Part 21: Error Handling & Exceptions →",
-      "href": "/tutorials/python-unlocked/part-21-error-handling",
+      "href": "/tutorials/python-unlocked/part-21-generators-iterators",
       "note": "26 min read · try-except-else-finally · Custom exceptions · Exception hierarchy · Context managers"
     }
   ]

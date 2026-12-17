@@ -51,7 +51,8 @@ const CONTENT_MAP = {
     "part-3-inheritance-relationships": () => import("../posts/oop-cpp-mastery-part-3"),
     "part-4-polymorphism": () => import("../posts/oop-cpp-mastery-part-4"),
     "part-5-strings-exceptions-threads-collections": () => import("../posts/oop-cpp-mastery-part-5"),
-    "part-6-previous-year-solved-papers": () => import("../posts/oop-cpp-mastery-part-6")
+    "part-6-cpp-java-python-interview-prep": () => import("../posts/oop-cpp-mastery-part-6"),
+    "part-6-previous-year-solved-papers": () => import("../posts/oop-cpp-mastery-part-6"), // old address
   },
   "ml-exam-mastery": {
     "part-1-ml-foundations": () => import("../posts/ml-exam-mastery-part-1"),

@@ -1,5 +1,5 @@
 const post = {
-  "slug": "part-10-lists-the-workhorse",
+  "slug": "part-10-lists-workhorse",
   "seriesSlug": "python-unlocked",
   "partNumber": 10,
   "totalParts": 30,
