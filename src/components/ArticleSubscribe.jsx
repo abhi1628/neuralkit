@@ -3,7 +3,7 @@ import { useState } from "react";
 
 export default function ArticleSubscribe({ theme, postSlug }) {
   const isDark = theme === "dark";
-  const ac     = isDark ? "#a78bfa" : "#7c3aed";
+  const ac     = isDark ? "#3cc5ad" : "#0d6e63";
 
   const [email,   setEmail]   = useState("");
   const [status,  setStatus]  = useState("idle"); // idle | loading | success | duplicate | error
@@ -61,15 +61,15 @@ export default function ArticleSubscribe({ theme, postSlug }) {
   const containerStyle = {
     marginTop: "40px",
     background: isDark
-      ? "rgba(167,139,250,0.04)"
-      : "rgba(124,58,237,0.04)",
-    border: `1px solid ${isDark ? "rgba(167,139,250,0.15)" : "rgba(124,58,237,0.15)"}`,
+      ? "rgba(60,197,173,0.04)"
+      : "rgba(13,110,99,0.04)",
+    border: `1px solid ${isDark ? "rgba(60,197,173,0.15)" : "rgba(13,110,99,0.15)"}`,
     borderRadius: "16px",
     padding: "28px 32px",
   };
 
   const labelStyle = {
-    fontFamily: "'Space Mono',monospace",
+    fontFamily: "'IBM Plex Mono',monospace",
     fontSize: "0.62rem",
     color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)",
     letterSpacing: "0.12em",
@@ -78,7 +78,7 @@ export default function ArticleSubscribe({ theme, postSlug }) {
   };
 
   const headingStyle = {
-    fontFamily: "'Syne',sans-serif",
+    fontFamily: "'IBM Plex Sans',sans-serif",
     fontWeight: 700,
     fontSize: "1.05rem",
     color: isDark ? "#fff" : "#1a1a1a",
@@ -114,7 +114,7 @@ export default function ArticleSubscribe({ theme, postSlug }) {
     padding: "10px 14px",
     color: isDark ? "#fff" : "#1a1a1a",
     fontSize: "0.88rem",
-    fontFamily: "'DM Sans',sans-serif",
+    fontFamily: "'IBM Plex Sans',sans-serif",
     outline: "none",
     minWidth: 0,
   };
@@ -122,15 +122,15 @@ export default function ArticleSubscribe({ theme, postSlug }) {
   const btnStyle = {
     background:
       status === "loading"
-        ? isDark ? "rgba(167,139,250,0.3)" : "rgba(124,58,237,0.3)"
-        : "linear-gradient(135deg,#a78bfa,#818cf8)",
+        ? isDark ? "rgba(60,197,173,0.3)" : "rgba(13,110,99,0.3)"
+        : "var(--accent)",
     border: "none",
     borderRadius: "8px",
     padding: "10px 22px",
     color: "#fff",
     fontWeight: 700,
     fontSize: "0.82rem",
-    fontFamily: "'Space Mono',monospace",
+    fontFamily: "'IBM Plex Mono',monospace",
     cursor: status === "loading" ? "not-allowed" : "pointer",
     whiteSpace: "nowrap",
     flexShrink: 0,
@@ -184,7 +184,7 @@ export default function ArticleSubscribe({ theme, postSlug }) {
           📬
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={labelStyle}>◆ Newsletter</div>
+          <div style={labelStyle}>Newsletter</div>
           <div style={headingStyle}>Enjoyed this article?</div>
           <p style={subtitleStyle}>
             Get new deep-dives on AI, Python, and engineering — delivered free. No API key, no signup friction.
@@ -215,7 +215,7 @@ export default function ArticleSubscribe({ theme, postSlug }) {
               marginTop: "10px",
               fontSize: "0.78rem",
               color: "#f87171",
-              fontFamily: "'Space Mono',monospace",
+              fontFamily: "'IBM Plex Mono',monospace",
             }}>
               ⚠ {errMsg}
             </div>
@@ -225,7 +225,7 @@ export default function ArticleSubscribe({ theme, postSlug }) {
             marginTop: "10px",
             fontSize: "0.72rem",
             color: isDark ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.35)",
-            fontFamily: "'Space Mono',monospace",
+            fontFamily: "'IBM Plex Mono',monospace",
           }}>
             No spam. Unsubscribe any time.
           </div>

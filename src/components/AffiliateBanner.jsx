@@ -157,7 +157,7 @@ function DisclosureBadge({ isDark }) {
         alignItems: 'center',
         gap: '4px',
         fontSize: '0.6rem',
-        fontFamily: "'Space Mono', monospace",
+        fontFamily: "'IBM Plex Mono', monospace",
         color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)',
         letterSpacing: '0.05em',
         cursor: 'help',
@@ -228,7 +228,7 @@ export default function AffiliateBanner({ slug, theme }) {
         }}>
           <div>
             <span style={{
-              fontFamily: "'Space Mono', monospace",
+              fontFamily: "'IBM Plex Mono', monospace",
               fontSize: '0.62rem',
               color: affiliate.color,
               letterSpacing: '0.12em',
@@ -236,7 +236,7 @@ export default function AffiliateBanner({ slug, theme }) {
               fontWeight: 700
             }}>Recommended</span>
             <div style={{
-              fontFamily: "'Syne', sans-serif",
+              fontFamily: "'IBM Plex Sans', sans-serif",
               fontWeight: 700,
               fontSize: '1rem',
               color: isDark ? '#fff' : '#1a1a1a',
@@ -253,7 +253,7 @@ export default function AffiliateBanner({ slug, theme }) {
           <span style={{
             background: 'linear-gradient(135deg, ' + affiliate.color + ', ' + affiliate.color + '88)',
             color: '#fff',
-            fontFamily: "'Space Mono', monospace",
+            fontFamily: "'IBM Plex Mono', monospace",
             fontSize: '0.72rem',
             fontWeight: 700,
             padding: '6px 14px',
@@ -294,14 +294,14 @@ export function MultiAffiliateBanner({ slug, theme }) {
   return (
     <div style={{ margin: '32px 0' }}>
       <div style={{
-        fontFamily: "'Space Mono', monospace",
+        fontFamily: "'IBM Plex Mono', monospace",
         fontSize: '0.62rem',
         color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)',
         letterSpacing: '0.15em',
         textTransform: 'uppercase',
         marginBottom: '12px'
       }}>
-        ◆ Continue Learning
+        Continue Learning
       </div>
       {brands.map((brand, i) => (
         <AffiliateBanner key={brand} slug={brand} theme={theme} />

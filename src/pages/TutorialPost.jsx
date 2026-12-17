@@ -90,7 +90,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
       return <p key={i} style={{ fontSize: "1.05rem", color: text, lineHeight: 1.85, fontWeight: 400, marginBottom: "28px", borderLeft: `3px solid ${seriesColor}`, paddingLeft: "18px", textAlign: "left" }}>{block.text}</p>;
 
     case "h2":
-      return <h2 key={i} style={{ fontFamily: "'Syne',sans-serif", fontSize: "clamp(1.2rem,2.5vw,1.5rem)", fontWeight: 800, color: isDark ? "#fff" : "#1a1a1a", marginTop: "44px", marginBottom: "14px", letterSpacing: "-0.02em", textAlign: "left" }}>{block.text}</h2>;
+      return <h2 key={i} style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(1.2rem,2.5vw,1.5rem)", fontWeight: 800, color: isDark ? "#fff" : "#1a1a1a", marginTop: "44px", marginBottom: "14px", letterSpacing: "-0.02em", textAlign: "left" }}>{block.text}</h2>;
 
     case "p":
       return <p key={i} style={{ fontSize: "0.95rem", color: text, lineHeight: 1.85, marginBottom: "18px", textAlign: "left" }}>{block.text}</p>;
@@ -98,8 +98,8 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
     case "code-block":
       return (
         <div key={i} style={{ margin: "24px 0" }}>
-          {block.label && <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.62rem", color: seriesColor, letterSpacing: "0.08em", marginBottom: "8px", textTransform: "uppercase", textAlign: "left" }}>◆ {block.label}</div>}
-          <pre style={{ background: isDark ? "#0d1117" : "#1a1a2e", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.15)"}`, borderRadius: "10px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'Space Mono',monospace", fontSize: "0.78rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
+          {block.label && <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: seriesColor, letterSpacing: "0.08em", marginBottom: "8px", textTransform: "uppercase", textAlign: "left" }}>{block.label}</div>}
+          <pre style={{ background: isDark ? "#1a1a18" : "#1f1f1d", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.15)"}`, borderRadius: "10px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.78rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
             <code>{block.code}</code>
           </pre>
         </div>
@@ -134,7 +134,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
         <div key={i} style={{ margin: "24px 0", display: "flex", flexDirection: "column", gap: "14px" }}>
           {block.items.map((step, j) => (
             <div key={j} style={{ display: "flex", gap: "16px", alignItems: "flex-start" }}>
-              <div style={{ background: seriesColor, color: "#000", fontFamily: "'Space Mono',monospace", fontSize: "0.75rem", fontWeight: 700, width: "28px", height: "28px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>{step.num}</div>
+              <div style={{ background: seriesColor, color: "#000", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.75rem", fontWeight: 700, width: "28px", height: "28px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>{step.num}</div>
               <div>
                 <div style={{ fontWeight: 700, fontSize: "0.92rem", color: isDark ? "#fff" : "#1a1a1a", marginBottom: "4px" }}>{step.title}</div>
                 <div style={{ fontSize: "0.85rem", color: text, lineHeight: 1.7 }}>{step.text}</div>
@@ -162,7 +162,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
         <div key={i} style={{ margin: "24px 0", display: "flex", flexDirection: "column", gap: "12px" }}>
           {block.items.map((item, j) => (
             <div key={j} style={{ background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)", border: `1px solid ${border}`, borderRadius: "10px", padding: "14px 18px" }}>
-              <div style={{ fontWeight: 700, fontSize: "0.88rem", color: seriesColor, marginBottom: "5px", fontFamily: "'Space Mono',monospace" }}>{item.title}</div>
+              <div style={{ fontWeight: 700, fontSize: "0.88rem", color: seriesColor, marginBottom: "5px", fontFamily: "'IBM Plex Mono',monospace" }}>{item.title}</div>
               <div style={{ fontSize: "0.84rem", color: text, lineHeight: 1.7 }}>{item.desc}</div>
             </div>
           ))}
@@ -172,8 +172,8 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
     case "cta":
       return (
         <div key={i} style={{ margin: "32px 0", textAlign: "center" }}>
-          <a href={block.href} style={{ display: "inline-block", background: "linear-gradient(135deg,#10b981,#059669)", color: "#fff", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "12px", textDecoration: "none", fontFamily: "'Space Mono',monospace" }}>{block.text}</a>
-          {block.note && <div style={{ marginTop: "10px", fontSize: "0.75rem", color: muted, fontFamily: "'Space Mono',monospace" }}>{block.note}</div>}
+          <a href={block.href} style={{ display: "inline-block", background: "var(--accent)", color: "#fff", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "12px", textDecoration: "none", fontFamily: "'IBM Plex Mono',monospace" }}>{block.text}</a>
+          {block.note && <div style={{ marginTop: "10px", fontSize: "0.75rem", color: muted, fontFamily: "'IBM Plex Mono',monospace" }}>{block.note}</div>}
         </div>
       );
 
@@ -196,7 +196,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
                 color: muted, 
                 marginTop: "12px", 
                 fontStyle: "italic",
-                fontFamily: "'Space Mono',monospace"
+                fontFamily: "'IBM Plex Mono',monospace"
               }}>
                 {block.caption}
               </div>
@@ -211,7 +211,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
             <thead>
               <tr>
                 {block.headers.map((h, hi) => (
-                  <th key={hi} style={{ textAlign: "left", padding: "12px 16px", background: `${seriesColor}18`, color: isDark ? "#fff" : "#1a1a1a", fontFamily: "'Space Mono',monospace", fontSize: "0.72rem", letterSpacing: "0.03em", borderBottom: `1px solid ${seriesColor}33`, whiteSpace: "nowrap" }}>
+                  <th key={hi} style={{ textAlign: "left", padding: "12px 16px", background: `${seriesColor}18`, color: isDark ? "#fff" : "#1a1a1a", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.72rem", letterSpacing: "0.03em", borderBottom: `1px solid ${seriesColor}33`, whiteSpace: "nowrap" }}>
                     {h}
                   </th>
                 ))}
@@ -279,8 +279,8 @@ export default function TutorialPost({ theme }) {
   // Loading state
   if (loading) {
     return (
-      <div style={{ minHeight: "100vh", background: isDark ? "#08070f" : "#faf8ff", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ fontFamily: "'Space Mono',monospace", color: seriesColor, fontSize: "0.85rem" }}>Loading tutorial...</div>
+      <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ fontFamily: "'IBM Plex Mono',monospace", color: seriesColor, fontSize: "0.85rem" }}>Loading tutorial...</div>
       </div>
     );
   }
@@ -288,10 +288,10 @@ export default function TutorialPost({ theme }) {
   // Error state
   if (error) {
     return (
-      <div style={{ minHeight: "100vh", background: isDark ? "#08070f" : "#faf8ff", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
+      <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
         <div style={{ fontSize: "3rem" }}>📭</div>
-        <div style={{ fontFamily: "'Syne',sans-serif", fontSize: "1.5rem", fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a" }}>{error}</div>
-        <button onClick={() => navigate("/tutorials")} style={{ background: "linear-gradient(135deg,#10b981,#059669)", border: "none", borderRadius: "10px", padding: "10px 24px", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: "'Space Mono',monospace" }}>
+        <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "1.5rem", fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a" }}>{error}</div>
+        <button onClick={() => navigate("/tutorials")} style={{ background: "var(--accent)", border: "none", borderRadius: "10px", padding: "10px 24px", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace" }}>
           ← All Tutorials
         </button>
       </div>
@@ -305,15 +305,15 @@ export default function TutorialPost({ theme }) {
   const nextPart = currentPartIndex < series.parts.length - 1 ? series.parts[currentPartIndex + 1] : null;
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#08070f" : "#faf8ff", width: "100%" }}>
+    <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", width: "100%" }}>
       {/* Series Header Banner */}
       <div style={{ background: isDark ? "rgba(16,185,129,0.04)" : "rgba(16,185,129,0.03)", borderBottom: `1px solid ${isDark ? "rgba(16,185,129,0.1)" : "rgba(16,185,129,0.15)"}` }}>
         <div style={{ maxWidth: "800px", margin: "0 auto", padding: "72px 24px 24px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
-            <button onClick={() => navigate(`/tutorials/${seriesSlug}`)} style={{ background: "transparent", border: `1px solid ${isDark ? "rgba(16,185,129,0.3)" : "rgba(16,185,129,0.3)"}`, borderRadius: "8px", color: seriesColor, fontSize: "0.78rem", cursor: "pointer", fontFamily: "'Space Mono',monospace", padding: "6px 14px", fontWeight: 600 }}>
+            <button onClick={() => navigate(`/tutorials/${seriesSlug}`)} style={{ background: "transparent", border: `1px solid ${isDark ? "rgba(16,185,129,0.3)" : "rgba(16,185,129,0.3)"}`, borderRadius: "8px", color: seriesColor, fontSize: "0.78rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", padding: "6px 14px", fontWeight: 600 }}>
               ← Series Overview
             </button>
-            <button onClick={() => navigate("/tutorials")} style={{ background: "transparent", border: `1px solid ${isDark ? "rgba(167,139,250,0.2)" : "rgba(124,58,237,0.2)"}`, borderRadius: "8px", color: isDark ? "#a78bfa" : "#7c3aed", fontSize: "0.78rem", cursor: "pointer", fontFamily: "'Space Mono',monospace", padding: "6px 14px", fontWeight: 600 }}>
+            <button onClick={() => navigate("/tutorials")} style={{ background: "transparent", border: `1px solid ${isDark ? "rgba(60,197,173,0.2)" : "rgba(13,110,99,0.2)"}`, borderRadius: "8px", color: isDark ? "#3cc5ad" : "#0d6e63", fontSize: "0.78rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", padding: "6px 14px", fontWeight: 600 }}>
               All Tutorials
             </button>
           </div>
@@ -329,21 +329,21 @@ export default function TutorialPost({ theme }) {
                 transition: "all 0.3s"
               }} />
             ))}
-            <span style={{ fontSize: "0.65rem", color: seriesColor, fontFamily: "'Space Mono',monospace", marginLeft: "4px" }}>
+            <span style={{ fontSize: "0.65rem", color: seriesColor, fontFamily: "'IBM Plex Mono',monospace", marginLeft: "4px" }}>
               Part {currentPartIndex + 1} of {series ? series.parts.length : 0}
             </span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px", flexWrap: "wrap" }}>
-            <span style={{ background: `${seriesColor}18`, border: `1px solid ${seriesColor}33`, borderRadius: "100px", padding: "4px 14px", fontSize: "0.68rem", fontFamily: "'Space Mono',monospace", color: seriesColor }}>
+            <span style={{ background: `${seriesColor}18`, border: `1px solid ${seriesColor}33`, borderRadius: "100px", padding: "4px 14px", fontSize: "0.68rem", fontFamily: "'IBM Plex Mono',monospace", color: seriesColor }}>
               {post.category}
             </span>
-            <span style={{ fontSize: "0.7rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", fontFamily: "'Space Mono',monospace" }}>
+            <span style={{ fontSize: "0.7rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", fontFamily: "'IBM Plex Mono',monospace" }}>
               {post.date} · {post.readTime}
             </span>
           </div>
 
-          <h1 style={{ fontFamily: "'Syne',sans-serif", fontSize: "clamp(1.6rem,4vw,2.5rem)", fontWeight: 800, color: isDark ? "#fff" : "#1a1a1a", letterSpacing: "-0.03em", lineHeight: 1.15, marginBottom: "16px", textAlign: "left" }}>
+          <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(1.6rem,4vw,2.5rem)", fontWeight: 800, color: isDark ? "#fff" : "#1a1a1a", letterSpacing: "-0.03em", lineHeight: 1.15, marginBottom: "16px", textAlign: "left" }}>
             {post.title}
           </h1>
           <p style={{ fontSize: "1.05rem", color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.6)", lineHeight: 1.7, textAlign: "left", maxWidth: "680px" }}>
@@ -351,7 +351,7 @@ export default function TutorialPost({ theme }) {
           </p>
           <div style={{ display: "flex", gap: "10px", marginTop: "16px", flexWrap: "wrap" }}>
             {post.tags && post.tags.map(tag => (
-              <span key={tag} style={{ fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.35)", fontFamily: "'Space Mono',monospace" }}>
+              <span key={tag} style={{ fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.35)", fontFamily: "'IBM Plex Mono',monospace" }}>
                 #{tag}
               </span>
             ))}
@@ -365,25 +365,25 @@ export default function TutorialPost({ theme }) {
 
         {/* Part Navigation */}
         <div style={{ marginTop: "64px", paddingTop: "32px", borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}` }}>
-          <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.65rem", color: seriesColor, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "18px" }}>
-            ◆ Series Navigation
+          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: seriesColor, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "18px" }}>
+            Series Navigation
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
             {prevPart ? (
               <button onClick={() => navigate(`/tutorials/${seriesSlug}/${prevPart.slug}`)} style={{ flex: 1, minWidth: "200px", background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`, borderRadius: "12px", padding: "16px 20px", cursor: "pointer", textAlign: "left", transition: "all 0.2s" }}>
-                <div style={{ fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.5)", fontFamily: "'Space Mono',monospace", marginBottom: "6px" }}>← Previous</div>
+                <div style={{ fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.5)", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "6px" }}>← Previous</div>
                 <div style={{ fontWeight: 700, fontSize: "0.9rem", color: isDark ? "#fff" : "#1a1a1a" }}>{prevPart.title}</div>
               </button>
             ) : <div style={{ flex: 1, minWidth: "200px" }} />}
 
             {nextPart ? (
               <button onClick={() => navigate(`/tutorials/${seriesSlug}/${nextPart.slug}`)} style={{ flex: 1, minWidth: "200px", background: isDark ? "rgba(16,185,129,0.06)" : "rgba(16,185,129,0.05)", border: `1px solid ${seriesColor}33`, borderRadius: "12px", padding: "16px 20px", cursor: "pointer", textAlign: "right", transition: "all 0.2s" }}>
-                <div style={{ fontSize: "0.65rem", color: seriesColor, fontFamily: "'Space Mono',monospace", marginBottom: "6px" }}>Next →</div>
+                <div style={{ fontSize: "0.65rem", color: seriesColor, fontFamily: "'IBM Plex Mono',monospace", marginBottom: "6px" }}>Next →</div>
                 <div style={{ fontWeight: 700, fontSize: "0.9rem", color: isDark ? "#fff" : "#1a1a1a" }}>{nextPart.title}</div>
               </button>
             ) : (
               <button onClick={() => navigate(`/tutorials/${seriesSlug}`)} style={{ flex: 1, minWidth: "200px", background: isDark ? "rgba(16,185,129,0.06)" : "rgba(16,185,129,0.05)", border: `1px solid ${seriesColor}33`, borderRadius: "12px", padding: "16px 20px", cursor: "pointer", textAlign: "right" }}>
-                <div style={{ fontSize: "0.65rem", color: seriesColor, fontFamily: "'Space Mono',monospace", marginBottom: "6px" }}>Series Complete ✓</div>
+                <div style={{ fontSize: "0.65rem", color: seriesColor, fontFamily: "'IBM Plex Mono',monospace", marginBottom: "6px" }}>Series Complete ✓</div>
                 <div style={{ fontWeight: 700, fontSize: "0.9rem", color: isDark ? "#fff" : "#1a1a1a" }}>Back to Overview</div>
               </button>
             )}

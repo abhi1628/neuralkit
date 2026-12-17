@@ -8,14 +8,14 @@ export default function RoadmapList() {
   const { theme } = useTheme();
   const navigate = useNavigate();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#a78bfa' : '#7c3aed';
+  const ac = isDark ? '#3cc5ad' : '#0d6e63';
 
   return (
     <div style={{ 
       minHeight: '100vh', 
-      background: isDark ? '#0a0a0f' : '#ffffff', 
+      background: isDark ? '#141413' : '#ffffff', 
       color: isDark ? '#ffffff' : '#1a1a1a', 
-      fontFamily: "'DM Sans', sans-serif", 
+      fontFamily: "'IBM Plex Sans', sans-serif", 
       padding: '100px 32px 80px' 
     }}>
       <div style={{ maxWidth: '960px', margin: '0 auto' }}>
@@ -23,13 +23,13 @@ export default function RoadmapList() {
         <button 
           onClick={() => navigate('/')} 
           style={{ 
-            background: isDark ? 'rgba(167,139,250,0.1)' : 'rgba(124,58,237,0.07)', 
-            border: isDark ? '1px solid rgba(167,139,250,0.25)' : '1px solid rgba(124,58,237,0.2)', 
+            background: isDark ? 'rgba(60,197,173,0.1)' : 'rgba(13,110,99,0.07)', 
+            border: isDark ? '1px solid rgba(60,197,173,0.25)' : '1px solid rgba(13,110,99,0.2)', 
             borderRadius: '8px', 
             color: ac, 
             fontSize: '0.82rem', 
             cursor: 'pointer', 
-            fontFamily: "'Space Mono',monospace", 
+            fontFamily: "'IBM Plex Mono',monospace", 
             marginBottom: '36px', 
             display: 'flex', 
             alignItems: 'center', 
@@ -44,17 +44,17 @@ export default function RoadmapList() {
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
           <div style={{ 
-            fontFamily: "'Space Mono',monospace", 
+            fontFamily: "'IBM Plex Mono',monospace", 
             fontSize: '0.7rem', 
             color: ac, 
             letterSpacing: '0.2em', 
             textTransform: 'uppercase', 
             marginBottom: '16px' 
           }}>
-            ◆ Career Paths
+            Career Paths
           </div>
           <h1 style={{ 
-            fontFamily: "'Syne',sans-serif", 
+            fontFamily: "'IBM Plex Sans',sans-serif", 
             fontSize: 'clamp(2rem,5vw,3.2rem)', 
             fontWeight: 800, 
             letterSpacing: '-0.03em', 
@@ -102,8 +102,8 @@ export default function RoadmapList() {
                 e.currentTarget.style.borderColor = ac;
                 e.currentTarget.style.transform = 'translateY(-3px)';
                 e.currentTarget.style.boxShadow = isDark 
-                  ? '0 8px 32px rgba(167,139,250,0.15)' 
-                  : '0 8px 32px rgba(124,58,237,0.1)';
+                  ? '0 8px 32px rgba(60,197,173,0.15)' 
+                  : '0 8px 32px rgba(13,110,99,0.1)';
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)';
@@ -120,7 +120,7 @@ export default function RoadmapList() {
                 <span style={{ fontSize: '2.4rem', lineHeight: 1 }}>{roadmap.icon}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ 
-                    fontFamily: "'Syne',sans-serif", 
+                    fontFamily: "'IBM Plex Sans',sans-serif", 
                     fontWeight: 700, 
                     fontSize: '1.05rem', 
                     color: isDark ? '#ffffff' : '#1a1a1a',
@@ -132,7 +132,7 @@ export default function RoadmapList() {
                   <div style={{ 
                     fontSize: '0.72rem', 
                     color: ac, 
-                    fontFamily: "'Space Mono',monospace" 
+                    fontFamily: "'IBM Plex Mono',monospace" 
                   }}>
                     {roadmap.category} · {roadmap.estimatedHours}+ hours
                   </div>
@@ -158,7 +158,7 @@ export default function RoadmapList() {
                 {roadmap.phases.slice(0, 4).map((phase, i) => (
                   <span key={i} style={{
                     fontSize: '0.68rem',
-                    fontFamily: "'Space Mono',monospace",
+                    fontFamily: "'IBM Plex Mono',monospace",
                     color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)',
                     background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
                     padding: '3px 10px',
@@ -170,7 +170,7 @@ export default function RoadmapList() {
                 {roadmap.phases.length > 4 && (
                   <span style={{
                     fontSize: '0.68rem',
-                    fontFamily: "'Space Mono',monospace",
+                    fontFamily: "'IBM Plex Mono',monospace",
                     color: ac,
                     padding: '3px 10px'
                   }}>
@@ -190,7 +190,7 @@ export default function RoadmapList() {
                 <span style={{
                   fontSize: '0.75rem',
                   color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.45)',
-                  fontFamily: "'Space Mono',monospace"
+                  fontFamily: "'IBM Plex Mono',monospace"
                 }}>
                   Difficulty: {roadmap.difficulty}
                 </span>
@@ -198,7 +198,7 @@ export default function RoadmapList() {
                   color: ac,
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  fontFamily: "'Space Mono',monospace"
+                  fontFamily: "'IBM Plex Mono',monospace"
                 }}>
                   View Roadmap →
                 </span>

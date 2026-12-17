@@ -10,15 +10,15 @@ import InterviewCoach from './InterviewCoach';
 export default function DevToolsPanel() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#a78bfa' : '#7c3aed';
+  const ac = isDark ? '#3cc5ad' : '#0d6e63';
   const [active, setActive] = useState(0);
   const info = DEV_TOOLS[active];
 
   return (
     <section id="devtools" style={{ maxWidth: '960px', margin: '0 auto', padding: '80px 32px 120px' }}>
       <div style={{ marginBottom: '48px', textAlign: 'center' }}>
-        <div style={{ fontFamily: "'Space Mono',monospace", fontSize: '0.7rem', color: ac, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '16px' }}>◆ Dev Tools</div>
-        <h2 style={{ fontFamily: "'Syne',sans-serif", fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 800, letterSpacing: '-0.03em', color: isDark ? '#fff' : '#1a1a1a' }}>Visual. Interactive. Zero Signup.</h2>
+        <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: '0.7rem', color: ac, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '16px' }}>Dev Tools</div>
+        <h2 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 800, letterSpacing: '-0.03em', color: isDark ? '#fff' : '#1a1a1a' }}>Visual. Interactive. Zero Signup.</h2>
         <p style={{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.6)', marginTop: '14px', fontSize: '1rem', fontWeight: 300 }}>
           Tools that go beyond text — diagrams, charts, and simulations that ChatGPT can&apos;t render.
         </p>
@@ -32,7 +32,7 @@ export default function DevToolsPanel() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '28px', paddingBottom: '20px', borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}` }}>
           <span style={{ fontSize: '1.5rem' }}>{info.icon}</span>
           <div>
-            <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: '1.1rem', color: isDark ? '#fff' : '#1a1a1a' }}>{info.name}</div>
+            <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontWeight: 700, fontSize: '1.1rem', color: isDark ? '#fff' : '#1a1a1a' }}>{info.name}</div>
             <div style={{ fontSize: '0.8rem', color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.6)', marginTop: '2px' }}>{info.tagline}</div>
           </div>
         </div>
@@ -50,7 +50,7 @@ export function AnalyticsDashboardSnippet() {
   
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#a78bfa' : '#7c3aed';
+  const ac = isDark ? '#3cc5ad' : '#0d6e63';
 
   useEffect(() => {
     fetch('/api/analytics-stats', {
@@ -72,7 +72,7 @@ export function AnalyticsDashboardSnippet() {
 
   if (loading) {
     return (
-      <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.8rem", color: ac, padding: "20px 0" }}>
+      <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.8rem", color: ac, padding: "20px 0" }}>
         Collecting platform usage logs...
       </div>
     );
@@ -83,7 +83,7 @@ export function AnalyticsDashboardSnippet() {
   return (
     <div style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '20px', color: isDark ? '#fff' : '#1a1a1a' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
-        <h3 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, margin: 0, fontSize: '1.2rem' }}>📊 Platform Performance Dashboard</h3>
+        <h3 style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontWeight: 700, margin: 0, fontSize: '1.2rem' }}>📊 Platform Performance Dashboard</h3>
         
         {/* Live Users Badge */}
         {metrics.liveUsers > 0 && (
@@ -106,8 +106,8 @@ export function AnalyticsDashboardSnippet() {
           padding: '16px', borderRadius: '12px', 
           border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.08)'
         }}>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.65rem', color: ac, marginBottom: '12px', display: 'flex', justifyContent: 'space-between' }}>
-            <span>◆ LAST 7 DAYS TREND</span>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.65rem', color: ac, marginBottom: '12px', display: 'flex', justifyContent: 'space-between' }}>
+            <span>LAST 7 DAYS TREND</span>
             <span style={{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }}>Views + Runs</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', height: '80px', paddingBottom: '24px' }}>
@@ -131,7 +131,7 @@ export function AnalyticsDashboardSnippet() {
                     minHeight: day.runs > 0 ? '2px' : '0'
                   }}></div>
                 </div>
-                <span style={{ fontSize: '0.6rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)', fontFamily: "'Space Mono', monospace" }}>
+                <span style={{ fontSize: '0.6rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)', fontFamily: "'IBM Plex Mono', monospace" }}>
                   {day.date.slice(5)} {/* MM-DD */}
                 </span>
                 {day.total > 0 && (
@@ -156,11 +156,11 @@ export function AnalyticsDashboardSnippet() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', flexWrap: 'wrap' }}>
         {/* SEO Page Views */}
         <div style={{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)', padding: '16px', borderRadius: '12px', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.08)' }}>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.65rem', color: ac, marginBottom: '10px' }}>◆ SEO PAGE VIEWS</div>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.65rem', color: ac, marginBottom: '10px' }}>SEO PAGE VIEWS</div>
           {Object.entries(metrics.views || {}).length === 0 ? <span style={{ fontSize: '0.8rem', color: 'gray' }}>No active page views logged yet.</span> : 
             Object.entries(metrics.views).map(([key, val]) => (
               <div key={key} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', padding: '4px 0' }}>
-                <span style={{ fontFamily: "'Space Mono', monospace" }}>/{key}</span>
+                <span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>/{key}</span>
                 <span style={{ fontWeight: 700 }}>{val} views</span>
               </div>
             ))}
@@ -168,11 +168,11 @@ export function AnalyticsDashboardSnippet() {
 
         {/* Model Run Invocations */}
         <div style={{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)', padding: '16px', borderRadius: '12px', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.08)' }}>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.65rem', color: '#34d399', marginBottom: '10px' }}>◆ MODEL RUN INVOCATIONS</div>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.65rem', color: '#34d399', marginBottom: '10px' }}>MODEL RUN INVOCATIONS</div>
           {Object.entries(metrics.runs || {}).length === 0 ? <span style={{ fontSize: '0.8rem', color: 'gray' }}>No execution logs transmitted.</span> : 
             Object.entries(metrics.runs).map(([key, val]) => (
               <div key={key} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', padding: '4px 0' }}>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.75rem' }}>{key}</span>
+                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.75rem' }}>{key}</span>
                 <span style={{ fontWeight: 700, color: '#34d399' }}>{val} calls</span>
               </div>
             ))}
@@ -186,12 +186,12 @@ export function AnalyticsDashboardSnippet() {
           padding: '16px', borderRadius: '12px', 
           border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.08)'
         }}>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.65rem', color: '#fbbf24', marginBottom: '12px' }}>◆ TOOL BREAKDOWN</div>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.65rem', color: '#fbbf24', marginBottom: '12px' }}>TOOL BREAKDOWN</div>
           {Object.entries(metrics.toolBreakdown).map(([toolName, data]) => (
             <div key={toolName} style={{ marginBottom: '12px', paddingBottom: '12px', borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)'}` }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                 <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{toolName}</span>
-                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.8rem', color: '#fbbf24', fontWeight: 700 }}>{data.count} total</span>
+                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.8rem', color: '#fbbf24', fontWeight: 700 }}>{data.count} total</span>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {Object.entries(data.models).map(([model, count]) => (
@@ -199,7 +199,7 @@ export function AnalyticsDashboardSnippet() {
                     fontSize: '0.7rem', 
                     background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
                     padding: '2px 8px', borderRadius: '4px',
-                    fontFamily: "'Space Mono', monospace"
+                    fontFamily: "'IBM Plex Mono', monospace"
                   }}>
                     {model}: {count}
                   </span>
@@ -214,7 +214,7 @@ export function AnalyticsDashboardSnippet() {
       <div style={{ 
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         fontSize: '0.75rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.5)',
-        fontFamily: "'Space Mono', monospace", paddingTop: '8px',
+        fontFamily: "'IBM Plex Mono', monospace", paddingTop: '8px',
         borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}`
       }}>
         <span>Grand Total: {metrics.grandTotal || 0} events</span>

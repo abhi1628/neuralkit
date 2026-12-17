@@ -11,7 +11,7 @@ function formatMarkdown(text) {
   return text
     .replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight:700">$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/`(.+?)`/g, '<code style="background:rgba(124,58,237,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;">$1</code>')
+    .replace(/`(.+?)`/g, '<code style="background:rgba(13,110,99,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;">$1</code>')
     .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">$1</a>')
     .replace(/\n/g, '<br/>');
 }
@@ -51,7 +51,7 @@ export default function ChatWidget() {
 
   const handleQuickReply = (text) => { if (isLoading || isLimited) return; sendMessage(text); };
 
-  const ac = isDark ? '#a78bfa' : '#7c3aed';
+  const ac = isDark ? '#3cc5ad' : '#0d6e63';
   const bg = isDark ? '#0f0f1a' : '#ffffff';
   const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
   const text = isDark ? '#fff' : '#1a1a1a';
@@ -69,10 +69,10 @@ export default function ChatWidget() {
           style={{
             position: 'fixed', bottom: '24px', right: '24px',
             width: '56px', height: '56px', borderRadius: '50%',
-            background: `linear-gradient(135deg, ${ac}, #818cf8)`,
+            background: `${ac}`,
             border: 'none', color: '#fff', fontSize: '1.4rem', fontWeight: 700,
             cursor: 'pointer',
-            boxShadow: `0 4px 20px ${isDark ? 'rgba(167,139,250,0.3)' : 'rgba(124,58,237,0.25)'}`,
+            boxShadow: `0 4px 20px ${isDark ? 'rgba(60,197,173,0.3)' : 'rgba(13,110,99,0.25)'}`,
             zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center',
             transition: 'transform 0.2s',
           }}
@@ -91,7 +91,7 @@ export default function ChatWidget() {
           background: bg, border: `1px solid ${border}`,
           boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.6)' : '0 20px 60px rgba(0,0,0,0.15)',
           zIndex: 9999, display: 'flex', flexDirection: 'column', overflow: 'hidden',
-          fontFamily: "'DM Sans', sans-serif",
+          fontFamily: "'IBM Plex Sans', sans-serif",
         }}>
           {/* Header */}
           <div style={{
@@ -103,7 +103,7 @@ export default function ChatWidget() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{
                 width: '36px', height: '36px', borderRadius: '50%',
-                background: `linear-gradient(135deg, ${ac}, #818cf8)`,
+                background: `${ac}`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: '1rem', fontWeight: 700, color: '#fff',
               }}>Z</div>
@@ -137,7 +137,7 @@ export default function ChatWidget() {
               <div style={{ textAlign: 'center', padding: '32px 8px', color: textMuted }}>
                 <div style={{
                   width: '56px', height: '56px', borderRadius: '50%',
-                  background: `linear-gradient(135deg, ${ac}, #818cf8)`,
+                  background: `${ac}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '1.5rem', fontWeight: 700, color: '#fff',
                   margin: '0 auto 16px',
@@ -179,7 +179,7 @@ export default function ChatWidget() {
                 {msg.role === 'assistant' && (
                   <div style={{
                     width: '28px', height: '28px', borderRadius: '50%',
-                    background: `linear-gradient(135deg, ${ac}, #818cf8)`,
+                    background: `${ac}`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '0.85rem', color: '#fff', flexShrink: 0, marginTop: '4px',
                   }}>Z</div>
@@ -187,7 +187,7 @@ export default function ChatWidget() {
                 <div style={{
                   maxWidth: 'calc(100% - 40px)', padding: '10px 14px',
                   borderRadius: msg.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-                  background: msg.role === 'user' ? `linear-gradient(135deg, ${ac}, #818cf8)` : (isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'),
+                  background: msg.role === 'user' ? `${ac}` : (isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'),
                   color: msg.role === 'user' ? '#fff' : text,
                   fontSize: '0.9rem', lineHeight: 1.6, wordBreak: 'break-word',
                 }}>
@@ -216,7 +216,7 @@ export default function ChatWidget() {
               <div style={{ display: 'flex', justifyContent: 'flex-start', gap: '8px' }}>
                 <div style={{
                   width: '28px', height: '28px', borderRadius: '50%',
-                  background: `linear-gradient(135deg, ${ac}, #818cf8)`,
+                  background: `${ac}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '0.85rem', color: '#fff', flexShrink: 0,
                 }}>Z</div>
@@ -237,8 +237,8 @@ export default function ChatWidget() {
             {isLimited && (
               <div style={{
                 padding: '16px', borderRadius: '14px', textAlign: 'center',
-                background: isDark ? 'rgba(167,139,250,0.06)' : 'rgba(124,58,237,0.04)',
-                border: `1px solid ${isDark ? 'rgba(167,139,250,0.15)' : 'rgba(124,58,237,0.12)'}`,
+                background: isDark ? 'rgba(60,197,173,0.06)' : 'rgba(13,110,99,0.04)',
+                border: `1px solid ${isDark ? 'rgba(60,197,173,0.15)' : 'rgba(13,110,99,0.12)'}`,
               }}>
                 <div style={{ fontSize: '1.2rem', marginBottom: '6px' }}>✨</div>
                 <div style={{ fontWeight: 600, color: text, fontSize: '0.9rem', marginBottom: '4px' }}>
@@ -248,7 +248,7 @@ export default function ChatWidget() {
                   Start fresh to keep exploring
                 </div>
                 <button onClick={resetChat} style={{
-                  background: `linear-gradient(135deg, ${ac}, #818cf8)`,
+                  background: `${ac}`,
                   border: 'none', borderRadius: '10px',
                   padding: '8px 20px', color: '#fff',
                   fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer',
@@ -275,7 +275,7 @@ export default function ChatWidget() {
                 padding: '12px 16px',
                 background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)',
                 color: text, fontSize: '0.9rem',
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "'IBM Plex Sans', sans-serif",
                 outline: 'none', maxHeight: '120px', lineHeight: 1.5,
               }}
             />
@@ -285,7 +285,7 @@ export default function ChatWidget() {
                 width: '42px', height: '42px', borderRadius: '50%',
                 background: (!input.trim() || isLoading || isLimited)
                   ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)')
-                  : `linear-gradient(135deg, ${ac}, #818cf8)`,
+                  : `${ac}`,
                 border: 'none', color: '#fff', fontSize: '1.1rem',
                 cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0,

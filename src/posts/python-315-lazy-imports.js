@@ -63,6 +63,7 @@ lazy from rich.console import Console
     },
     {
       type: "versions-table",
+      headers: ["Run", "Median time", "Result", "What happens"],
       rows: [
         { version: "Eager imports, --version", released: "472 ms", status: "Baseline", highlight: "Loads pandas, numpy, requests, rich and asyncio just to print one line" },
         { version: "lazy imports, --version", released: "20 ms", status: "23x faster", highlight: "Nothing heavy loads. Almost the same as starting an empty interpreter (17 ms)" },

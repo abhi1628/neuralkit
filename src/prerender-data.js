@@ -2,7 +2,13 @@
 // Build-time only. Vite compiles this (npm run build → "vite build --ssr") so that
 // scripts/prerender.js can read the site's REAL content — the same BLOG_POSTS array the
 // site uses — instead of a hand-typed copy that drifts out of date.
-export { BLOG_POSTS } from './Blog.jsx';
+import { POST_INDEX } from './data/postIndex.js';
+
+// Every article with its full text, in list order (newest first). Built-time only, so loading
+// them all at once is fine here.
+const POST_MODULES = import.meta.glob('./posts/*.js', { eager: true });
+const BY_SLUG = new Map(Object.values(POST_MODULES).map((m) => [m.default?.slug, m.default]));
+export const BLOG_POSTS = POST_INDEX.map((meta) => BY_SLUG.get(meta.slug)).filter(Boolean);
 export * as PRIVACY from './data/privacyContent.js';
 export * as ABOUT from './data/aboutContent.js';
 export { CHALLENGE_CATEGORIES as BREAKIT } from './data/breakitChallenges.js';

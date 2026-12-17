@@ -122,7 +122,7 @@ function block(b) {
         + `<p><strong>Before — ${esc(b.before?.version)}</strong></p><pre><code>${esc(b.before?.code)}</code></pre>`
         + `<p><strong>After — ${esc(b.after?.version)}</strong></p><pre><code>${esc(b.after?.code)}</code></pre></figure>`;
     case 'versions-table':
-      return `<table><thead><tr><th>Version</th><th>Released</th><th>Status</th><th>Key highlights</th></tr></thead><tbody>${
+      return `<table><thead><tr>${(b.headers || ['Version', 'Released', 'Status', 'Key highlights']).map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${
         (b.rows || []).map((r) => `<tr><td>${esc(r.version)}</td><td>${esc(r.released)}</td><td>${esc(r.status)}</td><td>${esc(r.highlight)}</td></tr>`).join('')
       }</tbody></table>`;
     case 'version-guide':

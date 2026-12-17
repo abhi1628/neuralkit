@@ -7,7 +7,7 @@ const MAP = [
   { title: 'Practice', desc: 'Run Python, C, C++, Java and JavaScript in the browser, with test cases and AI help.', target: 'playground' },
 ];
 
-export default function HeroSection({ visitorCount }) {
+export default function HeroSection({ visitorStats }) {
   const navigate = useNavigate();
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   const open = (item) => (item.route ? navigate(item.route) : scrollTo(item.target));
@@ -26,8 +26,12 @@ export default function HeroSection({ visitorCount }) {
         <button className="btn btn-secondary" onClick={() => navigate('/learn')}>Read the guides</button>
       </div>
 
-      {visitorCount ? (
-        <p className="hero-meta">{Number(visitorCount).toLocaleString('en-IN')} visits so far</p>
+      {visitorStats?.value ? (
+        <p className="hero-meta">
+          {Number(visitorStats.value).toLocaleString('en-IN')} visits so far
+          {visitorStats.uniqueToday > 0 && <> · {Number(visitorStats.uniqueToday).toLocaleString('en-IN')} {visitorStats.uniqueToday === 1 ? 'person' : 'people'} today</>}
+          {visitorStats.online > 1 && <> · {visitorStats.online} online now</>}
+        </p>
       ) : null}
 
       <nav className="hero-map" aria-label="What's on ZeroAPI">

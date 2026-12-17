@@ -508,7 +508,7 @@ print(f'  modified: {py_file.stat().st_mtime}')
 # --- Path comparison ---
 print(f'\nPath comparison:')
 print(f'  project/src == project/src: {Path("project/src") == Path("project/src")}')
-print(f'  project/src == project\src: {Path("project/src") == Path("project/src")}')
+print(f'  project/src == project\\src: {Path("project/src") == Path("project/src")}')
 
 # --- Path methods ---
 old = Path('project/src/old_name.py')
@@ -1185,9 +1185,9 @@ class LogParser:
     """Parse and analyze log files."""
     
     LOG_PATTERN = re.compile(
-        r'(?P<timestamp>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\s+'
-        r'(?P<level>\w+)\s+'
-        r'\[(?P<module>[^\]]+)\]\s+'
+        r'(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\s+'
+        r'(?P<level>\\w+)\\s+'
+        r'\\[(?P<module>[^\\]]+)\\]\\s+'
         r'(?P<message>.+)'
     )
     

@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, Suspense } from 'react';
 import { Routes, Route, useNavigate, Link } from 'react-router-dom';
 import { useTheme } from './ThemeContext';
 import { TOOLS } from './constants';
-import { fetchVisitorCount, trackEvent } from './utils';
+import { fetchVisitorStats, trackEvent } from './utils';
 import appStyles from './appStyles';
 
 // ── Pages and heavy tools are code-split (see lazyPages.jsx) ──
@@ -165,16 +165,16 @@ function AboutSection({ currentYear }) {
 function AppInner() {
   const [activeTool,     setActiveTool]     = useState(0);
   const [activeSection,  setActiveSection]  = useState('ai');
-  const [visitorCount,   setVisitorCount]   = useState(null);
+  const [visitorStats,   setVisitorStats]   = useState(null);
   const currentYear = new Date().getFullYear();
 
-  useEffect(() => { fetchVisitorCount().then(setVisitorCount); }, []);
+  useEffect(() => { fetchVisitorStats().then(setVisitorStats); }, []);
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', overflowX: 'hidden' }}>
 
       <Navbar setActiveSection={setActiveSection} />
-      <HeroSection visitorCount={visitorCount} />
+      <HeroSection visitorStats={visitorStats} />
       <TriviaSection />
 
       {activeSection === 'ai'  && <AIToolsSection  activeTool={activeTool} setActiveTool={setActiveTool} />}

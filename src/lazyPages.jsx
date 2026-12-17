@@ -59,7 +59,10 @@ export function preloadForPath(pathname) {
   const p = pathname.replace(/\/+$/, '') || '/';
   const jobs = [];
   if (p === '/learn') jobs.push(BlogList.preload());
-  else if (p.startsWith('/learn/')) jobs.push(BlogPost.preload());
+  else if (p.startsWith('/learn/')) {
+    jobs.push(BlogPost.preload());
+    jobs.push(blog().then((m) => m.preloadPost(decodeURIComponent(p.slice('/learn/'.length)))));
+  }
   else if (p === '/privacy') jobs.push(Privacy.preload());
   else if (p === '/contact') jobs.push(Contact.preload());
   else if (p === '/about') jobs.push(About.preload());
