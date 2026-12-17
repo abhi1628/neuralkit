@@ -38,9 +38,9 @@ function tokens(d) {
     d, text: d ? '#ffffff' : '#1a1a1a', sub: d ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.72)', mute: d ? 'rgba(255,255,255,0.42)' : 'rgba(0,0,0,0.5)',
     line: d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)', soft: d ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.035)', card: d ? 'rgba(255,255,255,0.03)' : '#ffffff',
     input: d ? 'rgba(255,255,255,0.06)' : '#ffffff', inputLine: d ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.18)',
-    ac: 'var(--accent)', acSoft: d ? 'rgba(167,139,250,0.13)' : 'rgba(124,58,237,0.08)', acLine: d ? 'rgba(167,139,250,0.42)' : 'rgba(124,58,237,0.36)',
+    ac: 'var(--accent)', acSoft: d ? 'rgba(60,197,173,0.13)' : 'rgba(13,110,99,0.08)', acLine: d ? 'rgba(60,197,173,0.42)' : 'rgba(13,110,99,0.36)',
     good: d ? '#34d399' : '#059669', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fbbf24' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
-    grad: 'linear-gradient(135deg,#a78bfa,#818cf8)', mono: "'Space Mono', monospace", sans: "'DM Sans', sans-serif",
+    grad: 'var(--accent)', mono: "'IBM Plex Mono', monospace", sans: "'IBM Plex Sans', sans-serif",
     // SVG colours must be literal (the PNG/SVG export has no CSS variables)
     axis: d ? '#9ca3b8' : '#6b7280', grid: d ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.09)', bg: d ? '#14141c' : '#ffffff', svgText: d ? '#e5e7f0' : '#1f2937',
   };
@@ -96,7 +96,7 @@ function Chart({ svgRef, tk, spec, width }) {
   const fmt = (v) => formatNumber(v, { indian });
   const full = (v) => formatFull(v, { indian });
   const height = type === 'pie' || type === 'donut' ? Math.min(width, 380) : width < 520 ? 330 : 400;
-  const font = { fontFamily: "'DM Sans', sans-serif" };
+  const font = { fontFamily: "'IBM Plex Sans', sans-serif" };
 
   /* ── pie / donut ── */
   if (type === 'pie' || type === 'donut') {

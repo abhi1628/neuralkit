@@ -75,7 +75,7 @@ const post = {
     },
     {
       "type": "image",
-      "src": "/images/roadmaps/inheritance-types.png",
+      "src": "/images/roadmaps/inheritance-types.webp",
       "alt": "Types of Inheritance in C++",
       "caption": "Diagram showing Single, Multilevel, Multiple, Hierarchical, and Hybrid inheritance"
     },

@@ -49,12 +49,162 @@
       "source": "/breakit/count-falsy-陷阱",
       "destination": "/breakit/count-falsy-trap",
       "permanent": true
+    },
+    {
+      "source": "/tools/summarizer",
+      "destination": "/tools/research-summarizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/codeExplainer",
+      "destination": "/tools/code-explainer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mcqGenerator",
+      "destination": "/tools/mcq-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/summarizer-upload",
+      "destination": "/tools/document-summarizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/resume-upload",
+      "destination": "/tools/resume-analyzer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/regex-tool",
+      "destination": "/tools/regex-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/citation-formatter",
+      "destination": "/tools/citation-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/schema",
+      "destination": "/tools/sql-schema-visualizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv",
+      "destination": "/tools/csv-visualizer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/interview",
+      "destination": "/tools/mock-interview",
+      "permanent": true
+    },
+    {
+      "source": "/learn/handling-hardware-network-timeouts",
+      "destination": "/learn/network-code-timeouts-and-hangs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/resilient-socket-programming",
+      "destination": "/learn/network-code-timeouts-and-hangs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/python-network-concurrency",
+      "destination": "/learn/network-code-timeouts-and-hangs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/data-sanitization-techniques",
+      "destination": "/learn/network-code-timeouts-and-hangs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/thread-safety-in-python",
+      "destination": "/learn/concurrency-bugs-race-deadlock-leaks",
+      "permanent": true
+    },
+    {
+      "source": "/learn/concurrency-deadlock-prevention",
+      "destination": "/learn/concurrency-bugs-race-deadlock-leaks",
+      "permanent": true
+    },
+    {
+      "source": "/learn/advanced-python-multiprocessing",
+      "destination": "/learn/concurrency-bugs-race-deadlock-leaks",
+      "permanent": true
+    },
+    {
+      "source": "/learn/asynchronous-resource-management",
+      "destination": "/learn/concurrency-bugs-race-deadlock-leaks",
+      "permanent": true
+    },
+    {
+      "source": "/learn/defensive-cpp-memory-management",
+      "destination": "/learn/cpp-memory-shift-lookup-bugs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/low-level-bitwise-networking",
+      "destination": "/learn/cpp-memory-shift-lookup-bugs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/cpp-data-structure-performance",
+      "destination": "/learn/cpp-memory-shift-lookup-bugs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/iam-security-best-practices",
+      "destination": "/learn/cloud-security-iam-ssrf-cors",
+      "permanent": true
+    },
+    {
+      "source": "/learn/preventing-ssrf-vulnerabilities",
+      "destination": "/learn/cloud-security-iam-ssrf-cors",
+      "permanent": true
+    },
+    {
+      "source": "/learn/mastering-cors-architectures",
+      "destination": "/learn/cloud-security-iam-ssrf-cors",
+      "permanent": true
+    },
+    {
+      "source": "/learn/hardening-docker-containers",
+      "destination": "/learn/docker-kubernetes-production-mistakes",
+      "permanent": true
+    },
+    {
+      "source": "/learn/container-process-lifecycles",
+      "destination": "/learn/docker-kubernetes-production-mistakes",
+      "permanent": true
+    },
+    {
+      "source": "/learn/kubernetes-probe-orchestration",
+      "destination": "/learn/docker-kubernetes-production-mistakes",
+      "permanent": true
+    },
+    {
+      "source": "/learn/caching-strategies-at-scale",
+      "destination": "/learn/resilience-caching-retries-rate-limits",
+      "permanent": true
+    },
+    {
+      "source": "/learn/resilient-microservice-architectures",
+      "destination": "/learn/resilience-caching-retries-rate-limits",
+      "permanent": true
+    },
+    {
+      "source": "/learn/scaling-stateless-gateways",
+      "destination": "/learn/resilience-caching-retries-rate-limits",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|learn/|breakit/).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/|assets/|images/|learn/|breakit/|tools/|tutorials/|roadmaps/).*)",
+      "destination": "/app.html"
     }
   ],
   "headers": [
@@ -92,16 +242,16 @@
       ]
     },
     {
-      "source": "/((?!assets/).*)",
+      "source": "/((?!assets/|images/).*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate, private"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
     {
-      "source": "/index.html",
+      "source": "/(index.html|app.html)",
       "headers": [
         {
           "key": "Pragma",
@@ -128,6 +278,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
     }

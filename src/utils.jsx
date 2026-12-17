@@ -83,7 +83,7 @@ export async function fetchWithBackoff(url, options, maxRetries = 5) {
 }
 
 // ── Analytics ─────────────────────────────────────────────────
-export function loadGA(id) {
+export function loadGA(id, { sendPageView = true } = {}) {
   if (document.getElementById('ga-script')) return;
   const s = document.createElement('script');
   s.id  = 'ga-script';
@@ -94,7 +94,8 @@ export function loadGA(id) {
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', id);
+  // RouteTracker sends page_view itself on every route change, so the automatic one is switched off there.
+  gtag('config', id, sendPageView ? {} : { send_page_view: false });
 }
 
 export function trackEvent(name, params = {}) {
@@ -102,11 +103,23 @@ export function trackEvent(name, params = {}) {
 }
 
 // ── Visitor Count ─────────────────────────────────────────────
+// One request per page load. RouteTracker calls this on EVERY page (not only the homepage), so visitors
+// who land on an article or a tutorial from Google are counted too. The server counts each visitor
+// at most once per 30 minutes and ignores bots, so refreshes and navigation do not inflate it.
+let visitorStatsPromise = null;
+export function fetchVisitorStats() {
+  if (!visitorStatsPromise) {
+    visitorStatsPromise = fetch(VISITOR_API_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => (d && d.ok !== false ? d : null))
+      .catch(() => null);
+  }
+  return visitorStatsPromise;
+}
+
 export async function fetchVisitorCount() {
-  try {
-    const r = await fetch(VISITOR_API_URL);
-    return (await r.json()).value;
-  } catch { return null; }
+  const d = await fetchVisitorStats();
+  return d ? d.value : null;
 }
 
 // ── Script Loader ─────────────────────────────────────────────
@@ -194,7 +207,7 @@ export function formatOutput(text, theme) {
 import confetti from 'canvas-confetti';
 
 export function fireConfetti() {
-  const colors   = ['#a78bfa', '#a78bfa', '#ffffff', '#00aaff'];
+  const colors   = ['#3cc5ad', '#3cc5ad', '#ffffff', '#00aaff'];
   const defaults = { spread: 360, ticks: 100, gravity: 0.8, decay: 0.94, startVelocity: 20, colors };
   const end      = Date.now() + 1500;
   const frame    = () => {

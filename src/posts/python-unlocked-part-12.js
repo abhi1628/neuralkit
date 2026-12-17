@@ -528,13 +528,13 @@ class WordCounter:
     @staticmethod
     def count_words(text):
         """Count all words in text."""
-        words = re.findall(r"\b\w+\b", text.lower())
+        words = re.findall(r"\\b\\w+\\b", text.lower())
         return Counter(words)
 
     @staticmethod
     def count_unique_words(text):
         """Count unique words only."""
-        words = set(re.findall(r"\b\w+\b", text.lower()))
+        words = set(re.findall(r"\\b\\w+\\b", text.lower()))
         return len(words)
 
     @staticmethod
@@ -546,7 +546,7 @@ class WordCounter:
     @staticmethod
     def word_lengths(text):
         """Count words by length."""
-        words = re.findall(r"\b\w+\b", text.lower())
+        words = re.findall(r"\\b\\w+\\b", text.lower())
         lengths = defaultdict(list)
         for word in words:
             lengths[len(word)].append(word)
@@ -555,7 +555,7 @@ class WordCounter:
     @staticmethod
     def word_pairs(text, distance=2):
         """Find word pairs within distance of each other."""
-        words = re.findall(r"\b\w+\b", text.lower())
+        words = re.findall(r"\\b\\w+\\b", text.lower())
         pairs = defaultdict(list)
         for i, w1 in enumerate(words):
             for j in range(i + 1, min(i + distance + 1, len(words))):

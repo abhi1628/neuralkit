@@ -7,7 +7,7 @@ export const devopsEngineerRoadmap = {
   shortDesc: 'Code, build, deploy, automate',
   icon: '⚙️',
   category: 'Career',
-  image: '/images/roadmaps/devops-engineer-roadmap.png',
+  image: '/images/roadmaps/devops-engineer-roadmap.webp',
   imageAlt: 'Comprehensive DevOps Engineer Roadmap from OS Basics to Cloud Architecture',
   estimatedHours: 1000,
   difficulty: 'Advanced',
@@ -169,6 +169,6 @@ export const devopsEngineerRoadmap = {
   relatedTools: ['codePlayground', 'codeExplainer'],
   meta: {
     keywords: 'devops engineer roadmap 2026, learn devops, kubernetes, docker, terraform, aws',
-    ogImage: '/images/roadmaps/devops-engineer-roadmap.png'
+    ogImage: '/images/roadmaps/devops-engineer-roadmap.webp'
   }
 };

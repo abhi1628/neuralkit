@@ -30,7 +30,7 @@ const post = {
     },
     {
   "type": "image",
-  "src": "/images/roadmaps/ml-pipeline.png",
+  "src": "/images/roadmaps/ml-pipeline.webp",
   "alt": "End-to-End ML Pipeline diagram showing 7 stages",
   "caption": "The pipeline we will build in this guide — from raw data to deployed API"
 },

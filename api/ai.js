@@ -32,7 +32,7 @@ const ALLOWED_REASONING = ["low", "medium", "high"];
 // Limits ---------------------------------------------------------------
 const STD_WINDOW_MS   = 300000; // 5 min
 const STD_PER_CLIENT  = 20;     // per device (or per IP when no device id is sent)
-const STD_PER_IP_CAP  = 400;    // ceiling for a whole network (campus NAT) when device ids are used
+const STD_PER_IP_CAP  = 200;    // ceiling for a whole network (campus NAT) when device ids are used
 const HEAVY_WINDOW_MS = 120000; // 2 min
 const HEAVY_PER_CLIENT = 10;
 const HEAVY_PER_IP_CAP = 120;
@@ -53,7 +53,7 @@ function applySecurityHeaders(res) {
   res.setHeader('X-XSS-Protection', '1; mode=block');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=()');
-  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 }
 
 // ── CORS (strict) ─────────────────────────────────────────────
@@ -244,6 +244,35 @@ function getClientId(req) {
   return (typeof raw === "string" && /^[a-zA-Z0-9_-]{16,64}$/.test(raw)) ? raw : null;
 }
 
+// Only the site itself may use this endpoint. Browsers always send Origin (or Sec-Fetch-Site) on a
+// POST, so this blocks other websites and casual scripts from using ZeroAPI as a free LLM proxy
+// on our Groq key. (A determined script can fake headers; the rate limits and the daily budget below
+// are the backstop.)
+function isFromSite(req) {
+  if (process.env.NODE_ENV !== "production") return true;
+  const origin = req.headers.origin;
+  if (origin) return ALLOWED_ORIGINS.includes(origin);
+  const site = req.headers["sec-fetch-site"];
+  return site === "same-origin";
+}
+
+// Whole-site daily ceiling on AI calls, so a bug, a viral day or abuse can never run up an unbounded bill.
+// Set AI_DAILY_LIMIT in Vercel to change it (default 30000 requests per UTC day). Needs Upstash Redis.
+const AI_DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT) > 0 ? Number(process.env.AI_DAILY_LIMIT) : 30000;
+async function withinDailyBudget() {
+  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) return true;
+  try {
+    const { Redis } = await import('@upstash/redis');
+    const redis = new Redis({ url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN });
+    const key = `zeroapi:ai:budget:${new Date().toISOString().slice(0, 10)}`;
+    const n = await redis.incr(key);
+    if (n === 1) await redis.expire(key, 2 * 86400);
+    return n <= AI_DAILY_LIMIT;
+  } catch {
+    return true; // never take the site down because Redis is briefly unreachable
+  }
+}
+
 // ── Security audit logger ────────────────────────────────────
 function logSecurityEvent(req, type, details = {}) {
   const logEntry = {
@@ -277,6 +306,11 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     logSecurityEvent(req, 'METHOD_NOT_ALLOWED', { method: req.method });
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  if (!isFromSite(req)) {
+    logSecurityEvent(req, 'FOREIGN_ORIGIN');
+    return res.status(403).json({ error: "This endpoint only serves zeroapi.in." });
   }
 
   const body = (req.body && typeof req.body === "object") ? req.body : {};
@@ -373,6 +407,11 @@ export default async function handler(req, res) {
         retryAfter: Math.max(1, Math.ceil((heavyReset - now) / 1000)),
       });
     }
+  }
+
+  if (!(await withinDailyBudget())) {
+    logSecurityEvent(req, 'DAILY_BUDGET_REACHED', { limit: AI_DAILY_LIMIT });
+    return res.status(503).json({ error: "ZeroAPI has reached today's free AI capacity. Please try again tomorrow.", retryAfter: 3600 });
   }
 
   try {

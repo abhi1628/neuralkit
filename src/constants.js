@@ -46,7 +46,6 @@ export const TOOL_MODELS = {
   // gpt-oss-120b gives the same "best reasoning for medical analysis" tier
   // without leaking unclosed <think> text into the response content.
   labLens:              MODELS.HEAVY,
-  regexGenerator:       MODELS.MEDIUM,
 };
 
 // REMOVED: Regex-based prompt injection detection is ineffective.

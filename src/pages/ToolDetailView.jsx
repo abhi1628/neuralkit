@@ -1,109 +1,137 @@
-// src/pages/ToolDetailView.jsx
-import { useEffect, useCallback } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { useTheme } from '../ThemeContext';
+// src/pages/ToolDetailView.jsx — one page per tool at /tools/<slug>.
+//
+// Every tool now has its own address (shareable, listable in directories, findable on Google).
+// Tool data and the explanatory text come from src/data/toolPages.js; scripts/prerender.js writes the
+// same text into static HTML so search engines can read it without running JavaScript.
+import { useEffect, Suspense } from 'react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { TOOLS } from '../constants';
-import { trackEvent } from '../utils';
+import { TOOL_PAGES, getToolPage } from '../data/toolPages';
+import { UPLOAD_TOOLS_BY_KEY } from '../data/uploadTools';
 import ToolPanel from '../components/ToolPanel';
-import MCQPanel from '../components/MCQPanel';
-import UploadTool from '../components/UploadTool';
-import ResumeBuilderTool from '../components/ResumeBuilderTool';
+import {
+  MCQPanel, UploadTool, ResumeBuilderTool, LabLens, RegexTool, CitationFormatter,
+  SchemaVisualizer, CsvVisualizer, InterviewCoach,
+} from '../lazyPages';
 
-const UPLOAD_TOOLS_MAP = {
-  'summarizer-upload': {
-    icon: '📄', label: 'Summarize Document', filename: 'doc-summary',
-    prompt: `You are an expert research analyst. Produce a thorough structured summary...`
-  },
-  'resume-upload': {
-    icon: '📋', label: 'Analyze Resume', filename: 'resume-analysis',
-    prompt: `You are an expert HR consultant and career coach. Analyze this resume and provide...`
+const SITE = 'https://zeroapi.in';
+
+function setHead({ title, description, url }) {
+  document.title = title;
+  const set = (sel, attr, key, value) => {
+    let el = document.head.querySelector(sel);
+    if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+    el.setAttribute('content', value);
+  };
+  set('meta[name="description"]', 'name', 'description', description);
+  set('meta[property="og:title"]', 'property', 'og:title', title);
+  set('meta[property="og:description"]', 'property', 'og:description', description);
+  set('meta[property="og:url"]', 'property', 'og:url', url);
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) { link = document.createElement('link'); link.setAttribute('rel', 'canonical'); document.head.appendChild(link); }
+  link.setAttribute('href', url);
+}
+
+function ToolBody({ page }) {
+  switch (page.kind) {
+    case 'text':      return <ToolPanel tool={TOOLS.find((t) => t.id === page.toolId)} />;
+    case 'mcq':       return <MCQPanel tool={TOOLS.find((t) => t.id === page.toolId)} />;
+    case 'upload':    return <UploadTool {...UPLOAD_TOOLS_BY_KEY[page.uploadKey]} />;
+    case 'builder':   return <ResumeBuilderTool />;
+    case 'lablens':   return <LabLens />;
+    case 'regex':     return <RegexTool />;
+    case 'citation':  return <CitationFormatter />;
+    case 'schema':    return <SchemaVisualizer />;
+    case 'csv':       return <CsvVisualizer />;
+    case 'interview': return <InterviewCoach />;
+    default:          return null;
   }
+}
+
+const S = {
+  wrap: { minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', padding: '96px 20px 80px' },
+  inner: { maxWidth: '960px', margin: '0 auto' },
+  crumb: { fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '18px' },
+  h1: { fontSize: 'clamp(1.6rem, 3.6vw, 2.2rem)', lineHeight: 1.2, letterSpacing: '-0.02em', margin: '0 0 10px' },
+  lede: { fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: '68ch', margin: '0 0 28px' },
+  panel: { background: 'var(--bg-secondary)', border: '1px solid var(--border-medium)', borderRadius: '12px', padding: 'clamp(18px, 3vw, 32px)' },
+  article: { marginTop: '56px', borderTop: '1px solid var(--border-medium)', paddingTop: '36px', lineHeight: 1.75, color: 'var(--text-secondary)', maxWidth: '72ch' },
+  h2: { fontSize: '1.25rem', color: 'var(--text-primary)', margin: '32px 0 12px' },
+  q: { fontWeight: 600, color: 'var(--text-primary)', margin: '18px 0 4px' },
+  related: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px' },
+  chip: { fontSize: '0.85rem', padding: '6px 12px', border: '1px solid var(--border-medium)', borderRadius: '999px', color: 'var(--text-primary)', textDecoration: 'none' },
 };
 
 export default function ToolDetailView() {
   const { toolSlug } = useParams();
   const navigate = useNavigate();
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-  const ac = isDark ? '#a78bfa' : '#7c3aed';
+  const page = getToolPage(toolSlug);
 
-  // Find tool specification match across static registry arrays
-  const staticTool = TOOLS.find(t => t.id === toolSlug);
-  const uploadToolSpec = UPLOAD_TOOLS_MAP[toolSlug];
-  
-  const isBuilder = toolSlug === 'resume-builder';
-  const isValid = staticTool || uploadToolSpec || isBuilder;
+  // Old addresses (e.g. /tools/regex-tool) move to the new one without a reload.
+  useEffect(() => {
+    if (page && page.slug !== toolSlug) navigate(`/tools/${page.slug}`, { replace: true });
+  }, [page, toolSlug, navigate]);
 
   useEffect(() => {
-    if (!isValid) return;
-
-    // Resolve structural parameters dynamically for header injection
-    const name = staticTool?.name || uploadToolSpec?.label || "ATS Resume Builder";
-    const tagline = staticTool?.tagline || (isBuilder ? "Build a professional ATS-optimized resume from scratch" : "Upload documents for instant insights");
-
-    // ── Dynamic SEO Injection ──
-    document.title = `${name} - Free AI Online Tool | ZeroAPI`;
-    
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute('content', `${tagline}. Powered by high-speed serverless AI arrays. No signup required.`);
-
-    // Dispatch analytics tracking events to server logs
+    if (!page) return;
+    setHead({ title: `${page.seoTitle} | ZeroAPI`, description: page.description, url: `${SITE}/tools/${page.slug}` });
     fetch('/api/track-event', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'view', targetId: toolSlug })
+      body: JSON.stringify({ type: 'view', targetId: page.slug }),
     }).catch(() => {});
-
     window.scrollTo(0, 0);
-  }, [toolSlug, isValid, staticTool, uploadToolSpec, isBuilder]);
+  }, [page]);
 
-  const renderSelectedPanel = useCallback(() => {
-    if (staticTool) {
-      if (toolSlug === 'mcq-generator' || staticTool.id === 'mcqGenerator') return <MCQPanel tool={staticTool} />;
-      return <ToolPanel tool={staticTool} />;
-    }
-    if (uploadToolSpec) return <UploadTool {...uploadToolSpec} />;
-    if (isBuilder) return <ResumeBuilderTool />;
-    return null;
-  }, [staticTool, uploadToolSpec, isBuilder, toolSlug]);
-
-  if (!isValid) {
+  if (!page) {
     return (
-      <div style={{ textAlign: 'center', padding: '120px 32px', color: 'var(--text-primary)' }}>
-        <h2 style={{ fontFamily: "'Syne', sans-serif" }}>Tool Not Found</h2>
-        <button onClick={() => navigate('/')} style={{ marginTop: '20px', background: ac, color: '#fff', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer' }}>Back to Home</button>
+      <div style={{ ...S.wrap, textAlign: 'center' }}>
+        <h1 style={S.h1}>Tool not found</h1>
+        <p style={S.lede}>This tool may have moved. Here are all of them:</p>
+        <div style={{ ...S.related, justifyContent: 'center' }}>
+          {TOOL_PAGES.map((t) => <Link key={t.slug} to={`/tools/${t.slug}`} style={S.chip}>{t.name}</Link>)}
+        </div>
       </div>
     );
   }
 
-  const activeName = staticTool?.name || uploadToolSpec?.label || "ATS Resume Builder";
-  const activeTagline = staticTool?.tagline || (isBuilder ? "Build a professional ATS-optimized resume from scratch — step by step" : "Instant structured data extracts via client streaming lines");
-  const activeIcon = staticTool?.icon || uploadToolSpec?.icon || "🏗️";
+  const others = TOOL_PAGES.filter((t) => t.slug !== page.slug);
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', padding: '120px 32px 80px' }}>
-      <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px', borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}`, paddingBottom: '24px' }}>
-          <span style={{ fontSize: '2.5rem' }}>{activeIcon}</span>
-          <div>
-            <h1 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, fontSize: '2rem', margin: 0 }}>{activeName}</h1>
-            <p style={{ fontSize: '0.95rem', color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.6)', marginTop: '4px', fontWeight: 300 }}>{activeTagline}</p>
+    <div style={S.wrap}>
+      <div style={S.inner}>
+        <nav style={S.crumb} aria-label="Breadcrumb">
+          <Link to="/" style={{ color: 'var(--accent)' }}>ZeroAPI</Link> / <Link to="/#tools" style={{ color: 'var(--accent)' }}>Tools</Link> / {page.name}
+        </nav>
+        <h1 style={S.h1}>{page.name}</h1>
+        <p style={S.lede}>{page.intro}</p>
+
+        <div style={S.panel}>
+          <Suspense fallback={<div role="status" style={{ minHeight: '320px', color: 'var(--text-muted)' }}>Loading tool…</div>}>
+            <ToolBody page={page} />
+          </Suspense>
+        </div>
+
+        <article style={S.article}>
+          <h2 style={S.h2}>How to use it</h2>
+          <ol>{page.steps.map((s) => <li key={s} style={{ marginBottom: '6px' }}>{s}</li>)}</ol>
+
+          <h2 style={S.h2}>Good for</h2>
+          <ul>{page.good.map((s) => <li key={s} style={{ marginBottom: '6px' }}>{s}</li>)}</ul>
+
+          <h2 style={S.h2}>Questions</h2>
+          {page.faq.map((f) => (
+            <div key={f.q}>
+              <p style={S.q}>{f.q}</p>
+              <p style={{ margin: 0 }}>{f.a}</p>
+            </div>
+          ))}
+
+          <h2 style={S.h2}>More free tools</h2>
+          <div style={S.related}>
+            {others.map((t) => <Link key={t.slug} to={`/tools/${t.slug}`} style={S.chip}>{t.name}</Link>)}
+            <Link to="/playground" style={S.chip}>Code Playground</Link>
           </div>
-        </div>
-
-        <div style={{ background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.03)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.1)'}`, borderRadius: '20px', padding: '36px' }}>
-          {renderSelectedPanel()}
-        </div>
-
-        {/* Long-form Content Area for Google Crawler Keyword Optimization */}
-        <article style={{ marginTop: '60px', borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}`, paddingTop: '40px', lineHeight: 1.8, color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.75)' }}>
-          <h2 style={{ fontFamily: "'Syne', sans-serif", color: isDark ? '#fff' : '#1a1a1a', marginBottom: '16px' }}>About Free AI {activeName}</h2>
-          <p>ZeroAPI provides unlimited processing operations across deep contextual analysis models without requiring account registrations, authorization vectors, or API usage logs. This module routes requested inputs securely using serverless abstraction architectures to return responses compiled safely against injection variants.</p>
         </article>
       </div>
     </div>

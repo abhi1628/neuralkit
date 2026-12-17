@@ -7,7 +7,7 @@ export const pythonDeveloperRoadmap = {
   shortDesc: 'Code, build, deploy with Python',
   icon: '🐍',
   category: 'Career',
-  image: '/images/roadmaps/python-developer-roadmap.png',
+  image: '/images/roadmaps/python-developer-roadmap.webp',
   imageAlt: 'Comprehensive Python Developer Roadmap from Basics to Professional Deployment',
   estimatedHours: 700,
   difficulty: 'Beginner',
@@ -171,6 +171,6 @@ export const pythonDeveloperRoadmap = {
   relatedTools: ['codePlayground', 'mcqGenerator', 'codeExplainer'],
   meta: {
     keywords: 'python developer roadmap 2026, learn python, django, web development, python career',
-    ogImage: '/images/roadmaps/python-developer-roadmap.png'
+    ogImage: '/images/roadmaps/python-developer-roadmap.webp'
   }
 };

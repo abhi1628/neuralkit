@@ -11,7 +11,7 @@ const post = {
   content: [
     {
       type: "intro",
-      text: "Two years ago, system design was reserved for senior engineers with 5+ years of experience. Today, Flipkart, Razorpay, and even Series-A startups ask system design questions to candidates with 2 years of experience. The good news: you don't need to read Designing Data-Intensive Applications cover-to-cover. You need to recognize patterns. Here are the 5 patterns that appear in 80% of interviews."
+      text: "Two years ago, system design was reserved for senior engineers with 5+ years of experience. Today, Flipkart, Razorpay, and even Series-A startups ask system design questions to candidates with 2 years of experience. The good news: you don't need to read Designing Data-Intensive Applications cover-to-cover. You need to recognize patterns. Here are the 5 patterns that come up again and again in interviews."
     },
     {
       type: "h2",

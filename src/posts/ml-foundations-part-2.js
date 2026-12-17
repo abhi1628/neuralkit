@@ -517,7 +517,7 @@ plt.show()
 },
 {
   "type": "image",
-  "src": "/images/roadmaps/gradient.png",
+  "src": "/images/roadmaps/gradient.webp",
   "alt": "Complete Gradient Descent infographic showing intuition, math, algorithm, visualization, learning rates, cost functions, properties, variants, pseudocode, summary, and applications",
   "caption": "Gradient Descent: The complete reference — save this. It covers everything from the update rule θ^(t+1) = θ^(t) − α∇J(θ^(t)) to batch vs stochastic vs mini-batch to adaptive methods like Adam."
 },

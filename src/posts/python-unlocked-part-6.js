@@ -324,16 +324,16 @@ print(query)
 regex_bad = 'C:\\Users\\Alice\\Documents\\file.txt'
 
 # Good: raw string with triple quotes (for complex cases)
-regex_good = r'''C:\Users\Alice\Documents\file.txt'''
+regex_good = r'''C:\\Users\\Alice\\Documents\\file.txt'''
 
 # Even better for complex regex:
-pattern = r'''\b              # Word boundary
-              (\d{3})        # Area code
+pattern = r'''\\b              # Word boundary
+              (\\d{3})        # Area code
               [-.]?          # Separator
-              (\d{3})        # Prefix
+              (\\d{3})        # Prefix
               [-.]?          # Separator
-              (\d{4})        # Line number
-              \b              # Word boundary
+              (\\d{4})        # Line number
+              \\b              # Word boundary
            '''
 
 # === 4. STRING NORMALIZATION ===

@@ -1,5 +1,5 @@
 // src/components/ResumeShared.jsx
-// Shared UI for the resume suite. Matches the existing ZeroAPI look (Space Mono labels, accent var, glass cards).
+// Shared UI for the resume suite. Matches the ZeroAPI look (IBM Plex Mono labels, accent var, cards).
 
 import { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from 'react';
 import { useTheme } from '../ThemeContext';
@@ -27,16 +27,16 @@ export function useTk() {
     card: d ? 'rgba(255,255,255,0.045)' : '#ffffff',
     input: d ? 'rgba(255,255,255,0.06)' : '#ffffff',
     inputLine: d ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.16)',
-    ac: d ? '#a78bfa' : '#7c3aed',
-    acSoft: d ? 'rgba(167,139,250,0.14)' : 'rgba(124,58,237,0.08)',
-    acLine: d ? 'rgba(167,139,250,0.4)' : 'rgba(124,58,237,0.35)',
-    grad: 'linear-gradient(135deg,#a78bfa,#818cf8)',
+    ac: d ? '#3cc5ad' : '#0d6e63',
+    acSoft: d ? 'rgba(60,197,173,0.14)' : 'rgba(13,110,99,0.08)',
+    acLine: d ? 'rgba(60,197,173,0.4)' : 'rgba(13,110,99,0.35)',
+    grad: 'var(--accent)',
     good: d ? '#34d399' : '#059669',
     warn: d ? '#fbbf24' : '#b45309',
     bad: d ? '#f87171' : '#dc2626',
     info: d ? '#60a5fa' : '#2563eb',
-    mono: "'Space Mono', monospace",
-    sans: "'DM Sans', sans-serif",
+    mono: "'IBM Plex Mono', monospace",
+    sans: "'IBM Plex Sans', sans-serif",
   }), [d]);
 }
 

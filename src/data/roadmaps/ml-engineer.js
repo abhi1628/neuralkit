@@ -7,7 +7,7 @@ export const mlEngineerRoadmap = {
   shortDesc: 'Build production ML systems',
   icon: '⚙️',
   category: 'Career',
-  image: '/images/roadmaps/ml-engineer-roadmap.png',
+  image: '/images/roadmaps/ml-engineer-roadmap.webp',
   imageAlt: 'ML Engineer Roadmap showing software engineering to production deployment',
   estimatedHours: 900,
   difficulty: 'Advanced',
@@ -139,6 +139,6 @@ export const mlEngineerRoadmap = {
   relatedTools: ['codePlayground', 'codeExplainer', 'documentSummarizer'],
   meta: {
     keywords: 'ml engineer roadmap 2026, machine learning engineer, mlops career, production ml',
-    ogImage: '/images/roadmaps/ml-engineer-roadmap.png'
+    ogImage: '/images/roadmaps/ml-engineer-roadmap.webp'
   }
 };

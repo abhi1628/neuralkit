@@ -1,11 +1,11 @@
 const post = {
   slug: "30-data-science-interview-questions-2026-faang",
-  title: "30 Data Science Interview Questions That Actually You Should Know In 2026",
+  title: "30 Data Science Interview Questions You Should Actually Know in 2026",
   date: "June 01, 2026",
   readTime: "18 min read",
   category: "Data Science",
   categoryColor: "#8b5cf6",
-  excerpt: "Forget generic prep lists. These are the exact questions Google, Meta, Amazon, Netflix, and Stripe asked candidates this year — with answers that separate the hire from the almost-hire.",
+  excerpt: "Forget generic prep lists. These are the question patterns top tech companies use in data science interviews (SQL, statistics, ML, product sense and behavioural) with answers that separate the hire from the almost-hire.",
   coverEmoji: "🎯",
   tags: ["Data Science", "Interview Prep", "FAANG", "Python", "Pandas", "SQL", "Machine Learning"],
   content: [
@@ -24,7 +24,7 @@ const post = {
     {
       type: "steps",
       items: [
-        { num: "1", title: "SQL Screen (45 min)", text: "Eliminates 50% of candidates. Not because the queries are hard. Because they are messy, time-pressured, and require window functions without hesitation." },
+        { num: "1", title: "SQL Screen (45 min)", text: "Often the round that eliminates the most candidates. Not because the queries are hard. Because they are messy, time-pressured, and require window functions without hesitation." },
         { num: "2", title: "Statistics + ML Technical (60-90 min)", text: "Not definitions. Diagnosis. 'Your model has 94% accuracy. The fraud team is furious. Walk me through it.'" },
         { num: "3", title: "Case / Business Problem (45-75 min)", text: "The round that eliminates more strong technical candidates than any other. Can you translate data into a decision a non-technical executive trusts?" },
         { num: "4", title: "ML System Design (60 min, senior only)", text: "Design the pipeline, not just the model. Feature stores, drift monitoring, A/B testing infrastructure." },
@@ -46,7 +46,7 @@ const post = {
     },
     {
       type: "h2",
-      text: "Q1: Active User Retention (Asked at Meta)"
+      text: "Q1: Active User Retention (Meta-style)"
     },
     {
       type: "p",
@@ -81,7 +81,7 @@ LEFT JOIN feb_users f ON j.user_id = f.user_id;`
     },
     {
       type: "h2",
-      text: "Q2: Rolling 7-Day Average (Asked at Amazon)"
+      text: "Q2: Rolling 7-Day Average (Amazon-style)"
     },
     {
       type: "p",
@@ -106,7 +106,7 @@ ORDER BY date;`
     },
     {
       type: "h2",
-      text: "Q3: Pandas Performance at Scale (Asked at Stripe)"
+      text: "Q3: Pandas Performance at Scale (Stripe-style)"
     },
     {
       type: "p",
@@ -131,11 +131,11 @@ optimized = (
     },
     {
       type: "p",
-      text: "The trap: stopping at the naive version. The Stripe interviewer will ask 'What if this is 100 million rows?' You need to mention: categorical dtypes, observed=True in groupby, query() instead of boolean indexing for large frames, and potentially switching to Polars or Dask."
+      text: "The trap: stopping at the naive version. A strong interviewer will ask 'What if this is 100 million rows?' You need to mention: categorical dtypes, observed=True in groupby, query() instead of boolean indexing for large frames, and potentially switching to Polars or Dask."
     },
     {
       type: "h2",
-      text: "Q4: Detecting Duplicate Records (Asked at Uber)"
+      text: "Q4: Detecting Duplicate Records (Uber-style)"
     },
     {
       type: "p",
@@ -158,7 +158,7 @@ SELECT * FROM ranked WHERE rn = 1;`
     },
     {
       type: "p",
-      text: "The trap: using drop_duplicates() without specifying keep='last'. That keeps the first occurrence, which in a lag scenario is usually the stale one. The Uber interviewer wants to see you understand data pipeline timing."
+      text: "The trap: using drop_duplicates() without specifying keep='last'. That keeps the first occurrence, which in a lag scenario is usually the stale one. A strong interviewer wants to see you understand data pipeline timing."
     },
     {
       type: "h2",
@@ -166,7 +166,7 @@ SELECT * FROM ranked WHERE rn = 1;`
     },
     {
       type: "h2",
-      text: "Q5: The Unfair Coin (Asked at Google)"
+      text: "Q5: The Unfair Coin (Google-style)"
     },
     {
       type: "p",
@@ -187,11 +187,11 @@ Both outcomes have equal probability. The process is fair regardless of p.`
     },
     {
       type: "p",
-      text: "The trap: trying to estimate p first. The Google interviewer wants to see you bypass estimation entirely and exploit symmetry. This is a classic Von Neumann extractor."
+      text: "The trap: trying to estimate p first. A strong interviewer wants to see you bypass estimation entirely and exploit symmetry. This is a classic Von Neumann extractor."
     },
     {
       type: "h2",
-      text: "Q6: The 94% Accuracy Fraud Model (Asked at Stripe, also Goldman Sachs)"
+      text: "Q6: The 94% Accuracy Fraud Model (fintech-style)"
     },
     {
       type: "p",
@@ -212,11 +212,11 @@ The real metrics that matter:
     },
     {
       type: "p",
-      text: "The trap: defending the accuracy number or suggesting hyperparameter tuning before acknowledging the class imbalance. The Stripe interviewer will cut you off if you do not immediately pivot to precision/recall and the cost asymmetry."
+      text: "The trap: defending the accuracy number or suggesting hyperparameter tuning before acknowledging the class imbalance. A strong interviewer will cut you off if you do not immediately pivot to precision/recall and the cost asymmetry."
     },
     {
       type: "h2",
-      text: "Q7: A/B Test Sample Size (Asked at Netflix)"
+      text: "Q7: A/B Test Sample Size (Netflix-style)"
     },
     {
       type: "p",
@@ -261,7 +261,7 @@ print(f"Need ~{n:,} users per variant, ~{2*n:,} total")`
     },
     {
       type: "h2",
-      text: "Q8: L1 vs L2 Regularization (Asked at Google, Meta)"
+      text: "Q8: L1 vs L2 Regularization (Google-style)"
     },
     {
       type: "p",
@@ -286,11 +286,11 @@ Elastic Net: When you need both. L1 for selection, L2 for grouping correlated fe
     },
     {
       type: "p",
-      text: "The trap: 'L1 for sparsity, L2 for everything else' without a production story. The Meta interviewer wants to hear about a specific model where L1 made the model deployable because it reduced features from 200 to 15, cutting inference latency by 60%."
+      text: "The trap: 'L1 for sparsity, L2 for everything else' without a production story. A strong interviewer wants to hear about a specific model where L1 made the model deployable because it reduced features from 200 to 15, cutting inference latency by 60%."
     },
     {
       type: "h2",
-      text: "Q9: Model Degradation in Production (Asked at Amazon, DoorDash)"
+      text: "Q9: Model Degradation in Production (Amazon-style)"
     },
     {
       type: "p",
@@ -307,11 +307,11 @@ Elastic Net: When you need both. L1 for selection, L2 for grouping correlated fe
     },
     {
       type: "p",
-      text: "The trap: jumping to 'I would retrain the model.' The Amazon interviewer will stop you right there. Root cause first. Fix second."
+      text: "The trap: jumping to 'I would retrain the model.' A strong interviewer will stop you right there. Root cause first. Fix second."
     },
     {
       type: "h2",
-      text: "Q10: Feature Engineering for High-Cardinality Categorical (Asked at Airbnb)"
+      text: "Q10: Feature Engineering for High-Cardinality Categorical (Airbnb-style)"
     },
     {
       type: "p",
@@ -348,7 +348,7 @@ def target_encode(df, col, target, smoothing=10):
     },
     {
       type: "h2",
-      text: "Q11: Facebook Groups Dropped 20% (Asked at Meta)"
+      text: "Q11: Facebook Groups Dropped 20% (Meta-style)"
     },
     {
       type: "p",
@@ -365,11 +365,11 @@ def target_encode(df, col, target, smoothing=10):
     },
     {
       type: "p",
-      text: "The trap: jumping to a conclusion ('It must be the algorithm') without structured segmentation. The Meta interviewer wants to see your diagnostic framework, not your guess."
+      text: "The trap: jumping to a conclusion ('It must be the algorithm') without structured segmentation. A strong interviewer wants to see your diagnostic framework, not your guess."
     },
     {
       type: "h2",
-      text: "Q12: YouTube Content Moderation (Asked at Google)"
+      text: "Q12: YouTube Content Moderation (Google-style)"
     },
     {
       type: "p",
@@ -402,11 +402,11 @@ def target_encode(df, col, target, smoothing=10):
     },
     {
       type: "p",
-      text: "The trap: proposing a single monolithic model. The Google interviewer wants to see cascade architecture, latency-awareness, and the explicit tradeoff between automation and human review."
+      text: "The trap: proposing a single monolithic model. A strong interviewer wants to see cascade architecture, latency-awareness, and the explicit tradeoff between automation and human review."
     },
     {
       type: "h2",
-      text: "Q13: Google Docs Metrics (Asked at Google)"
+      text: "Q13: Google Docs Metrics (Google-style)"
     },
     {
       type: "p",
@@ -439,7 +439,7 @@ GUARDRAIL METRICS (prevent harm):
     },
     {
       type: "p",
-      text: "The trap: listing vanity metrics like 'total documents' or 'page views.' The Google interviewer wants to see the distinction between input, output, and guardrail metrics, and the explicit connection to the North Star."
+      text: "The trap: listing vanity metrics like 'total documents' or 'page views.' A strong interviewer wants to see the distinction between input, output, and guardrail metrics, and the explicit connection to the North Star."
     },
     {
       type: "h2",
@@ -451,7 +451,7 @@ GUARDRAIL METRICS (prevent harm):
     },
     {
       type: "h2",
-      text: "Q14: RAG vs Fine-Tuning (Asked at OpenAI, Anthropic, several Series B startups)"
+      text: "Q14: RAG vs Fine-Tuning (AI-company style)"
     },
     {
       type: "p",
@@ -480,7 +480,7 @@ FINE-TUNING:
     },
     {
       type: "h2",
-      text: "Q15: Evaluating an LLM Feature (Asked at Microsoft, Notion)"
+      text: "Q15: Evaluating an LLM Feature (Microsoft-style)"
     },
     {
       type: "p",
@@ -509,7 +509,7 @@ FINE-TUNING:
     },
     {
       type: "h2",
-      text: "Q16: Tell Me About a Time You Disagreed with Data (Asked at Amazon)"
+      text: "Q16: Tell Me About a Time You Disagreed with Data (Amazon-style)"
     },
     {
       type: "p",
@@ -530,15 +530,15 @@ Result: PM agreed to extend. Final result after 2 weeks: +0.3%, not significant.
     },
     {
       type: "p",
-      text: "The trap: a story where you were right but insufferable. The Amazon interviewer is scoring 'Earns Trust' and 'Have Backbone; Disagree and Commit.' You must show you pushed back with data, then committed to the team's final decision even if it went against you."
+      text: "The trap: a story where you were right but insufferable. A strong interviewer is scoring 'Earns Trust' and 'Have Backbone; Disagree and Commit.' You must show you pushed back with data, then committed to the team's final decision even if it went against you."
     },
     {
       type: "h2",
-      text: "Q17: A Project That Failed (Asked at Netflix, Spotify)"
+      text: "Q17: A Project That Failed (Netflix-style)"
     },
     {
       type: "p",
-      text: "Netflix specifically asks for failures. Not challenges. Failures. They want to see ownership of the mistake, not deflection."
+      text: "Good interviewers ask for failures. Not challenges. Failures. They want to see ownership of the mistake, not deflection."
     },
     {
       type: "code-block",
@@ -555,11 +555,11 @@ What I changed: Switched to survival analysis (Cox proportional hazards).
     },
     {
       type: "p",
-      text: "The trap: blaming data quality, stakeholders, or 'lack of resources.' The Netflix interviewer will mark you down for lack of ownership. The failure must be yours, the learning must be specific, and the fix must be measurable."
+      text: "The trap: blaming data quality, stakeholders, or 'lack of resources.' A strong interviewer will mark you down for lack of ownership. The failure must be yours, the learning must be specific, and the fix must be measurable."
     },
     {
       type: "h2",
-      text: "Q18: Prioritization Under Pressure (Asked at Stripe, Uber)"
+      text: "Q18: Prioritization Under Pressure (Stripe-style)"
     },
     {
       type: "p",
@@ -583,7 +583,7 @@ The framework: Legal/regulatory > Reversible high-visibility > Negotiable deadli
     },
     {
       type: "p",
-      text: "The trap: trying to do all three or prioritizing by who yelled loudest. The Stripe interviewer wants to see explicit risk assessment, stakeholder communication, and the courage to push back on unrealistic deadlines."
+      text: "The trap: trying to do all three or prioritizing by who yelled loudest. A strong interviewer wants to see explicit risk assessment, stakeholder communication, and the courage to push back on unrealistic deadlines."
     },
     {
       type: "h2",

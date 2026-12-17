@@ -7,7 +7,7 @@ export const sdeRoadmap = {
   shortDesc: 'Learn, code, build, ship, impact',
   icon: '💻',
   category: 'Career',
-  image: '/images/roadmaps/sde.png',
+  image: '/images/roadmaps/sde.webp',
   imageAlt: 'Comprehensive SDE Roadmap from Foundations to Career Growth',
   estimatedHours: 1200,
   difficulty: 'Intermediate',
@@ -568,6 +568,6 @@ export const sdeRoadmap = {
   relatedTools: ['codePlayground', 'mcqGenerator', 'codeExplainer'],
   meta: {
     keywords: 'sde roadmap 2026, software development engineer, learn coding, dsa, system design, backend development, full stack developer',
-    ogImage: '/images/roadmaps/sde.png'
+    ogImage: '/images/roadmaps/sde.webp'
   }
 };

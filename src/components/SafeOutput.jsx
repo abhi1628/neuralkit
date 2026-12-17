@@ -105,7 +105,7 @@ export default function SafeOutput({ html, theme, className = '', as: Tag = 'div
   // For code blocks, use pre styling
   const isCode = sanitized.includes('<code') || sanitized.includes('<pre');
   if (isCode) {
-    baseStyles.fontFamily = "'Space Mono', monospace";
+    baseStyles.fontFamily = "'IBM Plex Mono', monospace";
     baseStyles.fontSize = '0.85rem';
     baseStyles.lineHeight = 1.7;
   }
@@ -127,7 +127,7 @@ export function SafeFormatOutput({ text, theme }) {
   if (!text) return null;
 
   const lines = text.split('\n');
-  const ac = theme === 'dark' ? '#a78bfa' : '#7c3aed';
+  const ac = theme === 'dark' ? '#3cc5ad' : '#0d6e63';
 
   return (
     <div style={{ lineHeight: 1.85 }}>

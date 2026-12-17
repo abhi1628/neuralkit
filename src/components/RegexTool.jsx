@@ -82,7 +82,7 @@ async function selfValidate(pattern, flags, testCases) {
 export default function RegexTool() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#a78bfa' : '#7c3aed';
+  const ac = isDark ? '#3cc5ad' : '#0d6e63';
 
   // ── Tabs ──
   const [tab, setTab] = useState('generate'); // 'generate' | 'test'
@@ -310,8 +310,8 @@ CRITICAL RULES:
     }
     const parts = [];
     let lastIndex = 0;
-    const matchColor = isDark ? 'rgba(167,139,250,0.35)' : 'rgba(124,58,237,0.18)';
-    const matchBorder = isDark ? 'rgba(167,139,250,0.6)' : 'rgba(124,58,237,0.4)';
+    const matchColor = isDark ? 'rgba(60,197,173,0.35)' : 'rgba(13,110,99,0.18)';
+    const matchBorder = isDark ? 'rgba(60,197,173,0.6)' : 'rgba(13,110,99,0.4)';
 
     matches.forEach((match, idx) => {
       if (match.index > lastIndex) {
@@ -358,7 +358,7 @@ CRITICAL RULES:
     borderRadius: '10px',
     padding: '12px 14px',
     color: isDark ? '#fff' : '#1a1a1a',
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: "'IBM Plex Sans', sans-serif",
     fontSize: '0.9rem',
     outline: 'none',
     resize: 'vertical',
@@ -366,7 +366,7 @@ CRITICAL RULES:
   };
 
   const btnPrimary = {
-    background: 'linear-gradient(135deg, #a78bfa, #818cf8)',
+    background: 'var(--accent)',
     border: 'none',
     borderRadius: '10px',
     padding: '10px 22px',
@@ -374,7 +374,7 @@ CRITICAL RULES:
     fontWeight: 700,
     fontSize: '0.85rem',
     cursor: 'pointer',
-    fontFamily: "'Space Mono', monospace",
+    fontFamily: "'IBM Plex Mono', monospace",
     display: 'inline-flex',
     alignItems: 'center',
     gap: '8px',
@@ -388,7 +388,7 @@ CRITICAL RULES:
     color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)',
     fontSize: '0.78rem',
     cursor: 'pointer',
-    fontFamily: "'Space Mono', monospace",
+    fontFamily: "'IBM Plex Mono', monospace",
   };
 
   const tabBtn = (active) => ({
@@ -400,7 +400,7 @@ CRITICAL RULES:
     fontWeight: 700,
     fontSize: '0.8rem',
     cursor: 'pointer',
-    fontFamily: "'Space Mono', monospace",
+    fontFamily: "'IBM Plex Mono', monospace",
   });
 
   // ── Book Promo Banner Component ──
@@ -414,9 +414,9 @@ CRITICAL RULES:
         padding: '14px 18px',
         marginBottom: '24px',
         background: isDark
-          ? 'linear-gradient(135deg, rgba(167,139,250,0.08), rgba(129,140,248,0.06))'
-          : 'linear-gradient(135deg, rgba(124,58,237,0.06), rgba(99,102,241,0.04))',
-        border: `1px solid ${isDark ? 'rgba(167,139,250,0.2)' : 'rgba(124,58,237,0.15)'}`,
+          ? 'linear-gradient(135deg, rgba(60,197,173,0.08), rgba(60,197,173,0.06))'
+          : 'linear-gradient(135deg, rgba(13,110,99,0.06), rgba(99,102,241,0.04))',
+        border: `1px solid ${isDark ? 'rgba(60,197,173,0.2)' : 'rgba(13,110,99,0.15)'}`,
         borderRadius: '12px',
         cursor: 'pointer',
         transition: 'transform 0.2s, box-shadow 0.2s',
@@ -424,8 +424,8 @@ CRITICAL RULES:
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = 'translateY(-1px)';
         e.currentTarget.style.boxShadow = isDark
-          ? '0 4px 20px rgba(167,139,250,0.1)'
-          : '0 4px 20px rgba(124,58,237,0.1)';
+          ? '0 4px 20px rgba(60,197,173,0.1)'
+          : '0 4px 20px rgba(13,110,99,0.1)';
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.transform = 'translateY(0)';
@@ -434,7 +434,7 @@ CRITICAL RULES:
     >
       <div style={{ fontSize: '2rem', flexShrink: 0 }}>📘</div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: isDark ? '#e2d9f3' : '#4c1d95', marginBottom: '3px', lineHeight: 1.4 }}>
+        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: isDark ? '#ecebe6' : '#0b5d54', marginBottom: '3px', lineHeight: 1.4 }}>
           Want to master regex deeply?
         </div>
         <div style={{ fontSize: '0.78rem', color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.6)', lineHeight: 1.5 }}>
@@ -458,7 +458,7 @@ CRITICAL RULES:
         borderRadius: '6px',
         fontSize: '0.8rem',
         color: isDark2 ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)',
-        fontFamily: "'Space Mono', monospace",
+        fontFamily: "'IBM Plex Mono', monospace",
         wordBreak: 'break-all',
       }}
     >
@@ -484,7 +484,7 @@ CRITICAL RULES:
           <BookBanner />
 
           <div style={{ marginBottom: '16px' }}>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'Space Mono', monospace" }}>
+            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'IBM Plex Mono', monospace" }}>
               Describe what you want to match
             </label>
             <textarea
@@ -495,7 +495,7 @@ CRITICAL RULES:
               style={{ ...inputStyle, minHeight: '100px' }}
               maxLength={500}
             />
-            <div style={{ textAlign: 'right', fontSize: '0.7rem', color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)', marginTop: '4px', fontFamily: "'Space Mono', monospace" }}>
+            <div style={{ textAlign: 'right', fontSize: '0.7rem', color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)', marginTop: '4px', fontFamily: "'IBM Plex Mono', monospace" }}>
               {description.length}/500
             </div>
           </div>
@@ -513,10 +513,10 @@ CRITICAL RULES:
           {genResult && (
             <div style={{ marginTop: '24px', background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`, borderRadius: '14px', padding: '24px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
-                <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.68rem', color: ac, letterSpacing: '0.12em' }}>◆ AI-GENERATED REGEX</div>
+                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.68rem', color: ac, letterSpacing: '0.12em' }}>AI-GENERATED REGEX</div>
 
                 {validating && (
-                  <div style={{ fontSize: '0.72rem', color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', fontFamily: "'Space Mono', monospace" }}>
+                  <div style={{ fontSize: '0.72rem', color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', fontFamily: "'IBM Plex Mono', monospace" }}>
                     ⏳ Verifying against test cases...
                   </div>
                 )}
@@ -527,7 +527,7 @@ CRITICAL RULES:
                       fontWeight: 700,
                       padding: '4px 10px',
                       borderRadius: '6px',
-                      fontFamily: "'Space Mono', monospace",
+                      fontFamily: "'IBM Plex Mono', monospace",
                       color: validation.allPassed ? '#22c55e' : '#ef4444',
                       background: validation.allPassed ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
                       border: `1px solid ${validation.allPassed ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.3)'}`,
@@ -548,7 +548,7 @@ CRITICAL RULES:
               <div style={{ marginBottom: '20px' }}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 700, color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Pattern</div>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  <code style={{ flex: 1, background: isDark ? 'rgba(0,0,0,0.4)' : '#f3f4f6', padding: '12px 14px', borderRadius: '8px', fontFamily: "'Space Mono', monospace", fontSize: '0.85rem', color: isDark ? '#a78bfa' : '#7c3aed', wordBreak: 'break-all', border: `1px solid ${isDark ? 'rgba(167,139,250,0.2)' : 'rgba(124,58,237,0.15)'}` }}>
+                  <code style={{ flex: 1, background: isDark ? 'rgba(0,0,0,0.4)' : '#f3f4f6', padding: '12px 14px', borderRadius: '8px', fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.85rem', color: isDark ? '#3cc5ad' : '#0d6e63', wordBreak: 'break-all', border: `1px solid ${isDark ? 'rgba(60,197,173,0.2)' : 'rgba(13,110,99,0.15)'}` }}>
                     /{genResult.pattern}/{genResult.flags || ''}
                   </code>
                   <button onClick={() => copyToClipboard(genResult.pattern)} style={btnSecondary} title="Copy pattern">📋</button>
@@ -562,7 +562,7 @@ CRITICAL RULES:
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {genResult.explanation.map((item, i) => (
                       <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'baseline', padding: '8px 12px', background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)', borderRadius: '8px' }}>
-                        <code style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.8rem', color: ac, minWidth: '80px', flexShrink: 0 }}>{item.token}</code>
+                        <code style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.8rem', color: ac, minWidth: '80px', flexShrink: 0 }}>{item.token}</code>
                         <span style={{ fontSize: '0.82rem', color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)', lineHeight: 1.5 }}>{item.meaning}</span>
                       </div>
                     ))}
@@ -578,7 +578,7 @@ CRITICAL RULES:
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       {(validation?.shouldMatch || genResult.testCases.shouldMatch?.map((t) => ({ value: t, passed: null })) || []).map((item) =>
                         item.passed === null ? (
-                          <div key={item.value} style={{ padding: '6px 10px', background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)', borderRadius: '6px', fontSize: '0.8rem', color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)', fontFamily: "'Space Mono', monospace", wordBreak: 'break-all' }}>{item.value}</div>
+                          <div key={item.value} style={{ padding: '6px 10px', background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)', borderRadius: '6px', fontSize: '0.8rem', color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)', fontFamily: "'IBM Plex Mono', monospace", wordBreak: 'break-all' }}>{item.value}</div>
                         ) : (
                           testCasePill(item, isDark)
                         )
@@ -590,7 +590,7 @@ CRITICAL RULES:
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       {(validation?.shouldNotMatch || genResult.testCases.shouldNotMatch?.map((t) => ({ value: t, passed: null })) || []).map((item) =>
                         item.passed === null ? (
-                          <div key={item.value} style={{ padding: '6px 10px', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '6px', fontSize: '0.8rem', color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)', fontFamily: "'Space Mono', monospace", wordBreak: 'break-all' }}>{item.value}</div>
+                          <div key={item.value} style={{ padding: '6px 10px', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '6px', fontSize: '0.8rem', color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)', fontFamily: "'IBM Plex Mono', monospace", wordBreak: 'break-all' }}>{item.value}</div>
                         ) : (
                           testCasePill(item, isDark)
                         )
@@ -637,8 +637,8 @@ CRITICAL RULES:
               gap: '8px',
               marginBottom: '20px',
               padding: '10px 14px',
-              background: isDark ? 'rgba(167,139,250,0.05)' : 'rgba(124,58,237,0.04)',
-              border: `1px dashed ${isDark ? 'rgba(167,139,250,0.2)' : 'rgba(124,58,237,0.15)'}`,
+              background: isDark ? 'rgba(60,197,173,0.05)' : 'rgba(13,110,99,0.04)',
+              border: `1px dashed ${isDark ? 'rgba(60,197,173,0.2)' : 'rgba(13,110,99,0.15)'}`,
               borderRadius: '8px',
               cursor: 'pointer',
             }}
@@ -647,7 +647,7 @@ CRITICAL RULES:
             <span style={{ fontSize: '0.78rem', color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }}>
               Deep dive into regex with <strong style={{ color: ac }}>{BOOK_TITLE}</strong>
             </span>
-            <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: ac, fontFamily: "'Space Mono', monospace" }}>View →</span>
+            <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: ac, fontFamily: "'IBM Plex Mono', monospace" }}>View →</span>
           </div>
 
           {/* Presets */}
@@ -665,7 +665,7 @@ CRITICAL RULES:
           {/* Pattern + Flags */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '12px', marginBottom: '16px', alignItems: 'start' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'Space Mono', monospace" }}>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'IBM Plex Mono', monospace" }}>
                 Regex Pattern
               </label>
               <input
@@ -673,16 +673,16 @@ CRITICAL RULES:
                 value={pattern}
                 onChange={(e) => setPattern(e.target.value)}
                 placeholder="e.g. ^\d{4}-\d{2}-\d{2}$"
-                style={{ ...inputStyle, fontFamily: "'Space Mono', monospace", resize: 'none' }}
+                style={{ ...inputStyle, fontFamily: "'IBM Plex Mono', monospace", resize: 'none' }}
               />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'Space Mono', monospace" }}>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'IBM Plex Mono', monospace" }}>
                 Flags
               </label>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                 {FLAG_OPTIONS.map((f) => (
-                  <label key={f.key} title={f.desc} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', background: flags[f.key] ? (isDark ? 'rgba(167,139,250,0.2)' : 'rgba(124,58,237,0.1)') : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'), border: `1px solid ${flags[f.key] ? ac : isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`, borderRadius: '6px', cursor: 'pointer', fontSize: '0.78rem', color: flags[f.key] ? ac : isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', fontFamily: "'Space Mono', monospace", fontWeight: flags[f.key] ? 700 : 400 }}>
+                  <label key={f.key} title={f.desc} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', background: flags[f.key] ? (isDark ? 'rgba(60,197,173,0.2)' : 'rgba(13,110,99,0.1)') : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'), border: `1px solid ${flags[f.key] ? ac : isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`, borderRadius: '6px', cursor: 'pointer', fontSize: '0.78rem', color: flags[f.key] ? ac : isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', fontFamily: "'IBM Plex Mono', monospace", fontWeight: flags[f.key] ? 700 : 400 }}>
                     <input type="checkbox" checked={flags[f.key]} onChange={(e) => setFlags(prev => ({ ...prev, [f.key]: e.target.checked }))} style={{ accentColor: ac, cursor: 'pointer' }} />
                     {f.label}
                   </label>
@@ -699,7 +699,7 @@ CRITICAL RULES:
 
           {/* Sample Text */}
           <div style={{ marginBottom: '16px' }}>
-            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'Space Mono', monospace" }}>
+            <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'IBM Plex Mono', monospace" }}>
               Sample Text
             </label>
             <textarea
@@ -713,19 +713,19 @@ CRITICAL RULES:
 
           {/* Match Stats */}
           <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap' }}>
-            <div style={{ padding: '8px 14px', background: isDark ? 'rgba(167,139,250,0.1)' : 'rgba(124,58,237,0.08)', borderRadius: '8px', border: `1px solid ${isDark ? 'rgba(167,139,250,0.2)' : 'rgba(124,58,237,0.15)'}` }}>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.75rem', color: ac }}>Matches: </span>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.9rem', fontWeight: 700, color: isDark ? '#fff' : '#1a1a1a' }}>{checking ? '…' : matchCount}</span>
+            <div style={{ padding: '8px 14px', background: isDark ? 'rgba(60,197,173,0.1)' : 'rgba(13,110,99,0.08)', borderRadius: '8px', border: `1px solid ${isDark ? 'rgba(60,197,173,0.2)' : 'rgba(13,110,99,0.15)'}` }}>
+              <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.75rem', color: ac }}>Matches: </span>
+              <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.9rem', fontWeight: 700, color: isDark ? '#fff' : '#1a1a1a' }}>{checking ? '…' : matchCount}</span>
             </div>
             {matchError && (
-              <div style={{ padding: '8px 14px', background: 'rgba(239,68,68,0.1)', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.2)', color: '#ef4444', fontSize: '0.8rem', fontFamily: "'Space Mono', monospace" }}>
+              <div style={{ padding: '8px 14px', background: 'rgba(239,68,68,0.1)', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.2)', color: '#ef4444', fontSize: '0.8rem', fontFamily: "'IBM Plex Mono', monospace" }}>
                 ⚠ {matchError}
               </div>
             )}
             {pattern && !matchError && (
               <button onClick={() => copyToClipboard(pattern)} style={btnSecondary}>📋 Copy Pattern</button>
             )}
-            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', fontSize: '0.78rem', color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', fontFamily: "'Space Mono', monospace", cursor: 'pointer' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', fontSize: '0.78rem', color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', fontFamily: "'IBM Plex Mono', monospace", cursor: 'pointer' }}>
               <input type="checkbox" checked={replaceOn} onChange={(e) => setReplaceOn(e.target.checked)} style={{ accentColor: ac, cursor: 'pointer' }} />
               🔀 Replace mode
             </label>
@@ -734,8 +734,8 @@ CRITICAL RULES:
           {/* Highlighted Output */}
           {sampleText && (
             <div style={{ background: isDark ? 'rgba(0,0,0,0.3)' : '#f9fafb', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`, borderRadius: '10px', padding: '16px', minHeight: '100px', maxHeight: '300px', overflowY: 'auto' }}>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.65rem', color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.35)', letterSpacing: '0.1em', marginBottom: '10px', textTransform: 'uppercase' }}>Live Match Preview</div>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.85rem', lineHeight: 1.7 }}>
+              <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.65rem', color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.35)', letterSpacing: '0.1em', marginBottom: '10px', textTransform: 'uppercase' }}>Live Match Preview</div>
+              <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.85rem', lineHeight: 1.7 }}>
                 {renderHighlighted()}
               </div>
             </div>
@@ -744,7 +744,7 @@ CRITICAL RULES:
           {/* Replace Panel */}
           {replaceOn && (
             <div style={{ marginTop: '20px' }}>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'Space Mono', monospace" }}>
+              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', marginBottom: '8px', fontFamily: "'IBM Plex Mono', monospace" }}>
                 Replacement (use $1, $2… for capture groups)
               </label>
               <input
@@ -752,15 +752,15 @@ CRITICAL RULES:
                 value={replacement}
                 onChange={(e) => setReplacement(e.target.value)}
                 placeholder="e.g. [$1]"
-                style={{ ...inputStyle, fontFamily: "'Space Mono', monospace", marginBottom: '10px' }}
+                style={{ ...inputStyle, fontFamily: "'IBM Plex Mono', monospace", marginBottom: '10px' }}
               />
               {replaceError ? (
-                <div style={{ padding: '10px 14px', background: 'rgba(239,68,68,0.1)', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.2)', color: '#ef4444', fontSize: '0.8rem', fontFamily: "'Space Mono', monospace" }}>
+                <div style={{ padding: '10px 14px', background: 'rgba(239,68,68,0.1)', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.2)', color: '#ef4444', fontSize: '0.8rem', fontFamily: "'IBM Plex Mono', monospace" }}>
                   ⚠ {replaceError}
                 </div>
               ) : (
                 <div style={{ position: 'relative' }}>
-                  <pre style={{ background: isDark ? 'rgba(0,0,0,0.3)' : '#f9fafb', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`, borderRadius: '10px', padding: '14px', fontSize: '0.82rem', fontFamily: "'Space Mono', monospace", color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)', whiteSpace: 'pre-wrap', wordBreak: 'break-word', minHeight: '60px' }}>
+                  <pre style={{ background: isDark ? 'rgba(0,0,0,0.3)' : '#f9fafb', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`, borderRadius: '10px', padding: '14px', fontSize: '0.82rem', fontFamily: "'IBM Plex Mono', monospace", color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)', whiteSpace: 'pre-wrap', wordBreak: 'break-word', minHeight: '60px' }}>
                     {replaceResult || '(replacement output will appear here)'}
                   </pre>
                   {replaceResult && (
@@ -779,14 +779,14 @@ CRITICAL RULES:
                 {matches.map((m, i) => (
                   <div key={i} style={{ padding: '10px 14px', background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)', borderRadius: '8px', border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}` }}>
                     <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: m.groups?.length ? '8px' : 0 }}>
-                      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.7rem', color: ac, fontWeight: 700 }}>#{i + 1}</span>
-                      <code style={{ flex: 1, fontFamily: "'Space Mono', monospace", fontSize: '0.82rem', color: isDark ? '#a78bfa' : '#7c3aed', wordBreak: 'break-all' }}>{m.text}</code>
-                      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.7rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }}>idx {m.index}</span>
+                      <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.7rem', color: ac, fontWeight: 700 }}>#{i + 1}</span>
+                      <code style={{ flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.82rem', color: isDark ? '#3cc5ad' : '#0d6e63', wordBreak: 'break-all' }}>{m.text}</code>
+                      <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.7rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }}>idx {m.index}</span>
                     </div>
                     {m.groups?.length > 0 && (
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingLeft: '28px' }}>
                         {m.groups.map((g, gi) => (
-                          <div key={gi} style={{ padding: '4px 8px', background: isDark ? 'rgba(167,139,250,0.08)' : 'rgba(124,58,237,0.06)', borderRadius: '4px', fontSize: '0.75rem', color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', fontFamily: "'Space Mono', monospace" }}>
+                          <div key={gi} style={{ padding: '4px 8px', background: isDark ? 'rgba(60,197,173,0.08)' : 'rgba(13,110,99,0.06)', borderRadius: '4px', fontSize: '0.75rem', color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', fontFamily: "'IBM Plex Mono', monospace" }}>
                             Group {gi + 1}: <span style={{ color: ac }}>{g || '—'}</span>
                           </div>
                         ))}

@@ -10,12 +10,12 @@ export default function WordCounter({ text, limit }) {
   const barColor = () => {
     if (pct >= 100) return '#ff6b6b';
     if (pct >= 80)  return theme === 'dark' ? '#febc2e' : '#d97706';
-    if (words > 0)  return theme === 'dark' ? '#a78bfa' : '#5b21b6';
+    if (words > 0)  return theme === 'dark' ? '#3cc5ad' : '#0d6e63';
     return theme === 'dark' ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.4)';
   };
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px', fontFamily: "'Space Mono', monospace", fontSize: '0.62rem', color: theme === 'dark' ? 'rgba(255,255,255,0.35)' : '#64748b' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px', fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.62rem', color: theme === 'dark' ? 'rgba(255,255,255,0.35)' : '#64748b' }}>
       <span style={{ color: pct >= 100 ? '#ff6b6b' : barColor() }}>{words.toLocaleString()}</span>
       <span>/</span>
       <span>{limit.toLocaleString()}</span>

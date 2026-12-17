@@ -16,7 +16,7 @@ import {
   parseSchema, analyzeSchema, layoutTables, LAYOUT, toMermaid, toDbml, sampleQueries, SAMPLE_SQL,
 } from '../lib/schemaCore';
 
-const ACCENT = '#8b5cf6';
+const ACCENT = '#3cc5ad';
 const MAX_FILE_MB = 4;
 
 function tokens(d) {
@@ -24,11 +24,11 @@ function tokens(d) {
     d, text: d ? '#ffffff' : '#1a1a1a', sub: d ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.72)', mute: d ? 'rgba(255,255,255,0.42)' : 'rgba(0,0,0,0.5)',
     line: d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)', soft: d ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.035)', card: d ? 'rgba(255,255,255,0.03)' : '#ffffff',
     input: d ? 'rgba(255,255,255,0.06)' : '#ffffff', inputLine: d ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.18)',
-    ac: 'var(--accent)', acSoft: d ? 'rgba(167,139,250,0.13)' : 'rgba(124,58,237,0.08)', acLine: d ? 'rgba(167,139,250,0.42)' : 'rgba(124,58,237,0.36)',
+    ac: 'var(--accent)', acSoft: d ? 'rgba(60,197,173,0.13)' : 'rgba(13,110,99,0.08)', acLine: d ? 'rgba(60,197,173,0.42)' : 'rgba(13,110,99,0.36)',
     good: d ? '#34d399' : '#059669', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fbbf24' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
-    mono: "'Space Mono', monospace", sans: "'DM Sans', sans-serif",
+    mono: "'IBM Plex Mono', monospace", sans: "'IBM Plex Sans', sans-serif",
     // literal colours for the SVG (so SVG / PNG export has no CSS variables)
-    canvas: d ? '#14141c' : '#f7f6fb', tbl: d ? '#1f1f2b' : '#ffffff', tblHead: d ? '#2c2a45' : '#ede9fe', tblHeadJ: d ? '#3a2f3f' : '#fce7f3', tblLine: d ? '#3a3a4d' : '#d8d4e6',
+    canvas: d ? '#14141c' : '#f7f6fb', tbl: d ? '#1f1f2b' : '#ffffff', tblHead: d ? '#2c2a45' : '#e3f1ee', tblHeadJ: d ? '#3a2f3f' : '#fce7f3', tblLine: d ? '#3a3a4d' : '#d8d4e6',
     svgText: d ? '#e8e9f2' : '#1f2937', svgMute: d ? '#9aa0b4' : '#6b7280', edge: d ? '#8b8fa8' : '#7c7f95',
   };
 }
@@ -37,7 +37,7 @@ function Btn({ tk, children, onClick, disabled, kind = 'soft', style, title, pre
   const k = {
     soft: { background: tk.soft, border: `1px solid ${tk.line}`, color: tk.sub },
     accent: { background: tk.acSoft, border: `1px solid ${tk.acLine}`, color: tk.ac },
-    primary: { background: 'linear-gradient(135deg,#a78bfa,#818cf8)', border: 'none', color: '#fff', fontWeight: 700 },
+    primary: { background: 'var(--accent)', border: 'none', color: '#fff', fontWeight: 700 },
   }[kind];
   return <button type="button" title={title} aria-pressed={pressed} onClick={onClick} disabled={disabled} style={{ fontFamily: tk.mono, fontSize: '0.72rem', borderRadius: 9, padding: '8px 13px', minHeight: 36, cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.55 : 1, display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', ...k, ...style }}>{children}</button>;
 }

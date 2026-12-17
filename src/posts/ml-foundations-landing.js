@@ -52,7 +52,7 @@ const post = {
 },
 {
   "type": "image",
-  "src": "/images/roadmaps/ml-lifecycle.png",
+  "src": "/images/roadmaps/ml-lifecycle.webp",
   "alt": "ML Lifecycle diagram showing 9 stages from problem definition to feedback loop",
   "caption": "The complete ML lifecycle — this series covers the core technical stages in depth"
 },
@@ -209,7 +209,7 @@ const post = {
 },
 {
   "type": "image",
-  "src": "/images/roadmaps/ml-pipeline.png",
+  "src": "/images/roadmaps/ml-pipeline.webp",
   "alt": "End-to-End ML Pipeline showing 7 stages from problem definition to monitoring",
   "caption": "The end-to-end ML pipeline — Part 4 of this series implements every stage from data collection to deployment"
 },

@@ -43,6 +43,7 @@ print(per_request * 30_000)   # => 1443.75 dollars per month`
     },
     {
       type: "versions-table",
+      headers: ["Step", "Monthly cost", "Change", "What changed"],
       rows: [
         { version: "Baseline", released: "$1,444/mo", status: "Start", highlight: "GPT-5.5 for every question, no output limit, full history, no caching" },
         { version: "Fix 1: Route to a small model", released: "$339/mo", status: "-77%", highlight: "90% of questions to GPT-5.4 mini, 10% hard ones to GPT-5.5" },
@@ -191,6 +192,7 @@ def build_messages(history, question):
     },
     {
       type: "versions-table",
+      headers: ["Format", "Tokens", "Change", "Note"],
       rows: [
         { version: "Pretty-printed JSON (indent=2)", released: "2,445 tokens", status: "Baseline", highlight: "Every key repeated 50 times, plus indentation" },
         { version: "Minified JSON", released: "1,495 tokens", status: "-39%", highlight: "Same data, whitespace removed" },

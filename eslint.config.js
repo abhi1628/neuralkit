@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'dist-ssr']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -17,5 +17,10 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+  },
+  {
+    // Serverless functions and build scripts run in Node, not the browser
+    files: ['api/**/*.js', 'scripts/**/*.{js,mjs}', 'security-middleware.js', 'vite.config.js'],
+    languageOptions: { globals: { ...globals.node } },
   },
 ])
