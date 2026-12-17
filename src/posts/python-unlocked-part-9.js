@@ -1,5 +1,5 @@
 const post = {
-  "slug": "part-9-conditionals-pattern-matching",
+  "slug": "part-9-conditionals-match",
   "seriesSlug": "python-unlocked",
   "partNumber": 9,
   "totalParts": 30,
@@ -1078,7 +1078,7 @@ if __name__ == "__main__":
     {
       "type": "cta",
       "text": "Start Part 10: Lists — The Workhorse →",
-      "href": "/tutorials/python-unlocked/part-10-lists",
+      "href": "/tutorials/python-unlocked/part-10-lists-workhorse",
       "note": "28 min read · Dynamic arrays · List methods · List comprehensions · Slicing"
     }
   ]

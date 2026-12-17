@@ -286,7 +286,7 @@ export const sdeRoadmap = {
       resources: [
         { name: 'React Official Tutorial', url: 'https://react.dev/learn' },
         { name: 'Vue.js Guide', url: 'https://vuejs.org/guide/introduction.html' },
-        { name: 'Angular.io', url: 'https://angular.io/docs' }
+        { name: 'Angular docs (angular.dev)', url: 'https://angular.dev/overview' }
       ]
     },
     {
@@ -406,7 +406,7 @@ export const sdeRoadmap = {
       ],
       resources: [
         { name: 'Blind 75 LeetCode', url: 'https://leetcode.com/discuss/general-discussion/460599/blind-75-leetcode-questions' },
-        { name: 'Pramp — Free Mock Interviews', url: 'https://www.pramp.com/' },
+        { name: 'Exponent (formerly Pramp) — Mock Interviews', url: 'https://www.tryexponent.com/' },
         { name: 'Interviewing.io', url: 'https://interviewing.io/' }
       ]
     },

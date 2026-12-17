@@ -83,8 +83,14 @@ function page({ urlPath, title, description, type = 'website', body, jsonLd, noi
   if (noindex) html = setMeta(html, 'name', 'robots', 'noindex, follow');
   const ld = jsonLd ? `    <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>\n` : '';
   html = html.replace('</head>', `${ld}    <style>${STATIC_CSS}</style>\n${extraHead}  </head>`);
-  return html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  return html.replace('<div id="root"></div>', `<div id="root">${body}${FOOTER}</div>`);
 }
+
+// Same links as src/components/SiteFooter.jsx, so crawlers see About/Contact/Privacy on every page.
+const FOOTER = `<footer class="pr pr-foot"><nav>${[
+  ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'],
+  ['/playground', 'Code Playground'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
+].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
 function write(urlPath, html) {
   const file = urlPath === '/404' ? path.join(DIST, '404.html') : path.join(DIST, ...urlPath.split('/').filter(Boolean), 'index.html');
@@ -103,6 +109,7 @@ const STATIC_CSS = [
   '.pr table{border-collapse:collapse;width:100%;font-size:.9rem}.pr th,.pr td{border:1px solid #e2ded6;padding:8px 10px;text-align:left;vertical-align:top}',
   '.pr aside,.pr .box{border:1px solid #e2ded6;border-radius:8px;padding:14px 16px;margin:20px 0;background:#fff}',
   '.pr .list a{display:block;font-weight:600}.pr .list li{margin-bottom:18px}',
+  '.pr-foot{padding-top:0;padding-bottom:40px;border-top:1px solid #e2ded6;font-size:.9rem}',
   '[data-theme="dark"] .pr{color:#ecebe6}[data-theme="dark"] .pr .lede{color:#c9c7c0}',
 ].join('');
 
@@ -210,7 +217,7 @@ console.log('✓ /learn');
 
 /* ───────── /privacy (same text as the React page) ───────── */
 if (PRIVACY?.SECTIONS) {
-  const linkify = (t) => esc(t).replace(/(https:\/\/[^\s)<]+)/g, '<a href="$1" rel="noopener">$1</a>');
+  const linkify = (t) => esc(t).replace(/(https:\/\/[^\s)<]+?)([.,;:!?]?)(?=\s|<|\)|$)/g, '<a href="$1" rel="noopener">$1</a>$2');
   write('/privacy', page({
     urlPath: '/privacy', title: 'Privacy Policy | ZeroAPI',
     description: 'How ZeroAPI handles your data, cookies, Google Analytics and Google AdSense advertising, and how to opt out.',

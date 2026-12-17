@@ -1173,7 +1173,7 @@ if __name__ == "__main__":
     {
       "type": "cta",
       "text": "Start Part 17: Advanced Functions & Recursion →",
-      "href": "/tutorials/python-unlocked/part-17-advanced-functions-recursion",
+      "href": "/tutorials/python-unlocked/part-17-recursion-advanced-functions",
       "note": "28 min read · Recursion · Memoization · Type hints · Tower of Hanoi"
     }
   ]

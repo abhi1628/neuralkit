@@ -1,5 +1,5 @@
 const post = {
-  "slug": "part-5-strings-exceptions-collections",
+  "slug": "part-5-strings-exceptions-threads-collections",
   "seriesSlug": "oop-cpp-mastery",
   "partNumber": 5,
   "totalParts": 6,

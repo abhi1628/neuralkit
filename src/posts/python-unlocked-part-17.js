@@ -1,5 +1,5 @@
 const post = {
-  "slug": "part-17-advanced-functions-recursion",
+  "slug": "part-17-recursion-advanced-functions",
   "seriesSlug": "python-unlocked",
   "partNumber": 17,
   "totalParts": 30,

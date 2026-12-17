@@ -1123,7 +1123,7 @@ if __name__ == "__main__":
     {
       "type": "cta",
       "text": "Start Part 16: Functions — The Building Blocks →",
-      "href": "/tutorials/python-unlocked/part-16-functions",
+      "href": "/tutorials/python-unlocked/part-16-functions-building-blocks",
       "note": "26 min read · Defining · Parameters · Scope · First-class functions"
     }
   ]

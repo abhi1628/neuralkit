@@ -199,6 +199,41 @@
       "source": "/learn/scaling-stateless-gateways",
       "destination": "/learn/resilience-caching-retries-rate-limits",
       "permanent": true
+    },
+    {
+      "source": "/tutorials/python-unlocked/part-9-conditionals-pattern-matching",
+      "destination": "/tutorials/python-unlocked/part-9-conditionals-match",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/python-unlocked/part-10-lists-the-workhorse",
+      "destination": "/tutorials/python-unlocked/part-10-lists-workhorse",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/python-unlocked/part-17-advanced-functions-recursion",
+      "destination": "/tutorials/python-unlocked/part-17-recursion-advanced-functions",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/python-unlocked/part-19-closures",
+      "destination": "/tutorials/python-unlocked/part-19-closures-lexical",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/python-unlocked/part-20-decorators",
+      "destination": "/tutorials/python-unlocked/part-20-decorators-superpower",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/oop-cpp-mastery/part-5-strings-exceptions-collections",
+      "destination": "/tutorials/oop-cpp-mastery/part-5-strings-exceptions-threads-collections",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/oop-cpp-mastery/part-6-previous-year-solved-papers",
+      "destination": "/tutorials/oop-cpp-mastery/part-6-cpp-java-python-interview-prep",
+      "permanent": true
     }
   ],
   "rewrites": [

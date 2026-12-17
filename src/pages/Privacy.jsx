@@ -5,7 +5,7 @@ import { UPDATED, CONTACT, SUMMARY, SECTIONS } from "../data/privacyContent";
 
 // turn bare https:// links in a sentence into real links
 function Linked({ text }) {
-  const parts = text.split(/(https:\/\/[^\s)]+)/g);
+  const parts = text.split(/(https:\/\/[^\s)]*[^\s).,;:!?])/g)   // a sentence's closing full stop is not part of the link;
   return parts.map((p, i) =>
     p.startsWith("https://")
       ? <a key={i} href={p} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent, #0d6e63)", overflowWrap: "anywhere" }}>{p.replace(/^https:\/\//, "")}</a>
@@ -54,9 +54,6 @@ export default function Privacy() {
           </p>
         </section>
 
-        <div style={{ borderTop: `1px solid ${line}`, paddingTop: "20px", fontSize: "0.8rem", color: text3 }}>
-          © {new Date().getFullYear()} ZeroAPI · Made in Jabalpur, India
-        </div>
       </main>
     </div>
   );

@@ -54,12 +54,6 @@ export default function TutorialList({ theme }) {
               <span style={{ color: ac, fontSize: "1.1rem", flexShrink: 0, alignSelf: "center", opacity: 0.7 }}>→</span>
             </article>
           ))}
-
-          <div style={{ background: isDark ? "rgba(255,255,255,0.015)" : "rgba(0,0,0,0.03)", border: `1px dashed ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.12)"}`, borderRadius: "16px", padding: "32px", textAlign: "center" }}>
-            <div style={{ fontSize: "1.5rem", marginBottom: "10px" }}>✍️</div>
-            <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.7rem", color: isDark ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.35)", letterSpacing: "0.1em" }}>MORE SERIES COMING SOON</div>
-            <div style={{ fontSize: "0.82rem", color: isDark ? "rgba(255,255,255,0.38)" : "rgba(0,0,0,0.45)", marginTop: "8px" }}>Deep Learning · MLOps · System Design · CUDA Advanced</div>
-          </div>
         </div>
       </div>
     </div>
