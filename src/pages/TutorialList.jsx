@@ -44,12 +44,6 @@ export default function TutorialList({ theme }) {
                 <div style={{ marginTop: "12px", display: "flex", gap: "10px", flexWrap: "wrap" }}>
                   {series.tags.map(tag => <span key={tag} style={{ fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.35)", fontFamily: "'IBM Plex Mono',monospace" }}>#{tag}</span>)}
                 </div>
-                <div style={{ marginTop: "14px", display: "flex", gap: "8px", alignItems: "center" }}>
-                  {series.parts.map((part, i) => (
-                    <div key={i} style={{ width: "8px", height: "8px", borderRadius: "50%", background: i === 0 ? series.categoryColor : isDark ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.15)" }} />
-                  ))}
-                  <span style={{ fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", fontFamily: "'IBM Plex Mono',monospace" }}>Progress indicator</span>
-                </div>
               </div>
               <span style={{ color: ac, fontSize: "1.1rem", flexShrink: 0, alignSelf: "center", opacity: 0.7 }}>→</span>
             </article>

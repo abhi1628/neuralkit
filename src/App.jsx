@@ -101,10 +101,12 @@ function AIToolsSection({ activeTool, setActiveTool }) {
 }
 
 // ── Ask the Author section ────────────────────────────────────
+// Ask the Author and Feedback share one section: side by side on wide screens, stacked on phones.
 function AskAuthorSection() {
   return (
-    <section style={{ maxWidth: '1040px', margin: '0 auto', padding: '64px 32px' }}>
-      <div className="panel" style={{ padding: '32px', maxWidth: '760px' }}>
+    <section style={{ maxWidth: '1040px', margin: '0 auto', padding: '64px clamp(16px, 4vw, 32px)' }}>
+      <div style={{ display: 'grid', gap: '24px', alignItems: 'start', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))' }}>
+      <div className="panel" style={{ padding: 'clamp(18px, 5vw, 32px)', minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '22px' }}>
           <div aria-hidden="true" style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--accent-light)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '1rem', flexShrink: 0 }}>AS</div>
           <div>
@@ -113,6 +115,8 @@ function AskAuthorSection() {
           </div>
         </div>
         <AskAuthor />
+      </div>
+      <UserFeedback embedded />
       </div>
     </section>
   );
@@ -189,7 +193,6 @@ function AppInner() {
       )}
 
       <AskAuthorSection />
-      <UserFeedback />
       <AboutSection />
 
       <ChatWidget />

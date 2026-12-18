@@ -142,11 +142,11 @@ export default function AskAuthor() {
         <div ref={endRef} />
       </div>
 
-      <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <textarea
           ref={taRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} rows={2} maxLength={2000}
-          placeholder="Ask about AI, agents, LLMs, Python… (Shift+Enter for a new line)" aria-label="Ask a question"
-          style={{ flex: 1, boxSizing: 'border-box', background: tk.input, border: `1px solid ${tk.inputLine}`, borderRadius: 10, padding: '11px 12px', color: tk.text, fontFamily: tk.sans, fontSize: 16, lineHeight: 1.5, resize: 'vertical', outline: 'none' }}
+          placeholder="Ask about AI, agents, LLMs or Python…" aria-label="Ask a question"
+          style={{ flex: '1 1 220px', minWidth: 0, boxSizing: 'border-box', background: tk.input, border: `1px solid ${tk.inputLine}`, borderRadius: 10, padding: '11px 12px', color: tk.text, fontFamily: tk.sans, fontSize: 16, lineHeight: 1.5, resize: 'vertical', outline: 'none' }}
         />
         <Btn tk={tk} disabled={loading || !q.trim()} onClick={() => send(q)}>{loading ? '…' : 'Ask →'}</Btn>
       </div>

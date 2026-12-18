@@ -837,7 +837,7 @@ export function BlogPost({ theme }) {
           </button>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px", flexWrap: "wrap" }}>
             <span style={{ background: `${post.categoryColor}18`, border: `1px solid ${post.categoryColor}33`, borderRadius: "100px", padding: "4px 14px", fontSize: "0.68rem", fontFamily: "'IBM Plex Mono',monospace", color: post.categoryColor }}>{post.category}</span>
-            <span style={{ fontSize: "0.7rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", fontFamily: "'IBM Plex Mono',monospace" }}>{post.date} · {post.readTime}</span>
+            <span style={{ fontSize: "0.7rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", fontFamily: "'IBM Plex Mono',monospace" }}>{post.date} · {post.readTime} · By <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} style={{ color: "inherit", textDecoration: "underline" }}>Prof. Abhishek Singh</a></span>
           </div>
           <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(1.6rem,4vw,2.5rem)", fontWeight: 800, color: isDark ? "#fff" : "#1a1a1a", letterSpacing: "-0.03em", lineHeight: 1.15, marginBottom: "16px", textAlign: "left" }}>{post.title}</h1>
           <p style={{ fontSize: "1.05rem", color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.6)", lineHeight: 1.7, textAlign: "left", maxWidth: "680px" }}>{post.excerpt}</p>
@@ -856,6 +856,19 @@ export function BlogPost({ theme }) {
             {i === 3 && post.content.length >= 8 && <AdSlot placement="inArticle" />}
           </Fragment>
         ))}
+
+        {/* About the author — who wrote this and why they can be trusted on the topic */}
+        <div style={{ marginTop: "48px", display: "flex", gap: "14px", alignItems: "flex-start", padding: "18px 20px", borderRadius: "12px", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`, background: isDark ? "rgba(255,255,255,0.02)" : "#fff" }}>
+          <div aria-hidden="true" style={{ width: 44, height: 44, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "0.95rem", background: isDark ? "rgba(60,197,173,0.12)" : "rgba(13,110,99,0.08)", color: isDark ? "#3cc5ad" : "#0d6e63" }}>AS</div>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", letterSpacing: "0.12em", textTransform: "uppercase", color: isDark ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.45)", marginBottom: 4 }}>Written by</div>
+            <div style={{ fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a", fontSize: "0.98rem" }}>Prof. Abhishek Singh</div>
+            <p style={{ margin: "4px 0 8px", fontSize: "0.86rem", lineHeight: 1.65, color: isDark ? "rgba(255,255,255,0.6)" : "rgba(0,0,0,0.65)" }}>
+              CSE faculty at Baderia Global Institute of Engineering &amp; Management, Jabalpur, with M.Tech degrees in Data Science and VLSI Design. He builds ZeroAPI and writes these guides from what his students ask in class.
+            </p>
+            <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} style={{ fontSize: "0.82rem", color: isDark ? "#3cc5ad" : "#0d6e63" }}>More about the author →</a>
+          </div>
+        </div>
 
         {/* one ad after the article, before Share / tools / comments */}
         <AdSlot placement="endOfArticle" />
