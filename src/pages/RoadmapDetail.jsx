@@ -360,6 +360,7 @@ export default function RoadmapDetail() {
           </span>
         </div>
         <RoadmapGraph 
+          key={roadmap.slug}
           roadmap={roadmap}
           completedTopics={completedTopics}
           onTopicClick={handleGraphTopicClick}

@@ -1,7 +1,35 @@
 // src/components/RoadmapGraph.jsx
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTheme } from '../ThemeContext';
-import { getTopicById } from '../data/roadmaps';
+
+// Short node label: the part before a colon (e.g. "Tool calling: JSON schemas…" → "Tool calling");
+// otherwise the whole name, which wrapLabel trims to two lines.
+function shortLabel(name) {
+  const s = String(name).split(/\s[—–]\s/)[0].trim();
+  const colon = s.indexOf(':');
+  if (colon >= 3 && colon <= 45) return s.slice(0, colon).trim();
+  return s;
+}
+
+// Word-wrap into at most `maxLines` lines of about `maxChars`, ending with … if cut.
+function wrapLabel(text, maxChars, maxLines = 2) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const next = line ? `${line} ${w}` : w;
+    if (next.length <= maxChars || !line) { line = next; continue; }
+    lines.push(line);
+    line = w;
+    if (lines.length === maxLines) { line = ''; lines[maxLines - 1] += '…'; break; }
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  return lines.map((l) => (l.length > maxChars + 1 ? `${l.slice(0, maxChars - 1)}…` : l));
+}
+
+const COMPACT_BREAKPOINT = 760;
+const COLLAPSED_HEIGHT = 640;
 
 export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicClick, highlightedTopic = null }) {
   const { theme } = useTheme();
@@ -16,49 +44,103 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [expanded, setExpanded] = useState(false);
 
-  // Canvas dimensions
-  const SVG_WIDTH = 1100;
-  const SVG_HEIGHT = 750;
-  const NODE_RADIUS = 22;
-  const PHASE_HEIGHT = 95;
-  const TOP_MARGIN = 45;
-  const LEFT_MARGIN = 110;
-  const RIGHT_MARGIN = 40;
-  
-  // Build node positions
+  // Measure the container so phones get a readable layout instead of a shrunken desktop one.
+  const [containerWidth, setContainerWidth] = useState(1100);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return undefined;
+    const update = () => setContainerWidth(el.clientWidth || 1100);
+    update();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const compact = containerWidth < COMPACT_BREAKPOINT;
+
   const nodes = [];
   const nodeMap = {};
-  
-  const usableWidth = SVG_WIDTH - LEFT_MARGIN - RIGHT_MARGIN;
-  
-  roadmap.phases.forEach((phase, phaseIndex) => {
-    const topicsCount = phase.topics.length;
-    const y = TOP_MARGIN + phaseIndex * PHASE_HEIGHT;
-    
-    const gap = topicsCount > 1 ? usableWidth / (topicsCount - 1) : 0;
-    const startX = topicsCount === 1 ? SVG_WIDTH / 2 : LEFT_MARGIN;
-    
-    phase.topics.forEach((topic, topicIndex) => {
-      const x = topicsCount === 1 
-        ? startX 
-        : startX + topicIndex * gap;
-      
-      const node = {
-        id: topic.id,
-        x,
-        y,
-        label: topic.name.split('—')[0].trim(),
-        fullLabel: topic.name,
-        phaseId: phase.phaseId,
-        phaseIndex,
-        phaseTitle: phase.title,
-        icon: phase.icon
-      };
-      nodes.push(node);
-      nodeMap[topic.id] = node;
+  const phaseBands = [];
+  let SVG_WIDTH;
+  let SVG_HEIGHT;
+  let NODE_RADIUS;
+  let labelFont;
+
+  if (compact) {
+    // Phone: draw at 1:1 scale. Each phase gets a heading row, then its topics in a 2- or 3-column grid.
+    SVG_WIDTH = Math.max(280, containerWidth);
+    NODE_RADIUS = 15;
+    labelFont = 11;
+    const cols = SVG_WIDTH >= 480 ? 3 : 2;
+    const cellW = SVG_WIDTH / cols;
+    const maxChars = Math.max(14, Math.min(24, Math.floor(cellW / 6.4)));
+    const HEADER_H = 30;
+    const CELL_H = 86;
+    let cursor = 12;
+    roadmap.phases.forEach((phase, phaseIndex) => {
+      phaseBands.push({ y: cursor + 16, sepY: cursor, phase, phaseIndex });
+      const n = phase.topics.length;
+      const rows = Math.ceil(n / cols);
+      phase.topics.forEach((topic, i) => {
+        const row = Math.floor(i / cols);
+        const inRow = row === rows - 1 ? n - row * cols : cols;
+        const col = i % cols;
+        const rowOffset = (SVG_WIDTH - inRow * cellW) / 2;
+        const node = {
+          id: topic.id,
+          x: rowOffset + (col + 0.5) * cellW,
+          y: cursor + HEADER_H + row * CELL_H + NODE_RADIUS + 4,
+          lines: wrapLabel(shortLabel(topic.name), maxChars),
+          label: shortLabel(topic.name),
+          fullLabel: topic.name,
+          phaseId: phase.phaseId,
+          phaseIndex,
+          phaseTitle: phase.title,
+          icon: phase.icon,
+        };
+        nodes.push(node);
+        nodeMap[topic.id] = node;
+      });
+      cursor += HEADER_H + rows * CELL_H + 8;
     });
-  });
+    SVG_HEIGHT = cursor + 4;
+  } else {
+    // Desktop: one row per phase, phase label on the left. Height grows with the number of phases.
+    SVG_WIDTH = 1100;
+    NODE_RADIUS = 20;
+    labelFont = 12;
+    const PHASE_HEIGHT = 100;
+    const TOP_MARGIN = 40;
+    const LEFT_MARGIN = 215;
+    const RIGHT_MARGIN = 85;
+    const usableWidth = SVG_WIDTH - LEFT_MARGIN - RIGHT_MARGIN;
+    roadmap.phases.forEach((phase, phaseIndex) => {
+      const y = TOP_MARGIN + phaseIndex * PHASE_HEIGHT;
+      phaseBands.push({ y, sepY: y + PHASE_HEIGHT / 2, phase, phaseIndex });
+      const n = phase.topics.length;
+      const gap = n > 1 ? usableWidth / (n - 1) : 0;
+      const maxChars = n > 1 ? Math.max(14, Math.min(26, Math.floor(gap / 7.4))) : 26;
+      phase.topics.forEach((topic, i) => {
+        const node = {
+          id: topic.id,
+          x: n === 1 ? LEFT_MARGIN + usableWidth / 2 : LEFT_MARGIN + i * gap,
+          y,
+          lines: wrapLabel(shortLabel(topic.name), maxChars),
+          label: shortLabel(topic.name),
+          fullLabel: topic.name,
+          phaseId: phase.phaseId,
+          phaseIndex,
+          phaseTitle: phase.title,
+          icon: phase.icon,
+        };
+        nodes.push(node);
+        nodeMap[topic.id] = node;
+      });
+    });
+    SVG_HEIGHT = TOP_MARGIN + roadmap.phases.length * PHASE_HEIGHT;
+  }
 
   // Build edges
   const edges = [];
@@ -119,27 +201,25 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
   const resetView = () => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
+    setExpanded(false);
   };
 
-  useEffect(() => {
-    resetView();
-  }, [roadmap.slug]);
+  // The page renders this component with key={roadmap.slug}, so zoom, pan and expansion reset per roadmap.
 
-  // Calculate arrow path with proper offset
-  const getArrowPoints = (from, to) => {
-    const dx = to.x - from.x;
-    const dy = to.y - from.y;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-    
-    if (dist === 0) return null;
-    
-    const offset = NODE_RADIUS + 4;
-    const startX = from.x + (dx / dist) * offset;
-    const startY = from.y + (dy / dist) * offset;
-    const endX = to.x - (dx / dist) * (offset + 8);
-    const endY = to.y - (dy / dist) * (offset + 8);
-    
-    return { startX, startY, endX, endY, angle: Math.atan2(dy, dx) };
+  // Edge as a gentle curve from the bottom of one node to the top of the next (straight within a row).
+  const getEdgePath = (from, to) => {
+    const r = NODE_RADIUS + 3;
+    if (Math.abs(to.y - from.y) < 1) {
+      const dir = Math.sign(to.x - from.x) || 1;
+      return `M ${from.x + dir * r} ${from.y} L ${to.x - dir * (r + 6)} ${to.y}`;
+    }
+    const down = to.y > from.y ? 1 : -1;
+    const sx = from.x;
+    const sy = from.y + down * r;
+    const ex = to.x;
+    const ey = to.y - down * (r + 6);
+    const my = (sy + ey) / 2;
+    return `M ${sx} ${sy} C ${sx} ${my}, ${ex} ${my}, ${ex} ${ey}`;
   };
 
   const getTooltipContent = (nodeId) => {
@@ -167,7 +247,8 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
       style={{ 
         position: 'relative', 
         width: '100%', 
-        height: '580px', 
+        display: 'flex',
+        flexDirection: 'column',
         overflow: 'hidden', 
         borderRadius: '16px', 
         border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.15)'}`,
@@ -176,11 +257,9 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
     >
       {/* Top Bar - Controls & Progress */}
       <div style={{ 
-        position: 'absolute', 
-        top: 0, 
-        left: 0, 
-        right: 0, 
+        position: 'relative', 
         zIndex: 10, 
+        flex: '0 0 auto',
         display: 'flex', 
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -215,7 +294,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+        {!compact && <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
           <span style={{ 
             fontSize: '0.6rem', 
             color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.5)', 
@@ -264,24 +343,34 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
             alignItems: 'center',
             justifyContent: 'center'
           }}>⟲</button>
-        </div>
+        </div>}
       </div>
 
+      <div style={{
+        position: 'relative',
+        flex: '0 0 auto',
+        maxHeight: compact && !expanded ? `${COLLAPSED_HEIGHT}px` : 'none',
+        overflow: 'hidden'
+      }}>
       <svg
         ref={svgRef}
         width="100%"
-        height="100%"
+        height={compact ? SVG_HEIGHT : Math.round(Math.min(960, Math.max(360, SVG_HEIGHT * (containerWidth / SVG_WIDTH))))}
         viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-        preserveAspectRatio="xMidYMid meet"
+        preserveAspectRatio="xMidYMin meet"
+        role="img"
+        aria-label={`${roadmap.title}: topics and how they connect`}
         style={{ 
-          cursor: isDragging ? 'grabbing' : 'grab',
-          marginTop: '46px'
+          display: 'block',
+          flex: '0 0 auto',
+          cursor: compact ? 'default' : isDragging ? 'grabbing' : 'grab',
+          touchAction: compact ? 'auto' : 'none'
         }}
-        onWheel={handleWheel}
-        onMouseDown={handleMouseDown}
+        onWheel={compact ? undefined : handleWheel}
+        onMouseDown={compact ? undefined : handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseUp}
+        onMouseLeave={() => { handleMouseUp(); setHoveredNode(null); }}
       >
         <defs>
           {/* Arrow marker for active edges */}
@@ -310,69 +399,66 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
           </marker>
         </defs>
 
-        <g transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`}>
-          {/* Phase labels on the left */}
-          {roadmap.phases.map((phase, i) => (
-            <g key={`phase-label-${i}`}>
-              <text
-                x="15"
-                y={TOP_MARGIN + i * PHASE_HEIGHT + 5}
-                fill={isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)'}
-                fontSize="11"
-                fontFamily="'IBM Plex Mono', monospace"
-                fontWeight="600"
-                textAnchor="start"
-              >
-                {phase.icon}
-              </text>
-              <text
-                x="35"
-                y={TOP_MARGIN + i * PHASE_HEIGHT + 5}
-                fill={isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'}
-                fontSize="10"
-                fontFamily="'IBM Plex Mono', monospace"
-                fontWeight="500"
-                textAnchor="start"
-              >
-                {phase.title.split(':')[0].replace('Phase ', 'P')}
-              </text>
-              {/* Phase separator line */}
-              {i < roadmap.phases.length - 1 && (
-                <line
-                  x1="10"
-                  y1={TOP_MARGIN + i * PHASE_HEIGHT + PHASE_HEIGHT / 2}
-                  x2={SVG_WIDTH - 10}
-                  y2={TOP_MARGIN + i * PHASE_HEIGHT + PHASE_HEIGHT / 2}
-                  stroke={isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)'}
-                  strokeWidth="1"
-                  strokeDasharray="4,4"
-                />
-              )}
-            </g>
-          ))}
+        <g transform={compact ? undefined : `translate(${pan.x}, ${pan.y}) scale(${zoom})`}>
+          {/* Phase labels: left column on desktop, a heading row above each phase on phones */}
+          {phaseBands.map(({ y, sepY, phase, phaseIndex }) => {
+            const [num, ...rest] = phase.title.split(':');
+            const short = num.replace('Phase ', 'P');
+            const name = rest.join(':').trim();
+            return (
+              <g key={`phase-label-${phaseIndex}`}>
+                {compact ? (
+                  <>
+                    {phaseIndex > 0 && (
+                      <line x1="8" y1={sepY} x2={SVG_WIDTH - 8} y2={sepY}
+                        stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'} strokeWidth="1" />
+                    )}
+                    <text x="12" y={y} fill={ac} fontSize="11" fontFamily="'IBM Plex Mono', monospace" fontWeight="600">
+                      {`${phase.icon} ${short}${name ? ` · ${name.length > 34 ? `${name.slice(0, 33)}…` : name}` : ''}`}
+                    </text>
+                  </>
+                ) : (
+                  <>
+                    <text x="14" y={y + 4} fill={isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.6)'}
+                      fontSize="12.5" fontFamily="'IBM Plex Mono', monospace" fontWeight="600">
+                      {`${phase.icon} ${short}`}
+                    </text>
+                    {name && wrapLabel(name, 17, 2).map((line, li) => (
+                      <text key={li} x="14" y={y + 21 + li * 13} fill={isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'}
+                        fontSize="10.5" fontFamily="'IBM Plex Sans', sans-serif">
+                        {line}
+                      </text>
+                    ))}
+                    {phaseIndex < roadmap.phases.length - 1 && (
+                      <line x1="10" y1={sepY} x2={SVG_WIDTH - 10} y2={sepY}
+                        stroke={isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)'} strokeWidth="1" strokeDasharray="4,4" />
+                    )}
+                  </>
+                )}
+              </g>
+            );
+          })}
 
           {/* Edges - drawn BEFORE nodes so they appear behind */}
           {edges.map((edge, i) => {
-            const points = getArrowPoints(edge.from, edge.to);
-            if (!points) return null;
-            
             const isActive = completedTopics.includes(edge.from.id) && 
               (completedTopics.includes(edge.to.id) || isUnlocked(edge.to.id));
-            
+            const touchesHover = hoveredNode && (edge.from.id === hoveredNode || edge.to.id === hoveredNode);
+            const strong = isActive || touchesHover;
+            // On phones, lines between rows run through the labels, so only same-row links are drawn
+            // (completed paths still light up). Tapping a topic jumps to it in the list below.
+            if (compact && !strong && Math.abs(edge.from.y - edge.to.y) > 1) return null;
             return (
-              <g key={`edge-${i}`}>
-                <line
-                  x1={points.startX}
-                  y1={points.startY}
-                  x2={points.endX}
-                  y2={points.endY}
-                  stroke={isActive ? ac : isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)'}
-                  strokeWidth={isActive ? 2.5 : 1.5}
-                  strokeDasharray={edge.label === 'helps with' ? '4,3' : 'none'}
-                  markerEnd={isActive ? 'url(#arrow-active)' : 'url(#arrow-dim)'}
-                  opacity={isActive ? 1 : 0.6}
-                />
-              </g>
+              <path
+                key={`edge-${i}`}
+                d={getEdgePath(edge.from, edge.to)}
+                fill="none"
+                stroke={strong ? ac : isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)'}
+                strokeWidth={strong ? 2 : 1.2}
+                strokeDasharray={edge.label === 'helps with' ? '4,3' : 'none'}
+                markerEnd={strong ? 'url(#arrow-active)' : 'url(#arrow-dim)'}
+                opacity={strong ? 1 : compact ? 0.45 : 0.6}
+              />
             );
           })}
 
@@ -483,31 +569,54 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
                 </text>
                 
                 {/* Label below node */}
-                <text
-                  x={node.x}
-                  y={node.y + NODE_RADIUS + 16}
-                  textAnchor="middle"
-                  fill={isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.8)'}
-                  fontSize="10"
-                  fontFamily="'IBM Plex Sans', sans-serif"
-                  fontWeight="500"
-                >
-                  {node.label.length > 16 ? node.label.slice(0, 14) + '..' : node.label}
-                </text>
+                {node.lines.map((line, li) => (
+                  <text
+                    key={li}
+                    x={node.x}
+                    y={node.y + NODE_RADIUS + 14 + li * (labelFont + 3)}
+                    textAnchor="middle"
+                    fill={isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.8)'}
+                    fontSize={labelFont}
+                    fontFamily="'IBM Plex Sans', sans-serif"
+                    fontWeight="500"
+                  >
+                    {line}
+                  </text>
+                ))}
+                <title>{node.fullLabel}</title>
               </g>
             );
           })}
         </g>
       </svg>
+      {compact && !expanded && SVG_HEIGHT > COLLAPSED_HEIGHT && (
+        <div style={{
+          position: 'absolute', left: 0, right: 0, bottom: 0, height: '120px',
+          display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '14px',
+          background: `linear-gradient(to bottom, rgba(0,0,0,0), ${isDark ? '#0f0f14' : '#f5f5f8'} 70%)`
+        }}>
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            style={{
+              border: `1px solid ${ac}`, borderRadius: '8px', padding: '8px 16px', background: 'transparent',
+              color: ac, fontFamily: "'IBM Plex Mono',monospace", fontSize: '0.78rem', cursor: 'pointer'
+            }}
+          >
+            Show all {roadmap.phases.length} phases ↓
+          </button>
+        </div>
+      )}
+      </div>
 
       {/* Bottom Info Bar */}
       <div style={{ 
-        position: 'absolute', 
-        bottom: 0, 
-        left: 0, 
-        right: 0, 
+        position: 'relative', 
         zIndex: 10,
+        flex: '0 0 auto',
         display: 'flex',
+        flexWrap: 'wrap',
+        gap: '6px 14px',
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: '10px 14px',
@@ -576,12 +685,12 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
           color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)', 
           fontFamily: "'IBM Plex Mono',monospace" 
         }}>
-          Scroll to zoom · Drag to pan · Click nodes
+          {compact ? 'Tap a topic to jump to it' : 'Scroll to zoom · Drag to pan · Click nodes'}
         </span>
       </div>
 
       {/* Tooltip */}
-      {hoveredNode && (() => {
+      {hoveredNode && !compact && (() => {
         const content = getTooltipContent(hoveredNode);
         if (!content) return null;
         
@@ -589,7 +698,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
         let left = tooltipPos.x + 16;
         let top = tooltipPos.y - 10;
         
-        if (containerRef.current && left + tooltipWidth > containerRef.current.offsetWidth) {
+        if (left + tooltipWidth > containerWidth) {
           left = tooltipPos.x - tooltipWidth - 16;
         }
         
