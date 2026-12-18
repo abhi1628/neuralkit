@@ -33,7 +33,7 @@ export const dataAnalystRoadmap = {
         { id: 'python-analysts', name: 'Python for Analysts — Pandas, NumPy, Jupyter Notebook' }
       ],
       resources: [
-        { name: 'ZeroAPI Code Playground', url: '/#playground' }
+        { name: 'ZeroAPI Code Playground', url: '/playground' }
       ]
     },
     {

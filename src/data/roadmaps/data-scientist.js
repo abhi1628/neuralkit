@@ -40,7 +40,7 @@ export const dataScientistRoadmap = {
         { id: 'git-github', name: 'Git & GitHub — Version Control, Branching, Pull Requests' }
       ],
       resources: [
-        { name: 'ZeroAPI Code Playground', url: '/#playground' },
+        { name: 'ZeroAPI Code Playground', url: '/playground' },
         { name: 'Pandas Documentation', url: 'https://pandas.pydata.org/docs/' }
       ]
     },
@@ -84,7 +84,7 @@ export const dataScientistRoadmap = {
         { id: 'bias-variance', name: 'Bias-Variance Tradeoff — Overfitting, Underfitting, Regularization' }
       ],
       resources: [
-        { name: 'ZeroAPI MCQ Generator', url: '/#tools' }
+        { name: 'ZeroAPI MCQ Generator', url: '/tools/mcq-generator' }
       ]
     },
     {
@@ -112,7 +112,7 @@ export const dataScientistRoadmap = {
         { id: 'ai-agents', name: 'AI Agents — Tool Use, Planning, Memory (LangChain, CrewAI)' }
       ],
       resources: [
-        { name: 'ZeroAPI Ask Author — Prof. Abhishek Singh', url: '/#about' }
+        { name: 'ZeroAPI Ask Author — Prof. Abhishek Singh', url: '/about' }
       ]
     },
     {

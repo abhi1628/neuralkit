@@ -42,7 +42,7 @@ export const devopsEngineerRoadmap = {
         { id: 'git-essentials', name: 'Git Essentials — Branching, Merging, Pull Requests, Code Review' }
       ],
       resources: [
-        { name: 'ZeroAPI Code Playground', url: '/#playground' }
+        { name: 'ZeroAPI Code Playground', url: '/playground' }
       ]
     },
     {

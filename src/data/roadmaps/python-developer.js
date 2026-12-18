@@ -22,7 +22,7 @@ export const pythonDeveloperRoadmap = {
         { id: 'io-scope', name: 'Input/Output, Type Conversion, Scope & Namespace' }
       ],
       resources: [
-        { name: 'ZeroAPI Code Playground', url: '/#playground' }
+        { name: 'ZeroAPI Code Playground', url: '/playground' }
       ]
     },
     {
@@ -68,7 +68,7 @@ export const pythonDeveloperRoadmap = {
         { id: 'practice', name: 'Practice: LeetCode, HackerRank, Codeforces' }
       ],
       resources: [
-        { name: 'ZeroAPI MCQ Generator', url: '/#tools' }
+        { name: 'ZeroAPI MCQ Generator', url: '/tools/mcq-generator' }
       ]
     },
     {
