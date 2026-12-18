@@ -40,16 +40,16 @@ print(f"square(5) = {square(5)}")
 
 # Multiple arguments
 add = lambda x, y: x + y
-print(f"\nadd(3, 4) = {add(3, 4)}")
+print(f"\\nadd(3, 4) = {add(3, 4)}")
 
 # Default arguments
 greet = lambda name, greeting="Hello": f"{greeting}, {name}!"
-print(f"\n{greet('Alice')}")
+print(f"\\n{greet('Alice')}")
 print(f"{greet('Bob', 'Hi')}")
 
 # No arguments
 get_timestamp = lambda: __import__('time').time()
-print(f"\nTimestamp: {get_timestamp():.0f}")
+print(f"\\nTimestamp: {get_timestamp():.0f}")
 
 # === LAMBDA LIMITATIONS ===
 # Lambdas can only contain expressions, not statements
@@ -71,7 +71,7 @@ print(f"\nTimestamp: {get_timestamp():.0f}")
 
 # CAN: conditional expression
 abs_lambda = lambda x: x if x >= 0 else -x
-print(f"\nabs_lambda(-5) = {abs_lambda(-5)}")
+print(f"\\nabs_lambda(-5) = {abs_lambda(-5)}")
 
 # CAN: nested function calls
 process = lambda x: max(0, min(100, x))
@@ -88,7 +88,7 @@ operations = {
     'div': lambda a, b: a / b if b != 0 else float('inf'),
 }
 
-print(f"\nOperations:")
+print(f"\\nOperations:")
 for name, op in operations.items():
     print(f"  {name}(10, 5) = {op(10, 5)}")
 
@@ -96,7 +96,7 @@ for name, op in operations.items():
 # Lambdas capture variables from enclosing scope
 
 multipliers = [(lambda n: lambda x: x * n)(i) for i in range(1, 6)]
-print(f"\nMultipliers:")
+print(f"\\nMultipliers:")
 for i, mult in enumerate(multipliers, 1):
     print(f"  {i}x: {mult(10)}")
 
@@ -114,7 +114,7 @@ def process_data(data):
     """Filter positive even numbers."""
     return [x for x in data if x > 0 and x % 2 == 0]
 
-print("\nLambda mastery complete!")`
+print("\\nLambda mastery complete!")`
     },
     {
       "type": "h2",
@@ -139,7 +139,7 @@ print(f"map squares: {list(squares)}")
 # With built-in function
 strings = ['1', '2', '3', '4']
 integers = map(int, strings)
-print(f"\nmap(int, strings): {list(integers)}")
+print(f"\\nmap(int, strings): {list(integers)}")
 
 # With multiple iterables
 a = [1, 2, 3]
@@ -150,7 +150,7 @@ print(f"map with 2 args: {list(sums)}")
 # Lazy evaluation
 lazy = map(lambda x: x ** 2, range(1000000))
 import sys
-print(f"\nLazy map size: {sys.getsizeof(lazy)} bytes")
+print(f"\\nLazy map size: {sys.getsizeof(lazy)} bytes")
 
 # === filter ===
 # filter(predicate, iterable) -> iterator of truthy elements
@@ -159,7 +159,7 @@ numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 # Even numbers
 evens = filter(lambda x: x % 2 == 0, numbers)
-print(f"\nfilter evens: {list(evens)}")
+print(f"\\nfilter evens: {list(evens)}")
 
 # With None (filters falsy values)
 mixed = [0, 1, '', 'hello', [], [1, 2], None, True]
@@ -176,7 +176,7 @@ numbers = [1, 2, 3, 4, 5]
 
 # Sum
 total = reduce(lambda a, b: a + b, numbers)
-print(f"\nreduce sum: {total}")
+print(f"\\nreduce sum: {total}")
 
 # Product
 product = reduce(lambda a, b: a * b, numbers, 1)
@@ -206,7 +206,7 @@ result = reduce(
     map(lambda x: x ** 2,
         filter(lambda x: x % 2 == 0, numbers))
 )
-print(f"\nSum of squares of evens: {result}")
+print(f"\\nSum of squares of evens: {result}")
 
 # Same with list comprehension (more readable)
 result_comp = sum(x ** 2 for x in range(20) if x % 2 == 0)
@@ -229,7 +229,7 @@ start = time.perf_counter()
 r2 = [x * 2 for x in big if x % 2 == 0]
 t2 = time.perf_counter() - start
 
-print(f"\nmap+filter: {t1:.4f}s")
+print(f"\\nmap+filter: {t1:.4f}s")
 print(f"comprehension: {t2:.4f}s")
 
 # Use map/filter when:
@@ -242,7 +242,7 @@ print(f"comprehension: {t2:.4f}s")
 # 2. Readability is priority
 # 3. Multiple conditions or nested logic
 
-print("\nmap, filter, reduce mastery complete!")`
+print("\\nmap, filter, reduce mastery complete!")`
     },
     {
       "type": "h2",
@@ -265,12 +265,12 @@ print(f"By length: {by_length}")
 
 # --- Sort by last letter ---
 by_last = sorted(words, key=lambda w: w[-1])
-print(f"\nBy last letter: {by_last}")
+print(f"\\nBy last letter: {by_last}")
 
 # --- Sort case-insensitive ---
 names = ['alice', 'Bob', 'Charlie', 'diana']
 by_name = sorted(names, key=str.lower)
-print(f"\nCase-insensitive: {by_name}")
+print(f"\\nCase-insensitive: {by_name}")
 
 # --- Sort by multiple criteria ---
 # Return a tuple: sorts by first element, then second, etc.
@@ -284,7 +284,7 @@ students = [
 
 # Sort by grade (desc), then score (desc), then name
 by_grade_score = sorted(students, key=lambda s: (s[2], -s[1], s[0]))
-print(f"\nBy grade, score, name:")
+print(f"\\nBy grade, score, name:")
 for s in by_grade_score:
     print(f"  {s}")
 
@@ -305,7 +305,7 @@ products = [
 ]
 
 by_price = sorted(products, key=lambda p: p.price)
-print(f"\nBy price: {[p.name for p in by_price]}")
+print(f"\\nBy price: {[p.name for p in by_price]}")
 
 by_rating = sorted(products, key=lambda p: p.rating, reverse=True)
 print(f"By rating: {[p.name for p in by_rating]}")
@@ -330,7 +330,7 @@ employees = [
 ]
 
 by_efficiency = sorted(employees, key=Employee.salary_per_year, reverse=True)
-print(f"\nBy salary/year: {by_efficiency}")
+print(f"\\nBy salary/year: {by_efficiency}")
 
 # --- Sort with operator.itemgetter and attrgetter ---
 from operator import itemgetter, attrgetter
@@ -338,7 +338,7 @@ from operator import itemgetter, attrgetter
 # itemgetter for tuples/lists
 data = [('apple', 3), ('banana', 1), ('cherry', 2)]
 by_count = sorted(data, key=itemgetter(1))
-print(f"\nBy count (itemgetter): {by_count}")
+print(f"\\nBy count (itemgetter): {by_count}")
 
 # attrgetter for objects
 by_name = sorted(products, key=attrgetter('name'))
@@ -353,9 +353,9 @@ print(f"By price then rating: {[(p.name, p.price) for p in by_price_rating]}")
 
 items = [('A', 1), ('B', 2), ('C', 1), ('D', 2)]
 by_group = sorted(items, key=itemgetter(1))
-print(f"\nStable sort: {by_group}")  # A, C, B, D (A before C, B before D)
+print(f"\\nStable sort: {by_group}")  # A, C, B, D (A before C, B before D)
 
-print("\nsorted with key functions mastery complete!")`
+print("\\nsorted with key functions mastery complete!")`
     },
     {
       "type": "h2",
@@ -391,7 +391,7 @@ def format_number(number, precision=2, prefix='', suffix=''):
 format_currency = partial(format_number, precision=2, prefix='$')
 format_percent = partial(format_number, precision=1, suffix='%')
 
-print(f"\nCurrency: {format_currency(99.99)}")
+print(f"\\nCurrency: {format_currency(99.99)}")
 print(f"Percent: {format_percent(0.856)}")
 
 # --- Partial with built-in functions ---
@@ -409,7 +409,7 @@ def send_message(recipient, message, priority='normal'):
 send_to_alice = partial(send_message, recipient='Alice')
 send_urgent = partial(send_message, priority='urgent')
 
-print(f"\n{send_to_alice('Hello!')}")
+print(f"\\n{send_to_alice('Hello!')}")
 print(f"{send_urgent('Bob', 'System down!')}")
 
 # --- Partial with class methods ---
@@ -427,7 +427,7 @@ calc = Calculator()
 add_func = partial(calc.operate, operation='add')
 mul_func = partial(calc.operate, operation='mul')
 
-print(f"\nadd_func(5, 3) = {add_func(5, 3)}")
+print(f"\\nadd_func(5, 3) = {add_func(5, 3)}")
 print(f"mul_func(5, 3) = {mul_func(5, 3)}")
 
 # --- Partial for data transformation pipelines ---
@@ -439,7 +439,7 @@ def transform(data, scale=1, offset=0, rounding=2):
 celsius_to_fahrenheit = partial(transform, scale=9/5, offset=32, rounding=1)
 meters_to_feet = partial(transform, scale=3.281, offset=0, rounding=2)
 
-print(f"\n25°C = {celsius_to_fahrenheit(25)}°F")
+print(f"\\n25°C = {celsius_to_fahrenheit(25)}°F")
 print(f"10m = {meters_to_feet(10)}ft")
 
 # --- Partial with sorted key ---
@@ -450,7 +450,7 @@ sort_by_second = partial(sorted, key=itemgetter(1))
 sort_by_last = partial(sorted, key=itemgetter(-1))
 
 data = [(3, 'c'), (1, 'a'), (2, 'b')]
-print(f"\nSort by second: {sort_by_second(data)}")
+print(f"\\nSort by second: {sort_by_second(data)}")
 print(f"Sort by last: {sort_by_last(data)}")
 
 # --- Partial for retry logic ---
@@ -469,9 +469,9 @@ def fetch_data(url, timeout=30, retries=3):
     return None
 
 fetch_with_retry = partial(fetch_data, retries=5, timeout=10)
-print(f"\nFetch result: {fetch_with_retry('https://api.example.com')}")
+print(f"\\nFetch result: {fetch_with_retry('https://api.example.com')}")
 
-print("\nfunctools.partial mastery complete!")`
+print("\\nfunctools.partial mastery complete!")`
     },
     {
       "type": "h2",
@@ -553,25 +553,25 @@ def main():
         Person('Diana', 'Williams', 40),
     ]
 
-    print(f"\nOriginal: {[str(p) for p in people]}")
+    print(f"\\nOriginal: {[str(p) for p in people]}")
 
-    print(f"\nBy last name:")
+    print(f"\\nBy last name:")
     for p in NameSorter.sort_by_last_name(people):
         print(f"  {p}")
 
-    print(f"\nBy full name (last, first):")
+    print(f"\\nBy full name (last, first):")
     for p in NameSorter.sort_by_full_name(people):
         print(f"  {p.last_name}, {p.first_name}")
 
-    print(f"\nBy age, then last name:")
+    print(f"\\nBy age, then last name:")
     for p in NameSorter.sort_by_age_then_name(people):
         print(f"  {p} (age {p.age})")
 
-    print(f"\nBy total name length:")
+    print(f"\\nBy total name length:")
     for p in NameSorter.sort_by_name_length(people):
         print(f"  {p} ({len(p.first_name) + len(p.last_name)} chars)")
 
-    print(f"\nGrouped by last name initial:")
+    print(f"\\nGrouped by last name initial:")
     for initial, group in NameSorter.group_by_last_name_initial(people).items():
         print(f"  {initial}: {[str(p) for p in group]}")
 
@@ -723,7 +723,7 @@ def main():
 
     result = DataPipeline.run_pipeline(raw_data)
 
-    print(f"\nPipeline Results:")
+    print(f"\\nPipeline Results:")
     print(f"  Raw records: {result['total_raw']}")
     print(f"  Valid records: {result['total_valid']}")
     print(f"  Seniors: {result['seniors']}")
@@ -731,15 +731,15 @@ def main():
     print(f"  Average salary: \${result['avg_salary']:,.2f}")
     print(f"  Total payroll: \${result['total_payroll']:,.2f}")
 
-    print(f"\nBy department:")
+    print(f"\\nBy department:")
     for dept, count in result['by_department'].items():
         print(f"  {dept}: {count}")
 
-    print(f"\nBy seniority:")
+    print(f"\\nBy seniority:")
     for level, count in result['by_seniority'].items():
         print(f"  {level}: {count}")
 
-    print(f"\nCleaned records:")
+    print(f"\\nCleaned records:")
     for r in result['records']:
         print(f"  {r.name}, {r.age}, \${r.salary:,.2f}, {r.department}, {r.seniority}")
 
@@ -855,30 +855,30 @@ def main():
         Student('Frank', 'C', [60, 65, 70, 75], 0.85),
     ]
 
-    print(f"\nStudents:")
+    print(f"\\nStudents:")
     for s in students:
         print(f"  {s}, attendance={s.attendance:.0%}, scores={s.scores}")
 
-    print(f"\nBy grade then score:")
+    print(f"\\nBy grade then score:")
     for s in StudentSorter.by_grade_then_score(students):
         print(f"  {s}")
 
-    print(f"\nBy attendance then name:")
+    print(f"\\nBy attendance then name:")
     for s in StudentSorter.by_attendance_then_name(students):
         print(f"  {s.name}: {s.attendance:.0%}")
 
-    print(f"\nBy score variance (consistency):")
+    print(f"\\nBy score variance (consistency):")
     for s in StudentSorter.by_score_variance(students):
         avg = s.average_score()
         var = sum((x - avg) ** 2 for x in s.scores) / len(s.scores) if len(s.scores) >= 2 else 0
         print(f"  {s.name}: variance={var:.2f}")
 
-    print(f"\nBy best improvement:")
+    print(f"\\nBy best improvement:")
     for s in StudentSorter.by_best_improvement(students):
         improve = s.scores[-1] - s.scores[0] if len(s.scores) >= 2 else 0
         print(f"  {s.name}: +{improve} points")
 
-    print(f"\nBy composite score (ranking):")
+    print(f"\\nBy composite score (ranking):")
     for rank, s in StudentSorter.rank_students(students):
         print(f"  #{rank}: {s}")
 
@@ -978,7 +978,7 @@ def main():
         return a + b + c
 
     curried_add = Currying.curry(add_three)
-    print(f"\nCurried add_three(1)(2)(3) = {curried_add(1)(2)(3)}")
+    print(f"\\nCurried add_three(1)(2)(3) = {curried_add(1)(2)(3)}")
     print(f"Partial: curried_add(1)(2) -> function: {curried_add(1)(2)(10)}")
 
     # Uncurrying
@@ -986,7 +986,7 @@ def main():
         return lambda b: lambda c: a * b * c
 
     normal_mult = Currying.uncurry(curried_mult)
-    print(f"\nUncurried mult(2, 3, 4) = {normal_mult(2, 3, 4)}")
+    print(f"\\nUncurried mult(2, 3, 4) = {normal_mult(2, 3, 4)}")
 
     # Function composition
     add_one = lambda x: x + 1
@@ -995,7 +995,7 @@ def main():
 
     composed = Currying.compose(square, double, add_one)
     # composed(3) = square(double(add_one(3))) = square(double(4)) = square(8) = 64
-    print(f"\ncompose(square, double, add_one)(3) = {composed(3)}")
+    print(f"\\ncompose(square, double, add_one)(3) = {composed(3)}")
 
     piped = Currying.pipe(add_one, double, square)
     # piped(3) = square(double(add_one(3))) = same as composed
@@ -1006,13 +1006,13 @@ def main():
         return a - b
 
     flipped_sub = Currying.flip(subtract)
-    print(f"\nsubtract(10, 3) = {subtract(10, 3)}")
+    print(f"\\nsubtract(10, 3) = {subtract(10, 3)}")
     print(f"flip(subtract)(10, 3) = {flipped_sub(10, 3)}")
 
     # Partial application with curry
     add_five = curried_add(5)
     add_five_and_three = add_five(3)
-    print(f"\nadd_five(3)(10) = {add_five_and_three(10)}")
+    print(f"\\nadd_five(3)(10) = {add_five_and_three(10)}")
 
     # Memoization
     @Currying.memoize
@@ -1021,7 +1021,7 @@ def main():
             return n
         return fib(n - 1) + fib(n - 2)
 
-    print(f"\nMemoized fib(30) = {fib(30)}")
+    print(f"\\nMemoized fib(30) = {fib(30)}")
 
     # Practical: HTML builder with currying
     def tag(name, content, attrs=None):
@@ -1036,7 +1036,7 @@ def main():
     p = curried_tag('p')
     span = curried_tag('span')
 
-    print(f"\nHTML with currying:")
+    print(f"\\nHTML with currying:")
     print(f"  {div('Hello')({})}")
     print(f"  {p('World')({'class': 'text'})}")
     print(f"  {span('!')({'id': 'exclaim'})}")

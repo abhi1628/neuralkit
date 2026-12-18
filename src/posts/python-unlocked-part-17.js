@@ -55,7 +55,7 @@ def recursive_sum(numbers):
     # Recursive case
     return numbers[0] + recursive_sum(numbers[1:])
 
-print(f"\nSum [1,2,3,4,5] = {recursive_sum([1, 2, 3, 4, 5])}")
+print(f"\\nSum [1,2,3,4,5] = {recursive_sum([1, 2, 3, 4, 5])}")
 
 # --- Count items ---
 def recursive_count(items):
@@ -64,7 +64,7 @@ def recursive_count(items):
         return 0
     return 1 + recursive_count(items[1:])
 
-print(f"\nCount [1,2,3] = {recursive_count([1, 2, 3])}")
+print(f"\\nCount [1,2,3] = {recursive_count([1, 2, 3])}")
 
 # --- Find maximum ---
 def recursive_max(numbers):
@@ -74,7 +74,7 @@ def recursive_max(numbers):
     sub_max = recursive_max(numbers[1:])
     return numbers[0] if numbers[0] > sub_max else sub_max
 
-print(f"\nMax [3,1,4,1,5] = {recursive_max([3, 1, 4, 1, 5])}")
+print(f"\\nMax [3,1,4,1,5] = {recursive_max([3, 1, 4, 1, 5])}")
 
 # --- Reverse string ---
 def reverse(s):
@@ -83,7 +83,7 @@ def reverse(s):
         return s
     return reverse(s[1:]) + s[0]
 
-print(f"\nReverse 'hello' = '{reverse('hello')}'")
+print(f"\\nReverse 'hello' = '{reverse('hello')}'")
 
 # --- Palindrome check ---
 def is_palindrome(s):
@@ -95,7 +95,7 @@ def is_palindrome(s):
         return False
     return is_palindrome(s[1:-1])
 
-print(f"\nPalindrome 'racecar': {is_palindrome('racecar')}")
+print(f"\\nPalindrome 'racecar': {is_palindrome('racecar')}")
 print(f"Palindrome 'hello': {is_palindrome('hello')}")
 
 # --- Stack visualization ---
@@ -110,10 +110,10 @@ def countdown(n):
     countdown(n - 1)
     print(f"  countdown({n}) - returning, stack depth decreasing")
 
-print(f"\nCountdown(3):")
+print(f"\\nCountdown(3):")
 countdown(3)
 
-print("\nRecursion fundamentals complete!")`
+print("\\nRecursion fundamentals complete!")`
     },
     {
       "type": "h2",
@@ -149,7 +149,7 @@ def deep_count(n):
 # Test near the limit
 try:
     result = deep_count(1500)
-    print(f"\nCount to 1500: {result}")
+    print(f"\\nCount to 1500: {result}")
 except RecursionError as e:
     print(f"RecursionError: {e}")
 
@@ -165,7 +165,7 @@ def nested_calls(n):
         return show_stack_depth()
     return nested_calls(n - 1)
 
-print(f"\nStack depth at base case (5 nested calls): {nested_calls(5)}")
+print(f"\\nStack depth at base case (5 nested calls): {nested_calls(5)}")
 
 # --- Iterative alternative to deep recursion ---
 # Use a stack data structure instead of the call stack
@@ -187,7 +187,7 @@ tree = {
     'left': {'value': 2, 'left': {'value': 4}, 'right': {'value': 5}},
     'right': {'value': 3, 'left': {'value': 6}, 'right': {'value': 7}}
 }
-print(f"\nIterative tree traversal: {iterative_tree_traversal(tree)}")
+print(f"\\nIterative tree traversal: {iterative_tree_traversal(tree)}")
 
 # --- Recursive tree traversal (for comparison) ---
 def recursive_tree_traversal(node):
@@ -205,7 +205,7 @@ print(f"Recursive tree traversal: {recursive_tree_traversal(tree)}")
 # sys.setrecursionlimit(2000)
 # print(f"New limit: {sys.getrecursionlimit()}")
 
-print("\nStack depth & limits mastery complete!")`
+print("\\nStack depth & limits mastery complete!")`
     },
     {
       "type": "h2",
@@ -271,7 +271,7 @@ for n in [10, 20, 30, 35]:
 # --- lru_cache FEATURES ---
 # Cache info and clearing
 
-print(f"\nlru_cache info: {fibonacci_lru.cache_info()}")
+print(f"\\nlru_cache info: {fibonacci_lru.cache_info()}")
 fibonacci_lru.cache_clear()
 print(f"After clear: {fibonacci_lru.cache_info()}")
 
@@ -285,7 +285,7 @@ def binomial_coefficient(n, k):
         return 0
     return binomial_coefficient(n - 1, k - 1) + binomial_coefficient(n - 1, k)
 
-print(f"\nC(10, 5) = {binomial_coefficient(10, 5)}")
+print(f"\\nC(10, 5) = {binomial_coefficient(10, 5)}")
 print(f"C(50, 25) = {binomial_coefficient(50, 25)}")
 print(f"Cache info: {binomial_coefficient.cache_info()}")
 
@@ -299,7 +299,7 @@ def grid_paths(rows, cols):
         return 1
     return grid_paths(rows - 1, cols) + grid_paths(rows, cols - 1)
 
-print(f"\nGrid paths (3x3): {grid_paths(3, 3)}")
+print(f"\\nGrid paths (3x3): {grid_paths(3, 3)}")
 print(f"Grid paths (10x10): {grid_paths(10, 10)}")
 print(f"Grid paths (20x20): {grid_paths(20, 20)}")
 
@@ -324,11 +324,11 @@ class MemoizedMath:
             return MemoizedMath.ackermann(m - 1, 1)
         return MemoizedMath.ackermann(m - 1, MemoizedMath.ackermann(m, n - 1))
 
-print(f"\nMemoized factorial(50): {str(MemoizedMath.factorial(50))[:20]}...")
+print(f"\\nMemoized factorial(50): {str(MemoizedMath.factorial(50))[:20]}...")
 print(f"Ackermann(3, 2): {MemoizedMath.ackermann(3, 2)}")
 print(f"Ackermann(3, 4): {MemoizedMath.ackermann(3, 4)}")
 
-print("\nMemoization mastery complete!")`
+print("\\nMemoization mastery complete!")`
     },
     {
       "type": "h2",
@@ -388,7 +388,7 @@ def factorial_trampoline(n, accumulator=1):
         return accumulator
     return TailCall(factorial_trampoline, n - 1, n * accumulator)
 
-print(f"\nTrampoline factorial(1000): {str(factorial_trampoline(1000))[:20]}...")
+print(f"\\nTrampoline factorial(1000): {str(factorial_trampoline(1000))[:20]}...")
 
 # --- ACCUMULATOR PATTERN ---
 # Pass state through parameters
@@ -399,7 +399,7 @@ def sum_range(start, end, accumulator=0):
         return accumulator
     return sum_range(start + 1, end, accumulator + start)
 
-print(f"\nSum 1 to 100: {sum_range(1, 100)}")
+print(f"\\nSum 1 to 100: {sum_range(1, 100)}")
 print(f"Formula check: {100 * 101 // 2}")
 
 # --- EXPLICIT STACK FOR TREE TRAVERSAL ---
@@ -421,7 +421,7 @@ def tree_depth_iterative(root):
     return max_depth
 
 deep_tree = {'value': 1, 'right': {'value': 2, 'right': {'value': 3, 'right': {'value': 4}}}}
-print(f"\nIterative tree depth: {tree_depth_iterative(deep_tree)}")
+print(f"\\nIterative tree depth: {tree_depth_iterative(deep_tree)}")
 
 # --- GENERATOR-BASED RECURSION ---
 # Use yield for lazy, memory-efficient traversal
@@ -438,9 +438,9 @@ tree = {
     'left': {'value': 2, 'left': {'value': 1}, 'right': {'value': 3}},
     'right': {'value': 6, 'left': {'value': 5}, 'right': {'value': 7}}
 }
-print(f"\nGenerator tree values: {list(tree_generator(tree))}")
+print(f"\\nGenerator tree values: {list(tree_generator(tree))}")
 
-print("\nTail recursion workarounds complete!")`
+print("\\nTail recursion workarounds complete!")`
     },
     {
       "type": "h2",
@@ -494,7 +494,7 @@ def first_item(items: List[T]) -> Optional[T]:
     """Return first item or None."""
     return items[0] if items else None
 
-print(f"\nfirst_item([1,2,3]): {first_item([1, 2, 3])}")
+print(f"\\nfirst_item([1,2,3]): {first_item([1, 2, 3])}")
 print(f"first_item([]): {first_item([])}")
 
 # --- CLASS TYPE HINTS ---
@@ -515,7 +515,7 @@ class Point:
 
 p1 = Point(0, 0)
 p2 = Point(3, 4)
-print(f"\nDistance: {p1.distance(p2):.2f}")
+print(f"\\nDistance: {p1.distance(p2):.2f}")
 
 # --- PROTOCOLS (Structural Subtyping) ---
 from typing import Protocol
@@ -548,7 +548,7 @@ def dot_product(a: Vector, b: Vector) -> float:
 
 v1 = [1.0, 2.0, 3.0]
 v2 = [4.0, 5.0, 6.0]
-print(f"\nDot product: {dot_product(v1, v2)}")
+print(f"\\nDot product: {dot_product(v1, v2)}")
 
 # --- FINAL AND LITERAL ---
 from typing import Final, Literal
@@ -558,10 +558,10 @@ MAX_SIZE: Final = 100
 def set_priority(level: Literal['low', 'medium', 'high']) -> str:
     return f"Priority set to {level}"
 
-print(f"\n{set_priority('high')}")
+print(f"\\n{set_priority('high')}")
 # set_priority('urgent')  # mypy would flag this
 
-print("\nType hints mastery complete!")`
+print("\\nType hints mastery complete!")`
     },
     {
       "type": "h2",
@@ -634,7 +634,7 @@ class TowerOfHanoi:
 
     def print_solution(self):
         """Print the solution step by step."""
-        print(f"\nTower of Hanoi Solution ({self.num_disks} disks)")
+        print(f"\\nTower of Hanoi Solution ({self.num_disks} disks)")
         print(f"Minimum moves required: {2**self.num_disks - 1}")
         print(f"Actual moves: {len(self.moves)}")
         print("-" * 40)
@@ -683,7 +683,7 @@ def main():
     for disks in [3, 4]:
         hanoi = TowerOfHanoi(disks)
         hanoi.solve()
-        print(f"\n{disks} disks: {len(hanoi.moves)} moves")
+        print(f"\\n{disks} disks: {len(hanoi.moves)} moves")
         if disks <= 3:
             hanoi.print_solution()
         print(f"Verified: {hanoi.verify()}")
@@ -813,11 +813,11 @@ def main():
     print("=" * 50)
 
     # Small test
-    print(f"\nFibonacci(10): {Fibonacci.iterative(10)}")
+    print(f"\\nFibonacci(10): {Fibonacci.iterative(10)}")
 
     # Benchmark
     for n in [10, 20, 30, 35, 100, 500, 1000]:
-        print(f"\n--- n = {n} ---")
+        print(f"\\n--- n = {n} ---")
         results = Fibonacci.benchmark(n)
         for name, data in results.items():
             if data == 'TOO_SLOW':
@@ -827,7 +827,7 @@ def main():
                 print(f"  {name:12s}: {result_str:>20s}... ({data['time']:.6f}s)")
 
     # Closed form comparison
-    print(f"\nBinet's formula accuracy:")
+    print(f"\\nBinet's formula accuracy:")
     for n in [10, 20, 30, 40]:
         exact = Fibonacci.iterative(n)
         approx = Fibonacci.closed_form(n)
@@ -983,25 +983,25 @@ def main():
         ]:
             full_path = os.path.join(temp_dir, path)
             with open(full_path, 'w') as f:
-                f.write(f"# {path}\n")
+                f.write(f"# {path}\\n")
 
         # Walk and analyze
         tree = DirectoryTree.walk_recursive(temp_dir)
 
-        print(f"\nDirectory tree:")
+        print(f"\\nDirectory tree:")
         DirectoryTree.print_tree(tree)
 
         files, dirs = DirectoryTree.count_files(tree)
-        print(f"\nStatistics:")
+        print(f"\\nStatistics:")
         print(f"  Files: {files}")
         print(f"  Directories: {dirs}")
         print(f"  Total size: {DirectoryTree.total_size(tree)} bytes")
 
-        print(f"\nExtension stats:")
+        print(f"\\nExtension stats:")
         for ext, count in DirectoryTree.extension_stats(tree).items():
             print(f"  {ext}: {count}")
 
-        print(f"\nPython files:")
+        print(f"\\nPython files:")
         for f in DirectoryTree.find_by_extension(tree, '.py'):
             print(f"  {f}")
 
@@ -1193,7 +1193,7 @@ def main():
 
     # Statistics
     data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    print(f"\nData: {data}")
+    print(f"\\nData: {data}")
     print(f"  Sum: {TypedMath.sum_list(data)}")
     print(f"  Product: {TypedMath.product_list(data)}")
     print(f"  Mean: {TypedMath.mean(data)}")
@@ -1201,27 +1201,27 @@ def main():
     print(f"  Std Dev: {TypedMath.std_dev(data):.4f}")
 
     # Utility functions
-    print(f"\nClamping:")
+    print(f"\\nClamping:")
     print(f"  clamp(150, 0, 100) = {TypedMath.clamp(150, 0, 100)}")
     print(f"  lerp(0, 100, 0.5) = {TypedMath.lerp(0, 100, 0.5)}")
     print(f"  map_range(50, 0, 100, 0, 1) = {TypedMath.map_range(50, 0, 100, 0, 1)}")
 
     # Number theory
-    print(f"\nNumber theory:")
+    print(f"\\nNumber theory:")
     print(f"  gcd(48, 18) = {TypedMath.gcd(48, 18)}")
     print(f"  lcm(4, 6) = {TypedMath.lcm(4, 6)}")
     print(f"  factorial(5) = {TypedMath.factorial(5)}")
     print(f"  fibonacci(10) = {TypedMath.fibonacci(10)}")
 
     # Primes
-    print(f"\nPrimes up to 50: {TypedMath.prime_sieve(50)}")
+    print(f"\\nPrimes up to 50: {TypedMath.prime_sieve(50)}")
     print(f"  Is 97 prime? {TypedMath.is_prime(97)}")
     print(f"  Is 100 prime? {TypedMath.is_prime(100)}")
 
     # Linear algebra
     v1 = [1, 2, 3]
     v2 = [4, 5, 6]
-    print(f"\nDot product {v1} · {v2} = {TypedMath.dot_product(v1, v2)}")
+    print(f"\\nDot product {v1} · {v2} = {TypedMath.dot_product(v1, v2)}")
 
     A = [[1, 2], [3, 4]]
     B = [[5, 6], [7, 8]]
@@ -1232,7 +1232,7 @@ def main():
     # Points
     p1 = Point(0, 0)
     p2 = Point(3, 4)
-    print(f"\nDistance {p1} to {p2}: {p1.distance_to(p2)}")
+    print(f"\\nDistance {p1} to {p2}: {p1.distance_to(p2)}")
     print(f"Sum: {p1 + p2}")
 
     print("=" * 50)

@@ -68,7 +68,7 @@ truthy_values = [
     object(),        # Any object instance
 ]
 
-print("\nTruthy values:")
+print("\\nTruthy values:")
 for value in truthy_values:
     print(f"  {repr(value):<15} -> bool() = {bool(value)}")
 
@@ -116,7 +116,7 @@ account1 = BankAccount(100)
 account2 = BankAccount(0)
 account3 = BankAccount(-50)
 
-print("\nCustom truthiness:")
+print("\\nCustom truthiness:")
 for acc in [account1, account2, account3]:
     status = "active" if acc else "inactive"
     print(f"  {acc} -> {status}")
@@ -129,7 +129,7 @@ numbers = [1, 2, 3, 4, 5]
 has_zero = [1, 0, 3]
 empty_list = []
 
-print("\nall() and any():")
+print("\\nall() and any():")
 print(f"  all({numbers}) = {all(numbers)}")
 print(f"  all({has_zero}) = {all(has_zero)}")
 print(f"  any({has_zero}) = {any(has_zero)}")
@@ -157,7 +157,7 @@ print(f"  0 and 2         = {0 and 2}")           # 0 (returns first falsy)
 print(f"  hello and empty = {'hello' and ''}")  # empty string (first falsy)
 
 # === OR: RETURNS FIRST TRUTHY OR LAST FALFY ===
-print("\nor operator:")
+print("\\nor operator:")
 print(f"  True or True    = {True or True}")      # True (short-circuits!)
 print(f"  True or False   = {True or False}")     # True (short-circuits!)
 print(f"  False or True   = {False or True}")     # True
@@ -171,7 +171,7 @@ print(f"  empty or hello  = {'' or 'hello'}")   # hello (returns first truthy)
 # Pattern 1: Default values
 name = ""
 display_name = name or "Anonymous"
-print(f"\nDefault value: {display_name}")
+print(f"\\nDefault value: {display_name}")
 
 # Pattern 2: Conditional execution
 def log_debug(message):
@@ -185,20 +185,20 @@ def process_user(user):
     user = user or {}
     return user.get("name", "Unknown")
 
-print(f"\nGuard clause: {process_user(None)}")
+print(f"\\nGuard clause: {process_user(None)}")
 print(f"Guard clause: {process_user({'name': 'Alice'})}")
 
 # Pattern 4: Chained defaults
 config = {}
 timeout = config.get("timeout") or 30
-print(f"\nChained default: {timeout}")
+print(f"\\nChained default: {timeout}")
 
 # === THE TERNARY OPERATOR ===
 # Python's conditional expression: a if condition else b
 
 age = 20
 status = "adult" if age >= 18 else "minor"
-print(f"\nTernary: age {age} -> {status}")
+print(f"\\nTernary: age {age} -> {status}")
 
 # Equivalent to:
 status = (age >= 18) and "adult" or "minor"
@@ -209,13 +209,13 @@ def expensive_operation():
     print("  (expensive operation executed)")
     return 42
 
-print("\nLazy evaluation with and:")
+print("\\nLazy evaluation with and:")
 result = False and expensive_operation()
 print(f"  Result: {result} (operation skipped!)")
 
-print("\nLazy evaluation with or:")
+print("\\nLazy evaluation with or:")
 result = True or expensive_operation()
-print(f"  Result: {result} (operation skipped!)")"`
+print(f"  Result: {result} (operation skipped!)")`
     },
     {
       "type": "h2",
@@ -242,7 +242,7 @@ b = 0b1100  # 12 in decimal
 print(f"a = {a} (binary: {a:04b})")
 print(f"b = {b} (binary: {b:04b})")
 
-print(f"\na & b  = {a & b:04b} ({a & b})  # AND")
+print(f"\\na & b  = {a & b:04b} ({a & b})  # AND")
 print(f"a | b  = {a | b:04b} ({a | b})  # OR")
 print(f"a ^ b  = {a ^ b:04b} ({a ^ b})  # XOR")
 print(f"~a     = {~a & 0xF:04b} ({~a & 0xF})  # NOT (4-bit mask)")
@@ -271,7 +271,7 @@ def toggle_permission(user_flags, permission):
 
 # Create a user with READ and WRITE permissions
 user = READ | WRITE
-print(f"\nUser permissions: {user:04b} ({user})")
+print(f"\\nUser permissions: {user:04b} ({user})")
 
 print(f"Can read?    {READ}")
 print(f"Can write?   {WRITE}")
@@ -279,26 +279,26 @@ print(f"Can execute? {EXECUTE}")
 
 # Grant execute permission
 user = grant_permission(user, EXECUTE)
-print(f"\nAfter granting execute: {user:04b}")
+print(f"\\nAfter granting execute: {user:04b}")
 print(f"Can execute? {has_permission(user, EXECUTE)}")
 
 # Revoke write permission
 user = revoke_permission(user, WRITE)
-print(f"\nAfter revoking write: {user:04b}")
+print(f"\\nAfter revoking write: {user:04b}")
 print(f"Can write? {has_permission(user, WRITE)}")
 
 # Toggle delete permission
 user = toggle_permission(user, DELETE)
-print(f"\nAfter toggling delete: {user:04b}")
+print(f"\\nAfter toggling delete: {user:04b}")
 print(f"Can delete? {has_permission(user, DELETE)}")
 
 user = toggle_permission(user, DELETE)
-print(f"\nAfter toggling delete again: {user:04b}")
+print(f"\\nAfter toggling delete again: {user:04b}")
 print(f"Can delete? {has_permission(user, DELETE)}")
 
 # === PRACTICAL: CHECKING MULTIPLE FLAGS ===
 REQUIRED = READ | WRITE
-print(f"\nRequired: {REQUIRED:04b}")
+print(f"\\nRequired: {REQUIRED:04b}")
 print(f"User has required? {(user & REQUIRED) == REQUIRED}")
 
 # === PRACTICAL: COUNTING SET BITS ===
@@ -309,12 +309,12 @@ def count_bits(n):
         n >>= 1
     return count
 
-print(f"\nBits set in {user}: {count_bits(user)}")
+print(f"\\nBits set in {user}: {count_bits(user)}")
 print(f"Built-in: {bin(user).count('1')}")
 
 # === PRACTICAL: ISOLATING LOWEST SET BIT ===
 lowest = user & -user
-print(f"\nLowest set bit in {user}: {lowest} ({lowest:04b})")"`
+print(f"\\nLowest set bit in {user}: {lowest} ({lowest:04b})")`
     },
     {
       "type": "h2",
@@ -359,7 +359,7 @@ print(f"  (-2)**2 = {(-2)**2}")  # 4 (parentheses fix it)
 # -2**2 is parsed as -(2**2) = -4
 
 # Trap 2: Boolean operators vs comparisons
-print("\nTrap 2: Boolean vs comparison")
+print("\\nTrap 2: Boolean vs comparison")
 x = 5
 print(f"  1 < x < 10    = {1 < x < 10}")     # True (chained comparison)
 print(f"  1 < x and x < 10 = {1 < x and x < 10}")  # True (equivalent)
@@ -367,14 +367,14 @@ print(f"  1 < x < 3     = {1 < x < 3}")     # False (chained, not (1<x)<3)
 
 # Trap 3: Bitwise vs comparison
 flags = 0b1010
-print(f"\nTrap 3: Bitwise vs comparison")
+print(f"\\nTrap 3: Bitwise vs comparison")
 print(f"  flags & 0b1000 == 8  = {flags & 0b1000 == 8}")   # True
 print(f"  (flags & 0b1000) == 8 = {(flags & 0b1000) == 8}")  # True (explicit)
 # & has lower precedence than ==, so it works by accident here
 # But always use parentheses for clarity!
 
 # Trap 4: and vs or precedence
-print("\nTrap 4: and vs or precedence")
+print("\\nTrap 4: and vs or precedence")
 print(f"  True or False and False = {True or False and False}")
 print(f"  (True or False) and False = {(True or False) and False}")
 # and has higher precedence than or
@@ -382,7 +382,7 @@ print(f"  (True or False) and False = {(True or False) and False}")
 # (True or False) and False = False
 
 # === THE GOLDEN RULE ===
-print("\nGolden Rule: When in doubt, parenthesize!")
+print("\\nGolden Rule: When in doubt, parenthesize!")
 print("  Bad:  a + b * c << d & e == f or g and h")
 print("  Good: ((a + (b * c)) << d) & (e == f) or (g and h)")
 print("  Even better: Break into multiple statements")
@@ -390,7 +390,7 @@ print("  Even better: Break into multiple statements")
 # === WALRUS OPERATOR (:=) ===
 # Python 3.8+: Assignment expression
 
-print("\nWalrus operator:")
+print("\\nWalrus operator:")
 if (n := len("hello")) > 3:
     print(f"  Length {n} is greater than 3")
 
@@ -400,14 +400,14 @@ if n > 3:
     print(f"  Length {n} is greater than 3")
 
 # Walrus is useful in while loops:
-print("\nWalrus in while loop:")
+print("\\nWalrus in while loop:")
 data = [1, 2, 3, 4, 5]
 i = 0
 while (item := data[i] if i < len(data) else None) is not None:
     print(f"  Item: {item}")
     i += 1
     if i >= len(data):
-        break"`
+        break`
     },
     {
       "type": "h2",
@@ -436,7 +436,7 @@ def generate_truth_table(expression_name, func):
         str: Formatted truth table
     """
     lines = [
-        f"\n{expression_name}",
+        f"\\n{expression_name}",
         "=" * 30,
         "| A     | B     | Result |",
         "|-------|-------|--------|"
@@ -447,7 +447,7 @@ def generate_truth_table(expression_name, func):
             result = func(a, b)
             lines.append(f"| {a:<5} | {b:<5} | {result:<6} |")
 
-    return "\n".join(lines)
+    return "\\n".join(lines)
 
 def main():
     """Main truth table program."""
@@ -467,7 +467,7 @@ def main():
     for name, func in expressions:
         print(generate_truth_table(name, func))
 
-    print("\n" + "=" * 40)
+    print("\\n" + "=" * 40)
 
 if __name__ == "__main__":
     main()`
@@ -543,14 +543,14 @@ def main():
 
     print("Permission checks:")
     for user in [alice, bob, charlie]:
-        print(f"\n  {user.name}:")
+        print(f"\\n  {user.name}:")
         print(f"    Can read?    {user.can(Permissions.READ)}")
         print(f"    Can write?   {user.can(Permissions.WRITE)}")
         print(f"    Can execute? {user.can(Permissions.EXECUTE)}")
         print(f"    Can delete?  {user.can(Permissions.DELETE)}")
         print(f"    Is admin?    {user.can(Permissions.ADMIN)}")
 
-    print("\nGranting delete to Alice...")
+    print("\\nGranting delete to Alice...")
     alice.grant(Permissions.DELETE)
     print(f"  {alice}")
 
@@ -646,16 +646,16 @@ def main():
     print("Individual gates:")
     for gate in gates:
         if isinstance(gate, NOTGate):
-            print(f"\n  {gate}:")
+            print(f"\\n  {gate}:")
             for a in [False, True]:
                 print(f"    {a} -> {gate.evaluate(a)}")
         else:
-            print(f"\n  {gate}:")
+            print(f"\\n  {gate}:")
             for a in [False, True]:
                 for b in [False, True]:
                     print(f"    {a}, {b} -> {gate.evaluate(a, b)}")
 
-    print("\n" + "=" * 50)
+    print("\\n" + "=" * 50)
 
 if __name__ == "__main__":
     main()`

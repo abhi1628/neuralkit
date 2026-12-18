@@ -49,7 +49,7 @@ locations = {
 }
 
 nyc = (40.7128, -74.0060)
-print(f"\nCoordinates {nyc} -> {locations[nyc]}")
+print(f"\\nCoordinates {nyc} -> {locations[nyc]}")
 
 # Sets of tuples
 unique_routes = {("A", "B"), ("B", "C"), ("A", "B")}
@@ -64,7 +64,7 @@ import sys, time
 list_data = [1, 2, 3, 4, 5]
 tuple_data = (1, 2, 3, 4, 5)
 
-print(f"\nList size:  {sys.getsizeof(list_data)} bytes")
+print(f"\\nList size:  {sys.getsizeof(list_data)} bytes")
 print(f"Tuple size: {sys.getsizeof(tuple_data)} bytes")
 
 # Speed comparison
@@ -80,7 +80,7 @@ for _ in range(n):
     tup = (1, 2, 3, 4, 5)
 tuple_time = time.perf_counter() - start
 
-print(f"\nCreate {n} lists: {list_time:.4f}s")
+print(f"\\nCreate {n} lists: {list_time:.4f}s")
 print(f"Create {n} tuples: {tuple_time:.4f}s")
 print(f"Speedup: {list_time/tuple_time:.1f}x")
 
@@ -98,7 +98,7 @@ for _ in range(1000):
     sum(big_tuple)
 tuple_iter = time.perf_counter() - start
 
-print(f"\nSum list 1000x: {list_iter:.4f}s")
+print(f"\\nSum list 1000x: {list_iter:.4f}s")
 print(f"Sum tuple 1000x: {tuple_iter:.4f}s")
 
 # === REASON 3: INTENT SIGNALING ===
@@ -114,7 +114,7 @@ def get_dimensions_good():
 
 # Even better: unpacking makes intent clear
 width, height = get_dimensions_good()
-print(f"\nScreen: {width}x{height}")
+print(f"\\nScreen: {width}x{height}")
 
 # === THE IMMUTABILITY PARADOX ===
 # Tuples are immutable containers with mutable contents
@@ -126,14 +126,14 @@ t = (1, 2, 3)
 # ...but mutable objects inside can change
 nested = ([1, 2], [3, 4])
 nested[0].append(99)
-print(f"\n'Immutable' tuple after mutation: {nested}")
+print(f"\\n'Immutable' tuple after mutation: {nested}")
 print(f"Hashable now? Try it...")
 try:
     {nested: "value"}
 except TypeError as e:
     print(f"  {e}")
 
-print("\nTuple fundamentals complete!")`
+print("\\nTuple fundamentals complete!")`
     },
     {
       "type": "h2",
@@ -157,7 +157,7 @@ def get_user():
     return "Alice", 30, "Engineer"  # Returns a tuple
 
 user = get_user()
-print(f"\nReturned tuple: {user}")
+print(f"\\nReturned tuple: {user}")
 
 # === UNPACKING ===
 # Assigning tuple elements to variables
@@ -167,7 +167,7 @@ print(f"Unpacked: name={name}, age={age}, job={job}")
 
 # Unpacking in loops
 users = [("Alice", 30), ("Bob", 25), ("Charlie", 35)]
-print("\nLoop unpacking:")
+print("\\nLoop unpacking:")
 for name, age in users:
     print(f"  {name} is {age} years old")
 
@@ -175,11 +175,11 @@ for name, age in users:
 # Capture remaining elements
 
 first, *middle, last = [1, 2, 3, 4, 5]
-print(f"\nfirst={first}, middle={middle}, last={last}")
+print(f"\\nfirst={first}, middle={middle}, last={last}")
 
 # Unpacking with ignore
 a, _, c = (1, 2, 3)
-print(f"\nIgnored middle: a={a}, c={c}")
+print(f"\\nIgnored middle: a={a}, c={c}")
 
 # Multiple ignores
 x, _, _, y = (10, 20, 30, 40)
@@ -187,7 +187,7 @@ print(f"Multiple ignores: x={x}, y={y}")
 
 # Extended unpacking with *
 head, *tail = [1, 2, 3, 4, 5]
-print(f"\nhead={head}, tail={tail}")
+print(f"\\nhead={head}, tail={tail}")
 
 *init, last = [1, 2, 3, 4, 5]
 print(f"init={init}, last={last}")
@@ -196,7 +196,7 @@ print(f"init={init}, last={last}")
 # *args collects positional arguments into a tuple
 
 def print_args(a, b, *args):
-    print(f"\nRequired: {a}, {b}")
+    print(f"\\nRequired: {a}, {b}")
     print(f"Extra: {args} (type: {type(args).__name__})")
 
 print_args(1, 2, 3, 4, 5)
@@ -209,7 +209,7 @@ print_args(*values)  # Equivalent to print_args(10, 20, 30)
 # **kwargs collects keyword arguments into a dict
 
 def print_kwargs(name, **kwargs):
-    print(f"\nName: {name}")
+    print(f"\\nName: {name}")
     for key, value in kwargs.items():
         print(f"  {key}: {value}")
 
@@ -223,7 +223,7 @@ print_kwargs(**user_info)  # Equivalent to print_kwargs(name="Bob", age=25, city
 # Swap variables without temporary storage
 
 a, b = 10, 20
-print(f"\nBefore swap: a={a}, b={b}")
+print(f"\\nBefore swap: a={a}, b={b}")
 a, b = b, a
 print(f"After swap: a={a}, b={b}")
 
@@ -236,14 +236,14 @@ print(f"After rotation: x={x}, y={y}, z={z}")
 # enumerate returns (index, value) tuples
 
 fruits = ["apple", "banana", "cherry"]
-print("\nEnumerate unpacking:")
+print("\\nEnumerate unpacking:")
 for i, fruit in enumerate(fruits, 1):
     print(f"  {i}. {fruit}")
 
 # zip returns tuples of parallel elements
 names = ["Alice", "Bob", "Charlie"]
 ages = [30, 25, 35]
-print("\nZip unpacking:")
+print("\\nZip unpacking:")
 for name, age in zip(names, ages):
     print(f"  {name}: {age}")
 
@@ -252,20 +252,20 @@ for name, age in zip(names, ages):
 
 data = ("Alice", (30, "Engineer"), ["Python", "Rust"])
 name, (age, job), skills = data
-print(f"\nNested: {name}, {age}, {job}, {skills}")
+print(f"\\nNested: {name}, {age}, {job}, {skills}")
 
 # === THE _ CONVENTION ===
 # _ is a valid variable name, conventionally used for 'don't care'
 
 point = (10, 20, 30)
 x, _, z = point
-print(f"\nUsing _: x={x}, z={z}")
+print(f"\\nUsing _: x={x}, z={z}")
 
 # In loops, _ means 'I don't need this value'
 for _ in range(3):
     print("  Doing something 3 times")
 
-print("\nPacking & unpacking mastery complete!")`
+print("\\nPacking & unpacking mastery complete!")`
     },
     {
       "type": "h2",
@@ -295,7 +295,7 @@ print(f"Point: {p}")
 print(f"Person: {alice}")
 
 # Access by name (readable) or index (fast)
-print(f"\np.x = {p.x}, p[0] = {p[0]}")
+print(f"\\np.x = {p.x}, p[0] = {p[0]}")
 print(f"alice.name = {alice.name}, alice[0] = {alice[0]}")
 
 # Unpacking works too
@@ -319,7 +319,7 @@ class TypedPerson(NamedTuple):
 tp = TypedPoint(10.5, 20.5)
 tperson = TypedPerson('Bob', 25, ['Python', 'JavaScript'])
 
-print(f"\nTypedPoint: {tp}")
+print(f"\\nTypedPoint: {tp}")
 print(f"TypedPerson: {tperson}")
 
 # Type hints help IDEs and linters catch errors
@@ -329,7 +329,7 @@ print(f"TypedPerson: {tperson}")
 # Create a new named tuple with modified fields
 
 p2 = p._replace(x=99)
-print(f"\nOriginal: {p}")
+print(f"\\nOriginal: {p}")
 print(f"Replaced: {p2}")
 
 # Common pattern: update function
@@ -342,7 +342,7 @@ print(f"Moved: {p3}")
 # === _asdict() METHOD ===
 # Convert to OrderedDict (useful for JSON serialization)
 
-print(f"\nAs dict: {alice._asdict()}")
+print(f"\\nAs dict: {alice._asdict()}")
 
 # === _fields ATTRIBUTE ===
 # Get field names as a tuple
@@ -355,7 +355,7 @@ print(f"Point fields: {Point._fields}")
 
 data = {'name': 'Charlie', 'age': 35, 'job': 'Designer'}
 charlie = Person(**data)
-print(f"\nFrom dict: {charlie}")
+print(f"\\nFrom dict: {charlie}")
 
 # === NAMED TUPLE VS DICT VS CLASS ===
 # Performance comparison
@@ -366,7 +366,7 @@ import sys, time
 dict_person = {'name': 'Alice', 'age': 30, 'job': 'Engineer'}
 named_person = Person('Alice', 30, 'Engineer')
 
-print(f"\nDict size:  {sys.getsizeof(dict_person)} bytes")
+print(f"\\nDict size:  {sys.getsizeof(dict_person)} bytes")
 print(f"NamedTuple: {sys.getsizeof(named_person)} bytes")
 
 # Creation speed
@@ -382,7 +382,7 @@ for _ in range(n):
     t = Person('Alice', 30, 'Engineer')
 tuple_time = time.perf_counter() - start
 
-print(f"\nCreate {n} dicts: {dict_time:.4f}s")
+print(f"\\nCreate {n} dicts: {dict_time:.4f}s")
 print(f"Create {n} named tuples: {tuple_time:.4f}s")
 print(f"Speedup: {dict_time/tuple_time:.1f}x")
 
@@ -402,12 +402,12 @@ rows = [
     UserRecord(3, 'charlie', 'charlie@example.com', True),
 ]
 
-print(f"\nActive users:")
+print(f"\\nActive users:")
 for user in rows:
     if user.is_active:
         print(f"  {user.username} <{user.email}>")
 
-print("\nNamed tuples mastery complete!")`
+print("\\nNamed tuples mastery complete!")`
     },
     {
       "type": "h2",
@@ -429,7 +429,7 @@ print(f"Original id:    {id(a)}")
 
 # Concatenation creates a NEW tuple
 b = a + (4,)
-print(f"\nAfter a + (4,): {b}")
+print(f"\\nAfter a + (4,): {b}")
 print(f"New id:         {id(b)}")
 print(f"Same object?    {a is b}")
 
@@ -457,7 +457,7 @@ def tuple_append(t, value):
 
 # Demonstrate
 t = (1, 2, 3, 4, 5)
-print(f"\nOriginal: {t}")
+print(f"\\nOriginal: {t}")
 
 print(f"Replace index 2 with 99: {tuple_replace(t, 2, 99)}")
 print(f"Insert 77 at index 2:    {tuple_insert(t, 2, 77)}")
@@ -479,7 +479,7 @@ def add_tag(item, tag):
 
 item = {'name': 'Laptop', 'tags': ('electronics', 'computers')}
 new_item = add_tag(item, 'portable')
-print(f"\nOriginal: {item}")
+print(f"\\nOriginal: {item}")
 print(f"Updated:  {new_item}")
 
 # === PERSISTENT DATA STRUCTURES ===
@@ -511,7 +511,7 @@ class ImmutableStack:
         return f"ImmutableStack({list(self._items)})"
 
 stack = ImmutableStack()
-print(f"\nEmpty stack: {stack}")
+print(f"\\nEmpty stack: {stack}")
 
 s1 = stack.push(10)
 s2 = s1.push(20)
@@ -522,7 +522,7 @@ top, s4 = s3.pop()
 print(f"Popped {top}, remaining: {s4}")
 print(f"Old stack still valid: {s3}")
 
-print("\nid() trick mastery complete!")`
+print("\\nid() trick mastery complete!")`
     },
     {
       "type": "h2",
@@ -619,7 +619,7 @@ def main():
     b = Point2D(3, 4)
     c = Point2D(6, 0)
 
-    print(f"\nPoints: a={a}, b={b}, c={c}")
+    print(f"\\nPoints: a={a}, b={b}, c={c}")
     print(f"Distance a->b: {CoordinateSystem.distance_2d(a, b):.2f}")
     print(f"Midpoint a,b: {CoordinateSystem.midpoint_2d(a, b)}")
     print(f"Translate b by (1,1): {CoordinateSystem.translate_2d(b, 1, 1)}")
@@ -628,18 +628,18 @@ def main():
     # Bounding box
     points = [Point2D(1, 2), Point2D(5, 8), Point2D(3, 1), Point2D(7, 5)]
     min_p, max_p = CoordinateSystem.bounding_box(points)
-    print(f"\nBounding box of {points}:")
+    print(f"\\nBounding box of {points}:")
     print(f"  Min: {min_p}, Max: {max_p}")
 
     # Polygon area
     triangle = [Point2D(0, 0), Point2D(4, 0), Point2D(2, 3)]
     area = CoordinateSystem.polygon_area(triangle)
-    print(f"\nTriangle area: {area:.2f}")
+    print(f"\\nTriangle area: {area:.2f}")
 
     # 3D operations
     p1 = Point3D(1, 2, 3)
     p2 = Point3D(4, 6, 8)
-    print(f"\n3D distance {p1} -> {p2}: {CoordinateSystem.distance_3d(p1, p2):.2f}")
+    print(f"\\n3D distance {p1} -> {p2}: {CoordinateSystem.distance_3d(p1, p2):.2f}")
 
     print("=" * 50)
 
@@ -749,13 +749,13 @@ def main():
 
     # Division
     result = MultiReturn.divide(17, 5)
-    print(f"\n17 / 5 = {result.quotient} remainder {result.remainder}")
+    print(f"\\n17 / 5 = {result.quotient} remainder {result.remainder}")
     print(f"Exact? {result.exact}")
 
     # Search
     items = ["apple", "banana", "cherry", "date"]
     search = MultiReturn.find(items, "cherry")
-    print(f"\nSearch 'cherry': found={search.found}, index={search.index}")
+    print(f"\\nSearch 'cherry': found={search.found}, index={search.index}")
 
     search = MultiReturn.find(items, "grape")
     print(f"Search 'grape': found={search.found}, index={search.index}")
@@ -763,7 +763,7 @@ def main():
     # Statistics
     scores = [85, 92, 78, 95, 88, 91, 76, 89]
     stats = MultiReturn.statistics(scores)
-    print(f"\nStatistics for {scores}:")
+    print(f"\\nStatistics for {scores}:")
     print(f"  Count: {stats.count}")
     print(f"  Total: {stats.total}")
     print(f"  Average: {stats.average:.1f}")
@@ -772,12 +772,12 @@ def main():
 
     # Config parsing
     host, port, debug = MultiReturn.parse_config("localhost:3000:true")
-    print(f"\nConfig: host={host}, port={port}, debug={debug}")
+    print(f"\\nConfig: host={host}, port={port}, debug={debug}")
 
     # Min/max/avg in one pass
     data = [23, 45, 12, 67, 89, 34, 56]
     min_v, max_v, avg = MultiReturn.min_max_avg(data)
-    print(f"\nData: min={min_v}, max={max_v}, avg={avg:.1f}")
+    print(f"\\nData: min={min_v}, max={max_v}, avg={avg:.1f}")
 
     print("=" * 50)
 
@@ -906,29 +906,29 @@ def main():
     )
 
     config = ConfigManager(app)
-    print(f"\nInitial: {config}")
+    print(f"\\nInitial: {config}")
     print(f"Features: {config.config.features}")
 
     # Create dev version (immutable update)
-    dev_config = config.update_server(debug=True, port=3000)\
-                        .update_database(host="dev-db", pool_size=5)\
+    dev_config = config.update_server(debug=True, port=3000)\\
+                        .update_database(host="dev-db", pool_size=5)\\
                         .add_feature("debug_ui")
 
-    print(f"\nDev config: {dev_config}")
+    print(f"\\nDev config: {dev_config}")
     print(f"Dev features: {dev_config.config.features}")
     print(f"Dev server: {dev_config.config.server}")
 
     # Original unchanged
-    print(f"\nOriginal still: {config}")
+    print(f"\\nOriginal still: {config}")
     print(f"Original features: {config.config.features}")
 
     # Remove feature
     prod_config = dev_config.remove_feature("debug_ui")
-    print(f"\nAfter removing debug_ui: {prod_config.config.features}")
+    print(f"\\nAfter removing debug_ui: {prod_config.config.features}")
 
     # Validate
     valid, errors = prod_config.validate()
-    print(f"\nValidation: valid={valid}")
+    print(f"\\nValidation: valid={valid}")
     if errors:
         print(f"Errors: {errors}")
 
@@ -940,7 +940,7 @@ def main():
         database=DatabaseConfig("host", 5432, "user", "pass", pool_size=0)
     ))
     valid, errors = bad_config.validate()
-    print(f"\nBad config validation: valid={valid}, errors={errors}")
+    print(f"\\nBad config validation: valid={valid}, errors={errors}")
 
     print("=" * 50)
 
@@ -1081,18 +1081,18 @@ def main():
     diana = db.insert("diana", "diana@example.com", 28,
                        tags=("developer", "devops"))
 
-    print(f"\nDatabase: {db}")
-    print(f"\nAll users:")
+    print(f"\\nDatabase: {db}")
+    print(f"\\nAll users:")
     for user in db.all():
         print(f"  {user.id}: {user.username} ({user.email}) - {user.status.name}")
 
     # Find by ID
     found = db.find_by_id(2)
-    print(f"\nFind ID 2: {found.username if found else 'Not found'}")
+    print(f"\\nFind ID 2: {found.username if found else 'Not found'}")
 
     # Filter by status
     active = db.filter_by_status(Status.ACTIVE)
-    print(f"\nActive users: {[u.username for u in active]}")
+    print(f"\\nActive users: {[u.username for u in active]}")
 
     # Filter by age
     adults = db.filter_by_age_range(25, 30)
@@ -1104,15 +1104,15 @@ def main():
 
     # Update
     updated = db.update(2, status=Status.ACTIVE)
-    print(f"\nUpdated Bob: status={updated.status.name if updated else 'N/A'}")
+    print(f"\\nUpdated Bob: status={updated.status.name if updated else 'N/A'}")
 
     # Sort
     by_age = db.sort_by(lambda u: u.age)
-    print(f"\nSorted by age: {[(u.username, u.age) for u in by_age]}")
+    print(f"\\nSorted by age: {[(u.username, u.age) for u in by_age]}")
 
     # Delete
     db.delete(3)
-    print(f"\nAfter deleting Charlie: {db.count()} users")
+    print(f"\\nAfter deleting Charlie: {db.count()} users")
 
     print("=" * 50)
 

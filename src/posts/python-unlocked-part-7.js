@@ -296,7 +296,7 @@ print(t.substitute(user_name="Alice", item_count=5))
 # Template strings do NOT evaluate arbitrary expressions!
 # This is safe even with malicious user input:
 
-user_template = "\u0024{name.upper()}"  # Even this is safe!
+user_template = "\\u0024{name.upper()}"  # Even this is safe!
 t = Template(user_template)
 print(t.substitute(name="alice"))   # alice.upper() is NOT executed
 
@@ -372,7 +372,7 @@ def generate_receipt(items, store_name="Python Mart", tax_rate=0.08):
 
     # Items
     for item in items:
-        receipt += f"{item.name:<24} {item.quantity:>3}  \\u0024{item.price:>6.2f}  \\u0024{item.total:>6.2f}\n"
+        receipt += f"{item.name:<24} {item.quantity:>3}  \\u0024{item.price:>6.2f}  \\u0024{item.total:>6.2f}\\n"
 
     # Footer
     receipt += f"""
@@ -442,7 +442,7 @@ def generate_report(students, title="Student Report"):
     all_scores = [s for student in students for s in student.scores]
     class_avg = sum(all_scores) / len(all_scores) if all_scores else 0
 
-    student_rows = "\n".join(format_student_row(s) for s in students)
+    student_rows = "\\n".join(format_student_row(s) for s in students)
 
     passing = sum(1 for s in students if sum(s.scores)/len(s.scores) >= 60)
     summary = f"Passing: {passing}/{len(students)} ({passing/len(students)*100:.0f}%)"
@@ -537,7 +537,7 @@ def main():
     print("-" * 40)
 
     q1 = SafeQueryBuilder.select("users", columns="id, name, email")
-    print(f"Query 1:\n{q1}\n")
+    print(f"Query 1:\\n{q1}\\n")
 
     q2 = SafeQueryBuilder.select(
         "orders",
@@ -546,7 +546,7 @@ def main():
         order_by="created_at DESC",
         limit=10
     )
-    print(f"Query 2:\n{q2}\n")
+    print(f"Query 2:\\n{q2}\\n")
 
     # INSERT query
     print("INSERT Example:")
@@ -557,7 +557,7 @@ def main():
         ["name", "email", "age"],
         ["Alice", "alice@example.com", 30]
     )
-    print(f"Query 3:\n{q3}\n")
+    print(f"Query 3:\\n{q3}\\n")
 
     # Security demonstration
     print("Security Check:")
@@ -567,8 +567,8 @@ def main():
     malicious = "users; DROP TABLE users; --"
     safe_query = SafeQueryBuilder.select(malicious)
     print(f"Malicious input: {malicious}")
-    print(f"Safe output: {safe_query}\n")
-    print("Template strings prevent SQL injection by design!\n")
+    print(f"Safe output: {safe_query}\\n")
+    print("Template strings prevent SQL injection by design!\\n")
 
     print("=" * 60)
 

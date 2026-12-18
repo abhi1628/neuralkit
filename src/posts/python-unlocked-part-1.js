@@ -109,14 +109,14 @@ def calculate_adjusted_value(base, multiplier, factor):
 number_str = '5'
 number_int = 3
 
-// You must explicitly convert:
-result_concat = number_str + str(number_int)    // '53'
-result_math = int(number_str) + number_int        // 8
+# You must explicitly convert:
+result_concat = number_str + str(number_int)    # '53'
+result_math = int(number_str) + number_int        # 8
 
-// Python raises TypeError if you forget:
-// number_str + number_int  // TypeError: can only concatenate str to str
+# Python raises TypeError if you forget:
+# number_str + number_int  # TypeError: can only concatenate str to str
 
-// This seems annoying at first. But it prevents 3 AM debugging sessions.`
+# This seems annoying at first. But it prevents 3 AM debugging sessions.`
     },
     {
       "type": "h3",
@@ -504,7 +504,7 @@ dis.dis(greet)
 # 18 RETURN_VALUE                     → Return the result
 
 # This is what Python actually executes. Your beautiful f-string
-// becomes a sequence of stack operations. The PVM is elegant in its simplicity.`
+# becomes a sequence of stack operations. The PVM is elegant in its simplicity.`
     },
     {
       "type": "h2",
