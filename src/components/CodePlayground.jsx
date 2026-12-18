@@ -21,11 +21,12 @@ import {
   downloadName, REPLIT_TEMPLATE, errorLines,
 } from '../playgroundCore';
 import OutputActions from './OutputActions';
+import { runPython, BrowserPythonUnavailable, browserPythonSupported } from '../lib/browserPython';
 
 // CodeMirror editor, loaded on demand; the lightweight editor below is shown until it arrives.
 const PlaygroundEditor = lazy(() => import('./PlaygroundEditor'));
 
-const LS = { history: 'zeroapi:playground:history', last: 'zeroapi:playground:v2:last', fs: 'zeroapi:playground:v2:fs', code: (l) => `zeroapi:playground:v2:${l}` };
+const LS = { history: 'zeroapi:playground:history', last: 'zeroapi:playground:v2:last', fs: 'zeroapi:playground:v2:fs', code: (l) => `zeroapi:playground:v2:${l}`, pyEngine: 'zeroapi:playground:pyengine' };
 const MAX_OUT = 20000;
 const MAX_CASES = 8;
 const RUN_TIMEOUT_MS = 30000;
@@ -253,6 +254,10 @@ export default function CodePlayground() {
   const [undoCode, setUndoCode] = useState(null);
 
   const [fontSize, setFontSize] = useState(() => lsGet(LS.fs, 14));
+  // Python runs in the browser (Pyodide: numpy, pandas, matplotlib…) unless the visitor picks the server.
+  const [pyEngine, setPyEngine] = useState(() => (lsGet(LS.pyEngine, 'browser') === 'server' || !browserPythonSupported() ? 'server' : 'browser'));
+  const [runStatus, setRunStatus] = useState('');
+  const [engineNote, setEngineNote] = useState('');
   const [menu, setMenu] = useState(''); // '' | examples | history
   const [flash, setFlash] = useState('');
   const [sharedNote, setSharedNote] = useState('');
@@ -302,6 +307,15 @@ export default function CodePlayground() {
 
   /* ── run ── */
   const execute = useCallback(async (codeText, input) => {
+    if (lang.value === 'python' && pyEngine === 'browser') {
+      try {
+        return await runPython(codeText, input, { onStatus: setRunStatus });
+      } catch (e) {
+        if (!(e instanceof BrowserPythonUnavailable)) throw e;
+        setEngineNote(`${e.message} This run used the server instead.`);
+        trackEvent('playground_python_fallback', { reason: e.message.slice(0, 80) });
+      } finally { setRunStatus(''); }
+    }
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), RUN_TIMEOUT_MS);
     const t0 = performance.now();
@@ -318,7 +332,7 @@ export default function CodePlayground() {
       if (e?.name === 'AbortError') return { ok: false, kind: 'timeout', stdout: '', stderr: '', text: `Stopped after ${RUN_TIMEOUT_MS / 1000} seconds. Check for an infinite loop, or a program that is waiting for input you didn't provide.`, ms: RUN_TIMEOUT_MS, hasStdout: false, hasStderr: true };
       throw e;
     } finally { clearTimeout(timer); }
-  }, [lang.value]);
+  }, [lang.value, pyEngine]);
 
   const saveHistory = (r) => {
     const entry = { id: newId(), code: code.slice(0, 5000), stdin: stdin.slice(0, 500), language: lang.value, output: r.text.slice(0, 1000), hasError: !r.ok, timestamp: Date.now() };
@@ -328,8 +342,8 @@ export default function CodePlayground() {
 
   const runCode = useCallback(async () => {
     if (!code.trim() || running) return;
-    setRunning(true); setRunErr(''); setFix(null); setAiErr(''); setTab('output');
-    trackEvent('playground_run', { language: lang.label });
+    setRunning(true); setRunErr(''); setFix(null); setAiErr(''); setTab('output'); setEngineNote('');
+    trackEvent('playground_run', { language: lang.label, engine: lang.value === 'python' ? pyEngine : 'server' });
     try {
       const r = await execute(code, stdin);
       setResult(r); saveHistory(r);
@@ -471,6 +485,16 @@ export default function CodePlayground() {
       ) : <CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} />}
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '7px 14px', borderTop: `1px solid ${tk.line}`, fontFamily: tk.mono, fontSize: '0.62rem', color: tk.mute, flexWrap: 'wrap' }}>
         <span>{lineCount} lines · autosaved</span>
+        {lang.value === 'python' && browserPythonSupported() && (
+          <span role="group" aria-label="Where Python runs" style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
+            Run in:
+            {[['browser', 'Browser'], ['server', 'Server']].map(([k, l]) => (
+              <button key={k} type="button" aria-pressed={pyEngine === k} onClick={() => { setPyEngine(k); lsSet(LS.pyEngine, k); setEngineNote(''); trackEvent('playground_python_engine', { engine: k }); }}
+                title={k === 'browser' ? 'Runs on your device: numpy, pandas, matplotlib and more; no run limit' : 'Runs on our server: standard library only'}
+                style={{ fontFamily: tk.mono, fontSize: '0.62rem', padding: '2px 8px', borderRadius: 999, cursor: 'pointer', border: `1px solid ${pyEngine === k ? tk.ac : tk.line}`, background: pyEngine === k ? tk.acSoft : 'transparent', color: pyEngine === k ? tk.ac : tk.mute }}>{l}</button>
+            ))}
+          </span>
+        )}
         {!coarse && <span>Ctrl+Space suggest · Ctrl+F find · Ctrl+/ comment · Ctrl+Enter run</span>}
       </div>
     </div>
@@ -510,7 +534,8 @@ export default function CodePlayground() {
           <>
             {runErr && <div role="alert" style={{ color: tk.bad, fontFamily: tk.mono, fontSize: '0.8rem' }}>⚠ {runErr}</div>}
             {!result && !runErr && !running && <div style={{ color: tk.mute, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.88rem', lineHeight: 1.7 }}>Press <b>▶ Run</b> (or Ctrl+Enter) to see your program’s output here.{wantsInput && !stdin.trim() ? ' This program reads input — add it in the Input tab first.' : ''}</div>}
-            {running && <div style={{ color: tk.sub, display: 'flex', gap: 8, alignItems: 'center', fontFamily: tk.mono, fontSize: '0.8rem' }}><span className="spinner" style={{ width: 12, height: 12 }} /> Running…</div>}
+            {running && <div style={{ color: tk.sub, display: 'flex', gap: 8, alignItems: 'center', fontFamily: tk.mono, fontSize: '0.8rem', lineHeight: 1.5 }}><span className="spinner" style={{ width: 12, height: 12, flex: 'none' }} /> {runStatus || 'Running…'}</div>}
+            {engineNote && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem', color: tk.info, background: `${tk.info}14`, border: `1px solid ${tk.info}44`, borderRadius: 10, padding: '8px 12px' }}>{engineNote}</div>}
             {result && !running && (
               <>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -521,6 +546,18 @@ export default function CodePlayground() {
                   </div>
                 </div>
                 <pre style={{ margin: 0, padding: 14, background: tk.editor, border: `1px solid ${tk.line}`, borderRadius: 10, fontFamily: tk.mono, fontSize: 13, lineHeight: 1.65, color: result.ok ? tk.text : tk.bad, whiteSpace: 'pre-wrap', wordBreak: 'break-word', maxHeight: 420, overflow: 'auto' }}>{outText}</pre>
+                {result.images?.length > 0 && (
+                  <div style={{ display: 'grid', gap: 10 }}>
+                    {result.images.map((src, i) => (
+                      <figure key={i} style={{ margin: 0, background: '#fff', border: `1px solid ${tk.line}`, borderRadius: 10, padding: 8 }}>
+                        <img src={src} alt={`Chart ${i + 1} from your program`} style={{ display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' }} />
+                        <figcaption style={{ textAlign: 'right', marginTop: 4 }}>
+                          <a href={src} download={`zeroapi-chart-${i + 1}.png`} style={{ fontFamily: tk.mono, fontSize: '0.7rem', color: '#0d6e63' }}>Download PNG</a>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
                 {result.ok && wantsInput && !stdin.trim() && <div style={{ color: tk.warn, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem' }}>Tip: this program reads input but the Input tab is empty.</div>}
                 {errLines.length > 0 && (
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.82rem', color: tk.sub }}>
@@ -623,7 +660,7 @@ export default function CodePlayground() {
       <div className="section-head">
         <div className="section-kicker">Code playground</div>
         <h2 className="section-title">Run code in the browser</h2>
-        <p className="section-sub">Python, C, C++, Java, JavaScript and TypeScript. Add program input and test cases, and ask the AI to explain your code or fix an error.</p>
+        <p className="section-sub">Python, C, C++, Java, JavaScript and TypeScript. Python runs right in your browser, with numpy, pandas and charts. Add program input and test cases, and ask the AI to explain your code or fix an error.</p>
       </div>
 
       <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -643,8 +680,9 @@ export default function CodePlayground() {
 
       <div style={{ marginTop: 14 }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: '0.75rem', color: tk.mute, flexWrap: 'wrap' }}>
-          <span>Runs on OnlineCompiler.io</span><span>·</span><span>Standard library only</span><span>·</span>
-          <span onClick={() => window.open('https://colab.research.google.com', '_blank', 'noopener,noreferrer')} style={{ color: tk.ac, cursor: 'pointer' }}>Need pip packages? Try Google Colab →</span>
+          {lang.value === 'python' && pyEngine === 'browser'
+            ? <><span>Python runs in your browser (Pyodide, Python 3.14) with numpy, pandas, matplotlib, scipy and scikit-learn</span><span>·</span><span>Your code runs on your device</span></>
+            : <><span>Runs on OnlineCompiler.io</span><span>·</span><span>Standard library only</span></>}
         </div>
       </div>
     </section>

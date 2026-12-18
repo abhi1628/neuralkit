@@ -325,7 +325,7 @@ const HINTS = [
   ['python', /IndexError/, 'You are reading a position that does not exist in the list. Lists start at 0 and the last index is len(list) - 1.'],
   ['python', /ValueError: invalid literal for int/, 'int() was given something that is not a whole number (for example text or an empty line). Check your input.'],
   ['python', /TypeError: can only concatenate str/, 'You are adding text and a number. Convert with str(number) or use an f-string.'],
-  ['python', /ModuleNotFoundError/, 'This playground only has the Python standard library. Third-party packages (numpy, pandas…) are not installed.'],
+  ['python', /ModuleNotFoundError/, 'That package is not available here. With “Run in: Browser”, Python has numpy, pandas, matplotlib, scipy, scikit-learn and many more; the server has the standard library only. Packages that need the internet or a window (requests to other sites, tkinter) do not work in either.'],
   ['c', /undefined reference to `?main/, 'Your program has no main() function (or it is misspelled).'],
   ['c', /expected ['‘]?;['’]?|expected ';'/, 'A semicolon is missing at the end of a statement — usually on the line just above the one reported.'],
   ['c', /implicit declaration of function/, 'You called a function that has not been declared. Add the right #include (for example <stdio.h> or <string.h>) or declare the function before main().'],
@@ -485,6 +485,35 @@ def quicksort(arr):
     return quicksort(left) + middle + quicksort(right)
 
 print(quicksort([3, 6, 8, 10, 1, 2, 1]))
+`),
+    T('Bar chart with matplotlib (browser)', `
+import matplotlib.pyplot as plt
+
+marks = {"Maths": 78, "Physics": 65, "Chemistry": 82, "English": 71, "CS": 94}
+
+plt.figure(figsize=(6, 3.5))
+plt.bar(list(marks.keys()), list(marks.values()), color="#0d6e63")
+plt.title("Marks by subject")
+plt.ylabel("Marks out of 100")
+plt.ylim(0, 100)
+plt.show()
+
+print("Average:", sum(marks.values()) / len(marks))
+`),
+    T('Data analysis with pandas (browser)', `
+import pandas as pd
+
+df = pd.DataFrame({
+    "name": ["Asha", "Ravi", "Meera", "Kabir", "Isha", "Dev"],
+    "branch": ["CSE", "ECE", "CSE", "ME", "ECE", "CSE"],
+    "cgpa": [8.4, 7.1, 9.0, 6.8, 7.9, 8.1],
+})
+
+print(df.describe().round(2))
+print()
+print(df.groupby("branch")["cgpa"].mean().round(2).sort_values(ascending=False))
+print()
+print("Top student:", df.loc[df["cgpa"].idxmax(), "name"])
 `),
   ],
   c: [
