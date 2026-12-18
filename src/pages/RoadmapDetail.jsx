@@ -1,7 +1,7 @@
 // src/pages/RoadmapDetail.jsx
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
-import { getRoadmapBySlug, getTopicById } from '../data/roadmaps';
+import { getRoadmapBySlug, getRoadmapToolLinks } from '../data/roadmaps';
 import { trackEvent, copyToClipboard } from '../utils';
 import { useState, useEffect, useCallback } from 'react';
 import RoadmapGraph from '../components/RoadmapGraph';
@@ -16,13 +16,11 @@ export default function RoadmapDetail() {
   
   const bgPrimary = isDark ? '#141413' : '#ffffff';
   const bgSecondary = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
-  const bgHover = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
   const textPrimary = isDark ? '#ffffff' : '#1a1a1a';
   const textSecondary = isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.65)';
   const textMuted = isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.5)';
   const textFaint = isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.4)';
   const borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)';
-  const borderHover = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.15)';
   
   const [copied, setCopied] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -34,7 +32,12 @@ export default function RoadmapDetail() {
   const [showAssessment, setShowAssessment] = useState(true);
   
   const roadmap = getRoadmapBySlug(slug);
-  
+
+  // Keep the tab title right when arriving here by in-app navigation (the static page already sets it).
+  useEffect(() => {
+    if (roadmap) document.title = `${roadmap.seoTitle || `${roadmap.title}: Free Step-by-Step Learning Path`} | ZeroAPI`;
+  }, [roadmap]);
+
   useEffect(() => {
     const saved = localStorage.getItem(`roadmap-progress-${slug}`);
     if (saved) {
@@ -108,7 +111,7 @@ export default function RoadmapDetail() {
   const handleDownloadImage = () => {
     const link = document.createElement('a');
     link.href = roadmap.image;
-    link.download = `${roadmap.slug}-roadmap.png`;
+    link.download = `${roadmap.slug}-roadmap.${(roadmap.image.split('.').pop() || 'webp')}`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -148,7 +151,7 @@ export default function RoadmapDetail() {
     trackEvent('roadmap_assessment_done', { roadmap: slug, skipped: skipped.length, hoursSaved: savedHours });
   };
 
-  const handleGraphTopicClick = (topicId, phaseId) => {
+  const handleGraphTopicClick = (topicId) => {
     setHighlightedTopic(topicId);
     const element = document.getElementById(`topic-${topicId}`);
     if (element) {
@@ -231,7 +234,35 @@ export default function RoadmapDetail() {
         }}>
           {roadmap.description}
         </p>
-        
+
+        {(roadmap.intro?.length > 0 || roadmap.audience || roadmap.prerequisites || roadmap.leftOut) && (
+          <div style={{ maxWidth: '700px', margin: '28px auto 0' }}>
+            {(roadmap.intro || []).map((para, i) => (
+              <p key={i} style={{ color: textSecondary, fontSize: '0.95rem', lineHeight: 1.8, margin: '0 0 14px' }}>{para}</p>
+            ))}
+            {(roadmap.audience || roadmap.prerequisites || roadmap.leftOut) && (
+              <dl style={{
+                margin: '18px 0 0', padding: '16px 20px', background: bgSecondary,
+                border: `1px solid ${borderColor}`, borderRadius: '12px', fontSize: '0.88rem', lineHeight: 1.7
+              }}>
+                {[['Who it is for', roadmap.audience], ['Before you start', roadmap.prerequisites], ['What we left out, and why', roadmap.leftOut]]
+                  .filter(([, v]) => v)
+                  .map(([label, value]) => (
+                    <div key={label} style={{ marginBottom: '10px' }}>
+                      <dt style={{ fontWeight: 700, color: textPrimary }}>{label}</dt>
+                      <dd style={{ margin: 0, color: textSecondary }}>{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+            )}
+            {roadmap.updated && (
+              <p style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: '0.7rem', color: textFaint, margin: '12px 0 0' }}>
+                Updated {new Date(`${roadmap.updated}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} · By Prof. Abhishek Singh
+              </p>
+            )}
+          </div>
+        )}
+
         <div style={{ display: 'flex', gap: '12px', marginTop: '24px', flexWrap: 'wrap', justifyContent: 'center' }}>
           <span style={{ 
             fontFamily: "'IBM Plex Mono',monospace", 
@@ -481,7 +512,7 @@ export default function RoadmapDetail() {
               opacity: phaseSkipped ? 0.4 : 1,
               transition: 'opacity 0.3s ease'
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '1.4rem' }}>{phase.icon}</span>
                 <h2 style={{ 
                   fontFamily: "'IBM Plex Sans',sans-serif", 
@@ -492,6 +523,14 @@ export default function RoadmapDetail() {
                 }}>
                   {phase.title}
                 </h2>
+                {phase.duration && (
+                  <span style={{
+                    fontSize: '0.68rem', color: textMuted, fontFamily: "'IBM Plex Mono',monospace",
+                    background: bgSecondary, padding: '2px 8px', borderRadius: '6px', whiteSpace: 'nowrap'
+                  }}>
+                    {phase.duration}
+                  </span>
+                )}
                 {phaseCompleted && (
                   <span style={{ fontSize: '0.7rem', color: '#22c55e', fontFamily: "'IBM Plex Mono',monospace" }}>
                     ✓ Done
@@ -511,8 +550,13 @@ export default function RoadmapDetail() {
               <div style={{ 
                 paddingLeft: '8px', 
                 borderLeft: `2px solid ${isDark ? 'rgba(60,197,173,0.25)' : 'rgba(13,110,99,0.2)'}`, 
-                marginLeft: '18px' 
+                marginLeft: '18px'
               }}>
+                {phase.why && (
+                  <p style={{ color: textSecondary, fontSize: '0.9rem', lineHeight: 1.75, margin: '0 0 8px', paddingLeft: '8px' }}>
+                    {phase.why}
+                  </p>
+                )}
                 <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px' }}>
                   {phase.topics.map((topic, i) => {
                     const completed = completedTopics.includes(topic.id);
@@ -593,8 +637,7 @@ export default function RoadmapDetail() {
                         <a 
                           key={i}
                           href={res.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          {...(/^https?:/.test(res.url) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                           onClick={() => trackEvent('roadmap_resource_click', { roadmap: slug, resource: res.name })}
                           style={{
                             fontSize: '0.78rem',
@@ -606,10 +649,25 @@ export default function RoadmapDetail() {
                             border: `1px solid ${isDark ? 'rgba(60,197,173,0.2)' : 'rgba(13,110,99,0.12)'}`
                           }}
                         >
-                          {res.name} ↗
+                          {res.name}{/^https?:/.test(res.url) ? ' ↗' : ' →'}
                         </a>
                       ))}
                     </div>
+                  </div>
+                )}
+
+                {phase.project && !phaseSkipped && (
+                  <div style={{
+                    marginTop: '14px', padding: '12px 16px', borderRadius: '10px',
+                    background: isDark ? 'rgba(60,197,173,0.06)' : 'rgba(13,110,99,0.04)',
+                    border: `1px solid ${isDark ? 'rgba(60,197,173,0.18)' : 'rgba(13,110,99,0.12)'}`
+                  }}>
+                    <div style={{ fontSize: '0.68rem', color: ac, fontFamily: "'IBM Plex Mono',monospace", marginBottom: '4px', letterSpacing: '0.08em' }}>
+                      BUILD THIS
+                    </div>
+                    <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.7, color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)' }}>
+                      {phase.project}
+                    </p>
                   </div>
                 )}
               </div>
@@ -652,7 +710,7 @@ export default function RoadmapDetail() {
         )}
 
         {/* Related Tools */}
-        {roadmap.relatedTools && roadmap.relatedTools.length > 0 && (
+        {getRoadmapToolLinks(roadmap).length > 0 && (
           <div style={{ 
             marginTop: '40px', 
             padding: '24px', 
@@ -671,31 +729,68 @@ export default function RoadmapDetail() {
               Practice With ZeroAPI Tools
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-              {roadmap.relatedTools.map(toolId => (
-                <button
-                  key={toolId}
-                  onClick={() => {
-                    trackEvent('roadmap_tool_click', { roadmap: slug, tool: toolId });
-                    navigate(`/#tools`);
-                    setTimeout(() => {
-                      document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
+              {getRoadmapToolLinks(roadmap).map(tool => (
+                <a
+                  key={tool.url}
+                  href={tool.url}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    trackEvent('roadmap_tool_click', { roadmap: slug, tool: tool.name });
+                    navigate(tool.url);
                   }}
                   style={{
-                    background: 'transparent',
                     border: `1px solid ${ac}`,
                     borderRadius: '8px',
                     padding: '8px 16px',
                     color: ac,
                     fontSize: '0.82rem',
-                    cursor: 'pointer',
+                    textDecoration: 'none',
                     fontFamily: "'IBM Plex Mono',monospace"
                   }}
                 >
-                  Try {toolId.replace(/-/g, ' ')} →
-                </button>
+                  {tool.name} →
+                </a>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* FAQ */}
+        {roadmap.faq?.length > 0 && (
+          <div style={{ marginTop: '40px', paddingTop: '32px', borderTop: `1px solid ${borderColor}` }}>
+            <h2 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontWeight: 700, fontSize: '1.25rem', color: textPrimary, margin: '0 0 16px' }}>
+              Frequently asked questions
+            </h2>
+            {roadmap.faq.map((item, i) => (
+              <details key={i} style={{ borderBottom: `1px solid ${borderColor}`, padding: '12px 0' }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '0.95rem', color: textPrimary, lineHeight: 1.5 }}>
+                  {item.q}
+                </summary>
+                <p style={{ margin: '10px 0 4px', color: textSecondary, fontSize: '0.9rem', lineHeight: 1.75 }}>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        )}
+
+        {/* Related reading */}
+        {roadmap.related?.length > 0 && (
+          <div style={{ marginTop: '32px' }}>
+            <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: '0.7rem', color: ac, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '12px' }}>
+              Keep Reading
+            </div>
+            <ul style={{ margin: 0, paddingLeft: '18px', lineHeight: 1.9 }}>
+              {roadmap.related.map((link) => (
+                <li key={link.url}>
+                  <a
+                    href={link.url}
+                    onClick={(e) => { e.preventDefault(); navigate(link.url); window.scrollTo(0, 0); }}
+                    style={{ color: ac, fontSize: '0.9rem' }}
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>
@@ -782,14 +877,14 @@ function generateRoadmapText(roadmap, completedTopics, skippedTopics) {
   text += `LEARNING PATH\n`;
   text += `${'-'.repeat(40)}\n\n`;
   
-  roadmap.phases.forEach((phase, i) => {
+  roadmap.phases.forEach((phase) => {
     const phaseSkipped = phase.topics.every(t => skippedTopics.includes(t.id));
     if (phaseSkipped) {
       text += `${phase.icon} ${phase.title} [SKIPPED — already known]\n\n`;
       return;
     }
     
-    text += `${phase.icon} ${phase.title}\n`;
+    text += `${phase.icon} ${phase.title}${phase.duration ? ` (${phase.duration})` : ''}\n`;
     text += `${'-'.repeat(phase.title.length + 4)}\n`;
     phase.topics.forEach(topic => {
       const status = completedTopics.includes(topic.id) ? '[✓]' : skippedTopics.includes(topic.id) ? '[SKIP]' : '[ ]';
@@ -798,9 +893,11 @@ function generateRoadmapText(roadmap, completedTopics, skippedTopics) {
     if (phase.resources.length > 0) {
       text += `\n  Resources:\n`;
       phase.resources.forEach(res => {
-        text += `    → ${res.name}: ${res.url}\n`;
+        const url = /^https?:/.test(res.url) ? res.url : `https://zeroapi.in${res.url}`;
+        text += `    → ${res.name}: ${url}\n`;
       });
     }
+    if (phase.project) text += `\n  Project: ${phase.project}\n`;
     text += `\n`;
   });
   

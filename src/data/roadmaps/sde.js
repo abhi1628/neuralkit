@@ -45,7 +45,7 @@ export const sdeRoadmap = {
         { id: 'debugging-basics', name: 'Debugging Basics' }
       ],
       resources: [
-        { name: 'ZeroAPI Code Playground', url: '/#playground' },
+        { name: 'ZeroAPI Code Playground', url: '/playground' },
         { name: 'Programming with Mosh — Python/Java/C++', url: 'https://www.youtube.com/@programmingwithmosh' }
       ]
     },
@@ -104,7 +104,7 @@ export const sdeRoadmap = {
       ],
       resources: [
         { name: 'Christopher Okhravi — OOP Design Patterns', url: 'https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueaeAVR2BEfKz' },
-        { name: 'ZeroAPI MCQ Generator', url: '/#tools' }
+        { name: 'ZeroAPI MCQ Generator', url: '/tools/mcq-generator' }
       ]
     },
     {
@@ -198,7 +198,7 @@ export const sdeRoadmap = {
       ],
       resources: [
         { name: 'Head First Design Patterns (Book)', url: 'https://www.oreilly.com/library/view/head-first-design/9781492077992/' },
-        { name: 'ZeroAPI Code Playground', url: '/#playground' }
+        { name: 'ZeroAPI Code Playground', url: '/playground' }
       ]
     },
     {
@@ -248,7 +248,7 @@ export const sdeRoadmap = {
       ],
       resources: [
         { name: 'Refactoring Guru — Design Patterns', url: 'https://refactoring.guru/design-patterns' },
-        { name: 'ZeroAPI MCQ Generator', url: '/#tools' }
+        { name: 'ZeroAPI MCQ Generator', url: '/tools/mcq-generator' }
       ]
     },
     {
@@ -422,7 +422,7 @@ export const sdeRoadmap = {
         { id: 'leadership', name: 'Leadership' }
       ],
       resources: [
-        { name: 'ZeroAPI Ask Author — Prof. Abhishek Singh', url: '/#about' }
+        { name: 'ZeroAPI Ask Author — Prof. Abhishek Singh', url: '/about' }
       ]
     },
     {
@@ -439,7 +439,7 @@ export const sdeRoadmap = {
       ],
       resources: [
         { name: 'Tech Interview Handbook', url: 'https://www.techinterviewhandbook.org/' },
-        { name: 'ZeroAPI Document Summarizer', url: '/#tools' }
+        { name: 'ZeroAPI Document Summarizer', url: '/tools/document-summarizer' }
       ]
     }
   ],

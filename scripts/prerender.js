@@ -426,29 +426,64 @@ console.log('✓ /playground');
 
 /* ───────── /roadmaps ───────── */
 const RM = Array.isArray(ROADMAPS) ? ROADMAPS : [];
+const ROADMAP_TOOL_LINKS = {
+  codePlayground: ['Code Playground', '/playground'], codeExplainer: ['Code Explainer', '/tools/code-explainer'],
+  documentSummarizer: ['Document Summarizer', '/tools/document-summarizer'], researchSummarizer: ['Research Summarizer', '/tools/research-summarizer'],
+  mcqGenerator: ['MCQ Generator', '/tools/mcq-generator'], mockInterview: ['Mock Interview', '/tools/mock-interview'],
+  resumeAnalyzer: ['Resume Analyzer', '/tools/resume-analyzer'], csvVisualizer: ['CSV Visualizer', '/tools/csv-visualizer'],
+  sqlSchemaVisualizer: ['SQL Schema Visualizer', '/tools/sql-schema-visualizer'],
+};
+const isExternal = (u) => /^https?:/.test(String(u || ''));
 for (const r of RM) {
   if (!r?.slug) continue;
   const urlPath = `/roadmaps/${r.slug}`;
   const img = /^\/[\w/.-]+$/.test(String(r.image || '')) ? r.image : null;
+  const faq = Array.isArray(r.faq) ? r.faq.filter((f) => f?.q && f?.a) : [];
+  const tools = (r.relatedTools || []).map((id) => ROADMAP_TOOL_LINKS[id]).filter(Boolean);
+  const related = Array.isArray(r.related) ? r.related.filter((x) => x?.url && x?.name) : [];
+  const metaBox = [['Who it is for', r.audience], ['Before you start', r.prerequisites], ['What we left out, and why', r.leftOut]]
+    .filter(([, v]) => v).map(([k, v]) => `<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join('');
+  const updated = r.updated ? new Date(`${r.updated}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+  const phasesHtml = (r.phases || []).map((ph) => `<h2>${esc(ph.title)}${ph.duration ? ` <small class="meta">(${esc(ph.duration)})</small>` : ''}</h2>${
+    ph.why ? `<p>${esc(ph.why)}</p>` : ''}<ul>${(ph.topics || []).map((tp) => `<li>${esc(tp.name)}</li>`).join('')}</ul>${
+    Array.isArray(ph.resources) && ph.resources.length ? `<p class="meta">Resources: ${ph.resources.map((rs) => `<a href="${esc(safeHref(rs.url))}"${isExternal(rs.url) ? ' rel="noopener"' : ''}>${esc(rs.name)}</a>`).join(' · ')}</p>` : ''}${
+    ph.project ? `<p><strong>Build this:</strong> ${esc(ph.project)}</p>` : ''}`).join('\n');
+  const jsonLd = [{
+    '@context': 'https://schema.org', '@type': 'LearningResource', name: r.title, description: clip(r.seoDescription || r.description),
+    learningResourceType: 'Learning path', educationalLevel: r.difficulty, isAccessibleForFree: true, inLanguage: 'en',
+    ...(r.estimatedHours ? { timeRequired: `PT${Number(r.estimatedHours)}H` } : {}),
+    ...(r.updated ? { dateModified: r.updated } : {}),
+    author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` }, url: `${SITE}${urlPath}`,
+  }, {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Roadmaps', item: `${SITE}/roadmaps` },
+      { '@type': 'ListItem', position: 3, name: r.title, item: `${SITE}${urlPath}` },
+    ],
+  }];
+  if (faq.length) jsonLd.push({
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
   write(urlPath, page({
-    urlPath, title: `${r.title}: Free Step-by-Step Learning Path | ZeroAPI`, description: clip(r.description), type: 'article',
+    urlPath, title: `${r.seoTitle || `${r.title}: Free Step-by-Step Learning Path`} | ZeroAPI`, description: clip(r.seoDescription || r.description), type: 'article',
     body: `<main class="pr"><article>
 <p class="meta"><a href="/roadmaps">← All roadmaps</a></p>
-<p class="meta">${esc(r.difficulty || '')}${r.estimatedHours ? ` · about ${esc(r.estimatedHours)} hours` : ''} · By ${esc(AUTHOR)}</p>
+<p class="meta">${esc(r.difficulty || '')}${r.estimatedHours ? ` · about ${esc(r.estimatedHours)} hours` : ''} · By ${esc(AUTHOR)}${updated ? ` · Updated ${esc(updated)}` : ''}</p>
 <h1>${esc(r.title)}</h1>
 <p class="lede">${esc(r.description)}</p>
+${(r.intro || []).map((x) => `<p>${esc(x)}</p>`).join('')}
+${metaBox}
 ${img ? `<figure><img src="${esc(img)}" alt="${esc(r.imageAlt || r.title)}" loading="lazy" style="max-width:100%;height:auto"></figure>` : ''}
-${(r.phases || []).map((ph) => `<h2>${esc(ph.title)}</h2><ul>${(ph.topics || []).map((tp) => `<li>${esc(tp.name)}</li>`).join('')}</ul>${
-      Array.isArray(ph.resources) && ph.resources.length ? `<p class="meta">Resources: ${ph.resources.map((rs) => `<a href="${esc(safeHref(rs.url))}" rel="noopener">${esc(rs.name)}</a>`).join(' · ')}</p>` : ''}`).join('\n')}
+${phasesHtml}
 ${Array.isArray(r.softSkills) && r.softSkills.length ? `<h2>Soft skills</h2><ul>${r.softSkills.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+${tools.length ? `<h2>Practise with ZeroAPI tools</h2><ul>${tools.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul>` : ''}
+${faq.length ? `<h2>Frequently asked questions</h2>${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}` : ''}
+${related.length ? `<h2>Keep reading</h2><ul>${related.map((x) => `<li><a href="${esc(safeHref(x.url))}">${esc(x.name)}</a></li>`).join('')}</ul>` : ''}
 </article></main>`,
-    jsonLd: {
-      '@context': 'https://schema.org', '@type': 'LearningResource', name: r.title, description: clip(r.description),
-      learningResourceType: 'Learning path', educationalLevel: r.difficulty, isAccessibleForFree: true,
-      author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` }, url: `${SITE}${urlPath}`,
-    },
+    jsonLd,
   }));
-  extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: null, priority: '0.8' });
+  extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: r.updated || null, priority: '0.8' });
 }
 write('/roadmaps', page({
   urlPath: '/roadmaps', title: 'Free Career Roadmaps 2026: Data Science, ML, DevOps, GenAI, SDE | ZeroAPI',
