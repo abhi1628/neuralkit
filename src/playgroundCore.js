@@ -45,6 +45,14 @@ const BI = {
   typescript: set('console log require module process'),
 };
 
+/** Words offered as completions in the editor: keywords, common types and built-ins for each language. */
+export function completionWords(lang) {
+  const out = [];
+  const add = (set, type) => { if (set) for (const w of set) out.push({ label: w, type }); };
+  add(KW[lang], 'keyword'); add(TY[lang], 'type'); add(BI[lang], 'function');
+  return out;
+}
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const isIdStart = (c) => /[A-Za-z_$]/.test(c);
 const isIdChar = (c) => /[A-Za-z0-9_$]/.test(c);
@@ -264,6 +272,45 @@ export function compareOutput(actual, expected) {
   const n = Math.max(al.length, bl.length);
   for (let i = 0; i < n; i++) if (al[i] !== bl[i]) return { pass: false, line: i + 1, got: al[i] ?? '(nothing)', want: bl[i] ?? '(nothing)' };
   return { pass: false, line: 1, got: a, want: b };
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Error line numbers — so the editor can mark the line a compiler or traceback points to
+═══════════════════════════════════════════════════════════════ */
+const ERROR_LINE_RES = {
+  // Traceback frames: File "main.py", line 7 / File "<exec>", line 7 (browser Python). Library frames are skipped.
+  python: [/File "([^"]+)", line (\d+)/g],
+  // gcc / g++: main.c:12:5: error: …
+  c: [/^([^\s:][^:\n]*):(\d+):(?:\d+:)?\s*(?:fatal )?error\b/gm],
+  cpp: [/^([^\s:][^:\n]*):(\d+):(?:\d+:)?\s*(?:fatal )?error\b/gm],
+  // javac: Main.java:7: error: …   runtime: at Main.main(Main.java:7)
+  java: [/^([^\s:]*\.java):(\d+):\s*error\b/gm, /\((\w+\.java):(\d+)\)/g],
+  // deno / node: file:///…/main.ts:3:7  or  main.js:3
+  javascript: [/((?:file:\/\/)?[^\s()]*\.(?:m?js|ts)):(\d+)(?::\d+)?/g],
+  typescript: [/((?:file:\/\/)?[^\s()]*\.(?:m?js|ts)):(\d+)(?::\d+)?/g],
+};
+const LIBRARY_FILE = /site-packages|\/lib\/python|<frozen|\/usr\/|pyodide|_pyodide|lib\/node|deno\/|ext:|node:internal/i;
+
+/**
+ * Line numbers (1-based, most relevant first, max 5) that an error message points to in the user's code.
+ * Python tracebacks list the deepest frame last, so the last user frame is the most relevant.
+ */
+export function errorLines(lang, text, lineCount = Infinity) {
+  const res = ERROR_LINE_RES[lang];
+  if (!res || !text) return [];
+  const found = [];
+  for (const re of res) {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      const file = m[1] || '';
+      const n = Number(m[2]);
+      if (LIBRARY_FILE.test(file) || !Number.isFinite(n) || n < 1 || n > lineCount) continue;
+      found.push(n);
+    }
+  }
+  const ordered = lang === 'python' ? found.reverse() : found;
+  return [...new Set(ordered)].slice(0, 5);
 }
 
 /* ═══════════════════════════════════════════════════════════════

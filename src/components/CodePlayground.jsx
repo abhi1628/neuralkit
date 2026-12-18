@@ -9,7 +9,7 @@
 //
 // Backend contract is unchanged: POST /api/run-code { compiler, code, input } → { output, error, status }
 
-import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import { useState, useRef, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import { LANGUAGES, LANG_MAP, TOOL_MODELS } from '../constants';
@@ -18,9 +18,12 @@ import { copyTo, downloadBlob } from '../resumeCore';
 import {
   highlight, editEnter, editTab, editComment, editType, editBackspace, needsInput, parseRun, compareOutput, quickHint,
   diffLines, compactDiff, parseMarkdown, inlineParts, encodeShare, decodeShare, EXAMPLE_LIB, EXPLAIN_MODES, explainCode, fixCode,
-  downloadName, REPLIT_TEMPLATE,
+  downloadName, REPLIT_TEMPLATE, errorLines,
 } from '../playgroundCore';
 import OutputActions from './OutputActions';
+
+// CodeMirror editor, loaded on demand; the lightweight editor below is shown until it arrives.
+const PlaygroundEditor = lazy(() => import('./PlaygroundEditor'));
 
 const LS = { history: 'zeroapi:playground:history', last: 'zeroapi:playground:v2:last', fs: 'zeroapi:playground:v2:fs', code: (l) => `zeroapi:playground:v2:${l}` };
 const MAX_OUT = 20000;
@@ -213,6 +216,17 @@ export default function CodePlayground() {
   const [searchParams] = useSearchParams();
   const taRef = useRef(null);
   const panelRef = useRef(null);
+  const editorApi = useRef(null);
+  const sectionRef = useRef(null);
+  // Load the full editor only when the playground is close to the screen (it sits low on the home page).
+  const [nearView, setNearView] = useState(false);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setNearView(true); return undefined; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNearView(true); io.disconnect(); } }, { rootMargin: '800px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // legacy ?code= links: searchParams already decodes — do NOT decode again (that crashed on "%d")
   const legacyCode = searchParams.get('code');
@@ -396,10 +410,13 @@ export default function CodePlayground() {
   const hint = result && !result.ok ? quickHint(lang.value, result.text) : '';
   const statusLabel = !result ? '' : result.ok ? '✓ Success' : result.kind === 'compile_error' ? '✗ Compile error' : result.kind === 'timeout' ? '✗ Timed out' : '✗ Runtime error';
   const examples = EXAMPLE_LIB[lang.value] || [];
+  const lineCount = code.split('\n').length;
+  const errLines = useMemo(() => (result && !result.ok ? errorLines(lang.value, result.text, lineCount) : []), [result, lang.value, lineCount]);
+  const goToLine = (n) => { if (editorApi.current) editorApi.current.goToLine(n); trackEvent('playground_goto_error', { language: lang.label }); };
 
   /* ═════════════ render ═════════════ */
   const editorCard = (
-    <div style={{ background: tk.panel, border: `1px solid ${tk.line}`, borderRadius: 16, overflow: 'hidden', minWidth: 0 }}>
+    <div style={{ background: tk.panel, border: `1px solid ${tk.line}`, borderRadius: 16, overflow: 'clip', minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 14px', borderBottom: `1px solid ${tk.line}`, background: tk.d ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.04)', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span style={{ fontFamily: tk.mono, fontSize: '0.75rem', color: tk.sub }}>{lang.label}</span>
@@ -447,10 +464,14 @@ export default function CodePlayground() {
           </Btn>
         </div>
       </div>
-      <CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} />
+      {nearView ? (
+        <Suspense fallback={<CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} />}>
+          <PlaygroundEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} errors={errLines} apiRef={editorApi} showKeyBar={coarse} />
+        </Suspense>
+      ) : <CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} />}
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '7px 14px', borderTop: `1px solid ${tk.line}`, fontFamily: tk.mono, fontSize: '0.62rem', color: tk.mute, flexWrap: 'wrap' }}>
-        <span>{code.split('\n').length} lines · autosaved</span>
-        <span>Tab indent · Shift+Tab outdent · Ctrl+/ comment · Ctrl+Enter run</span>
+        <span>{lineCount} lines · autosaved</span>
+        {!coarse && <span>Ctrl+Space suggest · Ctrl+F find · Ctrl+/ comment · Ctrl+Enter run</span>}
       </div>
     </div>
   );
@@ -501,6 +522,12 @@ export default function CodePlayground() {
                 </div>
                 <pre style={{ margin: 0, padding: 14, background: tk.editor, border: `1px solid ${tk.line}`, borderRadius: 10, fontFamily: tk.mono, fontSize: 13, lineHeight: 1.65, color: result.ok ? tk.text : tk.bad, whiteSpace: 'pre-wrap', wordBreak: 'break-word', maxHeight: 420, overflow: 'auto' }}>{outText}</pre>
                 {result.ok && wantsInput && !stdin.trim() && <div style={{ color: tk.warn, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem' }}>Tip: this program reads input but the Input tab is empty.</div>}
+                {errLines.length > 0 && (
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.82rem', color: tk.sub }}>
+                    <span>Error on</span>
+                    {errLines.map((n) => <Btn key={n} tk={tk} kind="danger" onClick={() => goToLine(n)} title={`Jump to line ${n} in the editor`}>line {n} →</Btn>)}
+                  </div>
+                )}
                 {hint && <div style={{ background: `${tk.warn}14`, border: `1px solid ${tk.warn}44`, borderRadius: 10, padding: '10px 12px', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.text, lineHeight: 1.6 }}><b style={{ color: tk.warn }}>Quick hint · </b>{hint}</div>}
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   {!result.ok && <Btn tk={tk} kind="primary" onClick={runFix} disabled={fixing}>{fixing ? 'Finding the fix…' : 'Explain error & fix it'}</Btn>}
@@ -592,7 +619,7 @@ export default function CodePlayground() {
   );
 
   return (
-    <section id="playground" style={{ maxWidth: 1240, margin: '0 auto', textAlign: 'left', padding: 'clamp(40px, 8vw, 80px) clamp(14px, 4vw, 32px)' }} onClick={() => menu && setMenu('')}>
+    <section ref={sectionRef} id="playground" style={{ maxWidth: 1240, margin: '0 auto', textAlign: 'left', padding: 'clamp(40px, 8vw, 80px) clamp(14px, 4vw, 32px)' }} onClick={() => menu && setMenu('')}>
       <div className="section-head">
         <div className="section-kicker">Code playground</div>
         <h2 className="section-title">Run code in the browser</h2>
