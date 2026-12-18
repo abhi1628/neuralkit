@@ -200,7 +200,7 @@ export const sdeRoadmap = {
         { id: 'resume', name: 'A one-page resume with measurable project results' },
         { id: 'mock-interviews', name: 'Mock coding interviews: thinking aloud, testing your code, handling hints' },
         { id: 'behavioural', name: 'Behavioural questions and talking about your projects' },
-        { id: 'open-source', name: 'Optional: open-source contributions and hackathons' }
+        { id: 'open-source', name: 'Open-source contributions and hackathons (optional)' }
       ],
       project: 'Do five mock interviews (with friends or online), keep a log of mistakes, and fix your resume until it passes an ATS check.',
       resources: [
