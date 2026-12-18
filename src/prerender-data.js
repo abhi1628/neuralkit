@@ -15,3 +15,4 @@ export { CHALLENGE_CATEGORIES as BREAKIT } from './data/breakitChallenges.js';
 export { TOOL_PAGES } from './data/toolPages.js';
 export { TUTORIAL_SERIES } from './data/tutorialIndex.js';
 export { ROADMAPS } from './data/roadmaps/index.js';
+export { LAB_LANGUAGES } from './data/labPrograms.js';

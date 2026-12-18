@@ -35,7 +35,7 @@ if (!fs.existsSync(dataFile)) {
   console.error('❌ dist-ssr/prerender-data.js not found. Run `npm run build` (it builds it first).');
   process.exit(1);
 }
-const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS } = await import(pathToFileURL(dataFile).href);
+const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES } = await import(pathToFileURL(dataFile).href);
 if (!Array.isArray(BLOG_POSTS) || BLOG_POSTS.length === 0) {
   console.error('❌ BLOG_POSTS is empty — refusing to publish a site with no articles.');
   process.exit(1);
@@ -89,7 +89,7 @@ function page({ urlPath, title, description, type = 'website', body, jsonLd, noi
 // Same links as src/components/SiteFooter.jsx, so crawlers see About/Contact/Privacy on every page.
 const FOOTER = `<footer class="pr pr-foot"><nav>${[
   ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'],
-  ['/playground', 'Code Playground'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
+  ['/playground', 'Code Playground'], ['/lab-programs', 'Lab Programs'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
 ].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
 function write(urlPath, html) {
@@ -420,10 +420,53 @@ write('/playground', page({
 <p class="lede">Write and run Python, C, C++, Java, JavaScript and TypeScript in your browser. Ask the AI to explain an error or suggest a fix. No signup.</p>
 <p><em>The editor loads here when JavaScript is on.</em></p>
 <h2>What you can do</h2><ul><li>Run programs with custom input</li><li>Compare your output with the expected output</li><li>Get an explanation of your code or of an error message</li><li>Share code with a link</li></ul>
+<p>Python runs right in your browser, with numpy, pandas, matplotlib and scikit-learn. Ready-made programs to try: <a href="/lab-programs">lab programs with output</a> for C, C++, Java and Python.</p>
 <p>Practise debugging with <a href="/breakit">BreakIt challenges</a> or learn Python step by step in <a href="/tutorials/python-unlocked">Python Unlocked</a>.</p></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/playground`, lastmod: null, priority: '0.8' });
 console.log('✓ /playground');
+
+/* ───────── /lab-programs (titles must match LAB_META in src/pages/LabPrograms.jsx) ───────── */
+const LABS = Array.isArray(LAB_LANGUAGES) ? LAB_LANGUAGES : [];
+for (const L of LABS) {
+  const urlPath = `/lab-programs/${L.lang}`;
+  const n = L.programs.length;
+  const others = LABS.filter((x) => x.lang !== L.lang).map((x) => `<a href="/lab-programs/${esc(x.lang)}">${esc(x.label)}</a>`).join(' · ');
+  write(urlPath, page({
+    urlPath, title: `${L.label} Lab Programs with Output (${n} Programs) | ZeroAPI`,
+    description: clip(`${n} ${L.label} lab programs for the ${L.course}: ${L.programs.slice(0, 4).map((p) => p.title.toLowerCase()).join(', ')} and more, each with code, sample input and real output.`),
+    body: `<main class="pr"><article>
+<p class="meta"><a href="/lab-programs">← All lab programs</a></p>
+<h1>${esc(L.label)} lab programs with output</h1>
+<p class="lede">${n} programs for the ${esc(L.course)}. The output under each program is what it printed when we ran it with the sample input shown.</p>
+<ol>${L.programs.map((p) => `<li><a href="#${esc(p.id)}">${esc(p.title)}</a></li>`).join('')}</ol>
+<p class="meta">Other languages: ${others}</p>
+${L.programs.map((p, i) => `<section id="${esc(p.id)}"><h2>${i + 1}. ${esc(p.title)}</h2>
+<p><strong>Aim:</strong> ${esc(p.aim)}</p>
+<pre><code>${esc(p.code)}</code></pre>
+${p.stdin ? `<p><strong>Sample input</strong></p><pre><code>${esc(p.stdin)}</code></pre>` : ''}
+<p><strong>Output</strong></p><pre><code>${esc(p.output)}</code></pre></section>`).join('\n')}
+<p>Open any program in the <a href="/playground">Code Playground</a> to edit and run it.</p>
+</article></main>`,
+    jsonLd: [{
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Lab Programs', item: `${SITE}/lab-programs` },
+        { '@type': 'ListItem', position: 3, name: `${L.label} lab programs`, item: `${SITE}${urlPath}` },
+      ],
+    }],
+  }));
+  extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: null, priority: '0.8' });
+}
+write('/lab-programs', page({
+  urlPath: '/lab-programs', title: 'Lab Programs with Output: C, C++, Java and Python | ZeroAPI',
+  description: 'Free lab programs for C, C++ (OOP), Java and Python with aim, code, sample input and real output. Open any program in the online playground and run it.',
+  body: `<main class="pr"><h1>Lab programs with output</h1>
+<p class="lede">Programs from typical university lab syllabuses for C, C++ (OOP), Java and Python, each with its aim, full code, sample input and the output it really prints.</p>
+<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}</ul></main>`,
+}));
+extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
+console.log(`✓ /lab-programs + ${LABS.length} languages`);
 
 /* ───────── /roadmaps ───────── */
 const RM = Array.isArray(ROADMAPS) ? ROADMAPS : [];
@@ -532,7 +575,7 @@ const kept = [...existing.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0])
     const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
     if (!loc) return false;
     if (loc.startsWith(`${SITE}/learn`) || (BREAKIT && loc.startsWith(`${SITE}/breakit`))) return false;
-    return !['/tools', '/tutorials', '/roadmaps', '/playground'].some((p) => loc === `${SITE}${p}` || loc.startsWith(`${SITE}${p}/`));
+    return !['/tools', '/tutorials', '/roadmaps', '/playground', '/lab-programs'].some((p) => loc === `${SITE}${p}` || loc.startsWith(`${SITE}${p}/`));
   });
 const today = new Date().toISOString().slice(0, 10);
 const newest = learnUrls.map((u) => u.lastmod).filter(Boolean).sort().pop() || today;

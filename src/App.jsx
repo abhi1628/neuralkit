@@ -9,7 +9,7 @@ import appStyles from './appStyles';
 // ── Pages and heavy tools are code-split (see lazyPages.jsx) ──
 import {
   BlogList, BlogPost, Privacy, Contact, About, BreakIt, BreakItChallenge, RoadmapList, RoadmapDetail,
-  TutorialList, TutorialSeries, TutorialPost, ToolDetailView, CodePlayground, MCQPanel, UploadTool,
+  TutorialList, TutorialSeries, TutorialPost, ToolDetailView, CodePlayground, LabPrograms, MCQPanel, UploadTool,
   ResumeBuilderTool, LabLens, RegexTool, CitationFormatter, DevToolsPanel, AnalyticsDashboard,
 } from './lazyPages';
 import { UPLOAD_TOOLS } from './data/uploadTools';
@@ -247,6 +247,8 @@ export default function App() {
           <Route path="/contact"     element={<PageWrapper><ContactPage /></PageWrapper>} />
           <Route path="/about"       element={<PageWrapper><AboutPage /></PageWrapper>} />
           <Route path="/playground"  element={<PageWrapper><CodePlayground /></PageWrapper>} />
+          <Route path="/lab-programs" element={<PageWrapper><LabPrograms /></PageWrapper>} />
+          <Route path="/lab-programs/:lang" element={<PageWrapper><LabPrograms /></PageWrapper>} />
           <Route path="/breakit"     element={<PageWrapper><BreakItPage /></PageWrapper>} />
           <Route path="/breakit/:slug" element={<PageWrapper><BreakItChallengePage /></PageWrapper>} />
           <Route path="/roadmaps"    element={<PageWrapper><RoadmapListPage /></PageWrapper>} />

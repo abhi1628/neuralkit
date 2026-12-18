@@ -238,7 +238,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|learn/|breakit/|tools/|tutorials/|roadmaps/).*)",
+      "source": "/((?!api/|assets/|images/|learn/|breakit/|tools/|tutorials/|roadmaps/|lab-programs/).*)",
       "destination": "/app.html"
     }
   ],
