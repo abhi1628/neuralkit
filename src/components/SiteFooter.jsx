@@ -10,6 +10,7 @@ const FOOTER_LINKS = [
   { to: '/breakit', label: 'BreakIt' },
   { to: '/roadmaps', label: 'Roadmaps' },
   { to: '/playground', label: 'Code Playground' },
+  { to: '/lab-programs', label: 'Lab Programs' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
   { to: '/privacy', label: 'Privacy Policy' },

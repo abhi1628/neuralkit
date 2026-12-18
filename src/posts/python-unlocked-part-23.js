@@ -75,10 +75,10 @@ print(f'\\nfinally clause demonstration:')
 def demo_finally(value):
     try:
         result = 10 / value
-        return result  // finally runs BEFORE return!
+        return result  # finally runs BEFORE return!
     except ZeroDivisionError:
         print(f'  Exception caught')
-        return -1  // finally still runs!
+        return -1  # finally still runs!
     finally:
         print(f'  finally: cleanup for value={value}')
 
@@ -167,7 +167,7 @@ exceptions_demo = [
     ('ZeroDivisionError', lambda: 1/0),
     ('AttributeError', lambda: [].nonexistent_method),
     ('NameError', lambda: undefined_variable),
-    ('RuntimeError', lambda: raise RuntimeError('Custom runtime error')),
+    ('RuntimeError', lambda: (_ for _ in ()).throw(RuntimeError('Custom runtime error'))),
 ]
 
 for name, func in exceptions_demo:
@@ -225,7 +225,7 @@ try:
 except OSError as e:
     print(f'  Error code: {e.errno} ({errno.errorcode.get(e.errno, "unknown")})')
 
-print("\nException hierarchy mastery complete!")`
+print("\\nException hierarchy mastery complete!")`
     },
     {
       "type": "h2",
@@ -382,7 +382,7 @@ except* TypeError as eg:
 except* KeyError as eg:
     print(f'  Caught KeyErrors: {len(eg.exceptions)}')
 
-print("\nCustom exceptions mastery complete!")`
+print("\\nCustom exceptions mastery complete!")`
     },
     {
       "type": "h2",
@@ -545,7 +545,7 @@ process_with_cleanup({})
 # Cleanup
 os.unlink('test_read.txt')
 
-print("\nEAFP vs LBYL mastery complete!")`
+print("\\nEAFP vs LBYL mastery complete!")`
     },
     {
       "type": "h2",

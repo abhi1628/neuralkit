@@ -43,7 +43,7 @@ print(f"repr: {repr(r)}")
 # --- Memory efficiency ---
 import sys
 
-print(f"\nMemory comparison:")
+print(f"\\nMemory comparison:")
 print(f"  range(10) size:       {sys.getsizeof(range(10))} bytes")
 print(f"  range(1000000) size:  {sys.getsizeof(range(1000000))} bytes")
 print(f"  list(range(10)) size: {sys.getsizeof(list(range(10)))} bytes")
@@ -52,7 +52,7 @@ print(f"  list(range(1M)) size: {sys.getsizeof(list(range(1000000)))} bytes")
 # --- range supports indexing and slicing ---
 
 r = range(0, 100, 2)
-print(f"\nrange(0, 100, 2):")
+print(f"\\nrange(0, 100, 2):")
 print(f"  r[0] = {r[0]}")
 print(f"  r[10] = {r[10]}")
 print(f"  r[-1] = {r[-1]}")
@@ -61,17 +61,17 @@ print(f"  len(r) = {len(r)}")
 
 # --- range supports membership testing ---
 
-print(f"\n50 in r: {50 in r}")
+print(f"\\n50 in r: {50 in r}")
 print(f"51 in r: {51 in r}")
 
 # --- range is reversible ---
 
-print(f"\nreversed(r)[:5]: {list(reversed(r))[:5]}")
+print(f"\\nreversed(r)[:5]: {list(reversed(r))[:5]}")
 
 # --- range with negative step ---
 
 countdown = range(10, 0, -1)
-print(f"\nCountdown: {list(countdown)}")
+print(f"\\nCountdown: {list(countdown)}")
 
 # --- range for iteration (the right way) ---
 # Never convert to list unless you absolutely need it
@@ -87,18 +87,18 @@ print(f"\nCountdown: {list(countdown)}")
 # --- range in list comprehensions ---
 
 squares = [x**2 for x in range(10)]
-print(f"\nSquares: {squares}")
+print(f"\\nSquares: {squares}")
 
 # --- range with start, stop, step ---
 # range(start, stop, step)
 
-print(f"\nrange(5, 50, 5): {list(range(5, 50, 5))}")
+print(f"\\nrange(5, 50, 5): {list(range(5, 50, 5))}")
 print(f"range(10, -1, -2): {list(range(10, -1, -2))}")
 
 # --- range equality ---
 # Two ranges are equal if they produce the same sequence
 
-print(f"\nrange(0, 10, 2) == range(0, 11, 2): {range(0, 10, 2) == range(0, 11, 2)}")
+print(f"\\nrange(0, 10, 2) == range(0, 11, 2): {range(0, 10, 2) == range(0, 11, 2)}")
 print(f"range(0, 10, 2) == range(0, 10, 3): {range(0, 10, 2) == range(0, 10, 3)}")
 
 # --- range for pagination ---
@@ -109,11 +109,11 @@ def paginate(total_items, page_size):
         end = min(start + page_size, total_items)
         yield range(start, end)
 
-print(f"\nPagination (23 items, size 5):")
+print(f"\\nPagination (23 items, size 5):")
 for i, page in enumerate(paginate(23, 5), 1):
     print(f"  Page {i}: {list(page)}")
 
-print("\nrange mastery complete!")`
+print("\\nrange mastery complete!")`
     },
     {
       "type": "h2",
@@ -137,7 +137,7 @@ for i, fruit in enumerate(fruits):
     print(f"  {i}: {fruit}")
 
 # With custom start
-print(f"\nenumerate(fruits, 1):")
+print(f"\\nenumerate(fruits, 1):")
 for i, fruit in enumerate(fruits, 1):
     print(f"  {i}. {fruit}")
 
@@ -149,20 +149,20 @@ import sys
 big_list = list(range(100000))
 enumerated = enumerate(big_list)
 
-print(f"\nMemory:")
+print(f"\\nMemory:")
 print(f"  List size:      {sys.getsizeof(big_list)} bytes")
 print(f"  enumerate size: {sys.getsizeof(enumerated)} bytes")
 
 # --- enumerate with unpacking ---
 
-print(f"\nDirect unpacking:")
+print(f"\\nDirect unpacking:")
 for index, value in enumerate(['a', 'b', 'c']):
     print(f"  Index {index} = '{value}'")
 
 # --- enumerate in list comprehensions ---
 
 indexed = {fruit: i for i, fruit in enumerate(fruits)}
-print(f"\nIndexed dict: {indexed}")
+print(f"\\nIndexed dict: {indexed}")
 
 # --- enumerate for finding indices ---
 
@@ -171,13 +171,13 @@ def find_all(items, target):
     return [i for i, item in enumerate(items) if item == target]
 
 data = [1, 2, 3, 2, 4, 2, 5]
-print(f"\nfind_all(data, 2): {find_all(data, 2)}")
+print(f"\\nfind_all(data, 2): {find_all(data, 2)}")
 
 # --- enumerate for parallel modification ---
 # When you need to modify a list while iterating
 
 numbers = [3, 1, 4, 1, 5, 9, 2, 6]
-print(f"\nOriginal: {numbers}")
+print(f"\\nOriginal: {numbers}")
 for i, n in enumerate(numbers):
     numbers[i] = n * 2
 print(f"Doubled:  {numbers}")
@@ -189,7 +189,7 @@ names = ['Alice', 'Bob', 'Charlie']
 ages = [30, 25, 35]
 cities = ['NYC', 'LA', 'Chicago']
 
-print(f"\nParallel enumerate + zip:")
+print(f"\\nParallel enumerate + zip:")
 for i, (name, age, city) in enumerate(zip(names, ages, cities), 1):
     print(f"  {i}. {name}, {age}, {city}")
 
@@ -197,7 +197,7 @@ for i, (name, age, city) in enumerate(zip(names, ages, cities), 1):
 
 scores = [95, 87, 92, 78, 88, 91]
 ranked = sorted(enumerate(scores), key=lambda x: x[1], reverse=True)
-print(f"\nRanked scores:")
+print(f"\\nRanked scores:")
 for rank, (original_index, score) in enumerate(ranked, 1):
     print(f"  #{rank}: Score {score} (original index {original_index})")
 
@@ -210,11 +210,11 @@ def chunks(iterable, size):
         chunk = [first] + [next(it) for _ in range(size - 1)]
         yield chunk
 
-print(f"\nChunks of [1..10] by 3:")
+print(f"\\nChunks of [1..10] by 3:")
 for chunk in chunks(range(1, 11), 3):
     print(f"  {chunk}")
 
-print("\nenumerate mastery complete!")`
+print("\\nenumerate mastery complete!")`
     },
     {
       "type": "h2",
@@ -239,7 +239,7 @@ for name, age in zip(names, ages):
 
 # --- zip creates an iterator (lazy) ---
 zipped = zip(names, ages)
-print(f"\nzip object: {zipped}")
+print(f"\\nzip object: {zipped}")
 print(f"type: {type(zipped).__name__}")
 
 # --- zip with more than 2 iterables ---
@@ -247,7 +247,7 @@ print(f"type: {type(zipped).__name__}")
 cities = ['NYC', 'LA', 'Chicago']
 jobs = ['Engineer', 'Designer', 'Manager']
 
-print(f"\nzip 4 lists:")
+print(f"\\nzip 4 lists:")
 for name, age, city, job in zip(names, ages, cities, jobs):
     print(f"  {name}, {age}, {city}, {job}")
 
@@ -256,13 +256,13 @@ for name, age, city, job in zip(names, ages, cities, jobs):
 short = [1, 2]
 long = [10, 20, 30, 40]
 
-print(f"\nzip(short, long): {list(zip(short, long))}")
+print(f"\\nzip(short, long): {list(zip(short, long))}")
 print(f"WARNING: 30 and 40 were silently dropped!")
 
 # --- zip_longest: fill missing values ---
 from itertools import zip_longest
 
-print(f"\nzip_longest(short, long): {list(zip_longest(short, long))}")
+print(f"\\nzip_longest(short, long): {list(zip_longest(short, long))}")
 print(f"zip_longest with fillvalue: {list(zip_longest(short, long, fillvalue='N/A'))}")
 
 # --- zip for creating dicts ---
@@ -270,7 +270,7 @@ print(f"zip_longest with fillvalue: {list(zip_longest(short, long, fillvalue='N/
 keys = ['a', 'b', 'c']
 values = [1, 2, 3]
 d = dict(zip(keys, values))
-print(f"\nDict from zip: {d}")
+print(f"\\nDict from zip: {d}")
 
 # --- zip for transposing ---
 # zip(*matrix) transposes rows and columns
@@ -282,14 +282,14 @@ matrix = [
 ]
 
 transposed = list(zip(*matrix))
-print(f"\nOriginal matrix: {matrix}")
+print(f"\\nOriginal matrix: {matrix}")
 print(f"Transposed: {transposed}")
 
 # --- zip for pairwise iteration ---
 # Compare adjacent elements
 
 numbers = [1, 3, 6, 10, 15]
-print(f"\nAdjacent pairs: {list(zip(numbers, numbers[1:]))}")
+print(f"\\nAdjacent pairs: {list(zip(numbers, numbers[1:]))}")
 
 # Differences between adjacent elements
 diffs = [b - a for a, b in zip(numbers, numbers[1:])]
@@ -300,7 +300,7 @@ print(f"Differences: {diffs}")
 
 pairs = [('a', 1), ('b', 2), ('c', 3)]
 letters, nums = zip(*pairs)
-print(f"\nUnpacked: letters={letters}, nums={nums}")
+print(f"\\nUnpacked: letters={letters}, nums={nums}")
 
 # --- zip with enumerate ---
 # The ultimate parallel iteration pattern
@@ -309,7 +309,7 @@ items = ['apple', 'banana', 'cherry']
 prices = [1.2, 0.8, 2.5]
 quantities = [10, 20, 15]
 
-print(f"\nInvoice:")
+print(f"\\nInvoice:")
 for i, (item, price, qty) in enumerate(zip(items, prices, quantities), 1):
     total = price * qty
     print(f"  {i}. {item}: \${price} x {qty} = \${total:.2f}")
@@ -320,9 +320,9 @@ for i, (item, price, qty) in enumerate(zip(items, prices, quantities), 1):
 try:
     list(zip([1, 2], [10, 20, 30], strict=True))
 except ValueError as e:
-    print(f"\nzip strict=True: {e}")
+    print(f"\\nzip strict=True: {e}")
 
-print("\nzip mastery complete!")`
+print("\\nzip mastery complete!")`
     },
     {
       "type": "h2",
@@ -347,7 +347,7 @@ print(f"map squares: {list(squares)}")
 # With built-in function
 strings = ['1', '2', '3', '4']
 integers = map(int, strings)
-print(f"\nmap(int, strings): {list(integers)}")
+print(f"\\nmap(int, strings): {list(integers)}")
 
 # With multiple iterables
 a = [1, 2, 3]
@@ -360,7 +360,7 @@ print(f"map with 2 args: {list(sums)}")
 
 lazy = map(lambda x: x**2, range(1000000000))
 import sys
-print(f"\nLazy map size: {sys.getsizeof(lazy)} bytes")
+print(f"\\nLazy map size: {sys.getsizeof(lazy)} bytes")
 print(f"First 5: {list(map(lambda x: x**2, range(5)))}")
 
 # --- filter ===
@@ -370,7 +370,7 @@ numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 # Even numbers
 evens = filter(lambda x: x % 2 == 0, numbers)
-print(f"\nfilter evens: {list(evens)}")
+print(f"\\nfilter evens: {list(evens)}")
 
 # With None (filters falsy values)
 mixed = [0, 1, '', 'hello', [], [1, 2], None, True]
@@ -382,7 +382,7 @@ print(f"filter None: {list(truthy)}")
 
 numbers = range(20)
 result = map(lambda x: x**2, filter(lambda x: x % 2 == 0, numbers))
-print(f"\nSquare of evens: {list(result)}")
+print(f"\\nSquare of evens: {list(result)}")
 
 # Same with list comprehension (more readable)
 result_comp = [x**2 for x in range(20) if x % 2 == 0]
@@ -401,7 +401,7 @@ start = time.perf_counter()
 result = [x**2 for x in big if x % 2 == 0]
 comp_time = time.perf_counter() - start
 
-print(f"\nmap+filter: {map_time:.4f}s")
+print(f"\\nmap+filter: {map_time:.4f}s")
 print(f"comprehension: {comp_time:.4f}s")
 print(f"Winner: {'comprehension' if comp_time < map_time else 'map+filter'}")
 
@@ -417,7 +417,7 @@ class Item:
 
 items = [Item('A', 100), Item('B', 200), Item('C', 150)]
 discounted = map(lambda item: item.discount(20), items)
-print(f"\nDiscounted prices: {list(discounted)}")
+print(f"\\nDiscounted prices: {list(discounted)}")
 
 # --- filter with custom classes ---
 # Filter objects by attribute
@@ -425,7 +425,7 @@ print(f"\nDiscounted prices: {list(discounted)}")
 active_items = filter(lambda item: item.price > 120, items)
 print(f"Expensive items: {[i.name for i in active_items]}")
 
-print("\nmap & filter mastery complete!")`
+print("\\nmap & filter mastery complete!")`
     },
     {
       "type": "h2",
@@ -452,7 +452,7 @@ for _ in range(7):
 # Practical: round-robin task assignment
 tasks = ['task1', 'task2', 'task3']
 workers = cycle(['Alice', 'Bob', 'Charlie', 'Diana'])
-print(f"\nRound-robin assignment:")
+print(f"\\nRound-robin assignment:")
 for task in tasks:
     print(f"  {next(workers)} -> {task}")
 
@@ -464,7 +464,7 @@ list2 = [4, 5, 6]
 list3 = [7, 8, 9]
 
 flattened = list(chain(list1, list2, list3))
-print(f"\nchain: {flattened}")
+print(f"\\nchain: {flattened}")
 
 # Chain from nested lists
 nested = [[1, 2], [3, 4], [5, 6]]
@@ -477,7 +477,7 @@ print(f"chain.from_iterable: {flat}")
 sizes = ['S', 'M', 'L']
 colors = ['red', 'blue']
 variants = list(product(sizes, colors))
-print(f"\nproduct(sizes x colors): {variants}")
+print(f"\\nproduct(sizes x colors): {variants}")
 
 # Repeat product (same iterable multiple times)
 dice_pairs = list(product(range(1, 7), repeat=2))
@@ -489,7 +489,7 @@ print(f"First 5: {dice_pairs[:5]}")
 
 items = ['A', 'B', 'C']
 perms = list(permutations(items))
-print(f"\npermutations(ABC): {perms}")
+print(f"\\npermutations(ABC): {perms}")
 
 # Permutations of length 2
 perms_2 = list(permutations(items, 2))
@@ -500,13 +500,13 @@ print(f"permutations(ABC, 2): {perms_2}")
 
 items = [1, 2, 3, 4]
 combos = list(combinations(items, 2))
-print(f"\ncombinations(4, 2): {combos}")
+print(f"\\ncombinations(4, 2): {combos}")
 
 # --- count: Infinite counter ---
 # Like range but infinite
 
 counter = count(10, 2)  # Start at 10, step by 2
-print(f"\ncount(10, 2) first 5: {[next(counter) for _ in range(5)]}")
+print(f"\\ncount(10, 2) first 5: {[next(counter) for _ in range(5)]}")
 
 # Practical: assign IDs
 id_gen = count(1000)
@@ -517,7 +517,7 @@ print(f"With IDs: {with_ids}")
 # --- repeat: Repeat a value ---
 # repeat(value, [times])
 
-print(f"\nrepeat('x', 5): {list(repeat('x', 5))}")
+print(f"\\nrepeat('x', 5): {list(repeat('x', 5))}")
 
 # Practical: initialize list
 zeros = list(repeat(0, 10))
@@ -528,7 +528,7 @@ print(f"repeat(0, 10): {zeros}")
 
 big_range = range(1000000)
 slice_of_range = islice(big_range, 100, 110)
-print(f"\nislice(range(1M), 100, 110): {list(slice_of_range)}")
+print(f"\\nislice(range(1M), 100, 110): {list(slice_of_range)}")
 
 # --- itertools recipes ---
 # Common patterns from itertools documentation
@@ -547,10 +547,10 @@ def all_equal(iterable):
     return next(groups, True) and not next(groups, False)
 
 import itertools
-print(f"\ntake(5, count()): {take(5, count())}")
+print(f"\\ntake(5, count()): {take(5, count())}")
 print(f"first_true([0, '', [], 42, 99]): {first_true([0, '', [], 42, 99])}")
 
-print("\nitertools preview complete!")`
+print("\\nitertools preview complete!")`
     },
     {
       "type": "programs",
@@ -624,16 +624,16 @@ def main():
     print("MULTIPLICATION TABLE")
     print("=" * 50)
 
-    print("\nStandard 10x10 table:")
+    print("\\nStandard 10x10 table:")
     MultiplicationTable.print_table(10)
 
-    print("\n\nTriangular table:")
+    print("\\n\\nTriangular table:")
     MultiplicationTable.print_triangle(10)
 
-    print(f"\nDiagonal products: {MultiplicationTable.diagonal_products(10)}")
+    print(f"\\nDiagonal products: {MultiplicationTable.diagonal_products(10)}")
     print(f"Anti-diagonal: {MultiplicationTable.anti_diagonal_products(10)}")
 
-    print(f"\nRow sums: {MultiplicationTable.sum_by_row(5)}")
+    print(f"\\nRow sums: {MultiplicationTable.sum_by_row(5)}")
     print(f"Column sums: {MultiplicationTable.sum_by_column(5)}")
 
     print("=" * 50)
@@ -731,7 +731,7 @@ def main():
     scores = [95, 87, 92]
     grades = ['A', 'B', 'A']
     records = ParallelProcessor.combine(names, scores, grades)
-    print(f"\nCombined records:")
+    print(f"\\nCombined records:")
     for r in records:
         print(f"  {r}")
 
@@ -740,14 +740,14 @@ def main():
     quantities = [2, 1, 5, 3]
     discounts = [0, 10, 5, 15]
     totals = ParallelProcessor.calculate_totals(prices, quantities, discounts)
-    print(f"\nTotals: {totals}")
+    print(f"\\nTotals: {totals}")
 
     # Merge logs
     timestamps = ['2024-01-01 10:00', '2024-01-01 10:05', '2024-01-01 10:10']
     levels = ['INFO', 'WARN', 'ERROR']
     messages = ['Server started', 'High memory usage', 'Connection failed']
     logs = ParallelProcessor.merge_logs(timestamps, levels, messages)
-    print(f"\nMerged logs:")
+    print(f"\\nMerged logs:")
     for log in logs:
         print(f"  {log}")
 
@@ -756,7 +756,7 @@ def main():
     col2 = [1, 2]
     col3 = ['x', 'y', 'z', 'w']
     aligned = ParallelProcessor.align_columns(col1, col2, col3, fillvalue='-')
-    print(f"\nAligned columns:")
+    print(f"\\nAligned columns:")
     for row in aligned:
         print(f"  {row}")
 
@@ -764,16 +764,16 @@ def main():
     old = [1, 2, 3, 4, 5]
     new = [1, 2, 99, 4, 5, 6]
     diffs = ParallelProcessor.diff_sequences(old, new)
-    print(f"\nDifferences: {diffs}")
+    print(f"\\nDifferences: {diffs}")
 
     # Running average
     values = [10, 20, 30, 40, 50]
     avg = ParallelProcessor.running_average(values)
-    print(f"\nRunning average: {avg}")
+    print(f"\\nRunning average: {avg}")
 
     # Batch processing
     data = list(range(1, 11))
-    print(f"\nBatches of 3:")
+    print(f"\\nBatches of 3:")
     for batch_num, batch in ParallelProcessor.batch_process(data, 3):
         print(f"  Batch {batch_num}: {batch}")
 
@@ -910,25 +910,25 @@ def main():
     print("=" * 50)
 
     # Random passwords
-    print("\nRandom passwords:")
+    print("\\nRandom passwords:")
     for _ in range(3):
         pwd = PasswordGenerator.random_password(16)
         strength = PasswordGenerator.check_strength(pwd)
         print(f"  {pwd} (Score: {strength['score']}/6, {strength['strength']})")
 
     # Passphrases
-    print(f"\nPassphrases:")
+    print(f"\\nPassphrases:")
     for _ in range(3):
         print(f"  {PasswordGenerator.passphrase()}")
 
     # PINs
-    print(f"\nPINs:")
+    print(f"\\nPINs:")
     for _ in range(3):
         print(f"  {PasswordGenerator.pin()}")
 
     # Strength check
     test_passwords = ['password', 'Password1', 'P@ssw0rd2024!', 'abc']
-    print(f"\nStrength checks:")
+    print(f"\\nStrength checks:")
     for pwd in test_passwords:
         result = PasswordGenerator.check_strength(pwd)
         print(f"  '{pwd}': {result['strength']} ({result['score']}/6)")
@@ -1050,46 +1050,46 @@ def main():
     print("=" * 50)
 
     # Dice outcomes
-    print("\n2d6 outcomes:")
+    print("\\n2d6 outcomes:")
     outcomes = CombinatorialExplorer.dice_outcomes(6, 2)
     print(f"  Total outcomes: {len(outcomes)}")
     print(f"  First 10: {outcomes[:10]}")
 
     # Sum distribution
     dist = CombinatorialExplorer.dice_sum_distribution(6, 2)
-    print(f"\n2d6 sum distribution:")
+    print(f"\\n2d6 sum distribution:")
     for s in sorted(dist.keys()):
         bar = '█' * dist[s]
         print(f"  {s:2d}: {bar} ({dist[s]})")
 
     # Probability
     prob = CombinatorialExplorer.dice_probability(7, 6, 2)
-    print(f"\nP(sum=7 with 2d6): {prob:.4f} ({prob*100:.2f}%)")
+    print(f"\\nP(sum=7 with 2d6): {prob:.4f} ({prob*100:.2f}%)")
 
     # Outfit combinations
     tops = ['red shirt', 'blue shirt', 'white shirt']
     bottoms = ['jeans', 'shorts']
     shoes = ['sneakers', 'boots']
     outfits = CombinatorialExplorer.outfit_combinations(tops, bottoms, shoes)
-    print(f"\nOutfit combinations: {len(outfits)}")
+    print(f"\\nOutfit combinations: {len(outfits)}")
     for outfit in outfits:
         print(f"  {outfit}")
 
     # Lottery odds
     odds = CombinatorialExplorer.lottery_odds(49, 6)
-    print(f"\nLottery (49 choose 6):")
+    print(f"\\nLottery (49 choose 6):")
     print(f"  Total combinations: {odds['total_combinations']:,}")
     print(f"  Probability: 1 in {odds['total_combinations']:,}")
     print(f"  Percentage: {odds['percentage']:.10f}%")
 
     # Password space
     space = CombinatorialExplorer.password_space(8, 62)  # a-zA-Z0-9
-    print(f"\nPassword space (8 chars, 62 options):")
+    print(f"\\nPassword space (8 chars, 62 options):")
     print(f"  Total: {space['total_combinations']:,.0f}")
     print(f"  Crack time at 1B/s: {space['at_1_billion_per_second']:,.0f} seconds")
 
     # Monty Hall simulation
-    print(f"\nMonty Hall simulation (10,000 trials):")
+    print(f"\\nMonty Hall simulation (10,000 trials):")
     switch_result = CombinatorialExplorer.monte_hall_simulation(switch_strategy=True)
     stay_result = CombinatorialExplorer.monte_hall_simulation(switch_strategy=False)
     print(f"  Switch strategy: {switch_result['win_rate']:.2%} win rate")

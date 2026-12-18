@@ -41,14 +41,14 @@ print(f'  z = U+{ord("z"):04X}')   # U+007A
 print(f'  0 = U+{ord("0"):04X}')   # U+0030
 
 # Beyond ASCII: the world writes in more than English
-print(f'\nBeyond ASCII:')
+print(f'\\nBeyond ASCII:')
 print(f'  é = U+{ord("é"):04X}')    # U+00E9 (French)
 print(f'  中 = U+{ord("中"):04X}')   # U+4E2D (Chinese)
 print(f'  α = U+{ord("α"):04X}')    # U+03B1 (Greek)
 print(f'  ₿ = U+{ord("₿"):04X}')    # U+20BF (Bitcoin symbol)
 
 # Emoji
-print(f'\nEmoji:')
+print(f'\\nEmoji:')
 print(f'  🐍 = U+{ord("🐍"):04X}')   # U+1F40D (snake)
 print(f'  🚀 = U+{ord("🚀"):04X}')   # U+1F680 (rocket)
 print(f'  👨‍👩‍👧‍👦 = U+{ord("👨‍👩‍👧‍👦"):04X}')  # U+1F468 (family is a sequence!)
@@ -57,7 +57,7 @@ print(f'  👨‍👩‍👧‍👦 = U+{ord("👨‍👩‍👧‍👦"):04X}')
 # ord() converts character to code point
 # chr() converts code point to character
 
-print(f'\nchr(65) = {chr(65)}')      # A
+print(f'\\nchr(65) = {chr(65)}')      # A
 print(f'chr(128013) = {chr(128013)}')  # 🐍
 print(f'chr(0x1F680) = {chr(0x1F680)}')  # 🚀
 
@@ -65,23 +65,23 @@ print(f'chr(0x1F680) = {chr(0x1F680)}')  # 🚀
 # len() counts CODE POINTS, not visual characters or bytes.
 
 text = 'café'
-print(f'\nString: "{text}"')
+print(f'\\nString: "{text}"')
 print(f'len() = {len(text)}')  # 4 code points
 
 emoji_text = 'Python🐍'
-print(f'\nString: "{emoji_text}"')
+print(f'\\nString: "{emoji_text}"')
 print(f'len() = {len(emoji_text)}')  # 7 code points (6 letters + 1 emoji)
 
 # Family emoji is a sequence of 4 code points joined by ZWJ (zero-width joiner)
 family = '👨‍👩‍👧‍👦'
-print(f'\nFamily emoji: "{family}"')
+print(f'\\nFamily emoji: "{family}"')
 print(f'len() = {len(family)}')  # 11 code points! (4 people + 3 ZWJ + 4 skin tone modifiers)
 print(f'Code points: {[f"U+{ord(c):04X}" for c in family]}')
 
 # === UNICODE CATEGORIES ===
 import unicodedata
 
-print(f'\nUnicode categories:')
+print(f'\\nUnicode categories:')
 print(f'  "A" is: {unicodedata.category("A")}')       # Lu (Letter, uppercase)
 print(f'  "a" is: {unicodedata.category("a")}')       # Ll (Letter, lowercase)
 print(f'  "1" is: {unicodedata.category("1")}')       # Nd (Number, decimal digit)
@@ -89,13 +89,13 @@ print(f'  "🐍" is: {unicodedata.category("🐍")}')   # So (Symbol, other)
 print(f'  " " is: {unicodedata.category(" ")}')   # Zs (Separator, space)
 
 # Unicode names
-print(f'\nUnicode names:')
+print(f'\\nUnicode names:')
 print(f'  U+0041: {unicodedata.name("A")}')
 print(f'  U+1F40D: {unicodedata.name("🐍")}')
 print(f'  U+03B1: {unicodedata.name("α")}')
 
 # Lookup by name
-print(f'\nLookup: {unicodedata.lookup("LATIN CAPITAL LETTER A")}')  # A
+print(f'\\nLookup: {unicodedata.lookup("LATIN CAPITAL LETTER A")}')  # A
 print(f'Lookup: {unicodedata.lookup("SNAKE")}')  # 🐍`
     },
     {
@@ -125,11 +125,11 @@ print(f'Length in code points: {len(text)}')
 
 # Decode: bytes -> str
 decoded = encoded.decode('utf-8')
-print(f'\nDecoded back: {decoded}')
+print(f'\\nDecoded back: {decoded}')
 print(f'Match original: {decoded == text}')
 
 # === BYTE LENGTH BY CHARACTER ===
-print(f'\nUTF-8 byte lengths:')
+print(f'\\nUTF-8 byte lengths:')
 for char in ['A', 'é', '中', '🐍']:
     byte_len = len(char.encode('utf-8'))
     print(f'  "{char}" (U+{ord(char):04X}): {byte_len} byte(s)')
@@ -139,7 +139,7 @@ for char in ['A', 'é', '中', '🐍']:
 # Python handles BOM automatically when decoding.
 
 with_bom = 'test'.encode('utf-8-sig')  # Include BOM
-print(f'\nWith BOM: {with_bom}')
+print(f'\\nWith BOM: {with_bom}')
 print(f'First 3 bytes: {with_bom[:3].hex()} (EF BB BF = BOM)')
 
 # === ENCODING ERRORS ===
@@ -151,10 +151,10 @@ text_with_unencodable = 'Hello 🐍'
 try:
     text_with_unencodable.encode('ascii')
 except UnicodeEncodeError as e:
-    print(f'\nEncode error: {e}')
+    print(f'\\nEncode error: {e}')
 
 # Error handling strategies:
-print(f'\nError strategies:')
+print(f'\\nError strategies:')
 print(f'  ignore:  {text_with_unencodable.encode("ascii", errors="ignore")}')
 print(f'  replace: {text_with_unencodable.encode("ascii", errors="replace")}')
 print(f'  xmlchar: {text_with_unencodable.encode("ascii", errors="xmlcharrefreplace")}')
@@ -164,7 +164,7 @@ print(f'  xmlchar: {text_with_unencodable.encode("ascii", errors="xmlcharrefrepl
 
 # Windows-1252 (Western European) is NOT the same as Latin-1!
 text = '€20'  # Euro sign
-print(f'\nEuro sign encoding:')
+print(f'\\nEuro sign encoding:')
 print(f'  UTF-8:   {text.encode("utf-8")}')
 print(f'  Latin-1: Cannot encode € (raises error)')
 print(f'  CP1252:  {text.encode("cp1252")}')
@@ -172,7 +172,7 @@ print(f'  CP1252:  {text.encode("cp1252")}')
 # === PYTHON 3.12: IMPROVED ERROR MESSAGES ===
 # Python 3.12 gives better encoding error messages.
 # Try this in Python 3.12:
-# b'\xff\xfe'.decode('utf-8')
+# b'\\xff\\xfe'.decode('utf-8')
 # UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
 #   Did you mean to use 'utf-16' or 'utf-32'?`
     },
@@ -198,7 +198,7 @@ print(f'  capitalize(): "{text.capitalize()}"')  #   hello, python world!
 print(f'  swapcase():   "{text.swapcase()}"')    #   hELLO, pYTHON wORLD!
 
 # === STRIP AND PAD ===
-print(f'\nStrip and pad:')
+print(f'\\nStrip and pad:')
 print(f'  strip():      "{text.strip()}"')       # Remove whitespace from ends
 print(f'  lstrip():     "{text.lstrip()}"')      # Remove from left
 print(f'  rstrip():     "{text.rstrip()}"')      # Remove from right
@@ -208,7 +208,7 @@ print(f'  rjust(30):    "{text.strip().rjust(30, ".")}"')
 
 # === SEARCH ===
 text = 'The quick brown fox jumps over the lazy dog'
-print(f'\nSearch in: "{text}"')
+print(f'\\nSearch in: "{text}"')
 print(f'  find("fox"):        {text.find("fox")}')         # 16 (index)
 print(f'  find("cat"):        {text.find("cat")}')         # -1 (not found)
 print(f'  index("fox"):       {text.index("fox")}')        # 16 (or raises!)
@@ -218,7 +218,7 @@ print(f'  startswith("The"): {text.startswith("The")}')  # True
 print(f'  endswith("dog"):   {text.endswith("dog")}')    # True
 
 # === REPLACE AND SPLIT ===
-print(f'\nReplace and split:')
+print(f'\\nReplace and split:')
 print(f'  replace("fox", "cat"): "{text.replace("fox", "cat")}"')
 print(f'  split():                  {text.split()}')           # Default: whitespace
 print(f'  split("o"):              {text.split("o")}')       # Split on 'o'
@@ -231,28 +231,30 @@ print(f'  "-".join(words):         "{"-".join(words)}"')
 
 # === CHECKS ===
 checks = ['123', 'abc', 'ABC', '123abc', '  ', 'Hello123']
-print(f'\nType checks:')
+print(f'\\nType checks:')
 for s in checks:
-    print(f'  "{s}": isdigit={s.isdigit()}, isalpha={s.isalpha()}, '\n          f'isalnum={s.isalnum()}, isspace={s.isspace()}, '\n          f'istitle={s.istitle()}')
+    print(f'  "{s}": isdigit={s.isdigit()}, isalpha={s.isalpha()}, '
+          f'isalnum={s.isalnum()}, isspace={s.isspace()}, '
+          f'istitle={s.istitle()}')
 
 # === ADVANCED: translate AND maketrans ===
 # Fast character-by-character replacement
 
 text = 'hello world'
 trans = str.maketrans('aeiou', '12345')  # a->1, e->2, i->3, o->4, u->5
-print(f'\ntranslate: "{text.translate(trans)}"')  # h2ll4 w4rld
+print(f'\\ntranslate: "{text.translate(trans)}"')  # h2ll4 w4rld
 
 # Remove characters with translate
 trans_remove = str.maketrans('', '', 'aeiou')  # Third arg = chars to delete
 print(f'remove vowels: "{text.translate(trans_remove)}"')  # hll wrld
 
 # === PARTITION AND SPLITLINES ===
-print(f'\nPartition:')
+print(f'\\nPartition:')
 path = '/home/user/file.txt'
 print(f'  partition("/"): {path.rpartition("/")}')  # ('/home/user', '/', 'file.txt')
 
-print(f'\nSplitlines:')
-multiline = 'line1\nline2\r\nline3\rline4'
+print(f'\\nSplitlines:')
+multiline = 'line1\\nline2\\r\\nline3\\rline4'
 print(f'  splitlines(): {multiline.splitlines()}')  # Handles all line endings
 print(f'  splitlines(keepends=True): {multiline.splitlines(True)}')`
     },
@@ -321,7 +323,7 @@ print(query)
 # Without triple quotes, regex and paths become unreadable.
 
 # Bad: escaping every backslash
-regex_bad = 'C:\\Users\\Alice\\Documents\\file.txt'
+regex_bad = 'C:\\\\Users\\\\Alice\\\\Documents\\\\file.txt'
 
 # Good: raw string with triple quotes (for complex cases)
 regex_good = r'''C:\\Users\\Alice\\Documents\\file.txt'''
@@ -348,7 +350,7 @@ Simple is better than complex._
 Complex is better than complicated._
 Flat is better than nested.'''
 
-print(f'\nPoem has {len(poem.splitlines())} lines')
+print(f'\\nPoem has {len(poem.splitlines())} lines')
 
 # === 5. f-STRINGS IN TRIPLE QUOTES ===
 # Python 3.6+ allows f-strings in triple quotes for multi-line formatting.
@@ -400,7 +402,7 @@ code = '''
 print('Original:')
 print(repr(code))
 
-print('\nDedented:')
+print('\\nDedented:')
 print(repr(textwrap.dedent(code)))
 
 # === 8. MULTI-LINE WITHOUT NEWLINES ===
@@ -410,7 +412,7 @@ long_string = '''This is a very long string that \\n\\
 spans multiple lines in the source code \\n\\
 but appears as one line when printed.'''
 
-print(f'\nNo newlines: "{long_string}"')`
+print(f'\\nNo newlines: "{long_string}"')`
     },
     {
       "type": "h2",
@@ -435,26 +437,26 @@ print(f'Length: {len(text)} code points')
 
 # Encode to bytes
 utf8_bytes = text.encode('utf-8')
-print(f'\nUTF-8 bytes: {utf8_bytes}')
+print(f'\\nUTF-8 bytes: {utf8_bytes}')
 print(f'Type: {type(utf8_bytes)}')
 print(f'Length: {len(utf8_bytes)} bytes')
 
 # Decode back
 decoded = utf8_bytes.decode('utf-8')
-print(f'\nDecoded: {decoded}')
+print(f'\\nDecoded: {decoded}')
 print(f'Match: {decoded == text}')
 
 # === BYTES LITERALS ===
 # Prefix with b for bytes literals (must be ASCII-compatible)
 byte_literal = b'Hello, World!'
-print(f'\nBytes literal: {byte_literal}')
+print(f'\\nBytes literal: {byte_literal}')
 print(f'Type: {type(byte_literal)}')
 
 # b'café' would raise SyntaxError — 'é' is not ASCII!
 # Use encode() instead: 'café'.encode('utf-8')
 
 # === BYTES OPERATIONS ===
-print(f'\nBytes operations:')
+print(f'\\nBytes operations:')
 print(f'  Indexing: {utf8_bytes[0]}')        # Integer, not character!
 print(f'  Slice: {utf8_bytes[0:5]}')         # Still bytes
 print(f'  Hex: {utf8_bytes.hex()}')          # Hexadecimal representation
@@ -464,7 +466,7 @@ print(f'  From hex: {bytes.fromhex(utf8_bytes.hex())}')
 # bytearray is like bytes but mutable.
 
 ba = bytearray(b'Hello')
-print(f'\nBytearray: {ba}')
+print(f'\\nBytearray: {ba}')
 ba[0] = ord('J')  # Modify in place!
 print(f'After modification: {ba}')
 print(f'Decoded: {ba.decode("utf-8")}')
@@ -485,10 +487,10 @@ print(f'Decoded: {ba.decode("utf-8")}')
 # When you receive bytes without knowing the encoding, you must guess.
 
 # Method 1: Try UTF-8 first (most common)
-raw_bytes = b'\xc3\xa9'  # UTF-8 for 'é'
+raw_bytes = b'\\xc3\\xa9'  # UTF-8 for 'é'
 try:
     decoded = raw_bytes.decode('utf-8')
-    print(f'\nDecoded as UTF-8: {decoded}')
+    print(f'\\nDecoded as UTF-8: {decoded}')
 except UnicodeDecodeError:
     print('Not UTF-8')
 
@@ -503,9 +505,9 @@ except UnicodeDecodeError:
 
 import base64
 
-binary_data = b'\x00\x01\x02\xff\xfe'
+binary_data = b'\\x00\\x01\\x02\\xff\\xfe'
 encoded = base64.b64encode(binary_data)
-print(f'\nBase64 encoded: {encoded}')  # b'AAEC//4='
+print(f'\\nBase64 encoded: {encoded}')  # b'AAEC//4='
 
 decoded = base64.b64decode(encoded)
 print(f'Base64 decoded: {decoded}')
@@ -513,7 +515,7 @@ print(f'Match: {decoded == binary_data}')
 
 # === PYTHON 3.12: IMPROVED ERROR MESSAGES ===
 # Python 3.12 suggests encodings when decoding fails.
-# Try: b'\xff\xfe'.decode('utf-8')
+# Try: b'\\xff\\xfe'.decode('utf-8')
 # Suggestion: Did you mean to use 'utf-16' or 'utf-32'?`
     },
     {
@@ -551,20 +553,20 @@ raw_data = ['status'] * 100000
 
 # Without interning: 100,000 separate string objects
 without_intern = raw_data
-print(f'\nWithout interning:')
+print(f'\\nWithout interning:')
 print(f'  First item id: {id(without_intern[0])}')
 print(f'  Last item id:  {id(without_intern[-1])}')
 print(f'  Same object? {without_intern[0] is without_intern[-1]}')
 
 # With interning: all point to the same object
 with_intern = [sys.intern(s) for s in raw_data]
-print(f'\nWith interning:')
+print(f'\\nWith interning:')
 print(f'  First item id: {id(with_intern[0])}')
 print(f'  Last item id:  {id(with_intern[-1])}')
 print(f'  Same object? {with_intern[0] is with_intern[-1]}')
 
 # Memory comparison
-print(f'\nMemory comparison:')
+print(f'\\nMemory comparison:')
 print(f'  Without intern: {sys.getsizeof(without_intern):,} bytes')
 print(f'  With intern:    {sys.getsizeof(with_intern):,} bytes')
 # Note: list size is similar, but the string objects themselves are shared
@@ -589,7 +591,7 @@ b = sys.intern('hello_world_this_is_a_long_string')
 is_time = timeit.timeit('a is b', globals=globals(), number=1000000)
 eq_time = timeit.timeit('a == b', globals=globals(), number=1000000)
 
-print(f'\nPerformance comparison (1M iterations):')
+print(f'\\nPerformance comparison (1M iterations):')
 print(f'  is:  {is_time:.4f}s')
 print(f'  ==:  {eq_time:.4f}s')
 print(f'  is is {eq_time/is_time:.1f}x faster than ==')`
@@ -645,23 +647,23 @@ def analyze_text(text):
 
 def print_analysis(results):
     """Print formatted analysis results."""
-    print('\n' + '=' * 50)
+    print('\\n' + '=' * 50)
     print('TEXT ANALYSIS RESULTS')
     print('=' * 50)
 
-    print(f'\nTotal words:      {results["total_words"]}')
+    print(f'\\nTotal words:      {results["total_words"]}')
     print(f'Unique words:       {results["unique_words"]}')
     print(f'Vocabulary richness: {results["unique_words"]/results["total_words"]*100:.1f}%')
 
-    print(f'\nLongest word: "{results["longest_word"]}" ({len(results["longest_word"])} chars)')
+    print(f'\\nLongest word: "{results["longest_word"]}" ({len(results["longest_word"])} chars)')
     print(f'Average length: {results["average_length"]:.1f} chars')
 
-    print(f'\nTop 10 most common words:')
+    print(f'\\nTop 10 most common words:')
     for word, count in results['most_common']:
         bar = '█' * (count * 50 // results['most_common'][0][1])
         print(f'  {word:<15} {count:>3} {bar}')
 
-    print(f'\nWord length distribution:')
+    print(f'\\nWord length distribution:')
     for length in sorted(results['word_length_distribution']):
         count = results['word_length_distribution'][length]
         print(f'  {length} chars: {count} words')
@@ -699,7 +701,7 @@ def main():
     results = analyze_text(sample_text)
     print_analysis(results)
 
-    print('\n' + '=' * 50)
+    print('\\n' + '=' * 50)
 
 if __name__ == '__main__':
     main()`
@@ -718,7 +720,7 @@ def analyze_character(char):
     code_point = ord(char)
     utf8_bytes = char.encode('utf-8')
 
-    print(f'\nCharacter: "{char}"')
+    print(f'\\nCharacter: "{char}"')
     print(f'  Unicode: U+{code_point:04X} (decimal: {code_point})')
     print(f'  Name: {unicodedata.name(char, "<unknown>")}')
     print(f'  Category: {unicodedata.category(char)}')
@@ -743,13 +745,13 @@ def compare_encodings(text):
     utf16 = text.encode('utf-16-le')
     utf32 = text.encode('utf-32-le')
 
-    print(f'\nEncoding comparison for: "{text}"')
+    print(f'\\nEncoding comparison for: "{text}"')
     print(f'  Code points: {len(text)}')
     print(f'  UTF-8:   {len(utf8):3d} bytes')
     print(f'  UTF-16:  {len(utf16):3d} bytes')
     print(f'  UTF-32:  {len(utf32):3d} bytes')
 
-    print(f'\n  UTF-8 efficiency:  {len(utf8)/len(text):.1f} bytes/code point')
+    print(f'\\n  UTF-8 efficiency:  {len(utf8)/len(text):.1f} bytes/code point')
     print(f'  UTF-16 efficiency: {len(utf16)/len(text):.1f} bytes/code point')
     print(f'  UTF-32 efficiency: {len(utf32)/len(text):.1f} bytes/code point')
 
@@ -759,12 +761,18 @@ def main():
     print('UTF-8 EXPLORER')
     print('=' * 60)
 
-    characters = [\n        'A',           # ASCII\n        'é',           # Latin (2 bytes)\n        '中',           # CJK (3 bytes)\n        '🐍',           # Emoji (4 bytes)\n        '👨\u200D👩\u200D👧\u200D👦',        # Family emoji (complex sequence)\n    ]
+    characters = [
+        'A',           # ASCII
+        'é',           # Latin (2 bytes)
+        '中',           # CJK (3 bytes)
+        '🐍',           # Emoji (4 bytes)
+        '👨\\u200D👩\\u200D👧\\u200D👦',        # Family emoji (complex sequence)
+    ]
 
     for char in characters:
         analyze_character(char)
 
-    print('\n' + '=' * 60)
+    print('\\n' + '=' * 60)
     print('ENCODING COMPARISON')
     print('=' * 60)
 
@@ -773,7 +781,7 @@ def main():
     compare_encodings('你好世界！')        # All CJK
     compare_encodings('🐍🚀🎉🎊')          # All emoji
 
-    print('\n' + '=' * 60)
+    print('\\n' + '=' * 60)
     print('Key Insight:')
     print('  UTF-8 is efficient for ASCII (1 byte) and European (2 bytes).')
     print('  UTF-16 is efficient for CJK text (2 bytes vs 3 in UTF-8).')

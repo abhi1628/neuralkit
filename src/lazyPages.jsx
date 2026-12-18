@@ -40,6 +40,7 @@ export const TutorialList    = lazyPage(() => import('./pages/TutorialList.jsx')
 export const TutorialSeries  = lazyPage(() => import('./pages/TutorialSeries.jsx'));
 export const TutorialPost    = lazyPage(() => import('./pages/TutorialPost.jsx'));
 export const ToolDetailView  = lazyPage(() => import('./pages/ToolDetailView'));
+export const LabPrograms     = lazyPage(() => import('./pages/LabPrograms'));
 
 // ── Heavy tools (homepage panels + tool pages) ────────────────
 export const CodePlayground    = lazyPage(() => import('./components/CodePlayground'));
@@ -79,6 +80,7 @@ export function preloadForPath(pathname) {
   }
   else if (p.startsWith('/tools/')) jobs.push(ToolDetailView.preload());
   else if (p === '/playground') jobs.push(CodePlayground.preload());
+  else if (p === '/lab-programs' || p.startsWith('/lab-programs/')) jobs.push(LabPrograms.preload());
   // Never block the first render for more than 4 s, even on a very slow connection.
   return Promise.race([Promise.allSettled(jobs), new Promise((r) => setTimeout(r, 4000))]);
 }

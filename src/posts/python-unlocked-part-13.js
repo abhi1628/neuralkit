@@ -48,14 +48,14 @@ print(f"From string: {chars}")
 
 # Set comprehension
 squares = {x**2 for x in range(10)}
-print(f"\nSquares: {squares}")
+print(f"\\nSquares: {squares}")
 
 # === UNIQUENESS GUARANTEE ===
 # Sets automatically eliminate duplicates
 
 data = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4]
 unique = set(data)
-print(f"\nOriginal: {data} ({len(data)} items)")
+print(f"\\nOriginal: {data} ({len(data)} items)")
 print(f"Unique:   {unique} ({len(unique)} items)")
 
 # === MEMBERSHIP TESTING: O(1) ===
@@ -72,7 +72,7 @@ def benchmark_membership(container, target, iterations=10000):
         target in container
     return time.perf_counter() - start
 
-print("\nMembership testing (10,000 checks):")
+print("\\nMembership testing (10,000 checks):")
 print(f"  List (100k items): {benchmark_membership(large_list, 99999):.6f}s")
 print(f"  Set  (100k items): {benchmark_membership(large_set, 99999):.6f}s")
 
@@ -80,7 +80,7 @@ print(f"  Set  (100k items): {benchmark_membership(large_set, 99999):.6f}s")
 huge_list = list(range(10000000))
 huge_set = set(range(10000000))
 
-print(f"\n  List (10M items): {benchmark_membership(huge_list, 9999999, 1000):.6f}s")
+print(f"\\n  List (10M items): {benchmark_membership(huge_list, 9999999, 1000):.6f}s")
 print(f"  Set  (10M items): {benchmark_membership(huge_set, 9999999, 1000):.6f}s")
 
 # === SETS ARE UNORDERED ===
@@ -89,7 +89,7 @@ print(f"  Set  (10M items): {benchmark_membership(huge_set, 9999999, 1000):.6f}s
 try:
     numbers[0]
 except TypeError as e:
-    print(f"\nIndexing a set: {e}")
+    print(f"\\nIndexing a set: {e}")
 
 # Iteration order is arbitrary (though deterministic in CPython)
 print(f"Iteration: {list(numbers)}")
@@ -100,7 +100,7 @@ print(f"Iteration: {list(numbers)}")
 try:
     {[1, 2], [3, 4]}
 except TypeError as e:
-    print(f"\nList in set: {e}")
+    print(f"\\nList in set: {e}")
 
 # Tuples are hashable and can be in sets
 points = {(1, 2), (3, 4), (5, 6)}
@@ -112,7 +112,7 @@ s = {1, 2, 3}
 
 # Add single element
 s.add(4)
-print(f"\nAfter add(4): {s}")
+print(f"\\nAfter add(4): {s}")
 
 # Add multiple elements
 s.update([5, 6])
@@ -134,7 +134,7 @@ print(f"Popped: {popped}, remaining: {s}")
 s.clear()
 print(f"After clear: {s}")
 
-print("\nSet fundamentals complete!")`
+print("\\nSet fundamentals complete!")`
     },
     {
       "type": "h2",
@@ -159,27 +159,27 @@ print(f"B = {B}")
 # --- UNION: elements in A OR B ---
 # Operator: |   Method: union()
 
-print(f"\nA | B (union) = {A | B}")
+print(f"\\nA | B (union) = {A | B}")
 print(f"A.union(B)    = {A.union(B)}")
 print(f"A.union([6,9])= {A.union([6, 9])}")  # Method accepts any iterable
 
 # --- INTERSECTION: elements in A AND B ---
 # Operator: &   Method: intersection()
 
-print(f"\nA & B (intersection) = {A & B}")
+print(f"\\nA & B (intersection) = {A & B}")
 print(f"A.intersection(B)    = {A.intersection(B)}")
 
 # --- DIFFERENCE: elements in A but NOT in B ---
 # Operator: -   Method: difference()
 
-print(f"\nA - B (difference) = {A - B}")
+print(f"\\nA - B (difference) = {A - B}")
 print(f"B - A              = {B - A}")
 print(f"A.difference(B)    = {A.difference(B)}")
 
 # --- SYMMETRIC DIFFERENCE: elements in A OR B but NOT both ---
 # Operator: ^   Method: symmetric_difference()
 
-print(f"\nA ^ B (symmetric diff) = {A ^ B}")
+print(f"\\nA ^ B (symmetric diff) = {A ^ B}")
 print(f"A.symmetric_difference(B) = {A.symmetric_difference(B)}")
 
 # === SUBSET AND SUPERSET ===
@@ -187,7 +187,7 @@ print(f"A.symmetric_difference(B) = {A.symmetric_difference(B)}")
 C = {1, 2}
 D = {1, 2, 3, 4, 5}
 
-print(f"\nC = {C}, D = {D}")
+print(f"\\nC = {C}, D = {D}")
 print(f"C <= D (subset):        {C <= D}")
 print(f"C.issubset(D):          {C.issubset(D)}")
 print(f"D >= C (superset):      {D >= C}")
@@ -199,7 +199,7 @@ print(f"C < D (proper subset):  {C < D}")
 
 E = {1, 2}
 F = {3, 4}
-print(f"\nE = {E}, F = {F}")
+print(f"\\nE = {E}, F = {F}")
 print(f"E.isdisjoint(F): {E.isdisjoint(F)}")
 
 # === IN-PLACE OPERATIONS ===
@@ -207,7 +207,7 @@ print(f"E.isdisjoint(F): {E.isdisjoint(F)}")
 
 S = {1, 2, 3}
 S |= {4, 5}       # S.update({4,5})
-print(f"\nAfter |=: {S}")
+print(f"\\nAfter |=: {S}")
 
 S &= {2, 3, 4}    # S.intersection_update({2,3,4})
 print(f"After &=: {S}")
@@ -224,7 +224,7 @@ X = {1, 2, 3}
 Y = {2, 3, 4}
 Z = {3, 4, 5}
 
-print(f"\nX = {X}, Y = {Y}, Z = {Z}")
+print(f"\\nX = {X}, Y = {Y}, Z = {Z}")
 print(f"X | Y | Z = {X | Y | Z}")
 print(f"X & Y & Z = {X & Y & Z}")
 print(f"X & (Y | Z) = {X & (Y | Z)}")
@@ -239,13 +239,13 @@ only_in_second = set(list2) - set(list1)
 in_both = set(list1) & set(list2)
 in_either = set(list1) | set(list2)
 
-print(f"\nList1: {list1}, List2: {list2}")
+print(f"\\nList1: {list1}, List2: {list2}")
 print(f"Only in first:  {only_in_first}")
 print(f"Only in second: {only_in_second}")
 print(f"In both:        {in_both}")
 print(f"In either:      {in_either}")
 
-print("\nSet operations mastery complete!")`
+print("\\nSet operations mastery complete!")`
     },
     {
       "type": "h2",
@@ -268,7 +268,7 @@ print(f"type: {type(fs).__name__}")
 
 # All non-mutating set operations work
 other = frozenset([3, 4, 5, 6])
-print(f"\nUnion: {fs | other}")
+print(f"\\nUnion: {fs | other}")
 print(f"Intersection: {fs & other}")
 print(f"Difference: {fs - other}")
 
@@ -276,7 +276,7 @@ print(f"Difference: {fs - other}")
 try:
     fs.add(5)
 except AttributeError as e:
-    print(f"\nfs.add(5): {e}")
+    print(f"\\nfs.add(5): {e}")
 
 # === HASHABLE: DICT KEYS AND SET ELEMENTS ===
 
@@ -287,7 +287,7 @@ set_scores = {
 }
 
 key = frozenset({1, 2, 3})
-print(f"\nScore for {key}: {set_scores[key]}")
+print(f"\\nScore for {key}: {set_scores[key]}")
 
 # Use frozenset as set element
 set_of_sets = {frozenset({1, 2}), frozenset({3, 4})}
@@ -299,7 +299,7 @@ s = {1, 2, 3}
 fs = frozenset(s)
 s2 = set(fs)
 
-print(f"\nset -> frozenset -> set: {s} -> {fs} -> {s2}")
+print(f"\\nset -> frozenset -> set: {s} -> {fs} -> {s2}")
 
 # === WHEN TO USE FROZENSET ===
 
@@ -322,12 +322,12 @@ def expensive_operation(args):
         print(f"  Cached {key} -> {cache[key]}")
     return cache[key]
 
-print("\nMemoization with frozenset keys:")
+print("\\nMemoization with frozenset keys:")
 expensive_operation({1, 2, 3})
 expensive_operation({3, 2, 1})  # Same set, different order -> cache hit!
 expensive_operation({4, 5})
 
-print("\nfrozenset mastery complete!")`
+print("\\nfrozenset mastery complete!")`
     },
     {
       "type": "h2",
@@ -349,21 +349,21 @@ print(f"Unique squares: {squares}")
 
 # With filter: even squares only
 even_squares = {x**2 for x in range(20) if x % 2 == 0}
-print(f"\nEven squares: {even_squares}")
+print(f"\\nEven squares: {even_squares}")
 
 # From strings: unique words
 text = "the quick brown fox jumps over the lazy dog the quick brown fox"
 words = {word for word in text.split()}
-print(f"\nUnique words ({len(words)}): {words}")
+print(f"\\nUnique words ({len(words)}): {words}")
 
 # From nested data: unique first letters
 names = ['Alice', 'Bob', 'Charlie', 'Diana', 'Eve', 'Frank']
 first_letters = {name[0] for name in names}
-print(f"\nFirst letters: {first_letters}")
+print(f"\\nFirst letters: {first_letters}")
 
 # Nested comprehension: unique pairs
 pairs = {(a, b) for a in [1, 2, 3] for b in [3, 4, 5] if a != b}
-print(f"\nUnique pairs: {pairs}")
+print(f"\\nUnique pairs: {pairs}")
 
 # === SET COMPREHENSION VS LIST COMPREHENSION ===
 # Set comp eliminates duplicates; list comp preserves order
@@ -372,7 +372,7 @@ data = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4]
 list_comp = [x for x in data]
 set_comp = {x for x in data}
 
-print(f"\nList comp: {list_comp} ({len(list_comp)} items)")
+print(f"\\nList comp: {list_comp} ({len(list_comp)} items)")
 print(f"Set comp:  {set_comp} ({len(set_comp)} items)")
 
 # === CONDITIONAL SET COMPREHENSION ===
@@ -380,21 +380,21 @@ print(f"Set comp:  {set_comp} ({len(set_comp)} items)")
 
 numbers = range(100)
 filtered = {x for x in numbers if x % 3 == 0 if x % 5 == 0}
-print(f"\nDivisible by 3 and 5: {filtered}")
+print(f"\\nDivisible by 3 and 5: {filtered}")
 
 # === SET COMPREHENSION WITH ELSE ===
 # Categorize elements
 
 categories = {"even" if x % 2 == 0 else "odd" for x in range(10)}
-print(f"\nCategories: {categories}")
+print(f"\\nCategories: {categories}")
 
 # === FROZENSET COMPREHENSION ===
 # frozenset() around a generator expression
 
 fs = frozenset(x**2 for x in range(10) if x % 2 == 0)
-print(f"\nfrozenset comprehension: {fs}")
+print(f"\\nfrozenset comprehension: {fs}")
 
-print("\nSet comprehension mastery complete!")`
+print("\\nSet comprehension mastery complete!")`
     },
     {
       "type": "h2",
@@ -440,7 +440,7 @@ class User:
 
 users = [User(1, 'Alice'), User(2, 'Bob'), User(1, 'Alice Clone'), User(3, 'Charlie')]
 unique_users = list(set(users))
-print(f"\nUnique users: {unique_users}")
+print(f"\\nUnique users: {unique_users}")
 
 # === RELATIONSHIP ANALYSIS ===
 # Find common friends, mutual interests, overlapping skills
@@ -449,12 +449,12 @@ alice_skills = {'Python', 'JavaScript', 'SQL', 'Docker'}
 bob_skills = {'Python', 'Go', 'SQL', 'Kubernetes'}
 charlie_skills = {'JavaScript', 'TypeScript', 'React'}
 
-print(f"\nAlice: {alice_skills}")
+print(f"\\nAlice: {alice_skills}")
 print(f"Bob: {bob_skills}")
 print(f"Charlie: {charlie_skills}")
 
 # Common skills
-print(f"\nAlice & Bob common: {alice_skills & bob_skills}")
+print(f"\\nAlice & Bob common: {alice_skills & bob_skills}")
 print(f"All three common: {alice_skills & bob_skills & charlie_skills}")
 
 # Unique skills
@@ -491,7 +491,7 @@ def find_related(article_name, min_common=1):
                 related[name] = common
     return related
 
-print(f"\nRelated to 'Python Basics': {find_related('Python Basics')}")
+print(f"\\nRelated to 'Python Basics': {find_related('Python Basics')}")
 print(f"Related to 'Python Basics' (2+ tags): {find_related('Python Basics', 2)}")
 
 # === PERMISSION ANALYSIS ===
@@ -501,7 +501,7 @@ admin_perms = {'read', 'write', 'delete', 'manage_users', 'manage_settings'}
 editor_perms = {'read', 'write', 'publish'}
 viewer_perms = {'read'}
 
-print(f"\nAdmin: {admin_perms}")
+print(f"\\nAdmin: {admin_perms}")
 print(f"Editor: {editor_perms}")
 print(f"Viewer: {viewer_perms}")
 
@@ -515,7 +515,7 @@ unique_editor = editor_perms - admin_perms - viewer_perms
 print(f"Unique to admin: {unique_admin}")
 print(f"Unique to editor: {unique_editor}")
 
-print("\nReal-world applications complete!")`
+print("\\nReal-world applications complete!")`
     },
     {
       "type": "programs",
@@ -610,7 +610,7 @@ class VennDiagram:
             f"        {len(both):^6}  ",
             f"        [Both]  ",
         ]
-        return '\n'.join(lines)
+        return '\\n'.join(lines)
 
     def __repr__(self):
         return f"VennDiagram({list(self.sets.keys())})"
@@ -626,16 +626,16 @@ def main():
     berries = {'strawberry', 'blueberry', 'cherry', 'banana'}
 
     venn2 = VennDiagram(('Fruits', fruits), ('Berries', berries))
-    print(f"\n{venn2}")
-    print(f"\nRegions:")
+    print(f"\\n{venn2}")
+    print(f"\\nRegions:")
     for region, items in venn2.regions().items():
         print(f"  {region}: {items}")
 
-    print(f"\nStatistics:")
+    print(f"\\nStatistics:")
     for key, value in venn2.statistics().items():
         print(f"  {key}: {value}")
 
-    print(f"\nASCII Diagram:")
+    print(f"\\nASCII Diagram:")
     print(venn2.ascii_2set())
 
     # Three sets
@@ -644,12 +644,12 @@ def main():
     C = {5, 8, 9, 10}
 
     venn3 = VennDiagram(('A', A), ('B', B), ('C', C))
-    print(f"\n\nThree-set VennDiagram:")
+    print(f"\\n\\nThree-set VennDiagram:")
     print(f"Regions:")
     for region, items in venn3.regions().items():
         print(f"  {region}: {items}")
 
-    print(f"\nStatistics:")
+    print(f"\\nStatistics:")
     for key, value in venn3.statistics().items():
         print(f"  {key}: {value}")
 
@@ -760,13 +760,13 @@ def main():
 
     # Basic duplicates
     data = [1, 2, 3, 2, 4, 3, 5, 1, 6]
-    print(f"\nData: {data}")
+    print(f"\\nData: {data}")
     print(f"Duplicates: {DuplicateFinder.find_duplicates(data)}")
     print(f"With counts: {DuplicateFinder.find_duplicates_with_count(data)}")
     print(f"Unique only: {DuplicateFinder.find_unique(data)}")
 
     # Preserve order
-    print(f"\nPreserve order: {DuplicateFinder.remove_duplicates_preserve_order(data)}")
+    print(f"\\nPreserve order: {DuplicateFinder.remove_duplicates_preserve_order(data)}")
     print(f"Keep last: {DuplicateFinder.remove_duplicates_keep_last(data)}")
 
     # File duplicates
@@ -778,7 +778,7 @@ def main():
         'doc2.pdf': 'xyz789',    # Duplicate of doc1
     }
     dups = DuplicateFinder.find_file_duplicates(files)
-    print(f"\nFile duplicates:")
+    print(f"\\nFile duplicates:")
     for hash_val, filenames in dups.items():
         print(f"  Hash {hash_val}: {filenames}")
 
@@ -790,7 +790,7 @@ def main():
         {'python', 'programming', 'tutorial', 'advanced'},
     ]
     near = DuplicateFinder.find_near_duplicates(documents, 0.5)
-    print(f"\nNear duplicates (Jaccard >= 0.5):")
+    print(f"\\nNear duplicates (Jaccard >= 0.5):")
     for A, B, sim in near:
         print(f"  {A} <-> {B}: {sim:.2f}")
 
@@ -939,11 +939,11 @@ def main():
     for item in items:
         system.add_item(item)
 
-    print(f"\n{system}")
+    print(f"\\n{system}")
 
     # Find by tags (AND)
     results = system.find_by_tags({'python', 'tutorial'}, match_all=True)
-    print(f"\nItems with 'python' AND 'tutorial': {[i.name for i in results]}")
+    print(f"\\nItems with 'python' AND 'tutorial': {[i.name for i in results]}")
 
     # Find by tags (OR)
     results = system.find_by_tags({'python', 'javascript'}, match_all=False)
@@ -951,23 +951,23 @@ def main():
 
     # Find similar
     similar = system.find_similar('1', min_common=2)
-    print(f"\nSimilar to 'Python Tutorial':")
+    print(f"\\nSimilar to 'Python Tutorial':")
     for item, common in similar:
         print(f"  {item.name} ({common} common tags)")
 
     # Recommend tags
     recs = system.recommend_tags('1')
-    print(f"\nRecommended tags for 'Python Tutorial': {recs}")
+    print(f"\\nRecommended tags for 'Python Tutorial': {recs}")
 
     # Statistics
     stats = system.tag_statistics()
-    print(f"\nTag statistics:")
+    print(f"\\nTag statistics:")
     for tag, count in sorted(stats.items(), key=lambda x: x[1], reverse=True):
         print(f"  {tag}: {count} items")
 
     # Co-occurrence
     cooccur = system.cooccurrence_matrix()
-    print(f"\nTag co-occurrence (top 5):")
+    print(f"\\nTag co-occurrence (top 5):")
     for (t1, t2), count in sorted(cooccur.items(), key=lambda x: x[1], reverse=True)[:5]:
         print(f"  {t1} + {t2}: {count} times")
 
@@ -1122,38 +1122,38 @@ def main():
     for p1, p2 in friendships:
         network.add_friendship(p1, p2)
 
-    print(f"\n{network}")
+    print(f"\\n{network}")
 
     # Mutual friends
     mutual = network.mutual_friends('Alice', 'Bob')
-    print(f"\nMutual friends of Alice & Bob: {mutual}")
+    print(f"\\nMutual friends of Alice & Bob: {mutual}")
 
     mutual = network.mutual_friends('Alice', 'Eve')
     print(f"Mutual friends of Alice & Eve: {mutual}")
 
     # Friend differences
     only_alice, only_bob = network.friend_difference('Alice', 'Bob')
-    print(f"\nOnly Alice's friends: {only_alice}")
+    print(f"\\nOnly Alice's friends: {only_alice}")
     print(f"Only Bob's friends: {only_bob}")
 
     # Friend suggestions
     suggestions = network.suggest_friends('Alice', min_mutual=2)
-    print(f"\nFriend suggestions for Alice (2+ mutual):")
+    print(f"\\nFriend suggestions for Alice (2+ mutual):")
     for name, count in suggestions:
         print(f"  {name} ({count} mutual friends)")
 
     # Degrees of separation
-    print(f"\nDegrees of separation:")
+    print(f"\\nDegrees of separation:")
     for target in ['Bob', 'Eve', 'Grace']:
         deg = network.degrees_of_separation('Alice', target)
         print(f"  Alice -> {target}: {deg} degrees")
 
     # Network density
-    print(f"\nNetwork density: {network.network_density():.2f}")
+    print(f"\\nNetwork density: {network.network_density():.2f}")
 
     # Cliques
     cliques = network.cliques(min_size=3)
-    print(f"\nCliques (3+ people):")
+    print(f"\\nCliques (3+ people):")
     for c in cliques:
         print(f"  {c}")
 

@@ -531,7 +531,7 @@ class Vec2D:
     # --- Comparison ---
     def __eq__(self, other):
         if not isinstance(other, Vec2D): return NotImplemented
-        return math.isclose(self._x, other._x, abs_tol=1e-9) and \
+        return math.isclose(self._x, other._x, abs_tol=1e-9) and \\
                math.isclose(self._y, other._y, abs_tol=1e-9)
     def __lt__(self, other):
         if not isinstance(other, Vec2D): return NotImplemented

@@ -41,18 +41,18 @@ for fruit in fruits:
     print(f"Fruit: {fruit}")
 
 # Iterate over a range
-print(f"\nCounting:")
+print(f"\\nCounting:")
 for i in range(5):
     print(f"  {i}")
 
 # Iterate over a string
-print(f"\nCharacters:")
+print(f"\\nCharacters:")
 for char in 'Python':
     print(f"  {char}")
 
 # Iterate over a dictionary
 user = {'name': 'Alice', 'age': 30, 'city': 'NYC'}
-print(f"\nDictionary items:")
+print(f"\\nDictionary items:")
 for key, value in user.items():
     print(f"  {key}: {value}")
 
@@ -60,7 +60,7 @@ for key, value in user.items():
 # Use when the termination condition depends on runtime state
 
 # User input validation
-print(f"\nInput validation:")
+print(f"\\nInput validation:")
 attempts = 0
 while attempts < 3:
     # Simulated input
@@ -72,7 +72,7 @@ while attempts < 3:
     attempts += 1
 
 # Game loop
-print(f"\nGame loop simulation:")
+print(f"\\nGame loop simulation:")
 health = 100
 while health > 0:
     damage = 25  # Simulated
@@ -82,7 +82,7 @@ while health > 0:
         print("  Game Over!")
 
 # Reading until sentinel value
-print(f"\nReading until sentinel:")
+print(f"\\nReading until sentinel:")
 data = []
 values = [10, 20, 30, -1, 40]  # Simulated input stream
 idx = 0
@@ -126,9 +126,9 @@ while i < len(numbers):
         numbers.pop(i)  # Remove even numbers
     else:
         i += 1
-print(f"\nAfter removing evens: {numbers}")
+print(f"\\nAfter removing evens: {numbers}")
 
-print("\nfor vs while mastery complete!")`
+print("\\nfor vs while mastery complete!")`
     },
     {
       "type": "h2",
@@ -156,21 +156,21 @@ users = ['Alice', 'Bob', 'Charlie', 'Diana']
 target = 'Charlie'
 for user in users:
     if user == target:
-        print(f"\nFound {target}!")
+        print(f"\\nFound {target}!")
         break
 
 # === continue ===
 # Skip to next iteration
 
 # Process only odd numbers
-print(f"\nOdd numbers only:")
+print(f"\\nOdd numbers only:")
 for n in range(10):
     if n % 2 == 0:
         continue
     print(f"  {n}")
 
 # Skip invalid data
-print(f"\nValid data only:")
+print(f"\\nValid data only:")
 data = [10, -5, 20, 'invalid', 30, None, 40]
 for item in data:
     if not isinstance(item, (int, float)) or item < 0:
@@ -202,7 +202,7 @@ def process_items_good(items):
         print(f"  Valid: {item}")
 
 items = [None, {'value': 10}, 'string', {'value': -5}, {'other': 1}]
-print(f"\nProcessing with continue:")
+print(f"\\nProcessing with continue:")
 process_items_good(items)
 
 # === break vs continue PSYCHOLOGY ===
@@ -233,7 +233,7 @@ def process_single(item):
 for item in items:
     process_single(item)
 
-print("\nbreak & continue mastery complete!")`
+print("\\nbreak & continue mastery complete!")`
     },
     {
       "type": "h2",
@@ -301,7 +301,7 @@ def countdown_with_else(n):
     else:
         print("  Blast off!")
 
-print(f"\nCountdown:")
+print(f"\\nCountdown:")
 countdown_with_else(3)
 
 # --- else with break (not executed) ---
@@ -317,7 +317,7 @@ def countdown_with_break(n):
     else:
         print("  Blast off!")
 
-print(f"\nCountdown with abort:")
+print(f"\\nCountdown with abort:")
 countdown_with_break(3)
 
 # --- Nested loops with else ---
@@ -337,10 +337,10 @@ def find_pair_with_sum(numbers, target):
         print(f"No pair sums to {target}")
 
 numbers = [1, 2, 3, 4, 5, 6]
-print(f"\nFind pair with sum 7:")
+print(f"\\nFind pair with sum 7:")
 find_pair_with_sum(numbers, 7)
 
-print(f"\nFind pair with sum 100:")
+print(f"\\nFind pair with sum 100:")
 find_pair_with_sum(numbers, 100)
 
 # --- else with for and empty sequence ---
@@ -354,10 +354,10 @@ def check_all_positive(numbers):
     else:
         print("All numbers are positive")
 
-print(f"\nEmpty list check:")
+print(f"\\nEmpty list check:")
 check_all_positive([])  # 'All numbers are positive' (vacuous truth)
 
-print("\nelse clause mastery complete!")`
+print("\\nelse clause mastery complete!")`
     },
     {
       "type": "h2",
@@ -438,7 +438,7 @@ start = time.perf_counter()
 find_common_good(list1, list2)
 t_good = time.perf_counter() - start
 
-print(f"\nFind common elements:")
+print(f"\\nFind common elements:")
 print(f"  Nested loop O(n²): {t_bad:.6f}s")
 print(f"  Set intersection O(n): {t_good:.6f}s")
 print(f"  Speedup: {t_bad/t_good:.0f}x")
@@ -473,7 +473,7 @@ start = time.perf_counter()
 has_duplicate_good(items)
 t_good = time.perf_counter() - start
 
-print(f"\nDuplicate detection:")
+print(f"\\nDuplicate detection:")
 print(f"  Nested loop: {t_bad:.6f}s")
 print(f"  Set approach: {t_good:.6f}s")
 print(f"  Speedup: {t_bad/t_good:.0f}x")
@@ -491,20 +491,20 @@ def sum_pairs(numbers):
 nums = list(range(1000000))
 start = time.perf_counter()
 sum_pairs(nums)
-print(f"\nPair sum: {time.perf_counter() - start:.6f}s")
+print(f"\\nPair sum: {time.perf_counter() - start:.6f}s")
 
 # === THE LOOP VARIABLE LEAK ===
 # In Python, loop variables leak into the enclosing scope!
 
 for i in range(5):
     pass
-print(f"\nLoop variable leak: i = {i}")  # i = 4 (last value)
+print(f"\\nLoop variable leak: i = {i}")  # i = 4 (last value)
 
 # This can cause bugs in comprehensions
 # i = 100
 # [i for i in range(5)]  # i is now 4, not 100!
 
-print("\nNested loops & complexity mastery complete!")`
+print("\\nNested loops & complexity mastery complete!")`
     },
     {
       "type": "programs",
@@ -591,28 +591,28 @@ def main():
 
     # Generate first 20
     fibs = Fibonacci.generate_for(20)
-    print(f"\nFirst 20 Fibonacci numbers:")
+    print(f"\\nFirst 20 Fibonacci numbers:")
     for i, f in enumerate(fibs, 1):
         print(f"  F({i}) = {f}")
 
     # Generate up to 1000
     fibs_limit = Fibonacci.generate_while(1000)
-    print(f"\nFibonacci numbers <= 1000: {fibs_limit}")
+    print(f"\\nFibonacci numbers <= 1000: {fibs_limit}")
 
     # Generator
     gen = Fibonacci.generator()
-    print(f"\nFirst 10 from generator:")
+    print(f"\\nFirst 10 from generator:")
     for _ in range(10):
         print(f"  {next(gen)}")
 
     # Find index
     target = 144
     idx = Fibonacci.find_index(target)
-    print(f"\nIndex of {target}: {idx}")
+    print(f"\\nIndex of {target}: {idx}")
 
     # Check membership
     tests = [13, 14, 21, 22]
-    print(f"\nFibonacci checks:")
+    print(f"\\nFibonacci checks:")
     for t in tests:
         result = "yes" if Fibonacci.is_fibonacci(t) else "no"
         print(f"  {t}: {result}")
@@ -620,7 +620,7 @@ def main():
     # Golden ratio approximation
     for n in [10, 20, 30, 40]:
         ratio = Fibonacci.golden_ratio_approximation(n)
-        print(f"\nGolden ratio approx (n={n}): {ratio:.10f}")
+        print(f"\\nGolden ratio approx (n={n}): {ratio:.10f}")
 
     print("=" * 50)
 
@@ -770,7 +770,7 @@ def main():
     primes_basic = PrimeSieve.basic_sieve(n)
     t_basic = time.perf_counter() - start
 
-    print(f"\nPrimes up to {n}: {primes_basic}")
+    print(f"\\nPrimes up to {n}: {primes_basic}")
     print(f"Count: {len(primes_basic)}")
     print(f"Basic sieve time: {t_basic:.6f}s")
 
@@ -779,7 +779,7 @@ def main():
     primes_opt = PrimeSieve.optimized_sieve(n)
     t_opt = time.perf_counter() - start
 
-    print(f"\nOptimized sieve time: {t_opt:.6f}s")
+    print(f"\\nOptimized sieve time: {t_opt:.6f}s")
 
     # Large test
     n_large = 1000000
@@ -787,15 +787,15 @@ def main():
     primes_large = PrimeSieve.optimized_sieve(n_large)
     t_large = time.perf_counter() - start
 
-    print(f"\nPrimes up to {n_large}: {len(primes_large)} primes")
+    print(f"\\nPrimes up to {n_large}: {len(primes_large)} primes")
     print(f"Time: {t_large:.4f}s")
 
     # Twin primes
     twins = PrimeSieve.twin_primes(100)
-    print(f"\nTwin primes up to 100: {twins}")
+    print(f"\\nTwin primes up to 100: {twins}")
 
     # Prime factors
-    print(f"\nPrime factorizations:")
+    print(f"\\nPrime factorizations:")
     for num in [360, 97, 1001]:
         factors = PrimeSieve.prime_factors(num)
         print(f"  {num} = {' x '.join(map(str, factors))}")
@@ -922,22 +922,22 @@ def main():
     print("NUMBER PYRAMID")
     print("=" * 50)
 
-    print("\nPyramid (n=5):")
+    print("\\nPyramid (n=5):")
     NumberPyramid.pyramid(5)
 
-    print("\nInverted Pyramid (n=5):")
+    print("\\nInverted Pyramid (n=5):")
     NumberPyramid.inverted_pyramid(5)
 
-    print("\nDiamond (n=5):")
+    print("\\nDiamond (n=5):")
     NumberPyramid.diamond(5)
 
-    print("\nPascal's Triangle (n=7):")
+    print("\\nPascal's Triangle (n=7):")
     NumberPyramid.pascal_triangle(7)
 
-    print("\nMultiplication Triangle (n=5):")
+    print("\\nMultiplication Triangle (n=5):")
     NumberPyramid.multiplication_triangle(5)
 
-    print("\nSpiral Matrix (n=5):")
+    print("\\nSpiral Matrix (n=5):")
     spiral = NumberPyramid.spiral_matrix(5)
     NumberPyramid.print_matrix(spiral)
 
@@ -990,7 +990,7 @@ class GuessingGame:
         Play the game.
         guess_source: callable that returns guesses, or None for simulation
         """
-        print(f"\nI'm thinking of a number between {self.min_val} and {self.max_val}.")
+        print(f"\\nI'm thinking of a number between {self.min_val} and {self.max_val}.")
         print(f"You have {self.max_attempts} attempts.")
 
         # Simulate guesses if no source provided
@@ -1003,7 +1003,7 @@ class GuessingGame:
             guess = next(guess_source)
             self.history.append(guess)
 
-            print(f"\nAttempt {self.attempts}/{self.max_attempts}: {guess}")
+            print(f"\\nAttempt {self.attempts}/{self.max_attempts}: {guess}")
 
             if guess < self.secret:
                 print(f"  Too low! {self.get_hint()}")
@@ -1015,7 +1015,7 @@ class GuessingGame:
                 break
         else:
             # This else executes ONLY if the loop completed without break
-            print(f"\n😢 Game Over! The number was {self.secret}.")
+            print(f"\\n😢 Game Over! The number was {self.secret}.")
             print(f"Your guesses: {self.history}")
 
     def _binary_search_simulator(self):
@@ -1043,7 +1043,7 @@ class GuessingGame:
         """Play multiple rounds with scoring."""
         scores = []
         for round_num in range(1, rounds + 1):
-            print(f"\n{'='*30}")
+            print(f"\\n{'='*30}")
             print(f"ROUND {round_num}/{rounds}")
             print(f"{'='*30}")
             self.setup()
@@ -1051,7 +1051,7 @@ class GuessingGame:
             scores.append(self.attempts if self.attempts <= self.max_attempts else self.max_attempts + 1)
 
         avg_score = sum(scores) / len(scores)
-        print(f"\n\nGame Over! Average attempts: {avg_score:.1f}")
+        print(f"\\n\\nGame Over! Average attempts: {avg_score:.1f}")
 
 def main():
     """Main guessing game program."""
@@ -1062,16 +1062,16 @@ def main():
     game = GuessingGame()
 
     # Single game with binary search simulation
-    print("\n--- Single Game (Binary Search Strategy) ---")
+    print("\\n--- Single Game (Binary Search Strategy) ---")
     game.setup(1, 100, 7)
     game.play()
 
     # Multiple rounds
-    print("\n\n--- Multiple Rounds ---")
+    print("\\n\\n--- Multiple Rounds ---")
     game.play_multiple(3)
 
     # Demonstrate the else clause explicitly
-    print("\n\n--- else Clause Demonstration ---")
+    print("\\n\\n--- else Clause Demonstration ---")
     print("Playing with only 1 attempt (guaranteed to lose):")
     game.setup(1, 1000, 1)
     game.play()

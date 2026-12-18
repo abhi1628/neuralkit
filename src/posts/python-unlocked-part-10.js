@@ -54,7 +54,7 @@ for i in range(20):
 
 large_list = list(range(1000000))
 # Accessing element 500,000 is instant
-print(f"\nElement at index 500000: {large_list[500000]}")
+print(f"\\nElement at index 500000: {large_list[500000]}")
 
 # === INSERTION IN MIDDLE IS O(n) ===
 # Every element after the insertion point must shift right
@@ -68,7 +68,7 @@ def benchmark_insert(n, position):
     end = time.perf_counter()
     return end - start
 
-print("\nInsertion benchmarks (seconds):")
+print("\\nInsertion benchmarks (seconds):")
 for size in [1000, 10000, 100000]:
     front = benchmark_insert(size, 0)
     middle = benchmark_insert(size, size // 2)
@@ -85,14 +85,14 @@ def benchmark_delete(n, position):
     end = time.perf_counter()
     return end - start
 
-print("\nDeletion benchmarks (seconds):")
+print("\\nDeletion benchmarks (seconds):")
 for size in [1000, 10000, 100000]:
     front = benchmark_delete(size, 0)
     middle = benchmark_delete(size, size // 2)
     back = benchmark_delete(size, size - 1)
     print(f"  Size {size:6d}: front={front:.6f}, middle={middle:.6f}, back={back:.6f}")
 
-print("\nKey insight: Append to the back. Avoid inserting/deleting from the front.")`
+print("\\nKey insight: Append to the back. Avoid inserting/deleting from the front.")`
     },
     {
       "type": "h2",
@@ -188,7 +188,7 @@ print(f"original: {original}, shallow: {shallow}")
 result = [3, 1, 2]
 result.sort()
 result.reverse()
-print(f"\nCorrect sort+reverse: {result}")
+print(f"\\nCorrect sort+reverse: {result}")
 
 # === THE += vs =+ TRAP ===
 # += calls extend (mutates). =+ creates new list.
@@ -196,14 +196,14 @@ print(f"\nCorrect sort+reverse: {result}")
 a = [1, 2, 3]
 b = a
 a += [4, 5]  # Mutates a in-place
-print(f"\na += [4,5]: a={a}, b={b} (b changed too!)")
+print(f"\\na += [4,5]: a={a}, b={b} (b changed too!)")
 
 a = [1, 2, 3]
 b = a
 a = a + [4, 5]  # Creates new list
 print(f"a = a + [4,5]: a={a}, b={b} (b unchanged!)")
 
-print("\nList methods mastery complete!")`
+print("\\nList methods mastery complete!")`
     },
     {
       "type": "h2",
@@ -226,18 +226,18 @@ letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j']
 print(f"Original: {letters}")
 
 # --- Basic slicing ---
-print(f"\nletters[2:5]    = {letters[2:5]}")      # ['c', 'd', 'e']
+print(f"\\nletters[2:5]    = {letters[2:5]}")      # ['c', 'd', 'e']
 print(f"letters[:4]     = {letters[:4]}")       # ['a', 'b', 'c', 'd']
 print(f"letters[6:]     = {letters[6:]}")       # ['g', 'h', 'i', 'j']
 print(f"letters[:]      = {letters[:]}")        # Full copy (shallow)
 
 # --- Negative indices ---
-print(f"\nletters[-3:]    = {letters[-3:]}")      # Last 3
+print(f"\\nletters[-3:]    = {letters[-3:]}")      # Last 3
 print(f"letters[:-2]    = {letters[:-2]}")      # All except last 2
 print(f"letters[-3:-1]  = {letters[-3:-1]}")    # 3rd from end to 2nd from end
 
 # --- Step slicing ---
-print(f"\nletters[::2]    = {letters[::2]}")      # Every 2nd element
+print(f"\\nletters[::2]    = {letters[::2]}")      # Every 2nd element
 print(f"letters[1::2]   = {letters[1::2]}")     # Every 2nd starting at 1
 print(f"letters[::-1]   = {letters[::-1]}")     # REVERSE (the classic!)
 print(f"letters[::-2]   = {letters[::-2]}")     # Reverse, every 2nd
@@ -247,7 +247,7 @@ print(f"letters[::-2]   = {letters[::-2]}")     # Reverse, every 2nd
 
 numbers = [1, 2, 3, 4, 5]
 numbers[1:3] = [20, 30, 40]  # Replace 2 elements with 3
-print(f"\nAfter slice assignment: {numbers}")
+print(f"\\nAfter slice assignment: {numbers}")
 
 numbers[1:4] = []  # Delete elements 1-3
 print(f"After deletion: {numbers}")
@@ -264,13 +264,13 @@ big_list = range(1000000)
 # islice doesn't create a list — it yields values lazily
 first_10 = list(islice(big_list, 10))
 middle_5 = list(islice(big_list, 500000, 500005))
-print(f"\nislice first 10: {first_10}")
+print(f"\\nislice first 10: {first_10}")
 print(f"islice middle 5: {middle_5}")
 
 # --- Slicing strings (same syntax!) ---
 
 text = "Python is amazing"
-print(f"\ntext[7:9]       = '{text[7:9]}'")
+print(f"\\ntext[7:9]       = '{text[7:9]}'")
 print(f"text[::3]       = '{text[::3]}'")
 print(f"text[::-1]      = '{text[::-1]}'")  # Reverse string
 
@@ -281,11 +281,11 @@ last_three = slice(-3, None)
 first_five = slice(5)
 every_second = slice(None, None, 2)
 
-print(f"\nletters[last_three]   = {letters[last_three]}")
+print(f"\\nletters[last_three]   = {letters[last_three]}")
 print(f"letters[first_five]   = {letters[first_five]}")
 print(f"letters[every_second] = {letters[every_second]}")
 
-print("\nSlicing mastery complete!")`
+print("\\nSlicing mastery complete!")`
     },
     {
       "type": "h2",
@@ -308,7 +308,7 @@ print(f"Squares: {squares}")
 # [expression for item in iterable if condition]
 
 evens = [x for x in range(20) if x % 2 == 0]
-print(f"\nEvens: {evens}")
+print(f"\\nEvens: {evens}")
 
 # Multiple conditions
 filtered = [x for x in range(100) if x % 3 == 0 if x % 5 == 0]
@@ -318,7 +318,7 @@ print(f"Divisible by 3 and 5: {filtered}")
 # [expr_if_true if condition else expr_if_false for item in iterable]
 
 labels = ["even" if x % 2 == 0 else "odd" for x in range(10)]
-print(f"\nLabels: {labels}")
+print(f"\\nLabels: {labels}")
 
 # === COMPREHENSION VS FOR LOOP ===
 # Comprehensions are faster and more readable
@@ -338,7 +338,7 @@ start = time.perf_counter()
 result_comp = [x**2 for x in range(100000) if x % 2 == 0]
 comp_time = time.perf_counter() - start
 
-print(f"\nFor loop:   {loop_time:.4f}s")
+print(f"\\nFor loop:   {loop_time:.4f}s")
 print(f"Comprehension: {comp_time:.4f}s")
 print(f"Speedup: {loop_time/comp_time:.1f}x")
 
@@ -346,7 +346,7 @@ print(f"Speedup: {loop_time/comp_time:.1f}x")
 # [expression for inner in outer for inner_item in inner]
 
 matrix = [[i*j for j in range(1, 4)] for i in range(1, 4)]
-print(f"\nMultiplication table: {matrix}")
+print(f"\\nMultiplication table: {matrix}")
 
 # Flatten a matrix
 flat = [x for row in matrix for x in row]
@@ -357,7 +357,7 @@ print(f"Flattened: {flat}")
 words = ["hello", "WORLD", "Python", "3.12"]
 lengths = [len(w) for w in words]
 upper_words = [w.upper() for w in words if w.isalpha()]
-print(f"\nLengths: {lengths}")
+print(f"\\nLengths: {lengths}")
 print(f"Upper (alpha only): {upper_words}")
 
 # === SET AND DICT COMPREHENSIONS ===
@@ -365,14 +365,14 @@ print(f"Upper (alpha only): {upper_words}")
 
 unique_lengths = {len(w) for w in words}  # Set comprehension
 length_map = {w: len(w) for w in words}    # Dict comprehension
-print(f"\nUnique lengths: {unique_lengths}")
+print(f"\\nUnique lengths: {unique_lengths}")
 print(f"Length map: {length_map}")
 
 # === GENERATOR EXPRESSION ===
 # (expression for item in iterable) — lazy, memory efficient
 
 large_sum = sum(x**2 for x in range(1000000) if x % 2 == 0)
-print(f"\nSum of even squares (lazy): {large_sum}")
+print(f"\\nSum of even squares (lazy): {large_sum}")
 
 # === WHEN NOT TO USE COMPREHENSIONS ===
 # Complex logic belongs in a regular loop
@@ -392,7 +392,7 @@ print(f"\nSum of even squares (lazy): {large_sum}")
 #     else:
 #         result.append(h(x))
 
-print("\nList comprehension mastery complete!")`
+print("\\nList comprehension mastery complete!")`
     },
     {
       "type": "h2",
@@ -425,7 +425,7 @@ original = [[1, 2], [3, 4], [5, 6]]
 shallow = original.copy()
 
 shallow[0][0] = 99  # Modify nested element
-print(f"\nAfter modifying shallow[0][0]:")
+print(f"\\nAfter modifying shallow[0][0]:")
 print(f"Original: {original}")  # BUG: Original changed too!
 print(f"Shallow:  {shallow}")
 
@@ -439,7 +439,7 @@ original = [[1, 2], [3, 4], [5, 6]]
 deep = copy.deepcopy(original)
 
 deep[0][0] = 99
-print(f"\nAfter modifying deep[0][0]:")
+print(f"\\nAfter modifying deep[0][0]:")
 print(f"Original: {original}")  # Safe!
 print(f"Deep:     {deep}")
 print(f"Same inner list? {original[0] is deep[0]}")
@@ -463,11 +463,11 @@ copy4 = copy.copy(original)
 # Method 5: deepcopy
 copy5 = copy.deepcopy(original)
 
-print(f"\nAll methods create new outer list:")
+print(f"\\nAll methods create new outer list:")
 print(f"original is copy1: {original is copy1}")
 print(f"original is copy5: {original is copy5}")
 
-print(f"\nBut only deepcopy creates new inner lists:")
+print(f"\\nBut only deepcopy creates new inner lists:")
 print(f"original[0] is copy1[0]: {original[0] is copy1[0]} (shallow)")
 print(f"original[0] is copy5[0]: {original[0] is copy5[0]} (deep)")
 
@@ -481,13 +481,13 @@ data = {
 # Shallow copy of dict
 data_shallow = data.copy()
 data_shallow["users"].append("Charlie")
-print(f"\nAfter shallow copy append:")
+print(f"\\nAfter shallow copy append:")
 print(f"Original users: {data['users']}")  # BUG!
 
 # Deep copy
 data_deep = copy.deepcopy(data)
 data_deep["users"].append("Diana")
-print(f"\nAfter deep copy append:")
+print(f"\\nAfter deep copy append:")
 print(f"Original users: {data['users']}")  # Safe!
 print(f"Deep users: {data_deep['users']}")
 
@@ -505,10 +505,10 @@ alice = Person("Alice", ["Bob", "Charlie"])
 alice_copy = copy.deepcopy(alice)
 alice_copy.friends.append("Diana")
 
-print(f"\nOriginal Alice: {alice}")
+print(f"\\nOriginal Alice: {alice}")
 print(f"Copied Alice:   {alice_copy}")
 
-print("\nShallow vs Deep copy mastery complete!")`
+print("\\nShallow vs Deep copy mastery complete!")`
     },
     {
       "type": "h2",
@@ -615,10 +615,10 @@ class TodoList:
             self._history.pop(0)
 
     def __repr__(self):
-        lines = [f"\n=== {self.name} ==="]
+        lines = [f"\\n=== {self.name} ==="]
         for i, task in enumerate(self.tasks):
             lines.append(f"  {i}: {task}")
-        return "\n".join(lines)
+        return "\\n".join(lines)
 
 def main():
     """Main to-do list program."""
@@ -636,27 +636,27 @@ def main():
     print(todo)
 
     # Complete a task
-    print("\n--- Completing task 1 ---")
+    print("\\n--- Completing task 1 ---")
     todo.complete(1)
     print(todo)
 
     # List by priority
-    print("\n--- By Priority ---")
+    print("\\n--- By Priority ---")
     for task in todo.list_by_priority():
         print(f"  {task}")
 
     # Filter by tag
-    print("\n--- Dev Tasks ---")
+    print("\\n--- Dev Tasks ---")
     for task in todo.list_by_tag("dev"):
         print(f"  {task}")
 
     # Undo
-    print("\n--- Undo ---")
+    print("\\n--- Undo ---")
     todo.undo()
     print(todo)
 
     # Clear completed
-    print("\n--- Clear Completed ---")
+    print("\\n--- Clear Completed ---")
     todo.clear_completed()
     print(todo)
 
@@ -748,7 +748,7 @@ class Matrix:
         lines = ["Matrix:"]
         for row in self.data:
             lines.append("  " + " ".join(f"{x:4d}" for x in row))
-        return "\n".join(lines)
+        return "\\n".join(lines)
 
     def __getitem__(self, key):
         """Support matrix[i][j] indexing."""
@@ -764,40 +764,40 @@ def main():
     A = Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
     B = Matrix([[9, 8, 7], [6, 5, 4], [3, 2, 1]])
 
-    print(f"\n{A}")
-    print(f"\n{B}")
+    print(f"\\n{A}")
+    print(f"\\n{B}")
 
     # Addition
     C = A + B
-    print(f"\nA + B:\n{C}")
+    print(f"\\nA + B:\\n{C}")
 
     # Scalar multiplication
     D = A * 2
-    print(f"\nA * 2:\n{D}")
+    print(f"\\nA * 2:\\n{D}")
 
     # Matrix multiplication
     E = A * B
-    print(f"\nA * B:\n{E}")
+    print(f"\\nA * B:\\n{E}")
 
     # Transpose
     F = A.transpose()
-    print(f"\nA^T:\n{F}")
+    print(f"\\nA^T:\\n{F}")
 
     # Diagonal and trace
-    print(f"\nDiagonal of A: {A.diagonal()}")
+    print(f"\\nDiagonal of A: {A.diagonal()}")
     print(f"Trace of A: {A.trace()}")
 
     # Identity matrix
     I = Matrix.identity(3)
-    print(f"\nI_3:\n{I}")
+    print(f"\\nI_3:\\n{I}")
 
     # Submatrix
     sub = A.submatrix(0, 2, 0, 2)
-    print(f"\nSubmatrix A[0:2, 0:2]:\n{sub}")
+    print(f"\\nSubmatrix A[0:2, 0:2]:\\n{sub}")
 
     # Random matrix
     R = Matrix.random(3, 3, 1, 5)
-    print(f"\nRandom 3x3:\n{R}")
+    print(f"\\nRandom 3x3:\\n{R}")
 
     print("=" * 50)
 
@@ -913,7 +913,7 @@ def main():
     primes = PrimeSieve.find_primes(n)
     basic_time = time.perf_counter() - start
 
-    print(f"\nPrimes up to {n}: {primes}")
+    print(f"\\nPrimes up to {n}: {primes}")
     print(f"Count: {len(primes)}")
     print(f"Basic sieve time: {basic_time:.6f}s")
 
@@ -922,7 +922,7 @@ def main():
     primes_opt = PrimeSieve.find_primes_optimized(n)
     opt_time = time.perf_counter() - start
 
-    print(f"\nOptimized sieve time: {opt_time:.6f}s")
+    print(f"\\nOptimized sieve time: {opt_time:.6f}s")
     print(f"Speedup: {basic_time/opt_time:.1f}x")
 
     # Large test
@@ -931,11 +931,11 @@ def main():
     primes_large = PrimeSieve.find_primes_optimized(n_large)
     large_time = time.perf_counter() - start
 
-    print(f"\nPrimes up to {n_large}: {len(primes_large)} primes found")
+    print(f"\\nPrimes up to {n_large}: {len(primes_large)} primes found")
     print(f"Time: {large_time:.4f}s")
 
     # Prime factors
-    print(f"\nPrime factors of 360: {PrimeSieve.prime_factors(360)}")
+    print(f"\\nPrime factors of 360: {PrimeSieve.prime_factors(360)}")
     print(f"Prime factors of 97: {PrimeSieve.prime_factors(97)}")
 
     print("=" * 50)
@@ -1066,50 +1066,50 @@ def main():
     print("=" * 50)
 
     # Pascal's Triangle
-    print("\nPascal's Triangle (5 rows):")
+    print("\\nPascal's Triangle (5 rows):")
     for row in ListChallenges.pascals_triangle(5):
         print(f"  {row}")
 
     # Flatten
     nested = [1, [2, 3], [4, [5, 6]], 7]
-    print(f"\nFlatten {nested}:")
+    print(f"\\nFlatten {nested}:")
     print(f"  {ListChallenges.flatten(nested)}")
 
     # Transpose
     matrix = [[1, 2, 3], [4, 5, 6]]
-    print(f"\nTranspose {matrix}:")
+    print(f"\\nTranspose {matrix}:")
     print(f"  {ListChallenges.transpose(matrix)}")
 
     # Cartesian product
     colors = ['red', 'green']
     sizes = ['S', 'M', 'L']
-    print(f"\nCartesian product {colors} x {sizes}:")
+    print(f"\\nCartesian product {colors} x {sizes}:")
     for combo in ListChallenges.cartesian_product(colors, sizes):
         print(f"  {combo}")
 
     # Powerset
     items = ['a', 'b', 'c']
-    print(f"\nPowerset of {items}:")
+    print(f"\\nPowerset of {items}:")
     for subset in ListChallenges.powerset(items):
         print(f"  {subset}")
 
     # Sliding window
     data = [1, 2, 3, 4, 5, 6]
-    print(f"\nSliding window (size 3) of {data}:")
+    print(f"\\nSliding window (size 3) of {data}:")
     print(f"  {ListChallenges.sliding_window(data, 3)}")
 
     # Rotate
-    print(f"\nRotate {data} by 2:")
+    print(f"\\nRotate {data} by 2:")
     print(f"  {ListChallenges.rotate(data, 2)}")
 
     # Merge sorted
     a, b = [1, 3, 5], [2, 4, 6]
-    print(f"\nMerge {a} and {b}:")
+    print(f"\\nMerge {a} and {b}:")
     print(f"  {ListChallenges.merge_sorted(a, b)}")
 
     # Find duplicates
     items = [1, 2, 2, 3, 3, 3, 4, 5, 5]
-    print(f"\nDuplicates in {items}:")
+    print(f"\\nDuplicates in {items}:")
     print(f"  {ListChallenges.find_duplicates(items)}")
 
     print("=" * 50)

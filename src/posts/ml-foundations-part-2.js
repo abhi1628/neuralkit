@@ -147,8 +147,7 @@ print(f'  Function value = {f_2d(point[0], point[1]):.2f}')
 # The gradient points in the direction of steepest increase.
 # To decrease the function, move in the OPPOSITE direction: -grad
 new_point = point - 0.1 * grad  # step size = 0.1
-print(f'
-After one gradient descent step (lr=0.1):')
+print(f'\\nAfter one gradient descent step (lr=0.1):')
 print(f'  New point = {new_point}')
 print(f'  New function value = {f_2d(new_point[0], new_point[1]):.2f}')
 
@@ -240,8 +239,7 @@ dw1 = dz * x
 # ∂loss/∂b1 = ∂loss/∂z * ∂z/∂b1 = dz * 1
 db1 = dz * 1
 
-print(f'
-Gradients (backward pass):')
+print(f'\\nGradients (backward pass):')
 print(f'  ∂loss/∂w1 = {dw1:.4f}')
 print(f'  ∂loss/∂b1 = {db1:.4f}')
 print(f'  ∂loss/∂w2 = {dw2:.4f}')
@@ -261,8 +259,7 @@ db1_num = (compute_loss(w1, b1+eps, w2, b2) - compute_loss(w1, b1-eps, w2, b2)) 
 dw2_num = (compute_loss(w1, b1, w2+eps, b2) - compute_loss(w1, b1, w2-eps, b2)) / (2*eps)
 db2_num = (compute_loss(w1, b1, w2, b2+eps) - compute_loss(w1, b1, w2, b2-eps)) / (2*eps)
 
-print(f'
-Numerical verification:')
+print(f'\\nNumerical verification:')
 print(f'  ∂loss/∂w1: analytical={dw1:.6f}, numerical={dw1_num:.6f}')
 print(f'  ∂loss/∂b1: analytical={db1:.6f}, numerical={db1_num:.6f}')
 print(f'  ∂loss/∂w2: analytical={dw2:.6f}, numerical={dw2_num:.6f}')
@@ -328,8 +325,7 @@ for epoch in range(epochs):
     if epoch % 10 == 0:
         print(f'Epoch {epoch:2d}: loss={loss:.4f}, w={w[0]:.4f}, b={b[0]:.4f}')
 
-print(f'
-Final: w={w[0]:.4f}, b={b[0]:.4f}')
+print(f'\\nFinal: w={w[0]:.4f}, b={b[0]:.4f}')
 print(f'True values: w=2.0, b=1.0')
 
 # Plot loss curve
@@ -427,8 +423,7 @@ for epoch in range(epochs):
     if epoch % 5 == 0:
         print(f'Epoch {epoch:2d}: avg_loss={epoch_loss/n_batches:.4f}, w={w[0]:.4f}, b={b[0]:.4f}')
 
-print(f'
-Final: w={w[0]:.4f}, b={b[0]:.4f}')
+print(f'\\nFinal: w={w[0]:.4f}, b={b[0]:.4f}')
 print(f'True: w=3.0, b=-2.0')
 
 # === ML CONNECTION: Why Mini-Batch Works ===

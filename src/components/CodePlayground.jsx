@@ -10,7 +10,7 @@
 // Backend contract is unchanged: POST /api/run-code { compiler, code, input } → { output, error, status }
 
 import { useState, useRef, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import { LANGUAGES, LANG_MAP, TOOL_MODELS } from '../constants';
 import { trackEvent } from '../utils';
@@ -445,6 +445,7 @@ export default function CodePlayground() {
                     {ex.title}{ex.stdin ? <span style={{ color: tk.mute, fontSize: '0.7rem' }}>  · uses input</span> : null}
                   </button>
                 ))}
+                <Link to={['c', 'cpp', 'java', 'python'].includes(lang.value) ? `/lab-programs/${lang.value}` : '/lab-programs'} onClick={() => setMenu('')} style={{ display: 'block', borderTop: `1px solid ${tk.line}`, marginTop: 4, color: tk.ac, padding: '9px 10px', textDecoration: 'none', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.82rem', fontWeight: 600 }}>More: lab programs with output →</Link>
                 <button type="button" onClick={() => { setMenu(''); resetCode(); }} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', borderTop: `1px solid ${tk.line}`, marginTop: 4, color: tk.mute, padding: '9px 10px', cursor: 'pointer', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem' }}>↺ Reset to starter</button>
               </div>
             )}

@@ -77,7 +77,7 @@ ordered = {}
 ordered['z'] = 1
 ordered['a'] = 2
 ordered['m'] = 3
-print(f"\nInsertion order preserved: {list(ordered.keys())}")
+print(f"\\nInsertion order preserved: {list(ordered.keys())}")
 
 # --- Performance characteristics ---
 # lookup: O(1) average, O(n) worst case (all keys collide)
@@ -94,12 +94,12 @@ def benchmark_lookup(size):
         _ = d[size // 2]
     return time.perf_counter() - start
 
-print("\nLookup benchmarks (10,000 lookups):")
+print("\\nLookup benchmarks (10,000 lookups):")
 for size in [1000, 10000, 100000, 1000000]:
     t = benchmark_lookup(size)
     print(f"  Size {size:7d}: {t:.6f}s (O(1) confirmed!)")
 
-print("\nHash table internals complete!")`
+print("\\nHash table internals complete!")`
     },
     {
       "type": "h2",
@@ -121,7 +121,7 @@ print(f"get('name'): {user.get('name')}")
 print(f"get('job', 'Unknown'): {user.get('job', 'Unknown')}")
 
 # 2. keys() — O(1). Returns dict_keys view (dynamic, not a copy).
-print(f"\nkeys(): {user.keys()}")
+print(f"\\nkeys(): {user.keys()}")
 print(f"type: {type(user.keys()).__name__}")
 
 # 3. values() — O(1). Returns dict_values view.
@@ -132,7 +132,7 @@ print(f"items(): {user.items()}")
 
 # 5. pop(key, [default]) — O(1). Remove and return value.
 job = user.pop('age', 'N/A')
-print(f"\npop('age'): {job}, remaining: {user}")
+print(f"\\npop('age'): {job}, remaining: {user}")
 
 # 6. popitem() — O(1). Remove and return last inserted (key, value).
 user['age'] = 30  # Restore
@@ -141,7 +141,7 @@ print(f"popitem(): {last}, remaining: {user}")
 
 # 7. update([other]) — O(len(other)). Merge another dict or iterable.
 user.update({'age': 30, 'job': 'Engineer'})
-print(f"\nupdate(): {user}")
+print(f"\\nupdate(): {user}")
 
 # 8. setdefault(key, default) — O(1). Get value, set if missing.
 user.setdefault('skills', []).append('Python')
@@ -151,7 +151,7 @@ print(f"setdefault: {user['skills']}")
 # 9. clear() — O(1). Remove all items.
 temp = user.copy()
 temp.clear()
-print(f"\nclear(): {temp}")
+print(f"\\nclear(): {temp}")
 
 # 10. copy() — O(n). Shallow copy.
 original = {'data': [1, 2, 3]}
@@ -162,7 +162,7 @@ print(f"Shallow copy trap: original={original['data']}")
 # 11. fromkeys(seq, [value]) — O(len(seq)). Class method.
 keys = ['a', 'b', 'c']
 d = dict.fromkeys(keys, 0)
-print(f"\nfromkeys: {d}")
+print(f"\\nfromkeys: {d}")
 
 # === THE | OPERATOR (Python 3.9+) ===
 # Merge two dicts into a new one (like sets)
@@ -170,7 +170,7 @@ print(f"\nfromkeys: {d}")
 d1 = {'a': 1, 'b': 2}
 d2 = {'b': 3, 'c': 4}
 merged = d1 | d2
-print(f"\nd1 | d2 = {merged} (right wins on conflict)")
+print(f"\\nd1 | d2 = {merged} (right wins on conflict)")
 
 # === THE |= OPERATOR (Python 3.9+) ===
 # Update in-place (like update())
@@ -184,12 +184,12 @@ print(f"d1 |= d2: {d1}")
 base = {'host': 'localhost', 'port': 8080}
 override = {'port': 3000, 'debug': True}
 combined = {**base, **override}
-print(f"\n**unpacking: {combined}")
+print(f"\\n**unpacking: {combined}")
 
 # === IN OPERATOR ===
 # Check key existence (O(1))
 
-print(f"\n'name' in user: {'name' in user}")
+print(f"\\n'name' in user: {'name' in user}")
 print(f"'salary' in user: {'salary' in user}")
 
 # === LEN() ===
@@ -197,7 +197,7 @@ print(f"'salary' in user: {'salary' in user}")
 
 print(f"len(user): {len(user)}")
 
-print("\nDictionary methods mastery complete!")`
+print("\\nDictionary methods mastery complete!")`
     },
     {
       "type": "h2",
@@ -221,7 +221,7 @@ print(f"Squares: {squares}")
 # {k: v for item in iterable if condition}
 
 even_squares = {x: x**2 for x in range(20) if x % 2 == 0}
-print(f"\nEven squares: {even_squares}")
+print(f"\\nEven squares: {even_squares}")
 
 # === FROM TWO LISTS ===
 # zip pairs elements, comprehension builds dict
@@ -229,14 +229,14 @@ print(f"\nEven squares: {even_squares}")
 names = ['Alice', 'Bob', 'Charlie']
 ages = [30, 25, 35]
 name_age = {name: age for name, age in zip(names, ages)}
-print(f"\nName->Age: {name_age}")
+print(f"\\nName->Age: {name_age}")
 
 # === FROM EXISTING DICT ===
 # Filter or transform existing dictionary
 
 prices = {'apple': 1.2, 'banana': 0.8, 'cherry': 2.5, 'date': 3.0}
 expensive = {k: v for k, v in prices.items() if v > 1.0}
-print(f"\nExpensive fruits: {expensive}")
+print(f"\\nExpensive fruits: {expensive}")
 
 # Transform values
 discounted = {k: round(v * 0.9, 2) for k, v in prices.items()}
@@ -247,7 +247,7 @@ print(f"Discounted: {discounted}")
 
 original = {'a': 1, 'b': 2, 'c': 3}
 inverted = {v: k for k, v in original.items()}
-print(f"\nInverted: {inverted}")
+print(f"\\nInverted: {inverted}")
 
 # Handle duplicate values (last one wins)
 scores = {'Alice': 85, 'Bob': 92, 'Charlie': 85}
@@ -262,7 +262,7 @@ by_length = {
     length: [w for w in words if len(w) == length]
     for length in {len(w) for w in words}
 }
-print(f"\nBy length: {by_length}")
+print(f"\\nBy length: {by_length}")
 
 # === NESTED COMPREHENSIONS ===
 # Build nested dictionaries
@@ -271,7 +271,7 @@ matrix = {
     i: {j: i * j for j in range(1, 4)}
     for i in range(1, 4)
 }
-print(f"\nMultiplication matrix: {matrix}")
+print(f"\\nMultiplication matrix: {matrix}")
 
 # === SETDEFAULT vs COMPREHENSION ===
 # When to use each
@@ -287,14 +287,14 @@ counts = {}
 for item in ['a', 'b', 'a', 'c', 'a', 'b']:
     counts.setdefault(item, 0)
     counts[item] += 1
-print(f"\nCounts (setdefault): {counts}")
+print(f"\\nCounts (setdefault): {counts}")
 
 # Same with comprehension (from existing data)
 from collections import Counter
 counts_comp = dict(Counter(['a', 'b', 'a', 'c', 'a', 'b']))
 print(f"Counts (Counter): {counts_comp}")
 
-print("\nDictionary comprehension mastery complete!")`
+print("\\nDictionary comprehension mastery complete!")`
     },
     {
       "type": "h2",
@@ -329,7 +329,7 @@ by_length = defaultdict(set)
 for word in words:
     by_length[len(word)].add(word)
 
-print(f"\nBy length: {dict(by_length)}")
+print(f"\\nBy length: {dict(by_length)}")
 
 # --- Int defaultdict ---
 # Counting without initialization
@@ -338,7 +338,7 @@ char_count = defaultdict(int)
 for char in 'mississippi':
     char_count[char] += 1
 
-print(f"\nChar counts: {dict(char_count)}")
+print(f"\\nChar counts: {dict(char_count)}")
 
 # --- Custom factory ---
 # Use any callable as default factory
@@ -348,7 +348,7 @@ def default_user():
 
 users = defaultdict(default_user)
 users['alice']['age'] = 30
-print(f"\nAlice: {users['alice']}")
+print(f"\\nAlice: {users['alice']}")
 print(f"Bob (default): {users['bob']}")
 
 # === COUNTER ===
@@ -357,7 +357,7 @@ print(f"Bob (default): {users['bob']}")
 fruits = ['apple', 'banana', 'apple', 'cherry', 'banana', 'apple']
 fruit_count = Counter(fruits)
 
-print(f"\nFruit counts: {fruit_count}")
+print(f"\\nFruit counts: {fruit_count}")
 print(f"Most common: {fruit_count.most_common(2)}")
 print(f"Apples: {fruit_count['apple']}")
 print(f"Oranges (missing): {fruit_count['orange']}")  # Returns 0, no KeyError!
@@ -365,7 +365,7 @@ print(f"Oranges (missing): {fruit_count['orange']}")  # Returns 0, no KeyError!
 # Counter arithmetic
 c1 = Counter(a=3, b=1)
 c2 = Counter(a=1, b=2, c=3)
-print(f"\nc1 + c2 = {c1 + c2}")  # Add counts
+print(f"\\nc1 + c2 = {c1 + c2}")  # Add counts
 print(f"c1 - c2 = {c1 - c2}")  # Subtract (no negative)
 print(f"c1 & c2 = {c1 & c2}")  # Min of each
 print(f"c1 | c2 = {c1 | c2}")  # Max of each
@@ -379,7 +379,7 @@ od['first'] = 1
 od['second'] = 2
 od['third'] = 3
 
-print(f"\nOrderedDict: {od}")
+print(f"\\nOrderedDict: {od}")
 
 # Move item to end
 od.move_to_end('first')
@@ -395,7 +395,7 @@ print(f"Remaining: {list(od.keys())}")
 regular = {'a': 1, 'b': 2, 'c': 3}
 ordered = OrderedDict([('a', 1), ('b', 2), ('c', 3)])
 
-print(f"\nRegular == OrderedDict: {regular == ordered}")  # True (values match)
+print(f"\\nRegular == OrderedDict: {regular == ordered}")  # True (values match)
 print(f"Regular is OrderedDict: {regular is ordered}")    # False
 
 # OrderedDict equality considers order
@@ -403,7 +403,7 @@ od1 = OrderedDict([('a', 1), ('b', 2)])
 od2 = OrderedDict([('b', 2), ('a', 1)])
 print(f"OrderedDict order matters: {od1 == od2}")  # False!
 
-print("\nSpecialized dictionaries mastery complete!")`
+print("\\nSpecialized dictionaries mastery complete!")`
     },
     {
       "type": "h2",
@@ -433,14 +433,14 @@ print(f"user_prefs still: {user_prefs}")
 # Chain multiple merges
 extra = {'debug': True}
 full = defaults | user_prefs | extra
-print(f"\nChained: {full}")
+print(f"\\nChained: {full}")
 
 # === THE |= OPERATOR (Python 3.9+) ===
 # In-place update (modifies left dict)
 
 settings = {'host': 'localhost', 'port': 8080}
 settings |= {'port': 3000, 'debug': True}
-print(f"\nAfter |=: {settings}")
+print(f"\\nAfter |=: {settings}")
 
 # === ** UNPACKING ===
 # Merge in literals and function calls
@@ -448,7 +448,7 @@ print(f"\nAfter |=: {settings}")
 base = {'a': 1, 'b': 2}
 override = {'b': 3, 'c': 4}
 merged = {**base, **override}
-print(f"\n** unpacking: {merged}")
+print(f"\\n** unpacking: {merged}")
 
 # Combine with new keys
 combined = {'version': '1.0', **base, **override, 'final': True}
@@ -456,7 +456,7 @@ print(f"With extra keys: {combined}")
 
 # Function call unpacking
 def connect(host, port, **kwargs):
-    print(f"\nConnecting to {host}:{port}")
+    print(f"\\nConnecting to {host}:{port}")
     for k, v in kwargs.items():
         print(f"  {k}: {v}")
 
@@ -471,7 +471,7 @@ d2 = {'apples': 2, 'oranges': 4}
 
 # Sum on conflict
 summed = {k: d1.get(k, 0) + d2.get(k, 0) for k in set(d1) | set(d2)}
-print(f"\nSummed merge: {summed}")
+print(f"\\nSummed merge: {summed}")
 
 # Max on conflict
 maxed = {k: max(d1.get(k, 0), d2.get(k, 0)) for k in set(d1) | set(d2)}
@@ -484,7 +484,7 @@ d1 = {'server': {'host': 'localhost', 'port': 8080}}
 d2 = {'server': {'port': 3000, 'debug': True}}
 
 shallow = d1 | d2
-print(f"\nShallow nested merge: {shallow}")  # server completely overwritten!
+print(f"\\nShallow nested merge: {shallow}")  # server completely overwritten!
 
 # Deep merge function
 def deep_merge(d1, d2):
@@ -500,7 +500,7 @@ def deep_merge(d1, d2):
 deep = deep_merge(d1, d2)
 print(f"Deep merge: {deep}")
 
-print("\nMerging dictionaries mastery complete!")`
+print("\\nMerging dictionaries mastery complete!")`
     },
     {
       "type": "h2",
@@ -599,23 +599,23 @@ def main():
 
     # Basic counts
     counts = WordCounter.count_words(text)
-    print(f"\nTotal words: {sum(counts.values())}")
+    print(f"\\nTotal words: {sum(counts.values())}")
     print(f"Unique words: {len(counts)}")
 
     # Top words
-    print("\nTop 5 words:")
+    print("\\nTop 5 words:")
     for word, count in WordCounter.top_words(text, 5):
         print(f"  {word}: {count}")
 
     # By length
     lengths = WordCounter.word_lengths(text)
-    print("\nWords by length:")
+    print("\\nWords by length:")
     for length in sorted(lengths.keys()):
         print(f"  Length {length}: {set(lengths[length])}")
 
     # Word pairs
     pairs = WordCounter.word_pairs(text, 3)
-    print("\nWord pairs (within 3 words):")
+    print("\\nWord pairs (within 3 words):")
     for word, neighbors in list(pairs.items())[:3]:
         print(f"  {word} -> {neighbors}")
 
@@ -625,7 +625,7 @@ def main():
     Some developers prefer Java because Java is enterprise.
     """
     comparison = WordCounter.compare_texts(text, text2)
-    print(f"\nCommon words: {list(comparison['common'].keys())[:5]}")
+    print(f"\\nCommon words: {list(comparison['common'].keys())[:5]}")
     print(f"Only in text1: {list(comparison['only_in_text1'].keys())[:5]}")
 
     print("=" * 50)
@@ -776,11 +776,11 @@ def main():
     for c in contacts:
         book.add(c)
 
-    print(f"\n{book}")
+    print(f"\\n{book}")
 
     # Find by name
     found = book.find('Alice')
-    print(f"\nFind Alice: {found.to_dict() if found else 'Not found'}")
+    print(f"\\nFind Alice: {found.to_dict() if found else 'Not found'}")
 
     # Find by phone
     found = book.find_by_phone('555-0103')
@@ -788,7 +788,7 @@ def main():
 
     # Search
     results = book.search('li')
-    print(f"\nSearch 'li': {[c.name for c in results]}")
+    print(f"\\nSearch 'li': {[c.name for c in results]}")
 
     # By tag
     work_friends = book.by_tag('work')
@@ -800,11 +800,11 @@ def main():
 
     # Statistics
     stats = book.statistics()
-    print(f"\nStatistics: {stats}")
+    print(f"\\nStatistics: {stats}")
 
     # Export
     exported = book.export()
-    print(f"\nExported {len(exported)} contacts")
+    print(f"\\nExported {len(exported)} contacts")
 
     print("=" * 50)
 
@@ -958,7 +958,7 @@ def main():
     for p in products:
         inv.add_product(p)
 
-    print(f"\n{inv}")
+    print(f"\\n{inv}")
 
     # Transactions
     inv.sell('LAP-001', 5)
@@ -967,22 +967,22 @@ def main():
     inv.sell('APP-001', 100)
 
     # Check stock
-    print(f"\nLaptop stock: {inv.get_product('LAP-001').stock}")
+    print(f"\\nLaptop stock: {inv.get_product('LAP-001').stock}")
     print(f"Mouse stock: {inv.get_product('MOU-001').stock}")
 
     # Low stock
-    print(f"\nLow stock items:")
+    print(f"\\nLow stock items:")
     for p in inv.low_stock(40):
         print(f"  {p.name}: {p.stock}")
 
     # Category summary
     summary = inv.category_summary()
-    print(f"\nCategory summary:")
+    print(f"\\nCategory summary:")
     for cat, data in summary.items():
         print(f"  {cat}: {data['count']} items, \${data['total_value']:.2f} value")
 
     # Total value
-    print(f"\nTotal inventory value: \${inv.total_value():.2f}")
+    print(f"\\nTotal inventory value: \${inv.total_value():.2f}")
 
     print("=" * 50)
 
@@ -1161,28 +1161,28 @@ def main():
     }
 
     # Nested access
-    print(f"\nserver.host = {ConfigParser.get_nested(config, 'server.host')}")
+    print(f"\\nserver.host = {ConfigParser.get_nested(config, 'server.host')}")
     print(f"server.ssl.enabled = {ConfigParser.get_nested(config, 'server.ssl.enabled')}")
     print(f"missing = {ConfigParser.get_nested(config, 'missing.key', 'default')}")
 
     # Set nested
     ConfigParser.set_nested(config, 'server.ssl.key', '/path/to/key.pem')
-    print(f"\nAfter set: server.ssl = {config['server']['ssl']}")
+    print(f"\\nAfter set: server.ssl = {config['server']['ssl']}")
 
     # Flatten
     flat = ConfigParser.flatten(config)
-    print(f"\nFlattened ({len(flat)} keys):")
+    print(f"\\nFlattened ({len(flat)} keys):")
     for key in list(flat.keys())[:5]:
         print(f"  {key} = {flat[key]}")
 
     # Unflatten
     restored = ConfigParser.unflatten(flat)
-    print(f"\nRestored matches original: {restored == config}")
+    print(f"\\nRestored matches original: {restored == config}")
 
     # Merge
     override = {'app': {'debug': True}, 'server': {'port': 3000}}
     merged = ConfigParser.merge_configs(config, override)
-    print(f"\nMerged app.debug: {merged['app']['debug']}")
+    print(f"\\nMerged app.debug: {merged['app']['debug']}")
     print(f"Merged server.port: {merged['server']['port']}")
     print(f"Original server.port unchanged: {config['server']['port']}")
 
@@ -1193,12 +1193,12 @@ def main():
         'database': {'type': dict, 'required': True},
     }
     errors = ConfigParser.validate(config, schema)
-    print(f"\nValidation errors: {errors or 'None'}")
+    print(f"\\nValidation errors: {errors or 'None'}")
 
     # Diff
     config2 = ConfigParser.merge_configs(config, {'app': {'version': '2.0.0'}})
     differences = ConfigParser.diff(config, config2)
-    print(f"\nDifferences: {differences}")
+    print(f"\\nDifferences: {differences}")
 
     print("=" * 50)
 

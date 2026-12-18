@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, Fragment } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
+import CodeBlock from "./components/CodeBlock";
 import ArticleSubscribe from "./components/ArticleSubscribe";
 import AffiliateBanner from "./components/AffiliateBanner";
 import AdSlot from "./components/AdSlot";
@@ -78,14 +79,7 @@ function renderContent(block, i, theme) {
       );
 
     case "code-block":
-      return (
-        <div key={i} style={{ margin: "24px 0" }}>
-          {block.label && <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: ac, letterSpacing: "0.08em", marginBottom: "8px", textTransform: "uppercase", textAlign: "left" }}>{block.label}</div>}
-          <pre style={{ background: isDark ? "#1a1a18" : "#1f1f1d", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.15)"}`, borderRadius: "10px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.78rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
-            <code>{block.code}</code>
-          </pre>
-        </div>
-      );
+      return <CodeBlock key={i} code={block.code} label={block.label} accent={ac} isDark={isDark} />;
 
     case "code-compare":
       return (

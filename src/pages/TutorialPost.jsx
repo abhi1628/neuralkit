@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import CodeBlock from "../components/CodeBlock";
 import mlSeriesData from "../posts/ml-foundations-series";
 import pythonSeriesData from "../posts/python-unlocked-series";
 import oopCppSeriesData from "../posts/oop-cpp-mastery-series";
@@ -97,14 +98,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
       return <p key={i} style={{ fontSize: "0.95rem", color: text, lineHeight: 1.85, marginBottom: "18px", textAlign: "left" }}>{block.text}</p>;
 
     case "code-block":
-      return (
-        <div key={i} style={{ margin: "24px 0" }}>
-          {block.label && <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: seriesColor, letterSpacing: "0.08em", marginBottom: "8px", textTransform: "uppercase", textAlign: "left" }}>{block.label}</div>}
-          <pre style={{ background: isDark ? "#1a1a18" : "#1f1f1d", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.15)"}`, borderRadius: "10px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.78rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
-            <code>{block.code}</code>
-          </pre>
-        </div>
-      );
+      return <CodeBlock key={i} code={block.code} label={block.label} accent={seriesColor} isDark={isDark} />;
 
     case "callout":
       return (

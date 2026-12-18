@@ -35,3 +35,12 @@ code {
   background: var(--bg-tertiary, #f3f1ec);
   color: var(--text-primary, #1c1b19);
 }
+
+/* Code inside a code block: the block already has its own dark background and colours. */
+pre code {
+  font-size: inherit;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}

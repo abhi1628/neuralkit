@@ -56,7 +56,7 @@ say_hello_decorated()
 def say_goodbye():
     print("Goodbye!")
 
-print(f"\nWith @syntax:")
+print(f"\\nWith @syntax:")
 say_goodbye()
 
 # === DECORATOR WITH ARGUMENTS ===
@@ -74,7 +74,7 @@ def my_decorator_with_args(func):
 def add(a, b):
     return a + b
 
-print(f"\nDecorator with args:")
+print(f"\\nDecorator with args:")
 result = add(3, 4)
 print(f"Final result: {result}")
 
@@ -91,7 +91,7 @@ def double_result(func):
 def get_five():
     return 5
 
-print(f"\ndouble_result: get_five() = {get_five()}")
+print(f"\\ndouble_result: get_five() = {get_five()}")
 
 # === MULTIPLE DECORATORS ===
 # Applied bottom-up (closest to function first)
@@ -111,7 +111,7 @@ def italic(func):
 def greeting():
     return "Hello"
 
-print(f"\nMultiple decorators: {greeting()}")
+print(f"\\nMultiple decorators: {greeting()}")
 # Equivalent to: bold(italic(greeting))
 # Result: <b><i>Hello</i></b>
 
@@ -125,7 +125,7 @@ def identity(func):
 def no_change():
     return 42
 
-print(f"\nIdentity decorator: {no_change()}")
+print(f"\\nIdentity decorator: {no_change()}")
 
 # === DECORATOR AS CLOSURE ===
 # Decorators are closures that capture the original function
@@ -142,9 +142,9 @@ def make_decorator(message):
 def task():
     return "Done"
 
-print(f"\nClosure decorator: {task()}")
+print(f"\\nClosure decorator: {task()}")
 
-print("\nDecorator fundamentals complete!")`
+print("\\nDecorator fundamentals complete!")`
     },
     {
       "type": "h2",
@@ -189,7 +189,7 @@ def my_function_fixed():
     """This is my function."""
     return 42
 
-print(f"\nWith wraps:")
+print(f"\\nWith wraps:")
 print(f"  Name: {my_function_fixed.__name__}")
 print(f"  Docstring: {my_function_fixed.__doc__}")
 print(f"  Module: {my_function_fixed.__module__}")
@@ -198,7 +198,7 @@ print(f"  Module: {my_function_fixed.__module__}")
 # __name__, __doc__, __annotations__, __dict__, __module__, __qualname__
 
 def inspect_metadata(func):
-    print(f"\nMetadata for {func.__name__}:")
+    print(f"\\nMetadata for {func.__name__}:")
     print(f"  __name__: {func.__name__}")
     print(f"  __doc__: {func.__doc__}")
     print(f"  __module__: {func.__module__}")
@@ -234,7 +234,7 @@ def another_example():
     """Another example."""
     return 1
 
-print(f"\nCustom wraps: {another_example.__name__}")
+print(f"\\nCustom wraps: {another_example.__name__}")
 print(f"Access original: {another_example.__wrapped__}")
 
 # === wraps WITH ARGUMENTS ===
@@ -255,12 +255,12 @@ def say_hi():
     """Say hi."""
     print("Hi!")
 
-print(f"\nRepeat decorator:")
+print(f"\\nRepeat decorator:")
 say_hi()
 print(f"Name preserved: {say_hi.__name__}")
 print(f"Doc preserved: {say_hi.__doc__}")
 
-print("\nfunctools.wraps mastery complete!")`
+print("\\nfunctools.wraps mastery complete!")`
     },
     {
       "type": "h2",
@@ -313,7 +313,7 @@ def validate(min_val, max_val):
 def percentage(value):
     return f"{value}%"
 
-print(f"\nValidate decorator: {percentage(50)}")
+print(f"\\nValidate decorator: {percentage(50)}")
 # percentage(150)  # Would raise ValueError
 
 # --- Decorator with optional arguments ---
@@ -342,7 +342,7 @@ def func1():
 def func2():
     return 2
 
-print(f"\nSmart decorator:")
+print(f"\\nSmart decorator:")
 func1()
 func2()
 
@@ -367,12 +367,12 @@ class CountCalls:
 def say_hello():
     print("Hello!")
 
-print(f"\nClass decorator:")
+print(f"\\nClass decorator:")
 say_hello()
 say_hello()
 print(f"Total calls: {say_hello.count}")
 
-print("\nDecorator arguments mastery complete!")`
+print("\\nDecorator arguments mastery complete!")`
     },
     {
       "type": "h2",
@@ -439,7 +439,7 @@ class MathUtils:
                 return False
         return True
 
-print(f"\nStatic method: {MathUtils.add(3, 4)}")
+print(f"\\nStatic method: {MathUtils.add(3, 4)}")
 print(f"Is 17 prime? {MathUtils.is_prime(17)}")
 
 # === @classmethod ===
@@ -467,7 +467,7 @@ class Date:
 
 d1 = Date.today()
 d2 = Date.from_string("2024-06-15")
-print(f"\nClass methods: {d1}, {d2}")
+print(f"\\nClass methods: {d1}, {d2}")
 
 # === @dataclass ===
 # Auto-generate __init__, __repr__, __eq__, etc.
@@ -485,7 +485,7 @@ class Point:
 
 p1 = Point(0, 0)
 p2 = Point(3, 4)
-print(f"\nDataclass: {p1}, distance to {p2}: {p1.distance(p2):.2f}")
+print(f"\\nDataclass: {p1}, distance to {p2}: {p1.distance(p2):.2f}")
 
 # Dataclass with defaults and mutable defaults
 @dataclass
@@ -526,9 +526,9 @@ class Shape:
 
 c = Shape.circle(5)
 r = Shape.rectangle(3, 4)
-print(f"\nFactory methods: {c}, {r}")
+print(f"\\nFactory methods: {c}, {r}")
 
-print("\nBuilt-in decorators mastery complete!")`
+print("\\nBuilt-in decorators mastery complete!")`
     },
     {
       "type": "h2",
@@ -694,14 +694,14 @@ def main():
 
     global attempt_count
     attempt_count = 0
-    print(f"\nFlaky connect (succeeds on 3rd attempt):")
+    print(f"\\nFlaky connect (succeeds on 3rd attempt):")
     result = flaky_connect()
     print(f"  Result: {result}")
 
-    print(f"\nValidate input (immediate success):")
+    print(f"\\nValidate input (immediate success):")
     print(f"  Result: {validate_input(10)}")
 
-    print(f"\nValidate input (retries then fails):")
+    print(f"\\nValidate input (retries then fails):")
     try:
         validate_input(-5)
     except ValueError as e:
@@ -800,10 +800,10 @@ def main():
     # Login
     admin_token = auth.login('admin', 'secret123')
     alice_token = auth.login('alice', 'password')
-    print(f"\nTokens: admin={admin_token[:20]}..., alice={alice_token[:20]}...")
+    print(f"\\nTokens: admin={admin_token[:20]}..., alice={alice_token[:20]}...")
 
     # Authenticated access
-    print(f"\nAdmin accessing user data:")
+    print(f"\\nAdmin accessing user data:")
     try:
         result = get_user_data(token=admin_token)
         print(f"  Success: {result}")
@@ -811,27 +811,27 @@ def main():
         print(f"  Denied: {e}")
 
     # No token
-    print(f"\nNo token:")
+    print(f"\\nNo token:")
     try:
         get_user_data()
     except PermissionError as e:
         print(f"  Denied: {e}")
 
     # Role-based access
-    print(f"\nAdmin deleting user (admin role):")
+    print(f"\\nAdmin deleting user (admin role):")
     try:
         result = delete_user(42, token=admin_token)
         print(f"  Success: {result}")
     except PermissionError as e:
         print(f"  Denied: {e}")
 
-    print(f"\nAlice deleting user (user role):")
+    print(f"\\nAlice deleting user (user role):")
     try:
         delete_user(42, token=alice_token)
     except PermissionError as e:
         print(f"  Denied: {e}")
 
-    print(f"\nAlice viewing profile (user role):")
+    print(f"\\nAlice viewing profile (user role):")
     try:
         result = view_profile(token=alice_token)
         print(f"  Success: {result}")
@@ -950,7 +950,7 @@ def main():
     print("=" * 50)
 
     # Fibonacci with cache
-    print(f"\nFibonacci(30):")
+    print(f"\\nFibonacci(30):")
     start = time.perf_counter()
     result = fibonacci(30)
     t1 = time.perf_counter() - start
@@ -963,7 +963,7 @@ def main():
     print(f"  Cache stats: {fibonacci.cache_info()}")
 
     # TTL cache
-    print(f"\nTTL cache (2 seconds):")
+    print(f"\\nTTL cache (2 seconds):")
     t1 = get_current_time()
     print(f"  First: {t1:.2f}")
     t2 = get_current_time()
@@ -976,7 +976,7 @@ def main():
     print(f"  Different? {t1 != t3}")
 
     # Expensive calculation
-    print(f"\nExpensive calculation (100ms sleep):")
+    print(f"\\nExpensive calculation (100ms sleep):")
     start = time.perf_counter()
     expensive_calculation(2, 10)
     t1 = time.perf_counter() - start

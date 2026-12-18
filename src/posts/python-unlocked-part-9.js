@@ -145,7 +145,7 @@ if is_weekend or is_sunny:
 if True:
     pass  # TODO: implement this later
 
-print("\nif statement fundamentals complete!")`
+print("\\nif statement fundamentals complete!")`
     },
     {
       "type": "h2",
@@ -222,7 +222,7 @@ value_if_false = 42
 risky = condition and value_if_true or value_if_false
 safe = value_if_true if condition else value_if_false
 
-print(f"\nRisky: {risky} (wrong!)")
+print(f"\\nRisky: {risky} (wrong!)")
 print(f"Safe: {safe} (correct!)")
 
 # === TERNARY WITH TUPLE INDEXING ===
@@ -230,10 +230,10 @@ print(f"Safe: {safe} (correct!)")
 # (value_if_false, value_if_true)[condition]
 
 result = ("minor", "adult")[age >= 18]
-print(f"\nTuple trick: {result}")
+print(f"\\nTuple trick: {result}")
 # Warning: This evaluates both branches! Not lazy.
 
-print("\nTernary operator mastery complete!")`
+print("\\nTernary operator mastery complete!")`
     },
     {
       "type": "h2",
@@ -276,7 +276,7 @@ def day_type(day):
         case _:
             return "Invalid day"
 
-print(f"\nSaturday -> {day_type('Saturday')}")
+print(f"\\nSaturday -> {day_type('Saturday')}")
 print(f"Monday -> {day_type('Monday')}")
 
 # === CAPTURE PATTERNS ===
@@ -295,7 +295,7 @@ def describe_point(point):
         case _:
             return "Not a valid point"
 
-print(f"\n(0, 0) -> {describe_point((0, 0))}")
+print(f"\\n(0, 0) -> {describe_point((0, 0))}")
 print(f"(5, 0) -> {describe_point((5, 0))}")
 print(f"(0, 3) -> {describe_point((0, 3))}")
 print(f"(2, 4) -> {describe_point((2, 4))}")
@@ -316,7 +316,7 @@ def describe_list(items):
         case _:
             return "Not a list"
 
-print(f"\n[] -> {describe_list([])}")
+print(f"\\n[] -> {describe_list([])}")
 print(f"[1] -> {describe_list([1])}")
 print(f"[1, 2] -> {describe_list([1, 2])}")
 print(f"[1, 2, 3] -> {describe_list([1, 2, 3])}")
@@ -335,7 +335,7 @@ def describe_user(user):
         case _:
             return "Not a user dict"
 
-print(f"\n{{'name': 'Alice', 'age': 30}} -> {describe_user({'name': 'Alice', 'age': 30})}")
+print(f"\\n{{'name': 'Alice', 'age': 30}} -> {describe_user({'name': 'Alice', 'age': 30})}")
 print(f"{{'name': 'Bob'}} -> {describe_user({'name': 'Bob'})}")
 print(f"{{}} -> {describe_user({})}")
 
@@ -365,12 +365,12 @@ p2 = Point(5, 0)
 p3 = Point(0, 3)
 p4 = Point(2, 4)
 
-print(f"\nPoint(0, 0) -> {describe_shape(p1)}")
+print(f"\\nPoint(0, 0) -> {describe_shape(p1)}")
 print(f"Point(5, 0) -> {describe_shape(p2)}")
 print(f"Point(0, 3) -> {describe_shape(p3)}")
 print(f"Point(2, 4) -> {describe_shape(p4)}")
 
-print("\nmatch-case fundamentals complete!")`
+print("\\nmatch-case fundamentals complete!")`
     },
     {
       "type": "h2",
@@ -445,7 +445,7 @@ print(process_order_bad(test_order))
 print(process_order_bad(None))
 print(process_order_bad({"items": []}))
 
-print("\n=== Guard Clauses (Good) ===")
+print("\\n=== Guard Clauses (Good) ===")
 print(process_order_good(test_order))
 print(process_order_good(None))
 print(process_order_good({"items": []}))
@@ -467,7 +467,7 @@ def calculate_discount(price, discount_percent):
     discount_amount = price * (discount_percent / 100)
     return price - discount_amount
 
-print(f"\nDiscount: \${calculate_discount(100, 20):.2f}")
+print(f"\\nDiscount: \${calculate_discount(100, 20):.2f}")
 
 # === GUARD CLAUSES IN LOOP PROCESSING ===
 # Skip invalid items early
@@ -500,7 +500,7 @@ records = [
     {"id": 4, "name": "Diana", "status": "active"},
 ]
 
-print(f"\nProcessed records: {process_records(records)}")
+print(f"\\nProcessed records: {process_records(records)}")
 
 # === GUARD CLAUSES WITH match-case ===
 # Python 3.10+: guard clauses in pattern matching
@@ -522,7 +522,7 @@ def describe_value(value):
         case _:
             return f"Other type: {type(value).__name__}"
 
-print(f"\n-5 -> {describe_value(-5)}")
+print(f"\\n-5 -> {describe_value(-5)}")
 print(f"0 -> {describe_value(0)}")
 print(f"42 -> {describe_value(42)}")
 print(f"'' -> {describe_value('')}")
@@ -530,7 +530,7 @@ print(f"'hello' -> {describe_value('hello')}")
 print(f"'a very long string' -> {describe_value('a very long string')}")
 print(f"3.14 -> {describe_value(3.14)}")
 
-print("\nGuard clauses mastery complete!")`
+print("\\nGuard clauses mastery complete!")`
     },
     {
       "type": "h2",
@@ -612,7 +612,7 @@ def main():
     # Test scores
     scores = [95, 87, 72, 65, 58, 91, 83, 76]
 
-    print("\nIndividual Grades:")
+    print("\\nIndividual Grades:")
     for score in scores:
         grade = GradeCalculator.score_to_grade(score)
         gpa = GradeCalculator.score_to_gpa(score)
@@ -621,7 +621,7 @@ def main():
     overall_gpa = GradeCalculator.calculate_gpa(scores)
     performance = GradeCalculator.classify_performance(overall_gpa)
 
-    print(f"\nOverall GPA: {overall_gpa}")
+    print(f"\\nOverall GPA: {overall_gpa}")
     print(f"Performance: {performance}")
 
     # Test with ternary
@@ -709,20 +709,20 @@ def main():
 
     test_years = [1900, 2000, 2020, 2024, 2025, 2100, 2400]
 
-    print("\nLeap Year Results:")
+    print("\\nLeap Year Results:")
     for year in test_years:
         result = "Leap Year" if Calendar.is_leap_year(year) else "Common Year"
         days = Calendar.days_in_year(year)
         print(f"  {year}: {result} ({days} days)")
 
-    print("\nDays in Each Month (2024):")
+    print("\\nDays in Each Month (2024):")
     for month in range(1, 13):
         days = Calendar.days_in_month(2024, month)
         month_name = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                       "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][month - 1]
         print(f"  {month_name}: {days} days")
 
-    print("\nCentury Information (2000):")
+    print("\\nCentury Information (2000):")
     info = Calendar.century_info(2000)
     for key, value in info.items():
         print(f"  {key}: {value}")
@@ -792,13 +792,13 @@ class Zodiac:
 
         if start_month <= end_month:
             # Same year (e.g., Mar 21 to Apr 19)
-            return (month == start_month and day >= start_day) or \
-                   (month == end_month and day <= end_day) or \
+            return (month == start_month and day >= start_day) or \\
+                   (month == end_month and day <= end_day) or \\
                    (start_month < month < end_month)
         else:
             # Wraps around year (e.g., Dec 22 to Jan 19)
-            return (month == start_month and day >= start_day) or \
-                   (month == end_month and day <= end_day) or \
+            return (month == start_month and day >= start_day) or \\
+                   (month == end_month and day <= end_day) or \\
                    (month > start_month or month < end_month)
 
     @staticmethod
@@ -843,7 +843,7 @@ def main():
         Date(2, 29),    # Pisces (leap day edge case)
     ]
 
-    print("\nZodiac Signs:")
+    print("\\nZodiac Signs:")
     for date in test_dates:
         sign = Zodiac.get_sign(date)
         element = Zodiac.get_element(sign)
@@ -930,7 +930,7 @@ class CommandParser:
                 return f"Unknown command: {command}"
 
     def _help(self):
-        return "\n".join([
+        return "\\n".join([
             "Available commands:",
             "  help [topic]          - Show help",
             "  login <username>      - Log in as user",
@@ -944,8 +944,8 @@ class CommandParser:
 
     def _help_topic(self, topic):
         topics = {
-            "login": "Usage: login <username>\nLogs in as the specified user.",
-            "msg": "Usage: msg <recipient> <message>\nSends a message to the recipient.",
+            "login": "Usage: login <username>\\nLogs in as the specified user.",
+            "msg": "Usage: msg <recipient> <message>\\nSends a message to the recipient.",
         }
         return topics.get(topic, f"No help available for '{topic}'")
 
@@ -1028,10 +1028,10 @@ def main():
 
     for cmd in commands:
         result = parser.execute(cmd)
-        print(f"\nCommand: {cmd}")
+        print(f"\\nCommand: {cmd}")
         print(f"Result:  {result}")
 
-    print("\n" + "=" * 50)
+    print("\\n" + "=" * 50)
 
 if __name__ == "__main__":
     main()`

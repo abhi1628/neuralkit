@@ -106,26 +106,26 @@ modes = {
     '+': 'Read and write (r+, w+, a+)',
 }
 
-print(f"\nFile modes:")
+print(f"\\nFile modes:")
 for mode, desc in modes.items():
     print(f'  {mode!r}: {desc}')
 
 # --- Writing modes comparison ---
 with open('write_test.txt', 'w') as f:
-    f.write('Line 1\n')
+    f.write('Line 1\\n')
 
 with open('write_test.txt', 'a') as f:
-    f.write('Line 2 (appended)\n')
+    f.write('Line 2 (appended)\\n')
 
 with open('write_test.txt', 'r') as f:
-    print(f"\nAfter write + append:\n{f.read()}")
+    print(f"\\nAfter write + append:\\n{f.read()}")
 
 # --- Exclusive creation ---
 try:
     with open('exclusive.txt', 'x') as f:
         f.write('Created exclusively')
 except FileExistsError:
-    print("\nexclusive.txt already exists (x mode prevented overwrite)")
+    print("\\nexclusive.txt already exists (x mode prevented overwrite)")
 
 # Cleanup
 import os
@@ -133,7 +133,7 @@ for fname in ['test.txt', 'write_test.txt', 'exclusive.txt']:
     if os.path.exists(fname):
         os.unlink(fname)
 
-print("\nopen() and context managers mastery complete!")`
+print("\\nopen() and context managers mastery complete!")`
     },
     {
       "type": "h2",
@@ -162,7 +162,7 @@ with open('text_file.txt', 'r', encoding='utf-8') as f:
 # Reads/writes bytes objects, no encoding/decoding
 with open('text_file.txt', 'rb') as f:
     binary_content = f.read()
-    print(f'\nBinary mode read: {binary_content!r}')
+    print(f'\\nBinary mode read: {binary_content!r}')
     print(f'  Type: {type(binary_content).__name__}')
     print(f'  Length: {len(binary_content)} bytes')
 
@@ -175,14 +175,14 @@ text = 'Café €100'
 
 for enc in ['utf-8', 'utf-16', 'latin-1']:
     encoded = text.encode(enc)
-    print(f"\n{enc}: {encoded!r} ({len(encoded)} bytes)")
+    print(f"\\n{enc}: {encoded!r} ({len(encoded)} bytes)")
 
 # --- The Unicode minefield ---
 # If you don't specify encoding, Python uses locale.getpreferredencoding()
 # This varies by OS and configuration — NEVER rely on it for portable code
 
 import locale
-print(f"\nDefault encoding: {locale.getpreferredencoding()}")
+print(f"\\nDefault encoding: {locale.getpreferredencoding()}")
 print(f'File system encoding: {locale.getfilesystemencoding()}')
 
 # --- Writing binary data ---
@@ -192,21 +192,21 @@ with open('binary_data.bin', 'wb') as f:
 
 with open('binary_data.bin', 'rb') as f:
     data = f.read()
-    print(f'\nBinary data: {data!r}')
+    print(f'\\nBinary data: {data!r}')
     print(f'  Hex: {data.hex()}')
 
 # --- Newline handling ---
-# Text mode: '\n' written as os.linesep (\r\n on Windows, \n on Unix)
+# Text mode: '\\n' written as os.linesep (\\r\\n on Windows, \\n on Unix)
 # Binary mode: no translation, exact bytes preserved
 
 with open('newline_test.txt', 'w') as f:
-    f.write('Line 1\nLine 2\n')
+    f.write('Line 1\\nLine 2\\n')
 
 with open('newline_test.txt', 'rb') as f:
     raw = f.read()
-    print(f"\nNewline bytes: {raw!r}")
+    print(f"\\nNewline bytes: {raw!r}")
 
-# Force universal newlines (\n, \r, \r\n all become \n on read)
+# Force universal newlines (\\n, \\r, \\r\\n all become \\n on read)
 with open('newline_test.txt', 'r', newline='') as f:
     content = f.read()
     print(f'Universal newlines: {content!r}')
@@ -217,14 +217,14 @@ with open('newline_test.txt', 'r', newline='') as f:
 # replace: replace with \\ufffd (replacement character)
 # backslashreplace: replace with \\xNN escape
 
-bad_bytes = b'\\xff\\xfeValid UTF-8: café'
+bad_bytes = b'\\xff\\xfeValid UTF-8: caf\\xc3\\xa9'
 
 for error_mode in ['strict', 'ignore', 'replace', 'backslashreplace']:
     try:
         decoded = bad_bytes.decode('utf-8', errors=error_mode)
-        print(f"\n{error_mode}: {decoded!r}")
+        print(f"\\n{error_mode}: {decoded!r}")
     except UnicodeDecodeError as e:
-        print(f"\n{error_mode}: UnicodeDecodeError - {e}")
+        print(f"\\n{error_mode}: UnicodeDecodeError - {e}")
 
 # Cleanup
 import os
@@ -232,7 +232,7 @@ for fname in ['text_file.txt', 'binary_data.bin', 'newline_test.txt']:
     if os.path.exists(fname):
         os.unlink(fname)
 
-print("\nText vs binary & encoding mastery complete!")`
+print("\\nText vs binary & encoding mastery complete!")`
     },
     {
       "type": "h2",
@@ -250,7 +250,7 @@ print("\nText vs binary & encoding mastery complete!")`
 # Create test file
 with open('sample.txt', 'w') as f:
     for i in range(1, 6):
-        f.write(f'Line {i}: This is sample content for reading.\n')
+        f.write(f'Line {i}: This is sample content for reading.\\n')
 
 # --- read() - entire file into memory ---
 with open('sample.txt', 'r') as f:
@@ -261,24 +261,24 @@ with open('sample.txt', 'r') as f:
 with open('sample.txt', 'r') as f:
     chunk1 = f.read(20)
     chunk2 = f.read(20)
-    print(f'\nread(20): {chunk1!r}')
+    print(f'\\nread(20): {chunk1!r}')
     print(f'read(20): {chunk2!r}')
 
 # --- readline() - one line at a time ---
 with open('sample.txt', 'r') as f:
     line1 = f.readline()
     line2 = f.readline()
-    print(f'\nreadline(): {line1.strip()}')
+    print(f'\\nreadline(): {line1.strip()}')
     print(f'readline(): {line2.strip()}')
 
-# --- readlines() - all lines as list (includes \n) ---
+# --- readlines() - all lines as list (includes \\n) ---
 with open('sample.txt', 'r') as f:
     lines = f.readlines()
-    print(f'\nreadlines(): {len(lines)} lines')
+    print(f'\\nreadlines(): {len(lines)} lines')
     print(f'  First: {lines[0].strip()!r}')
 
 # --- Iteration (most Pythonic, most memory efficient) ---
-print(f'\nIteration (line by line):')
+print(f'\\nIteration (line by line):')
 with open('sample.txt', 'r') as f:
     for i, line in enumerate(f, 1):
         print(f'  Line {i}: {line.strip()[:30]}...')
@@ -289,13 +289,13 @@ import sys
 # Create large test file
 with open('large.txt', 'w') as f:
     for i in range(100000):
-        f.write(f'This is line {i} with some content to make it reasonably long.\n')
+        f.write(f'This is line {i} with some content to make it reasonably long.\\n')
 
 # readlines() - loads all into memory
 with open('large.txt', 'r') as f:
     lines = f.readlines()
     list_size = sys.getsizeof(lines)
-    print(f'\nreadlines() memory: {list_size:,} bytes ({list_size/1024/1024:.1f} MB)')
+    print(f'\\nreadlines() memory: {list_size:,} bytes ({list_size/1024/1024:.1f} MB)')
 
 # iteration - constant memory
 with open('large.txt', 'r') as f:
@@ -303,7 +303,7 @@ with open('large.txt', 'r') as f:
     print(f'Iteration memory: {iter_size:,} bytes (constant)')
 
 # --- Efficient line processing ---
-print(f'\nProcessing large file efficiently:')
+print(f'\\nProcessing large file efficiently:')
 line_count = 0
 char_count = 0
 with open('large.txt', 'r') as f:
@@ -316,16 +316,16 @@ with open('large.txt', 'r') as f:
 print(f'  ... Total: {line_count:,} lines, {char_count:,} chars')
 
 # --- Stripping newlines ---
-# rstrip('\n') removes newline, rstrip() removes all trailing whitespace
+# rstrip('\\n') removes newline, rstrip() removes all trailing whitespace
 with open('sample.txt', 'r') as f:
     for line in f:
-        clean = line.rstrip('\n')
+        clean = line.rstrip('\\n')
         print(f'  {clean!r}')
 
 # --- Using with Path (preview of pathlib) ---
 from pathlib import Path
 content = Path('sample.txt').read_text()
-print(f'\nPath.read_text(): {len(content)} chars')
+print(f'\\nPath.read_text(): {len(content)} chars')
 
 lines = Path('sample.txt').read_text().splitlines()
 print(f'Path.read_text().splitlines(): {len(lines)} lines')
@@ -336,7 +336,7 @@ for fname in ['sample.txt', 'large.txt']:
     if os.path.exists(fname):
         os.unlink(fname)
 
-print("\nReading files mastery complete!")`
+print("\\nReading files mastery complete!")`
     },
     {
       "type": "h2",
@@ -370,7 +370,7 @@ with open('pointer_test.txt', 'r') as f:
 
 with open('pointer_test.txt', 'rb') as f:
     f.seek(5)  # Go to position 5
-    print(f'\nseek(5): {f.read().decode()}')  # FGHIJ
+    print(f'\\nseek(5): {f.read().decode()}')  # FGHIJ
     
     f.seek(0)  # Back to beginning
     print(f'seek(0): {f.read().decode()}')  # ABCDEFGHIJ
@@ -389,7 +389,7 @@ with open('data_file.bin', 'wb') as f:
 with open('data_file.bin', 'rb') as f:
     f.seek(0)
     header = f.read(10)
-    print(f'\nHeader: {header}')
+    print(f'\\nHeader: {header}')
     
     body = f.read()
     print(f'Body: {body}')
@@ -399,13 +399,13 @@ with open('pointer_test.txt', 'r+b') as f:  # read + binary (allows read and wri
     f.seek(3)
     f.write(b'XYZ')
     f.seek(0)
-    print(f'\nAfter overwrite at 3: {f.read().decode()}')
+    print(f'\\nAfter overwrite at 3: {f.read().decode()}')
 
 # --- Building a simple index ---
 records = [
-    'Record 1: Alice, 25\n',
-    'Record 2: Bob, 30\n',
-    'Record 3: Charlie, 35\n'
+    'Record 1: Alice, 25\\n',
+    'Record 2: Bob, 30\\n',
+    'Record 3: Charlie, 35\\n'
 ]
 
 with open('indexed.txt', 'w') as f:
@@ -414,7 +414,7 @@ with open('indexed.txt', 'w') as f:
         offsets.append(f.tell())
         f.write(record)
 
-print(f'\nRecord offsets: {offsets}')
+print(f'\\nRecord offsets: {offsets}')
 
 with open('indexed.txt', 'r') as f:
     f.seek(offsets[1])
@@ -422,7 +422,7 @@ with open('indexed.txt', 'r') as f:
 
 # --- seekable() check ---
 with open('pointer_test.txt', 'r') as f:
-    print(f'\nIs seekable: {f.seekable()}')
+    print(f'\\nIs seekable: {f.seekable()}')
     print(f'Is readable: {f.readable()}')
     print(f'Is writable: {f.writable()}')
 
@@ -432,7 +432,7 @@ for fname in ['pointer_test.txt', 'data_file.bin', 'indexed.txt']:
     if os.path.exists(fname):
         os.unlink(fname)
 
-print("\nseek() and tell() mastery complete!")`
+print("\\nseek() and tell() mastery complete!")`
     },
     {
       "type": "h2",
@@ -456,7 +456,7 @@ print(f'Path construction: {p}')
 
 # --- Absolute and relative ---
 abs_path = Path('test.txt').resolve()
-print(f'\nAbsolute: {abs_path}')
+print(f'\\nAbsolute: {abs_path}')
 print(f'Parent: {abs_path.parent}')
 print(f'Name: {abs_path.name}')
 print(f'Stem: {abs_path.stem}')
@@ -465,7 +465,7 @@ print(f'Parts: {abs_path.parts}')
 
 # --- Path operations ---
 base = Path('project')
-print(f'\nPath operations:')
+print(f'\\nPath operations:')
 print(f'  exists: {base.exists()}')
 print(f'  is_file: {base.is_file()}')
 print(f'  is_dir: {base.is_dir()}')
@@ -473,7 +473,7 @@ print(f'  is_dir: {base.is_dir()}')
 # --- Creating directories ---
 output_dir = Path('output') / 'logs'
 output_dir.mkdir(parents=True, exist_ok=True)
-print(f'\nCreated: {output_dir} (exists: {output_dir.exists()})')
+print(f'\\nCreated: {output_dir} (exists: {output_dir.exists()})')
 
 # --- Writing and reading ---
 config_file = output_dir / 'config.json'
@@ -489,24 +489,24 @@ print(f'Wrote: {config_file.read_text()}')
 (Path('project') / 'tests' / 'test_main.py').write_text('def test(): pass')
 
 project = Path('project')
-print(f'\nDirectory listing ({project}):')
+print(f'\\nDirectory listing ({project}):')
 for item in project.iterdir():
     print(f'  {item.name}/' if item.is_dir() else f'  {item.name}')
 
 # Recursive glob
-print(f'\nAll .py files:')
+print(f'\\nAll .py files:')
 for py_file in project.rglob('*.py'):
     print(f'  {py_file}')
 
 # --- Path properties ---
 py_file = Path('project/src/main.py')
-print(f'\nProperties of {py_file}:')
+print(f'\\nProperties of {py_file}:')
 print(f'  exists: {py_file.exists()}')
 print(f'  size: {py_file.stat().st_size} bytes')
 print(f'  modified: {py_file.stat().st_mtime}')
 
 # --- Path comparison ---
-print(f'\nPath comparison:')
+print(f'\\nPath comparison:')
 print(f'  project/src == project/src: {Path("project/src") == Path("project/src")}')
 print(f'  project/src == project\\src: {Path("project/src") == Path("project/src")}')
 
@@ -515,10 +515,10 @@ old = Path('project/src/old_name.py')
 old.write_text('old')
 new = old.with_name('new_name.py')
 old.rename(new)
-print(f'\nRenamed: {old} -> {new} (exists: {new.exists()})')
+print(f'\\nRenamed: {old} -> {new} (exists: {new.exists()})')
 
 # --- Home and cwd ---
-print(f'\nHome: {Path.home()}')
+print(f'\\nHome: {Path.home()}')
 print(f'CWD: {Path.cwd()}')
 
 # --- os.path vs pathlib ---
@@ -529,7 +529,7 @@ print(f'CWD: {Path.cwd()}')
 # os.path.basename(p) -> Path(p).name
 # os.path.splitext(p) -> (Path(p).stem, Path(p).suffix)
 
-print(f'\nos.path -> pathlib equivalents:')
+print(f'\\nos.path -> pathlib equivalents:')
 print(f'  join: {os.path.join("a", "b")} -> {Path("a") / "b"}')
 
 # Cleanup
@@ -538,7 +538,7 @@ for d in ['output', 'project']:
     if Path(d).exists():
         shutil.rmtree(d)
 
-print("\npathlib mastery complete!")`
+print("\\npathlib mastery complete!")`
     },
     {
       "type": "h2",
@@ -573,10 +573,10 @@ print('JSON written to data.json')
 # Reading JSON
 with open('data.json', 'r') as f:
     loaded = json.load(f)
-print(f'\nJSON loaded: {loaded}')
+print(f'\\nJSON loaded: {loaded}')
 
 # Pretty printing
-print(f'\nPretty JSON:\n{json.dumps(data, indent=2, sort_keys=True)}')
+print(f'\\nPretty JSON:\\n{json.dumps(data, indent=2, sort_keys=True)}')
 
 # Custom encoder for non-JSON types
 from datetime import datetime
@@ -587,8 +587,8 @@ class DateTimeEncoder(json.JSONEncoder):
             return obj.isoformat()
         return super().default(obj)
 
-with datetime_data := {'created': datetime.now()}:
-    print(f'\nCustom encoder: {json.dumps(datetime_data, cls=DateTimeEncoder)}')
+datetime_data = {'created': datetime.now()}
+print(f'\\nCustom encoder: {json.dumps(datetime_data, cls=DateTimeEncoder)}')
 
 # --- CSV (Comma-Separated Values) ---
 import csv
@@ -605,7 +605,7 @@ with open('data.csv', 'w', newline='') as f:
     writer = csv.writer(f)
     writer.writerows(records)
 
-print(f'\nCSV written to data.csv')
+print(f'\\nCSV written to data.csv')
 
 # Reading CSV
 with open('data.csv', 'r', newline='') as f:
@@ -614,7 +614,7 @@ with open('data.csv', 'r', newline='') as f:
         print(f'  {row}')
 
 # DictReader (access by column name)
-print(f'\nDictReader:')
+print(f'\\nDictReader:')
 with open('data.csv', 'r', newline='') as f:
     reader = csv.DictReader(f)
     for row in reader:
@@ -644,11 +644,11 @@ with open('data.pkl', 'wb') as f:
 with open('data.pkl', 'rb') as f:
     unpickled = pickle.load(f)
 
-print(f'\nPickle round-trip: {unpickled}')
+print(f'\\nPickle round-trip: {unpickled}')
 print(f'  Same object: {picklable == unpickled}')
 
 # Security warning
-print(f'\n⚠️  SECURITY WARNING: Never unpickle data from untrusted sources!')
+print(f'\\n⚠️  SECURITY WARNING: Never unpickle data from untrusted sources!')
 print(f'  pickle can execute arbitrary code during deserialization.')
 
 # --- Format comparison ---
@@ -658,7 +658,7 @@ formats = {
     'Pickle': 'Python-only, arbitrary objects, fast, INSECURE with untrusted data',
 }
 
-print(f'\nFormat comparison:')
+print(f'\\nFormat comparison:')
 for fmt, desc in formats.items():
     print(f'  {fmt}: {desc}')
 
@@ -668,7 +668,7 @@ for fname in ['data.json', 'data.csv', 'output.csv', 'data.pkl']:
     if os.path.exists(fname):
         os.unlink(fname)
 
-print("\nJSON, CSV, and Pickle mastery complete!")`
+print("\\nJSON, CSV, and Pickle mastery complete!")`
     },
     {
       "type": "h2",
@@ -797,7 +797,7 @@ def main():
         json.dump(sample_config, f, indent=2)
 
     # Load from JSON
-    print(f'\nLoading from JSON:')
+    print(f'\\nLoading from JSON:')
     config = ConfigReader.from_json('app_config.json')
     print(f'  Debug: {config.debug}')
     print(f'  Log Level: {config.log_level}')
@@ -806,12 +806,12 @@ def main():
 
     # Validate
     errors = ConfigReader.validate(config)
-    print(f'\nValidation: {"PASS" if not errors else "FAIL"}')
+    print(f'\\nValidation: {"PASS" if not errors else "FAIL"}')
     for error in errors:
         print(f'  Error: {error}')
 
     # Test with missing file (uses defaults)
-    print(f'\nLoading from missing file:')
+    print(f'\\nLoading from missing file:')
     default_config = ConfigReader.from_json('nonexistent.json')
     print(f'  Debug: {default_config.debug} (default)')
     print(f'  DB Host: {default_config.database.host} (default)')
@@ -934,29 +934,29 @@ def main():
     # Analyze
     analyzer = CSVAnalyzer('sales.csv').load()
     
-    print(f'\nTotal Records: {len(analyzer.records)}')
+    print(f'\\nTotal Records: {len(analyzer.records)}')
     print(f'Total Revenue: \${analyzer.total_revenue():,.2f}')
     print(f'Average Units: {analyzer.average_units():.1f}')
     
-    print(f'\nRevenue by Region:')
+    print(f'\\nRevenue by Region:')
     for region, records in analyzer.by_region().items():
         revenue = sum(r.revenue for r in records)
         print(f'  {region}: \${revenue:,.2f} ({len(records)} records)')
     
-    print(f'\nTop Products:')
+    print(f'\\nTop Products:')
     for product, revenue in analyzer.top_products(3):
         print(f'  {product}: \${revenue:,.2f}')
     
-    print(f'\nNorth Region Records:')
+    print(f'\\nNorth Region Records:')
     for r in analyzer.filter_by_region('North'):
         print(f'  {r.date}: {r.product} - \${r.revenue:.2f}')
     
     # Export summary
     analyzer.export_summary('sales_summary.csv')
-    print(f'\nSummary exported to sales_summary.csv')
+    print(f'\\nSummary exported to sales_summary.csv')
     
     with open('sales_summary.csv', 'r') as f:
-        print(f'\nSummary content:\n{f.read()}')
+        print(f'\\nSummary content:\\n{f.read()}')
 
     # Cleanup
     for f in ['sales.csv', 'sales_summary.csv']:
@@ -1121,23 +1121,23 @@ def main():
         json.dump(sample2, f)
 
     # Format and display
-    print(f'\nFormatted JSON (config1):')
+    print(f'\\nFormatted JSON (config1):')
     print(JSONPrettyPrinter.format_json(sample1, indent=2))
     
     # Validate
-    print(f'\nValidation:')
+    print(f'\\nValidation:')
     for fname in ['config1.json', 'config2.json']:
         valid, error = JSONPrettyPrinter.validate_file(fname)
         print(f'  {fname}: {"VALID" if valid else f"INVALID - {error}"}')
     
     # Analyze structure
-    print(f'\nStructure Analysis (config1):')
+    print(f'\\nStructure Analysis (config1):')
     stats = JSONPrettyPrinter.analyze_structure(sample1)
     for key, value in stats.items():
         print(f'  {key}: {value}')
     
     # Compare
-    print(f'\nComparison (config1 vs config2):')
+    print(f'\\nComparison (config1 vs config2):')
     diff = JSONPrettyPrinter.compare_files('config1.json', 'config2.json')
     for category, items in diff.items():
         if items and category != 'same':
@@ -1274,7 +1274,7 @@ class LogParser:
                 if module and entry.module != module:
                     continue
                 ts = entry.timestamp.strftime('%Y-%m-%d %H:%M:%S') if entry.timestamp else 'INVALID'
-                f.write(f'{ts} {entry.level} [{entry.module}] {entry.message}\n')
+                f.write(f'{ts} {entry.level} [{entry.module}] {entry.message}\\n')
 
 def main():
     print('=' * 50)
@@ -1299,33 +1299,33 @@ def main():
     
     with open('app.log', 'w') as f:
         for line in log_lines:
-            f.write(line + '\n')
+            f.write(line + '\\n')
 
     parser = LogParser('app.log')
     
     # Parse all entries
-    print(f'\nAll entries:')
+    print(f'\\nAll entries:')
     for entry in parser.parse():
         ts = entry.timestamp.strftime('%H:%M:%S') if entry.timestamp else 'INVALID'
         print(f'  [{ts}] {entry.level:12} [{entry.module:12}] {entry.message[:40]}')
     
     # Filter by level
-    print(f'\nERROR entries:')
+    print(f'\\nERROR entries:')
     for entry in parser.filter_by_level('ERROR'):
         print(f'  Line {entry.line_num}: {entry.message}')
     
     # Statistics
-    print(f'\nLog Statistics:')
+    print(f'\\nLog Statistics:')
     stats = parser.statistics()
     for key, value in stats.items():
         print(f'  {key}: {value}')
     
     # Export filtered
     parser.export_filtered('errors_only.log', level='ERROR')
-    print(f'\nExported ERROR entries to errors_only.log')
+    print(f'\\nExported ERROR entries to errors_only.log')
     
     with open('errors_only.log', 'r') as f:
-        print(f'Content:\n{f.read()}')
+        print(f'Content:\\n{f.read()}')
 
     # Cleanup
     for f in ['app.log', 'errors_only.log']:

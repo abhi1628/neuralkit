@@ -50,7 +50,7 @@ print(f"double(5) = {double(5)}")  # 10
 # === INSPECTING CLOSURES ===
 # Closures have a __closure__ attribute
 
-print(f"\ntriple.__closure__: {triple.__closure__}")
+print(f"\\ntriple.__closure__: {triple.__closure__}")
 print(f"triple.__closure__[0].cell_contents: {triple.__closure__[0].cell_contents}")
 print(f"double.__closure__[0].cell_contents: {double.__closure__[0].cell_contents}")
 
@@ -60,7 +60,7 @@ print(f"double.__closure__[0].cell_contents: {double.__closure__[0].cell_content
 def regular_function(x):
     return x + 1
 
-print(f"\nregular.__closure__: {regular_function.__closure__}")
+print(f"\\nregular.__closure__: {regular_function.__closure__}")
 
 # === CLOSURES CAPTURE BY REFERENCE ===
 # The closure holds a reference, not a copy
@@ -76,7 +76,7 @@ def make_counter():
 counter_a = make_counter()
 counter_b = make_counter()
 
-print(f"\nCounter A: {counter_a()}")  # 1
+print(f"\\nCounter A: {counter_a()}")  # 1
 print(f"Counter A: {counter_a()}")  # 2
 print(f"Counter B: {counter_b()}")  # 1 (independent!)
 print(f"Counter A: {counter_a()}")  # 3
@@ -92,7 +92,7 @@ def make_tracker():
     return track
 
 tracker = make_tracker()
-print(f"\nTrack 10: {tracker(10)}")
+print(f"\\nTrack 10: {tracker(10)}")
 print(f"Track 20: {tracker(20)}")
 print(f"Track 30: {tracker(30)}")
 
@@ -107,13 +107,13 @@ def make_power(base, exponent):
 power_2_3 = make_power(2, 3)
 power_3_2 = make_power(3, 2)
 
-print(f"\n2^3 = {power_2_3()}")
+print(f"\\n2^3 = {power_2_3()}")
 print(f"3^2 = {power_3_2()}")
 
 # Inspect multiple closures
 print(f"power_2_3 closures: {[cell.cell_contents for cell in power_2_3.__closure__]}")
 
-print("\nClosure fundamentals complete!")`
+print("\\nClosure fundamentals complete!")`
     },
     {
       "type": "h2",
@@ -146,7 +146,7 @@ def make_power(exponent):
 square = make_power(2)
 cube = make_power(3)
 
-print(f"\nsquare(5) = {square(5)}")
+print(f"\\nsquare(5) = {square(5)}")
 print(f"cube(3) = {cube(3)}")
 
 # --- Formatter factory ---
@@ -159,7 +159,7 @@ def make_formatter(template):
 currency_format = make_formatter("\${value:.2f}")
 percent_format = make_formatter("{value:.1%}")
 
-print(f"\nCurrency: {currency_format(99.99)}")
+print(f"\\nCurrency: {currency_format(99.99)}")
 print(f"Percent: {percent_format(0.856)}")
 
 # --- Validator factory ---
@@ -172,7 +172,7 @@ def make_validator(min_val, max_val):
 validate_percentage = make_validator(0, 100)
 validate_age = make_validator(0, 150)
 
-print(f"\nIs 50 valid percent? {validate_percentage(50)}")
+print(f"\\nIs 50 valid percent? {validate_percentage(50)}")
 print(f"Is 200 valid percent? {validate_percentage(200)}")
 print(f"Is 25 valid age? {validate_age(25)}")
 
@@ -215,10 +215,10 @@ is_adult = make_predicate('age', 'ge', 18)
 alice = Person('Alice', 30)
 bob = Person('Bob', 15)
 
-print(f"\nAlice is adult? {is_adult(alice)}")
+print(f"\\nAlice is adult? {is_adult(alice)}")
 print(f"Bob is adult? {is_adult(bob)}")
 
-print("\nFactory functions mastery complete!")`
+print("\\nFactory functions mastery complete!")`
     },
     {
       "type": "h2",
@@ -283,7 +283,7 @@ def make_accumulator():
     return add
 
 acc = make_accumulator()
-print(f"\nAccumulator: {acc(10)}")
+print(f"\\nAccumulator: {acc(10)}")
 print(f"Accumulator: {acc(20)}")
 print(f"Accumulator: {acc(30)}")
 
@@ -302,7 +302,7 @@ def outer():
     inner()
     print(f"  Outer sees: {local_config}")
 
-print(f"\nBefore outer: {config}")
+print(f"\\nBefore outer: {config}")
 outer()
 print(f"After outer: {config} (unchanged)")
 
@@ -329,14 +329,14 @@ def make_bank_account(balance):
 
 deposit, withdraw, get_balance, get_history = make_bank_account(1000)
 
-print(f"\nBank account:")
+print(f"\\nBank account:")
 print(f"  Initial: \${get_balance()}")
 print(f"  Deposit $500: \${deposit(500)}")
 print(f"  Withdraw $200: \${withdraw(200)}")
 print(f"  Balance: \${get_balance()}")
 print(f"  History: {get_history()}")
 
-print("\nnonlocal mastery complete!")`
+print("\\nnonlocal mastery complete!")`
     },
     {
       "type": "h2",
@@ -378,7 +378,7 @@ def make_multipliers_fixed():
     return multipliers
 
 fixed = make_multipliers_fixed()
-print(f"\nFixed multipliers (default arg):")
+print(f"\\nFixed multipliers (default arg):")
 for i, mult in enumerate(fixed, 1):
     print(f"  {i}x(10) = {mult(10)}")
 
@@ -391,7 +391,7 @@ def make_multipliers_factory():
     return [make_multiplier(i) for i in range(1, 6)]
 
 factory = make_multipliers_factory()
-print(f"\nFixed multipliers (factory):")
+print(f"\\nFixed multipliers (factory):")
 for i, mult in enumerate(factory, 1):
     print(f"  {i}x(10) = {mult(10)}")
 
@@ -405,7 +405,7 @@ def make_multipliers_partial():
     return [partial(multiply, i) for i in range(1, 6)]
 
 partial_multipliers = make_multipliers_partial()
-print(f"\nFixed multipliers (partial):")
+print(f"\\nFixed multipliers (partial):")
 for i, mult in enumerate(partial_multipliers, 1):
     print(f"  {i}x(10) = {mult(10)}")
 
@@ -415,7 +415,7 @@ def make_multipliers_comprehension():
     return [(lambda i: lambda x: x * i)(i) for i in range(1, 6)]
 
 comp = make_multipliers_comprehension()
-print(f"\nFixed multipliers (comprehension):")
+print(f"\\nFixed multipliers (comprehension):")
 for i, mult in enumerate(comp, 1):
     print(f"  {i}x(10) = {mult(10)}")
 
@@ -439,7 +439,7 @@ for i in range(3):
     btn.on_click(lambda: print(f"Clicked button {i}"))
     buttons_buggy.append(btn)
 
-print(f"\nBuggy buttons:")
+print(f"\\nBuggy buttons:")
 for btn in buttons_buggy:
     btn.click()  # All print 'Clicked button 2'!
 
@@ -450,11 +450,11 @@ for i in range(3):
     btn.on_click(lambda i=i: print(f"Clicked button {i}"))
     buttons_fixed.append(btn)
 
-print(f"\nFixed buttons:")
+print(f"\\nFixed buttons:")
 for btn in buttons_fixed:
     btn.click()
 
-print("\nLate binding trap mastery complete!")`
+print("\\nLate binding trap mastery complete!")`
     },
     {
       "type": "h2",
@@ -554,19 +554,19 @@ def main():
 
     # Simple counter
     counter = CounterFactory.simple_counter(10)
-    print(f"\nSimple counter:")
+    print(f"\\nSimple counter:")
     for _ in range(5):
         print(f"  {counter()}")
 
     # Step counter
     counter_5 = CounterFactory.step_counter(0, 5)
-    print(f"\nStep counter (by 5):")
+    print(f"\\nStep counter (by 5):")
     for _ in range(5):
         print(f"  {counter_5()}")
 
     # Bidirectional counter
     inc, dec, reset, get = CounterFactory.bidirectional_counter(100)
-    print(f"\nBidirectional counter:")
+    print(f"\\nBidirectional counter:")
     print(f"  Initial: {get()}")
     print(f"  Increment: {inc()}")
     print(f"  Increment: {inc()}")
@@ -575,13 +575,13 @@ def main():
 
     # Modulo counter
     mod = CounterFactory.modulo_counter(5)
-    print(f"\nModulo counter (mod 5):")
+    print(f"\\nModulo counter (mod 5):")
     for _ in range(10):
         print(f"  {mod()}")
 
     # Event counter
     count_event, get_counts = CounterFactory.event_counter(['click', 'scroll', 'hover'])
-    print(f"\nEvent counter:")
+    print(f"\\nEvent counter:")
     for event in ['click', 'click', 'scroll', 'hover', 'click', 'scroll']:
         count_event(event)
     print(f"  Counts: {get_counts()}")
@@ -589,7 +589,7 @@ def main():
     # Multiple independent counters
     c1 = CounterFactory.simple_counter(0)
     c2 = CounterFactory.simple_counter(100)
-    print(f"\nIndependent counters:")
+    print(f"\\nIndependent counters:")
     print(f"  c1: {c1()}, {c1()}, {c1()}")
     print(f"  c2: {c2()}, {c2()}, {c2()}")
 
@@ -667,7 +667,7 @@ def main():
 
     # Buggy version
     buggy = MultiplierFactory.buggy_version()
-    print(f"\nBuggy version (all should be 10, 20, 30, 40, 50):")
+    print(f"\\nBuggy version (all should be 10, 20, 30, 40, 50):")
     for i, mult in enumerate(buggy, 1):
         result = mult(10)
         status = "✓" if result == i * 10 else "✗ BUG!"
@@ -683,7 +683,7 @@ def main():
 
     for name, factory in fixes:
         multipliers = factory()
-        print(f"\n{name}:")
+        print(f"\\n{name}:")
         for i, mult in enumerate(multipliers, 1):
             result = mult(10)
             status = "✓" if result == i * 10 else "✗"
@@ -691,14 +691,14 @@ def main():
 
     # Power factory
     powers = MultiplierFactory.power_factory()
-    print(f"\nPower functions (2^1 to 2^5):")
+    print(f"\\nPower functions (2^1 to 2^5):")
     for i, power in enumerate(powers, 1):
         print(f"  2^{i} = {power(2)}")
 
     # Scale factory
     scales = [0.5, 1.0, 2.0, 3.14]
     scalers = MultiplierFactory.scale_factory(scales)
-    print(f"\nScale functions (input=10):")
+    print(f"\\nScale functions (input=10):")
     for factor, scale in zip(scales, scalers):
         print(f"  {factor}x: {scale(10)}")
 
@@ -813,7 +813,7 @@ def main():
     print("=" * 50)
 
     # Class-based builder
-    print(f"\n--- Class-based builder ---")
+    print(f"\\n--- Class-based builder ---")
     builder = ConfigBuilder()
     config = (builder
         .add_setting('host', '0.0.0.0')
@@ -823,7 +823,7 @@ def main():
     print(f"Config: {config}")
 
     # Closure-based builder
-    print(f"\n--- Closure-based builder ---")
+    print(f"\\n--- Closure-based builder ---")
     set_val, validate, build, get = ClosureConfig.make_app_config()
 
     # Modify configuration
@@ -840,7 +840,7 @@ def main():
     print(f"Built config: {config}")
 
     # Database config
-    print(f"\n--- Database config ---")
+    print(f"\\n--- Database config ---")
     set_val, validate, build, get = ClosureConfig.make_db_config()
     set_val('host', 'db.example.com')
     set_val('database', 'production')
@@ -851,7 +851,7 @@ def main():
     print(f"DB Config: {db_config}")
 
     # Validation error demo
-    print(f"\n--- Validation error ---")
+    print(f"\\n--- Validation error ---")
     set_val, validate, build, get = ClosureConfig.make_app_config()
     set_val('port', 99999)  # Invalid port
     try:
@@ -929,7 +929,7 @@ class LateBindingDemo:
 
         # Buggy version
         buggy = LateBindingDemo.demonstrate_bug()
-        print(f"\nBuggy version (expected 0,1,2,3,4):")
+        print(f"\\nBuggy version (expected 0,1,2,3,4):")
         results = [f() for f in buggy]
         print(f"  Results: {results}")
         print(f"  Status: {'PASS' if results == list(range(5)) else 'FAIL - All return last value!'}")
@@ -947,14 +947,14 @@ class LateBindingDemo:
             funcs = fix()
             results = [f() for f in funcs]
             status = 'PASS' if results == list(range(5)) else 'FAIL'
-            print(f"\n{name}:")
+            print(f"\\n{name}:")
             print(f"  Results: {results}")
             print(f"  Status: {status}")
 
     @staticmethod
     def real_world_example():
         """Real-world example: event handlers in a GUI."""
-        print(f"\n\nREAL-WORLD EXAMPLE: Event Handlers")
+        print(f"\\n\\nREAL-WORLD EXAMPLE: Event Handlers")
         print("=" * 50)
 
         class Button:
@@ -968,7 +968,7 @@ class LateBindingDemo:
                     self.handler()
 
         # BUGGY: All buttons do the same thing
-        print(f"\nBuggy buttons:")
+        print(f"\\nBuggy buttons:")
         buttons_buggy = []
         for i in range(3):
             btn = Button(f"Button {i}")
@@ -979,7 +979,7 @@ class LateBindingDemo:
             btn.click()
 
         # FIXED: Each button has its own handler
-        print(f"\nFixed buttons:")
+        print(f"\\nFixed buttons:")
         buttons_fixed = []
         for i in range(3):
             btn = Button(f"Button {i}")
@@ -992,7 +992,7 @@ class LateBindingDemo:
     @staticmethod
     def inspect_closures():
         """Inspect closure internals."""
-        print(f"\n\nCLOSURE INSPECTION")
+        print(f"\\n\\nCLOSURE INSPECTION")
         print("=" * 50)
 
         def make_closure(value):
@@ -1011,7 +1011,7 @@ class LateBindingDemo:
         print(f"  Cell 1 (y): {c1.__closure__[1].cell_contents}")
         print(f"  Result: {c1()}")
 
-        print(f"\nClosure 2 (value=10):")
+        print(f"\\nClosure 2 (value=10):")
         print(f"  __closure__: {c2.__closure__}")
         print(f"  Cell 0 (x): {c2.__closure__[0].cell_contents}")
         print(f"  Cell 1 (y): {c2.__closure__[1].cell_contents}")
@@ -1023,11 +1023,11 @@ def main():
     LateBindingDemo.real_world_example()
     LateBindingDemo.inspect_closures()
 
-    print(f"\n\nSUMMARY")
+    print(f"\\n\\nSUMMARY")
     print("=" * 50)
     print("The late binding trap occurs when closures in a loop")
     print("capture the VARIABLE instead of its VALUE.")
-    print("\nFixes:")
+    print("\\nFixes:")
     print("  1. Default argument: lambda i=i: ...")
     print("  2. Factory function: def make(n): return lambda: n")
     print("  3. functools.partial: partial(func, i)")

@@ -756,7 +756,7 @@ const post = {
     {
       "type": "code-block",
       "label": "Slicing Problem in C++",
-      "code": "class Base {\npublic:\n    virtual void show() { cout << \"Base\" << endl; }\n    int baseData;\n};\n\nclass Derived : public Base {\npublic:\n    void show() override { cout << \"Derived\" << endl; }\n    int derivedData;\n};\n\nint main() {\n    Derived d;\n    Base b = d;        // SLICING: derivedData lost, vptr reset to Base\n    b.show();          // Prints 'Base' — polymorphism broken!\n\n    Base *bp = &d;     // No slicing — pointer to full Derived object\n    bp->show();        // Prints 'Derived' — polymorphism works\n    return 0;\n}"
+      "code": "#include <iostream>\nusing namespace std;\n\nclass Base {\npublic:\n    virtual void show() { cout << \"Base\" << endl; }\n    int baseData;\n};\n\nclass Derived : public Base {\npublic:\n    void show() override { cout << \"Derived\" << endl; }\n    int derivedData;\n};\n\nint main() {\n    Derived d;\n    Base b = d;        // SLICING: derivedData lost, vptr reset to Base\n    b.show();          // Prints 'Base' — polymorphism broken!\n\n    Base *bp = &d;     // No slicing — pointer to full Derived object\n    bp->show();        // Prints 'Derived' — polymorphism works\n    return 0;\n}"
     },
     {
       "type": "h2",
