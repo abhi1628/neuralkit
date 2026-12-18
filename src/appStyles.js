@@ -165,6 +165,11 @@ const appStyles = `
   .tool-card-inactive { background: var(--bg-secondary) !important; border-color: var(--border-medium) !important; }
   .tool-card-inactive:hover { border-color: var(--accent) !important; }
 
+  /* Tighter link spacing on narrower desktops so all links fit on one line */
+  @media (max-width: 1300px) {
+    .nav-links { gap: 14px; }
+  }
+
   /* Collapse the nav earlier so the links never wrap (was 768px) */
   @media (max-width: 1100px) {
     .nav-links { display: none !important; }
