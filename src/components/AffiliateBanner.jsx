@@ -1,11 +1,11 @@
 // components/AffiliateBanner.jsx — Context-aware affiliate recommendations
 // WITH per-link disclosure badge for compliance
 
-import { useTheme } from '../ThemeContext';
 
 // ── Affiliate link database (update with your actual codes) ───
 const AFFILIATE_LINKS = {
   hostinger: {
+    affiliate: true,
     name: 'Hostinger',
     url: 'https://hostinger.com?REFERRALCODE=YOURCODE', // Replace with your code
     cta: 'Host your projects for ₹62/month →',
@@ -18,6 +18,7 @@ const AFFILIATE_LINKS = {
     desc: 'Student-friendly hosting with free SSL, 99.9% uptime, and 24/7 support.'
   },
   scaler: {
+    affiliate: true,
     name: 'Scaler Academy',
     url: 'https://scaler.com?referral=YOURCODE', // Replace with your code
     cta: 'FAANG prep with mentorship →',
@@ -30,6 +31,7 @@ const AFFILIATE_LINKS = {
     desc: 'Structured DSA + System Design + Mock Interviews with industry mentors.'
   },
   udemy: {
+    affiliate: true,
     name: 'Udemy',
     url: 'https://udemy.com?referralCode=YOURCODE', // Replace per course
     cta: 'Deep dive with video course →',
@@ -42,6 +44,7 @@ const AFFILIATE_LINKS = {
     desc: 'Lifetime access. Learn at your own pace with hands-on projects.'
   },
   coursera: {
+    affiliate: true,
     name: 'Coursera',
     url: 'https://coursera.org', // Replace per course
     cta: 'University certificate program →',
@@ -54,15 +57,16 @@ const AFFILIATE_LINKS = {
     desc: 'Learn from Stanford, Michigan, IBM. Shareable certificates for LinkedIn.'
   },
   youtube: {
-    name: 'YouTube',
-    url: 'https://youtube.com/@pyofpython9668',
-    cta: 'Watch video tutorial →',
+    name: 'pyofpython on YouTube',
+    url: 'https://www.youtube.com/@pyofpython9668',
+    cta: 'Watch video tutorials →',
+    label: 'From the author',
     icon: '▶️',
-    color: '#ff0000',
-    bgLight: 'rgba(255,0,0,0.06)',
-    bgDark: 'rgba(255,0,0,0.1)',
-    borderLight: 'rgba(255,0,0,0.2)',
-    borderDark: 'rgba(255,0,0,0.3)',
+    color: '#0d6e63',
+    bgLight: 'rgba(13,110,99,0.05)',
+    bgDark: 'rgba(60,197,173,0.08)',
+    borderLight: 'rgba(13,110,99,0.18)',
+    borderDark: 'rgba(60,197,173,0.25)',
     desc: 'Step-by-step coding walkthroughs on @pyofpython.'
   }
 };
@@ -136,14 +140,19 @@ const TOPIC_MAP = {
   'default': 'youtube'
 };
 
+// A partner is shown only once its link carries a real referral code. Until then the placeholder
+// URLs ("YOURCODE") would label ordinary links as "Affiliate", which is not true, so we fall back
+// to your own YouTube channel instead.
+const isConfigured = (a) => Boolean(a) && (!a.affiliate || !/YOURCODE/i.test(a.url));
+
 function matchAffiliate(slug) {
   const lowerSlug = slug.toLowerCase();
-
-  // Check for exact matches first
+  // Match whole slug words, so "ai" matches "agentic-ai-…" but not "detail" or "main".
+  const words = lowerSlug.split('-');
   for (const [keyword, brand] of Object.entries(TOPIC_MAP)) {
-    if (lowerSlug.includes(keyword)) return brand;
+    const hit = keyword.includes('-') ? lowerSlug.includes(keyword) : words.includes(keyword);
+    if (hit && isConfigured(AFFILIATE_LINKS[brand])) return brand;
   }
-
   return 'youtube'; // Default: promote your own channel
 }
 
@@ -180,7 +189,7 @@ export default function AffiliateBanner({ slug, theme }) {
   const brand = matchAffiliate(slug);
   const affiliate = AFFILIATE_LINKS[brand];
 
-  if (!affiliate) return null;
+  if (!isConfigured(affiliate)) return null;
 
   const bg = isDark ? affiliate.bgDark : affiliate.bgLight;
   const border = isDark ? affiliate.borderDark : affiliate.borderLight;
@@ -234,7 +243,7 @@ export default function AffiliateBanner({ slug, theme }) {
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               fontWeight: 700
-            }}>Recommended</span>
+            }}>{affiliate.label || 'Recommended'}</span>
             <div style={{
               fontFamily: "'IBM Plex Sans', sans-serif",
               fontWeight: 700,
@@ -247,7 +256,7 @@ export default function AffiliateBanner({ slug, theme }) {
               flexWrap: 'wrap'
             }}>
               {affiliate.name}
-              <DisclosureBadge isDark={isDark} />
+              {affiliate.affiliate && <DisclosureBadge isDark={isDark} />}
             </div>
           </div>
           <span style={{
@@ -258,8 +267,8 @@ export default function AffiliateBanner({ slug, theme }) {
             fontWeight: 700,
             padding: '6px 14px',
             borderRadius: '8px',
-            whiteSpace: 'nowrap',
-            flexShrink: 0
+            maxWidth: '100%',
+            overflowWrap: 'anywhere'
           }}>{affiliate.cta}</span>
         </div>
         <p style={{
@@ -288,8 +297,9 @@ export function MultiAffiliateBanner({ slug, theme }) {
     'resume': ['scaler', 'udemy']
   };
 
-  const brands = Object.entries(multiMatch).find(([k]) => lowerSlug.includes(k))?.[1];
-  if (!brands) return <AffiliateBanner slug={slug} theme={theme} />;
+  const brands = Object.entries(multiMatch).find(([k]) => lowerSlug.includes(k))?.[1]
+    ?.filter((b) => isConfigured(AFFILIATE_LINKS[b]));
+  if (!brands?.length) return <AffiliateBanner slug={slug} theme={theme} />;
 
   return (
     <div style={{ margin: '32px 0' }}>
@@ -303,7 +313,7 @@ export function MultiAffiliateBanner({ slug, theme }) {
       }}>
         Continue Learning
       </div>
-      {brands.map((brand, i) => (
+      {brands.map((brand) => (
         <AffiliateBanner key={brand} slug={brand} theme={theme} />
       ))}
     </div>

@@ -24,7 +24,7 @@ const clampStars = (v) => Math.min(5, Math.max(0, Math.round(Number(v)) || 0));
 const mask = (n) => (!n || n === 'Anonymous' ? 'Anonymous' : String(n).split(' ').filter(Boolean).map((p) => `${[...p][0]}***`).join(' '));
 const lastSent = () => { try { return Number(localStorage.getItem(LS_LAST)) || 0; } catch { return 0; } };
 
-export default function UserFeedback() {
+export default function UserFeedback({ embedded = false }) {
   const text1 = 'var(--text-primary)';
   const text2 = 'var(--text-secondary)';
   const text3 = 'var(--text-muted)';
@@ -119,8 +119,8 @@ export default function UserFeedback() {
   const disabled = rating === 0 || submitting;
 
   return (
-    <section style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px) 64px' }}>
-      <div className="panel" style={{ padding: 'clamp(20px, 5vw, 32px)', maxWidth: '760px' }}>
+    <Wrapper embedded={embedded}>
+      <div className="panel" style={{ padding: embedded ? 'clamp(18px, 5vw, 32px)' : 'clamp(20px, 5vw, 32px)', maxWidth: embedded ? 'none' : '760px', minWidth: 0 }}>
         <div className="section-kicker">Feedback</div>
         <h2 className="section-title" style={{ fontSize: '1.3rem' }}>Tell me what to fix or build next</h2>
         <p style={{ color: text3, fontSize: '0.88rem', margin: '6px 0 22px' }}>A rating is enough. Comments help more.</p>
@@ -133,7 +133,7 @@ export default function UserFeedback() {
           ) : (
             <form onSubmit={(e) => { e.preventDefault(); submitFeedback(); }} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }} noValidate>
               <div role="radiogroup" aria-label="Rate your experience from 1 to 5 stars" style={{ display: 'flex', gap: '2px', alignItems: 'center', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.85rem', color: text2, marginRight: '8px' }}>Your rating:</span>
+                <span style={{ fontSize: '0.85rem', color: text2, flexBasis: '100%', marginBottom: 2 }}>Your rating</span>
                 {[1, 2, 3, 4, 5].map((s) => (
                   <button key={s} type="button" ref={(el) => { starRefs.current[s - 1] = el; }} role="radio" aria-checked={rating === s} aria-label={`${s} star${s > 1 ? 's' : ''}`} tabIndex={rating === s || (rating === 0 && s === 1) ? 0 : -1}
                     onClick={() => setRating(s)} onKeyDown={(e) => onStarKey(e, s)} onMouseEnter={() => setHoverRating(s)} onMouseLeave={() => setHoverRating(0)}
@@ -245,6 +245,12 @@ export default function UserFeedback() {
           )}
         </div>
       </div>
-    </section>
+    </Wrapper>
   );
+}
+
+// Standalone it brings its own page section; embedded it sits inside the home page's Ask + Feedback grid.
+function Wrapper({ embedded, children }) {
+  if (embedded) return children;
+  return <section style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px) 64px' }}>{children}</section>;
 }

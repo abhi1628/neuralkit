@@ -187,6 +187,7 @@ for (const post of BLOG_POSTS) {
 <p class="lede">${esc(post.excerpt)}</p>
 ${content.map(block).join('\n')}
 ${Array.isArray(post.tags) && post.tags.length ? `<p class="meta">Tags: ${post.tags.map(esc).join(', ')}</p>` : ''}
+<aside><p><strong>Written by ${esc(AUTHOR)}</strong>, CSE faculty at Baderia Global Institute of Engineering &amp; Management, Jabalpur, with M.Tech degrees in Data Science and VLSI Design. He builds ZeroAPI and writes these guides from what his students ask in class. <a href="/about">More about the author</a></p></aside>
 </article></main>`;
   write(urlPath, page({
     urlPath, title: `${post.title} | ZeroAPI Learn`, description, type: 'article', body,
