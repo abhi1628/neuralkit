@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { CHALLENGE_CATEGORIES } from "../data/breakitChallenges";
+import PageFeedback from "../components/PageFeedback";
 
 // Challenge content lives in src/data/breakitChallenges.js
 
@@ -251,6 +252,8 @@ export default function BreakItChallenge({ theme }) {
             </button>
           )}
         </div>
+
+        <PageFeedback what="challenge" />
 
         <div style={{ marginTop: "40px", textAlign: "center" }}>
           <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "14px" }}>

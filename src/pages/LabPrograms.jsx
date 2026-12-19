@@ -7,6 +7,7 @@ import { useTheme } from '../ThemeContext';
 import { LAB_LANGUAGES, labLanguage } from '../data/labPrograms';
 import CodeBlock from '../components/CodeBlock';
 import BackButton from '../components/BackButton';
+import PageFeedback from '../components/PageFeedback';
 
 const LAB_META = {
   hub: {
@@ -108,6 +109,7 @@ function LanguagePage({ L }) {
           <OutputBox c={c} title="Output">{p.output}</OutputBox>
         </section>
       ))}
+      <PageFeedback what="page" />
     </Shell>
   );
 }

@@ -15,6 +15,7 @@
 //  • optional moderation (FEEDBACK_MODERATION=1): new messages stay hidden until you tick `approved` in Supabase
 //  • GET returns only safe columns (still an ARRAY, so the old front-end keeps working) and GET ?summary=1 returns
 //    { count, average, distribution }; both are CDN-cached
+//  • GET ?page=/learn/slug returns that page's feedback { count, average, reviews } (written reviews first)
 //  • extra optional columns (category, page, email, approved, flagged) — run api/feedback-migration.sql, then set
 //    FEEDBACK_EXTENDED=1. Without them everything still works with the original 5 columns.
 //
@@ -101,6 +102,13 @@ async function forget(redis, key) { // undo firstTime() when the save fails, so 
   try { if (redis) await redis.del(key); else mem.delete(key); } catch { /* best effort */ }
 }
 
+/** '/learn/x/?a#b' → '/learn/x'; '' when it is not a plain site path. */
+export function cleanPage(v) {
+  if (typeof v !== 'string') return '';
+  const p = v.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+  return /^\/[\w\-./]{0,99}$/.test(p) ? p : '';
+}
+
 const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 const clientIp = (req) => req.headers['x-vercel-forwarded-for']?.split(',')[0]?.trim() || req.headers['cf-connecting-ip'] || req.headers['x-real-ip'] || req.headers['x-forwarded-for']?.split(',').pop()?.trim() || req.socket?.remoteAddress || 'unknown';
 
@@ -146,6 +154,21 @@ export function createHandler({ fetchFn = (...a) => fetch(...a), getRedis, now =
       let q = req.query;
       if (!q) { try { q = Object.fromEntries(new URL(req.url, 'http://x').searchParams); } catch { q = {}; } }
       try {
+        if (q.page) {
+          const page = cleanPage(String(q.page));
+          if (!page) return res.status(400).json({ error: 'Invalid page.' });
+          // pages are only known once the extended columns exist; until then every page simply has no feedback yet
+          if (!extended) { res.setHeader('Cache-Control', 'public, s-maxage=300'); return res.status(200).json({ count: 0, average: 0, reviews: [] }); }
+          const r = await sb(`?select=id,name,rating,message,created_at,category&page=eq.${encodeURIComponent(page)}&order=created_at.desc&limit=200${approvedFilter}`);
+          const data = r.ok ? await r.json() : null;
+          if (!Array.isArray(data)) return res.status(502).json({ error: 'Feedback is temporarily unavailable.' });
+          const rows = data.map((x) => sanitizeRow(x, extended)).filter(Boolean);
+          const cnt = rows.length;
+          const avg = cnt ? rows.reduce((a, x) => a + x.rating, 0) / cnt : 0;
+          const reviews = rows.filter((x) => x.message.trim()).slice(0, 10);
+          res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+          return res.status(200).json({ count: cnt, average: Math.round(avg * 10) / 10, reviews });
+        }
         if (q.summary) {
           const r = await sb(`?select=rating&order=created_at.desc&limit=1000${approvedFilter}`);
           const data = r.ok ? await r.json() : null;
@@ -186,7 +209,7 @@ export function createHandler({ fetchFn = (...a) => fetch(...a), getRedis, now =
       const message = cleanMessage(body.message);
       const name = cleanName(body.name);
       const category = CATEGORIES.includes(body.category) ? body.category : '';
-      const page = typeof body.page === 'string' && /^\/[\w\-./]{0,99}$/.test(body.page.split('?')[0].split('#')[0]) ? body.page.split('?')[0].split('#')[0] : '';
+      const page = cleanPage(body.page);
       const email = body.consent === true && typeof body.email === 'string' && /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(body.email.trim()) ? body.email.trim().slice(0, 120) : '';
 
       const t = now();
