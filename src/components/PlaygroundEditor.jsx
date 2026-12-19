@@ -77,12 +77,12 @@ function highlightFor(d) {
   ]);
 }
 
-function themeFor(tk, fontSize) {
+function themeFor(tk, fontSize, minHeight = '280px', maxHeight = 'none') {
   const d = tk.d;
   return EditorView.theme({
-    '&': { backgroundColor: tk.editor, color: tk.text, fontSize: `${fontSize}px` },
+    '&': { backgroundColor: tk.editor, color: tk.text, fontSize: `${fontSize}px`, maxHeight },
     '&.cm-focused': { outline: 'none' },
-    '.cm-scroller': { fontFamily: tk.mono, lineHeight: '1.75', minHeight: '280px', overflow: 'auto' },
+    '.cm-scroller': { fontFamily: tk.mono, lineHeight: '1.75', minHeight, overflow: 'auto' },
     '.cm-content': { padding: '14px 0', caretColor: d ? '#fff' : '#111' },
     '.cm-line': { padding: '0 16px 0 10px' },
     '.cm-gutters': { backgroundColor: d ? 'rgba(0,0,0,0.18)' : 'rgba(0,0,0,0.025)', color: tk.mute, borderRight: `1px solid ${tk.line}` },
@@ -139,7 +139,7 @@ function KeyBar({ viewRef, tk }) {
   );
 }
 
-export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, onRun, errors = [], apiRef, showKeyBar = false }) {
+export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, onRun, errors = [], apiRef, showKeyBar = false, minHeight = '280px', maxHeight = 'none' }) {
   const hostRef = useRef(null);
   const viewRef = useRef(null);
   const onChangeRef = useRef(onChange);
@@ -163,7 +163,7 @@ export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, 
           c.lang.of([]),
           c.complete.of(completionFor(lang)),
           c.indent.of(indentUnit.of(indentFor(lang))),
-          c.theme.of([themeFor(tk, fontSize), syntaxHighlighting(highlightFor(tk.d))]),
+          c.theme.of([themeFor(tk, fontSize, minHeight, maxHeight), syntaxHighlighting(highlightFor(tk.d))]),
           EditorView.contentAttributes.of({ 'aria-label': 'Code editor', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }),
           EditorView.updateListener.of((u) => {
             if (u.docChanged && !u.transactions.some((tr) => tr.annotation(External))) onChangeRef.current?.(u.state.doc.toString());
@@ -210,8 +210,8 @@ export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, 
   }, [lang]);
 
   useEffect(() => {
-    viewRef.current?.dispatch({ effects: comp.current.theme.reconfigure([themeFor(tk, fontSize), syntaxHighlighting(highlightFor(tk.d))]) });
-  }, [tk, fontSize]);
+    viewRef.current?.dispatch({ effects: comp.current.theme.reconfigure([themeFor(tk, fontSize, minHeight, maxHeight), syntaxHighlighting(highlightFor(tk.d))]) });
+  }, [tk, fontSize, minHeight, maxHeight]);
 
   const errorKey = errors.join(',');
   useEffect(() => {
@@ -221,7 +221,7 @@ export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, 
   return (
     <div>
       {showKeyBar && <KeyBar viewRef={viewRef} tk={tk} />}
-      <div ref={hostRef} style={{ minHeight: 280 }} />
+      <div ref={hostRef} style={{ minHeight }} />
     </div>
   );
 }
