@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { Fragment, useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import CodeBlock from "../components/CodeBlock";
 import mlSeriesData from "../posts/ml-foundations-series";
@@ -6,6 +6,7 @@ import pythonSeriesData from "../posts/python-unlocked-series";
 import oopCppSeriesData from "../posts/oop-cpp-mastery-series";
 import mlExamSeriesData from "../posts/ml-exam-mastery-series";
 import { calloutColor, checklistText } from "../lib/contentUi";
+import AdSlot from "../components/AdSlot";
 
 // Each chapter is its own file, downloaded only when opened (was: all ~45 chapters in one 1.7 MB file).
 const CONTENT_MAP = {
@@ -356,7 +357,16 @@ export default function TutorialPost({ theme }) {
 
       {/* Article Body */}
       <div style={{ maxWidth: "800px", margin: "0 auto", padding: "48px 24px 80px", textAlign: "left" }}>
-        {post.content && post.content.map((block, i) => renderContent(block, i, theme, seriesColor))}
+        {post.content && post.content.map((block, i) => (
+          <Fragment key={i}>
+            {renderContent(block, i, theme, seriesColor)}
+            {/* one ad inside long tutorial parts, after the 4th block — never inside a code block or list */}
+            {i === 3 && post.content.length >= 8 && <AdSlot placement="inArticle" />}
+          </Fragment>
+        ))}
+
+        {/* one ad after the part, before the series navigation */}
+        <AdSlot placement="endOfArticle" />
 
         {/* Part Navigation */}
         <div style={{ marginTop: "64px", paddingTop: "32px", borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}` }}>

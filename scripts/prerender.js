@@ -393,6 +393,9 @@ for (const t of TOOLS_LIST) {
 <p class="lede">${esc(t.intro)}</p>
 <p><em>The interactive tool loads here when JavaScript is on.</em></p>
 <h2>How to use it</h2><ol>${t.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+${t.output ? `<h2>What you get</h2><ul>${t.output.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${t.modes ? `<p>${esc(t.modes)}</p>` : ''}` : ''}
+${t.example ? `<h2>Example</h2><p><strong>You paste:</strong> ${esc(t.example.input)}</p><p><strong>What comes back:</strong> ${esc(t.example.note)}</p>` : ''}
+${t.tips ? `<h2>Tips for better results</h2><ul>${t.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 <h2>Good for</h2><ul>${t.good.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <h2>Questions</h2>${t.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}
 <h2>More free tools</h2><ul>${others.map((o) => `<li><a href="/tools/${esc(o.slug)}">${esc(o.name)}</a></li>`).join('')}<li><a href="/playground">Code Playground</a></li></ul>
@@ -419,7 +422,12 @@ write('/playground', page({
   body: `<main class="pr"><h1>Code Playground</h1>
 <p class="lede">Write and run Python, C, C++, Java, JavaScript and TypeScript in your browser. Ask the AI to explain an error or suggest a fix. No signup.</p>
 <p><em>The editor loads here when JavaScript is on.</em></p>
-<h2>What you can do</h2><ul><li>Run programs with custom input</li><li>Compare your output with the expected output</li><li>Get an explanation of your code or of an error message</li><li>Share code with a link</li></ul>
+<h2>What you can do</h2><ul><li>Run programs with custom input (the Input tab feeds <code>input()</code>, <code>scanf</code> and <code>Scanner</code> line by line)</li><li>Add test cases and compare your output with the expected output</li><li>Get an explanation of your code or of an error message, or ask the AI to suggest a fix</li><li>See the line an error points to, highlighted in the editor</li><li>Share code with a short link, download it, or open it in Replit</li></ul>
+<h2>Step-by-step Python visualiser</h2>
+<p>The Visualize tab runs a Python program one line at a time. You see which line runs next, the value of every variable, each function call with its return value, and how lists, dicts and objects change. When two names point to the same list, both arrows lead to the same box, which makes aliasing and recursion easy to follow.</p>
+<h2>How programs run</h2>
+<p>Python runs on your own device, using Pyodide (Python 3.14 compiled to WebAssembly), so libraries such as numpy, pandas, matplotlib, scipy and scikit-learn work and charts appear below the output. C, C++, Java, JavaScript and TypeScript are compiled and run on a server, with a time limit per run.</p>
+<h2>Good for</h2><ul><li>Lab practicals and viva preparation</li><li>Trying code from an article or tutorial (every code block has a Run in Playground button)</li><li>Interview practice on a phone, with a coding key bar for brackets and symbols</li></ul>
 <p>Python runs right in your browser, with numpy, pandas, matplotlib and scikit-learn. Ready-made programs to try: <a href="/lab-programs">lab programs with output</a> for C, C++, Java and Python.</p>
 <p>Practise debugging with <a href="/breakit">BreakIt challenges</a> or learn Python step by step in <a href="/tutorials/python-unlocked">Python Unlocked</a>.</p></main>`,
 }));
