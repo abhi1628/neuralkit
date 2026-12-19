@@ -132,6 +132,9 @@ function AboutSection() {
         <div className="section-kicker">About</div>
         <h2 className="section-title">Who runs ZeroAPI</h2>
       </div>
+      {/* Text and buttons on the left, business registration beside them on wide screens (stacked on phones) */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px 48px', alignItems: 'flex-start' }}>
+      <div style={{ flex: '1 1 420px', minWidth: 0 }}>
       <p style={{ color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: '28px', fontSize: '0.98rem', maxWidth: '64ch' }}>
         ZeroAPI is a free platform for developers, students, and researchers. No keys, no accounts, no paywalls — just AI tools and clear tutorials. Built by Prof. Abhishek Singh (M.Tech Data Science, M.Tech VLSI Design), CSE faculty at Baderia Global Institute of Engineering &amp; Management, Jabalpur.
       </p>
@@ -146,18 +149,20 @@ function AboutSection() {
           Terms &amp; Privacy
         </button>
       </div>
+      </div>
       {/* Enterprise registration — homepage About section */}
-      <div className="panel" style={{ marginBottom: '32px', padding: '20px 22px', maxWidth: '560px' }}>
+      <div className="panel" style={{ flex: '0 1 380px', marginBottom: '32px', padding: '20px 22px', maxWidth: '560px' }}>
         <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '8px' }}>Business registration</div>
         <p style={{ margin: '0 0 6px', fontSize: '0.9rem', color: 'var(--text-primary)' }}>
           ZeroAPI.in is operated by <strong>CodeWorksPress</strong>.
         </p>
         <p style={{ margin: '0 0 10px', fontSize: '0.85rem', color: 'var(--text-secondary)', overflowWrap: 'anywhere' }}>
-          Udyam Registration No.: <strong>UDYAM-MP-24-0112722</strong>
+          Udyam Registration No.: <strong style={{ whiteSpace: 'nowrap' }}>UDYAM-MP-24-0112722</strong>
         </p>
         <a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontSize: '0.82rem', textDecoration: 'underline' }}>
           Verify on the official Udyam portal ↗
         </a>
+      </div>
       </div>
     </section>
   );

@@ -44,3 +44,12 @@ pre code {
   background: none;
   color: inherit;
 }
+
+/* Syntax colours for article, tutorial and lab-program code blocks (always on a dark background). */
+.zc .pgt-kw { color: #c792ea; }
+.zc .pgt-ty { color: #7fdbca; }
+.zc .pgt-bi, .zc .pgt-fn { color: #82aaff; }
+.zc .pgt-str { color: #c3e88d; }
+.zc .pgt-num { color: #f78c6c; }
+.zc .pgt-com { color: #8a96a3; font-style: italic; }
+.zc .pgt-pp { color: #ffcb6b; }
