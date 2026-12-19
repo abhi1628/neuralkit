@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { CHALLENGE_CATEGORIES } from "../data/breakitChallenges";
-import AdSlot from "../components/AdSlot";
 
 // Challenge content lives in src/data/breakitChallenges.js
 
@@ -232,8 +231,7 @@ export default function BreakItChallenge({ theme }) {
   )}
 </div>
 
-        {/* one ad after the lesson, well away from the Found-the-bug / Show-solution buttons */}
-        <AdSlot placement="endOfArticle" />
+        {/* No ad on challenge pages: they are short and interactive (buttons near the content). Ads stay on articles and tutorials. */}
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px", paddingTop: "32px", borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.08)"}` }}>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>

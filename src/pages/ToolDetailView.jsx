@@ -118,6 +118,29 @@ export default function ToolDetailView() {
           <h2 style={S.h2}>How to use it</h2>
           <ol>{page.steps.map((s) => <li key={s} style={{ marginBottom: '6px' }}>{s}</li>)}</ol>
 
+          {page.output && (
+            <>
+              <h2 style={S.h2}>What you get</h2>
+              <ul>{page.output.map((s) => <li key={s} style={{ marginBottom: '6px' }}>{s}</li>)}</ul>
+              {page.modes && <p style={{ margin: '0 0 8px' }}>{page.modes}</p>}
+            </>
+          )}
+
+          {page.example && (
+            <>
+              <h2 style={S.h2}>Example</h2>
+              <p style={{ margin: '0 0 6px' }}><strong>You paste:</strong> {page.example.input}</p>
+              <p style={{ margin: 0 }}><strong>What comes back:</strong> {page.example.note}</p>
+            </>
+          )}
+
+          {page.tips && (
+            <>
+              <h2 style={S.h2}>Tips for better results</h2>
+              <ul>{page.tips.map((s) => <li key={s} style={{ marginBottom: '6px' }}>{s}</li>)}</ul>
+            </>
+          )}
+
           <h2 style={S.h2}>Good for</h2>
           <ul>{page.good.map((s) => <li key={s} style={{ marginBottom: '6px' }}>{s}</li>)}</ul>
 

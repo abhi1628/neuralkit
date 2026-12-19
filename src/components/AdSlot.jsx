@@ -11,6 +11,7 @@
 // page change needs a fresh <ins> and a new adsbygoogle.push(). Keying the unit by the page path
 // does exactly that. Unfilled units are hidden so readers never see an empty box.
 //
+// Used on articles (Blog.jsx) and tutorial parts (TutorialPost.jsx); not on BreakIt challenges or tools.
 // The AdSense script itself is already in index.html. Keep ads OUT of tools and away from
 // buttons (Run, Submit, Show solution): accidental clicks get accounts flagged.
 import { useEffect, useRef } from "react";
