@@ -46,6 +46,23 @@ const errorField = StateField.define({
   provide: (f) => EditorView.decorations.from(f),
 });
 
+/* ── visualiser: the line the current step is on ── */
+const setStepLine = StateEffect.define();
+const stepMark = Decoration.line({ attributes: { class: 'cm-stepLine' } });
+const stepField = StateField.define({
+  create: () => Decoration.none,
+  update(deco, tr) {
+    deco = deco.map(tr.changes);
+    for (const e of tr.effects) {
+      if (!e.is(setStepLine)) continue;
+      const n = e.value;
+      deco = n >= 1 && n <= tr.state.doc.lines ? Decoration.set([stepMark.range(tr.state.doc.line(n).from)]) : Decoration.none;
+    }
+    return deco;
+  },
+  provide: (f) => EditorView.decorations.from(f),
+});
+
 // Each language grammar is its own small download, fetched the first time that language is used.
 const LANG_LOADERS = {
   python: () => import('@codemirror/lang-python').then((m) => m.python()),
@@ -92,6 +109,7 @@ function themeFor(tk, fontSize, minHeight = '280px', maxHeight = 'none') {
     '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': { backgroundColor: d ? 'rgba(60,197,173,0.3)' : 'rgba(13,110,99,0.2)' },
     '.cm-matchingBracket': { backgroundColor: d ? 'rgba(60,197,173,0.25)' : 'rgba(13,110,99,0.15)', outline: 'none' },
     '.cm-selectionMatch': { backgroundColor: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)' },
+    '.cm-stepLine': { backgroundColor: d ? 'rgba(60,197,173,0.2)' : 'rgba(13,110,99,0.13)', boxShadow: `inset 3px 0 0 ${d ? '#3cc5ad' : '#0d6e63'}` },
     '.cm-errorLine': { backgroundColor: d ? 'rgba(255,107,107,0.14)' : 'rgba(220,38,38,0.08)', boxShadow: `inset 3px 0 0 ${tk.bad}` },
     '.cm-foldPlaceholder': { backgroundColor: tk.soft, border: `1px solid ${tk.line}`, color: tk.mute },
     '.cm-tooltip': { backgroundColor: d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: '8px', overflow: 'hidden' },
@@ -139,7 +157,7 @@ function KeyBar({ viewRef, tk }) {
   );
 }
 
-export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, onRun, errors = [], apiRef, showKeyBar = false, minHeight = '280px', maxHeight = 'none' }) {
+export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, onRun, errors = [], stepLine = 0, followStep = true, apiRef, showKeyBar = false, minHeight = '280px', maxHeight = 'none' }) {
   const hostRef = useRef(null);
   const viewRef = useRef(null);
   const onChangeRef = useRef(onChange);
@@ -157,7 +175,7 @@ export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, 
         extensions: [
           lineNumbers(), foldGutter(), highlightActiveLineGutter(), highlightSpecialChars(), history(), drawSelection(),
           EditorState.allowMultipleSelections.of(true), rectangularSelection(), indentOnInput(), bracketMatching(),
-          closeBrackets(), highlightActiveLine(), highlightSelectionMatches(), errorField,
+          closeBrackets(), highlightActiveLine(), highlightSelectionMatches(), errorField, stepField,
           Prec.highest(keymap.of([{ key: 'Mod-Enter', preventDefault: true, run: () => { onRunRef.current?.(); return true; } }])),
           keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...foldKeymap, ...completionKeymap, indentWithTab]),
           c.lang.of([]),
@@ -217,6 +235,15 @@ export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, 
   useEffect(() => {
     viewRef.current?.dispatch({ effects: setErrorLines.of(errorKey ? errorKey.split(',').map(Number) : []) });
   }, [errorKey]);
+
+  useEffect(() => {
+    const v = viewRef.current;
+    if (!v) return;
+    const effects = [setStepLine.of(stepLine)];
+    // Keep the step's line in view (skipped on phones, where it would scroll the page away from the visualiser).
+    if (followStep && stepLine >= 1 && stepLine <= v.state.doc.lines) effects.push(EditorView.scrollIntoView(v.state.doc.line(stepLine).from, { y: 'nearest', yMargin: 40 }));
+    v.dispatch({ effects });
+  }, [stepLine, followStep]);
 
   return (
     <div>
