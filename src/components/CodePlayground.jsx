@@ -94,7 +94,7 @@ function applyEdit(ta, ed) {
   ta.setSelectionRange(ed.selStart, ed.selEnd);
 }
 
-function CodeEditor({ value, onChange, lang, fontSize, tk, onRun, taRef }) {
+function CodeEditor({ value, onChange, lang, fontSize, tk, onRun, taRef, minHeight = 280 }) {
   const html = useMemo(() => (value.length > 40000 ? value.replace(/&/g, '&amp;').replace(/</g, '&lt;') : highlight(value, lang)), [value, lang]);
   const lines = useMemo(() => value.split('\n').length, [value]);
   const gutterW = String(lines).length * 0.62 + 1.9;
@@ -134,13 +134,13 @@ function CodeEditor({ value, onChange, lang, fontSize, tk, onRun, taRef }) {
   };
 
   return (
-    <div style={{ display: 'flex', overflowX: 'auto', background: tk.editor, minHeight: 280 }}>
+    <div style={{ display: 'flex', overflowX: 'auto', background: tk.editor, minHeight }}>
       <style>{SYNTAX_CSS(tk.d)}</style>
       <div aria-hidden style={{ ...shared, flex: 'none', width: `${gutterW}em`, textAlign: 'right', color: tk.mute, userSelect: 'none', borderRight: `1px solid ${tk.line}`, padding: '16px 10px 16px 6px', background: tk.d ? 'rgba(0,0,0,0.18)' : 'rgba(0,0,0,0.025)' }}>
         {Array.from({ length: lines }, (_, i) => i + 1).join('\n')}
       </div>
       <div style={{ position: 'relative', flex: '1 0 auto', minWidth: 0 }}>
-        <pre aria-hidden style={{ ...shared, position: 'relative', color: tk.text, pointerEvents: 'none', minHeight: 280 }} dangerouslySetInnerHTML={{ __html: `${html}\n` }} />
+        <pre aria-hidden style={{ ...shared, position: 'relative', color: tk.text, pointerEvents: 'none', minHeight }} dangerouslySetInnerHTML={{ __html: `${html}\n` }} />
         <textarea
           ref={taRef} className="pg-ta code-editor" value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={onKeyDown}
           spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" wrap="off" aria-label="Code editor"
@@ -260,7 +260,18 @@ export default function CodePlayground() {
   const [pyEngine, setPyEngine] = useState(() => (lsGet(LS.pyEngine, 'browser') === 'server' || !browserPythonSupported() ? 'server' : 'browser'));
   const [runStatus, setRunStatus] = useState('');
   const [engineNote, setEngineNote] = useState('');
-  const [menu, setMenu] = useState(''); // '' | examples | history
+  const [menu, setMenu] = useState(''); // '' | examples | history | more
+  const narrow = useMedia('(max-width: 599px)');
+  // Focus: editor and output fill the whole screen (Esc or the button to leave).
+  const [focus, setFocus] = useState(false);
+  useEffect(() => {
+    if (!focus) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape') setFocus(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [focus]);
   const [flash, setFlash] = useState('');
   const [sharedNote, setSharedNote] = useState('');
   const [recent, setRecent] = useState(() => lsGet(LS.history, []));
@@ -431,13 +442,19 @@ export default function CodePlayground() {
   const goToLine = (n) => { if (editorApi.current) editorApi.current.goToLine(n); trackEvent('playground_goto_error', { language: lang.label }); };
 
   /* ═════════════ render ═════════════ */
+  // Editor height: about 16 lines at least; grows with the code up to the screen height, then scrolls.
+  const focusH = wide ? 'calc(100dvh - 150px)' : 'calc(100dvh - 400px)'; // on one column, leave room for the output below
+  const edMin = focus ? focusH : narrow ? '300px' : wide ? '440px' : '360px';
+  const edMax = focus ? focusH : narrow ? '70vh' : 'max(440px, calc(100vh - 240px))';
   const editorCard = (
     <div style={{ background: tk.panel, border: `1px solid ${tk.line}`, borderRadius: 16, overflow: 'clip', minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 14px', borderBottom: `1px solid ${tk.line}`, background: tk.d ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.04)', flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ fontFamily: tk.mono, fontSize: '0.75rem', color: tk.sub }}>{lang.label}</span>
-        </div>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+        {!narrow && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontFamily: tk.mono, fontSize: '0.75rem', color: tk.sub }}>{lang.label}</span>
+          </div>
+        )}
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', position: 'relative' }}>
           <div style={{ position: 'relative' }}>
             <Btn tk={tk} kind="accent" onClick={() => setMenu(menu === 'examples' ? '' : 'examples')} aria-label="Examples">Examples</Btn>
             {menu === 'examples' && (
@@ -452,15 +469,38 @@ export default function CodePlayground() {
               </div>
             )}
           </div>
-          <Btn tk={tk} onClick={() => { const n = Math.max(11, fontSize - 1); setFontSize(n); lsSet(LS.fs, n); }} aria-label="Smaller text" title="Smaller text">A−</Btn>
-          <Btn tk={tk} onClick={() => { const n = Math.min(22, fontSize + 1); setFontSize(n); lsSet(LS.fs, n); }} aria-label="Larger text" title="Larger text">A+</Btn>
-          <Btn tk={tk} onClick={download} title="Download as a file">Download</Btn>
-          <Btn tk={tk} onClick={share} title="Copy a short share link">Share</Btn>
-          <Btn tk={tk} onClick={openReplit} title="Copy code and open Replit">Replit</Btn>
-          <div style={{ position: 'relative' }}>
-            <Btn tk={tk} kind={recent.length ? 'accent' : 'soft'} onClick={() => setMenu(menu === 'history' ? '' : 'history')} title="Recent runs">History{recent.length ? ` (${recent.length})` : ''}</Btn>
+          {narrow ? (
+            <div style={{ position: 'relative' }}>
+              <Btn tk={tk} onClick={() => setMenu(menu === 'more' ? '' : 'more')} aria-expanded={menu === 'more'} aria-label="More actions">More ▾</Btn>
+              {menu === 'more' && (
+                <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 210, background: tk.d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6, display: 'grid', gap: 2 }}>
+                  {[
+                    ['Larger text', () => { const n = Math.min(22, fontSize + 1); setFontSize(n); lsSet(LS.fs, n); }],
+                    ['Smaller text', () => { const n = Math.max(11, fontSize - 1); setFontSize(n); lsSet(LS.fs, n); }],
+                    ['Download file', download],
+                    ['Share link', share],
+                    ['Open in Replit', openReplit],
+                    [`History${recent.length ? ` (${recent.length})` : ''}`, () => setMenu('history')],
+                  ].map(([label, fn]) => (
+                    <button key={label} type="button" onClick={(e) => { e.stopPropagation(); if (!label.startsWith('History') && !label.endsWith('text')) setMenu(''); fn(); }}
+                      style={{ textAlign: 'left', background: 'none', border: 'none', color: tk.text, padding: '10px 10px', borderRadius: 8, cursor: 'pointer', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.86rem' }}>{label}</button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+            <Btn tk={tk} onClick={() => { const n = Math.max(11, fontSize - 1); setFontSize(n); lsSet(LS.fs, n); }} aria-label="Smaller text" title="Smaller text">A−</Btn>
+            <Btn tk={tk} onClick={() => { const n = Math.min(22, fontSize + 1); setFontSize(n); lsSet(LS.fs, n); }} aria-label="Larger text" title="Larger text">A+</Btn>
+            <Btn tk={tk} onClick={download} title="Download as a file">Download</Btn>
+            <Btn tk={tk} onClick={share} title="Copy a short share link">Share</Btn>
+            <Btn tk={tk} onClick={openReplit} title="Copy code and open Replit">Replit</Btn>
+            </>
+          )}
+          <div style={{ position: narrow ? 'static' : 'relative' }}>
+            {!narrow && <Btn tk={tk} kind={recent.length ? 'accent' : 'soft'} onClick={() => setMenu(menu === 'history' ? '' : 'history')} title="Recent runs">History{recent.length ? ` (${recent.length})` : ''}</Btn>}
             {menu === 'history' && (
-              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 30, width: 300, maxWidth: '85vw', maxHeight: 360, overflowY: 'auto', background: tk.d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
+              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 30, width: 300, maxWidth: '85vw', ...(narrow ? { left: 0, width: 'auto', maxWidth: 'none' } : {}), maxHeight: 360, overflowY: 'auto', background: tk.d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
                 {recent.length === 0 && <div style={{ padding: 12, color: tk.mute, fontSize: '0.8rem' }}>No runs yet.</div>}
                 {recent.length > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 8px 8px', borderBottom: `1px solid ${tk.line}` }}><span style={{ fontFamily: tk.mono, fontSize: '0.62rem', color: tk.ac, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Recent runs</span><button type="button" onClick={clearHistory} style={{ background: 'none', border: 'none', color: tk.bad, fontSize: '0.65rem', cursor: 'pointer', fontFamily: tk.mono }}>Clear</button></div>}
                 {recent.map((e) => (
@@ -476,16 +516,18 @@ export default function CodePlayground() {
               </div>
             )}
           </div>
+          <Btn tk={tk} onClick={() => { setMenu(''); setFocus((f) => !f); trackEvent('playground_focus', { on: !focus }); }} aria-pressed={focus}
+            title={focus ? 'Leave full screen (Esc)' : 'Editor and output full screen'} aria-label={focus ? 'Leave full screen' : 'Full screen'}>{focus ? '✕ Exit' : '⛶ Focus'}</Btn>
           <Btn tk={tk} kind="primary" onClick={runCode} disabled={running} aria-label="Run code" style={{ padding: '8px 18px' }}>
             {running ? <><span className="spinner" style={{ width: 10, height: 10 }} /> Running…</> : '▶ Run'}
           </Btn>
         </div>
       </div>
       {nearView ? (
-        <Suspense fallback={<CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} />}>
-          <PlaygroundEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} errors={errLines} apiRef={editorApi} showKeyBar={coarse} />
+        <Suspense fallback={<CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} minHeight={edMin} />}>
+          <PlaygroundEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} errors={errLines} apiRef={editorApi} showKeyBar={coarse} minHeight={edMin} maxHeight={edMax} />
         </Suspense>
-      ) : <CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} />}
+      ) : <CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} minHeight={edMin} />}
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '7px 14px', borderTop: `1px solid ${tk.line}`, fontFamily: tk.mono, fontSize: '0.62rem', color: tk.mute, flexWrap: 'wrap' }}>
         <span>{lineCount} lines · autosaved</span>
         {lang.value === 'python' && browserPythonSupported() && (
@@ -504,8 +546,8 @@ export default function CodePlayground() {
   );
 
   const panel = (
-    <div ref={panelRef} style={{ background: tk.panel, border: `1px solid ${tk.line}`, borderRadius: 16, overflow: 'hidden', minWidth: 0, scrollMarginTop: 80 }}>
-      <div role="tablist" style={{ display: 'flex', borderBottom: `1px solid ${tk.line}`, background: tk.d ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.04)', overflowX: 'auto' }}>
+    <div ref={panelRef} style={{ background: tk.panel, border: `1px solid ${tk.line}`, borderRadius: 16, overflow: 'hidden', minWidth: 0, scrollMarginTop: 80, display: 'flex', flexDirection: 'column', ...(wide || focus ? { position: 'absolute', inset: 0 } : {}) }}>
+      <div role="tablist" style={{ flex: 'none', display: 'flex', borderBottom: `1px solid ${tk.line}`, background: tk.d ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.04)', overflowX: 'auto' }}>
         {TABS.map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} type="button" onClick={() => setTab(k)} style={{
             flex: '1 0 auto', padding: '11px 14px', cursor: 'pointer', background: tab === k ? tk.acSoft : 'transparent', border: 'none', borderBottom: `2px solid ${tab === k ? 'var(--accent)' : 'transparent'}`,
@@ -516,7 +558,7 @@ export default function CodePlayground() {
         ))}
       </div>
 
-      <div style={{ padding: 16, display: 'grid', gap: 12, minHeight: 200 }}>
+      <div style={{ padding: 16, display: 'grid', gap: 12, minHeight: 200, alignContent: 'start', ...(wide || focus ? { flex: 1, minHeight: 0, overflowY: 'auto' } : {}) }}>
         {sharedNote && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem', color: tk.info, background: `${tk.info}14`, border: `1px solid ${tk.info}44`, borderRadius: 10, padding: '8px 12px' }}>{sharedNote}</div>}
 
         {tab === 'input' && (
@@ -659,7 +701,7 @@ export default function CodePlayground() {
   );
 
   return (
-    <section ref={sectionRef} id="playground" style={{ maxWidth: 1240, margin: '0 auto', textAlign: 'left', padding: 'clamp(40px, 8vw, 80px) clamp(14px, 4vw, 32px)' }} onClick={() => menu && setMenu('')}>
+    <section ref={sectionRef} id="playground" style={{ maxWidth: standalone ? 1480 : 1240, margin: '0 auto', textAlign: 'left', padding: 'clamp(40px, 8vw, 80px) clamp(14px, 4vw, 32px)' }} onClick={() => menu && setMenu('')}>
       {standalone && <BackButton />}
       <div className="section-head">
         <div className="section-kicker">Code playground</div>
@@ -677,9 +719,11 @@ export default function CodePlayground() {
         <span aria-live="polite" style={{ marginLeft: 'auto', fontFamily: tk.mono, fontSize: '0.72rem', color: tk.good, minHeight: 16 }}>{flash}</span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: wide ? 'minmax(0, 1.25fr) minmax(0, 1fr)' : 'minmax(0, 1fr)', gap: 16, alignItems: 'start' }}>
+      <div style={focus
+        ? { position: 'fixed', inset: 0, zIndex: 10000, background: 'var(--bg-primary)', padding: narrow ? 8 : 16, display: 'grid', gridTemplateRows: wide ? '1fr' : 'auto minmax(200px, 1fr)', gridTemplateColumns: wide ? 'minmax(0, 1.4fr) minmax(0, 1fr)' : 'minmax(0, 1fr)', gap: narrow ? 8 : 14, overflow: 'auto' }
+        : { display: 'grid', gridTemplateColumns: wide ? 'minmax(0, 1.4fr) minmax(0, 1fr)' : 'minmax(0, 1fr)', gap: 16, alignItems: 'stretch' }}>
         {editorCard}
-        {panel}
+        <div style={{ position: 'relative', minWidth: 0, minHeight: wide || focus ? 260 : 0 }}>{panel}</div>
       </div>
 
       <div style={{ marginTop: 14 }}>
