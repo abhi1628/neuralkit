@@ -10,7 +10,8 @@
 // Backend contract is unchanged: POST /api/run-code { compiler, code, input } → { output, error, status }
 
 import { useState, useRef, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, useLocation, Link } from 'react-router-dom';
+import BackButton from './BackButton';
 import { useTheme } from '../ThemeContext';
 import { LANGUAGES, LANG_MAP, TOOL_MODELS } from '../constants';
 import { trackEvent } from '../utils';
@@ -215,6 +216,7 @@ export default function CodePlayground() {
   const wide = useMedia('(min-width: 1000px)');
   const coarse = useMedia('(pointer: coarse)');
   const [searchParams] = useSearchParams();
+  const standalone = useLocation().pathname === '/playground';
   const taRef = useRef(null);
   const panelRef = useRef(null);
   const editorApi = useRef(null);
@@ -658,6 +660,7 @@ export default function CodePlayground() {
 
   return (
     <section ref={sectionRef} id="playground" style={{ maxWidth: 1240, margin: '0 auto', textAlign: 'left', padding: 'clamp(40px, 8vw, 80px) clamp(14px, 4vw, 32px)' }} onClick={() => menu && setMenu('')}>
+      {standalone && <BackButton />}
       <div className="section-head">
         <div className="section-kicker">Code playground</div>
         <h2 className="section-title">Run code in the browser</h2>

@@ -5,6 +5,7 @@
 // same text into static HTML so search engines can read it without running JavaScript.
 import { useEffect, Suspense } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import BackButton from '../components/BackButton';
 import { TOOLS } from '../constants';
 import { TOOL_PAGES, getToolPage } from '../data/toolPages';
 import { UPLOAD_TOOLS_BY_KEY } from '../data/uploadTools';
@@ -100,6 +101,7 @@ export default function ToolDetailView() {
   return (
     <div style={S.wrap}>
       <div style={S.inner}>
+        <BackButton to="/#tools" style={{ marginBottom: 20 }}>← All Tools</BackButton>
         <nav style={S.crumb} aria-label="Breadcrumb">
           <Link to="/" style={{ color: 'var(--accent)' }}>ZeroAPI</Link> / <Link to="/#tools" style={{ color: 'var(--accent)' }}>Tools</Link> / {page.name}
         </nav>

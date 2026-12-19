@@ -6,6 +6,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import { LAB_LANGUAGES, labLanguage } from '../data/labPrograms';
 import CodeBlock from '../components/CodeBlock';
+import BackButton from '../components/BackButton';
 
 const LAB_META = {
   hub: {
@@ -48,6 +49,7 @@ function Hub() {
   useEffect(() => { document.title = LAB_META.hub.title; }, []);
   return (
     <Shell c={c}>
+      <BackButton />
       <div style={{ fontFamily: mono, fontSize: '0.7rem', color: c.ac, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>Practicals</div>
       <h1 style={{ fontSize: 'clamp(1.8rem,5vw,2.6rem)', fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 14px' }}>Lab programs with output</h1>
       <p style={{ color: c.text, lineHeight: 1.75, margin: '0 0 8px', maxWidth: 680 }}>
@@ -83,7 +85,7 @@ function LanguagePage({ L }) {
   useEffect(() => { document.title = LAB_META.lang(L).title; }, [L]);
   return (
     <Shell c={c}>
-      <p style={{ margin: '0 0 18px', fontSize: '0.85rem' }}><Link to="/lab-programs" style={{ color: c.ac }}>← All lab programs</Link></p>
+      <BackButton to="/lab-programs">← All Lab Programs</BackButton>
       <h1 style={{ fontSize: 'clamp(1.7rem,5vw,2.4rem)', fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 12px' }}>{L.label} lab programs with output</h1>
       <p style={{ color: c.text, lineHeight: 1.75, margin: '0 0 22px' }}>
         {L.programs.length} programs for the {L.course}. The output under each program is what it printed when we ran it with the sample input shown. Prompts appear without your typed input because the input is read from the Input tab, not typed live.
