@@ -78,3 +78,44 @@ export function runPython(code, stdin = '', { onStatus } = {}) {
     w.postMessage({ type: 'run', id, code, stdin, indexURL: PYODIDE_INDEX });
   });
 }
+
+const TRACE_TIMEOUT_MS = 20000; // recording every step is slower than a plain run
+
+/**
+ * Step-by-step visualiser: runs the program in the browser and records every line it executes.
+ * Resolves { steps, out, error, errorLine, limit, timedOut } — see TRACER in public/py-worker.js for the step format.
+ */
+export function tracePython(code, stdin = '', { onStatus, maxSteps = 1000 } = {}) {
+  if (!browserPythonSupported()) return Promise.reject(new BrowserPythonUnavailable('This browser cannot run Python locally.'));
+  const w = worker || freshWorker();
+  const id = ++seq;
+  return new Promise((resolve, reject) => {
+    let timer = setTimeout(() => stop('load'), LOAD_TIMEOUT_MS);
+    const finish = () => { clearTimeout(timer); w.removeEventListener('message', onMsg); w.removeEventListener('error', onErr); };
+    const stop = (phase) => {
+      finish();
+      freshWorker();
+      if (phase === 'load') { reject(new BrowserPythonUnavailable('Python took too long to start in your browser.')); return; }
+      resolve({ steps: [], out: '', error: `Stopped after ${TRACE_TIMEOUT_MS / 1000} seconds. Check for an infinite loop.`, errorLine: 0, limit: false, timedOut: true });
+    };
+    const onErr = () => { finish(); worker = null; reject(new BrowserPythonUnavailable('Python could not start in your browser.')); };
+    const onMsg = ({ data }) => {
+      if (!data || data.id !== id) return;
+      if (data.type === 'status') { onStatus?.(data.text); return; }
+      if (data.type === 'started') {
+        clearTimeout(timer);
+        timer = setTimeout(() => stop('run'), TRACE_TIMEOUT_MS);
+        onStatus?.('Recording each step…');
+        return;
+      }
+      if (data.type === 'fatal') { finish(); worker = null; reject(new BrowserPythonUnavailable(data.message || 'Python could not start in your browser.')); return; }
+      if (data.type === 'trace') {
+        finish();
+        try { resolve({ timedOut: false, ...JSON.parse(data.json) }); } catch { resolve({ steps: [], out: '', error: 'Could not read the recorded steps.', errorLine: 0, limit: false, timedOut: false }); }
+      }
+    };
+    w.addEventListener('message', onMsg);
+    w.addEventListener('error', onErr);
+    w.postMessage({ type: 'trace', id, code, stdin, maxSteps, indexURL: PYODIDE_INDEX });
+  });
+}

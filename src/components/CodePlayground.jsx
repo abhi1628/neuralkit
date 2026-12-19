@@ -26,6 +26,7 @@ import { runPython, BrowserPythonUnavailable, browserPythonSupported } from '../
 
 // CodeMirror editor, loaded on demand; the lightweight editor below is shown until it arrives.
 const PlaygroundEditor = lazy(() => import('./PlaygroundEditor'));
+const PyVisualizer = lazy(() => import('./PyVisualizer'));
 
 const LS = { history: 'zeroapi:playground:history', last: 'zeroapi:playground:v2:last', fs: 'zeroapi:playground:v2:fs', code: (l) => `zeroapi:playground:v2:${l}`, pyEngine: 'zeroapi:playground:pyengine' };
 const MAX_OUT = 20000;
@@ -206,6 +207,7 @@ function DiffView({ before, after, tk }) {
 }
 
 const TABS = [['input', 'Input'], ['output', 'Output'], ['tests', 'Tests'], ['ai', 'AI help']];
+const PY_TABS = [['input', 'Input'], ['output', 'Output'], ['visualize', 'Visualize'], ['tests', 'Tests'], ['ai', 'AI help']];
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 /* ═════════════════════ main component ═════════════════════ */
@@ -262,6 +264,7 @@ export default function CodePlayground() {
   const [engineNote, setEngineNote] = useState('');
   const [menu, setMenu] = useState(''); // '' | examples | history | more
   const narrow = useMedia('(max-width: 599px)');
+  const [stepLine, setStepLine] = useState(0); // line highlighted by the visualiser
   // Focus: editor and output fill the whole screen (Esc or the button to leave).
   const [focus, setFocus] = useState(false);
   useEffect(() => {
@@ -305,6 +308,7 @@ export default function CodePlayground() {
     const saved = lsGet(LS.code(l.value));
     setLang(l); setCode(saved?.code ?? l.starter); setStdin(saved?.stdin ?? ''); setCases(saved?.cases ?? []);
     setResult(null); setRunErr(''); setExplanation(''); setFix(null); setAiErr(''); setUndoCode(null); setMenu('');
+    if (l.value !== 'python') setTab((t) => (t === 'visualize' ? 'output' : t));
   };
 
   const resetCode = () => {
@@ -525,7 +529,7 @@ export default function CodePlayground() {
       </div>
       {nearView ? (
         <Suspense fallback={<CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} minHeight={edMin} />}>
-          <PlaygroundEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} errors={errLines} apiRef={editorApi} showKeyBar={coarse} minHeight={edMin} maxHeight={edMax} />
+          <PlaygroundEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} errors={errLines} stepLine={tab === 'visualize' ? stepLine : 0} followStep={wide || focus} apiRef={editorApi} showKeyBar={coarse} minHeight={edMin} maxHeight={edMax} />
         </Suspense>
       ) : <CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} minHeight={edMin} />}
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '7px 14px', borderTop: `1px solid ${tk.line}`, fontFamily: tk.mono, fontSize: '0.62rem', color: tk.mute, flexWrap: 'wrap' }}>
@@ -548,7 +552,7 @@ export default function CodePlayground() {
   const panel = (
     <div ref={panelRef} style={{ background: tk.panel, border: `1px solid ${tk.line}`, borderRadius: 16, overflow: 'hidden', minWidth: 0, scrollMarginTop: 80, display: 'flex', flexDirection: 'column', ...(wide || focus ? { position: 'absolute', inset: 0 } : {}) }}>
       <div role="tablist" style={{ flex: 'none', display: 'flex', borderBottom: `1px solid ${tk.line}`, background: tk.d ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.04)', overflowX: 'auto' }}>
-        {TABS.map(([k, l]) => (
+        {(lang.value === 'python' ? PY_TABS : TABS).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} type="button" onClick={() => setTab(k)} style={{
             flex: '1 0 auto', padding: '11px 14px', cursor: 'pointer', background: tab === k ? tk.acSoft : 'transparent', border: 'none', borderBottom: `2px solid ${tab === k ? 'var(--accent)' : 'transparent'}`,
             color: tab === k ? tk.ac : tk.sub, fontSize: '0.8rem', fontWeight: tab === k ? 600 : 500, whiteSpace: 'nowrap',
@@ -652,6 +656,12 @@ export default function CodePlayground() {
               <div style={{ fontFamily: tk.mono, fontSize: '0.8rem', color: passed === cases.length ? tk.good : tk.warn }}>{passed === cases.length ? 'All tests passed' : `${passed} of ${cases.length} passed`}</div>
             )}
           </>
+        )}
+
+        {tab === 'visualize' && lang.value === 'python' && (
+          <Suspense fallback={<div role="status" style={{ color: tk.mute, fontSize: '0.8rem' }}>Loading the visualiser…</div>}>
+            <PyVisualizer code={code} stdin={stdin} tk={tk} onStepLine={setStepLine} compact={!wide} />
+          </Suspense>
         )}
 
         {tab === 'ai' && (
