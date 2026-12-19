@@ -82,7 +82,7 @@ function completionFor(lang) {
 
 function highlightFor(d) {
   return HighlightStyle.define([
-    { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.definitionKeyword, t.modifier], color: d ? '#c4a7ff' : '#0d6e63', fontWeight: '600' },
+    { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.definitionKeyword, t.modifier], color: d ? '#c4a7ff' : '#047857', fontWeight: '600' },
     { tag: [t.typeName, t.className, t.namespace], color: d ? '#67e8f9' : '#0e7490' },
     { tag: [t.function(t.variableName), t.function(t.propertyName)], color: d ? '#93c5fd' : '#1d4ed8' },
     { tag: [t.standard(t.variableName), t.special(t.variableName)], color: d ? '#7dd3fc' : '#0369a1' },
@@ -106,15 +106,15 @@ function themeFor(tk, fontSize, minHeight = '280px', maxHeight = 'none') {
     '.cm-activeLine': { backgroundColor: d ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.03)' },
     '.cm-activeLineGutter': { backgroundColor: 'transparent', color: tk.text },
     '.cm-cursor, .cm-dropCursor': { borderLeftColor: d ? '#fff' : '#111', borderLeftWidth: '2px' },
-    '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': { backgroundColor: d ? 'rgba(60,197,173,0.3)' : 'rgba(13,110,99,0.2)' },
-    '.cm-matchingBracket': { backgroundColor: d ? 'rgba(60,197,173,0.25)' : 'rgba(13,110,99,0.15)', outline: 'none' },
+    '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': { backgroundColor: d ? 'rgba(52,211,153,0.3)' : 'rgba(4,120,87,0.2)' },
+    '.cm-matchingBracket': { backgroundColor: d ? 'rgba(52,211,153,0.25)' : 'rgba(4,120,87,0.15)', outline: 'none' },
     '.cm-selectionMatch': { backgroundColor: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)' },
-    '.cm-stepLine': { backgroundColor: d ? 'rgba(60,197,173,0.2)' : 'rgba(13,110,99,0.13)', boxShadow: `inset 3px 0 0 ${d ? '#3cc5ad' : '#0d6e63'}` },
+    '.cm-stepLine': { backgroundColor: d ? 'rgba(52,211,153,0.2)' : 'rgba(4,120,87,0.13)', boxShadow: `inset 3px 0 0 ${d ? '#34d399' : '#047857'}` },
     '.cm-errorLine': { backgroundColor: d ? 'rgba(255,107,107,0.14)' : 'rgba(220,38,38,0.08)', boxShadow: `inset 3px 0 0 ${tk.bad}` },
     '.cm-foldPlaceholder': { backgroundColor: tk.soft, border: `1px solid ${tk.line}`, color: tk.mute },
     '.cm-tooltip': { backgroundColor: d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: '8px', overflow: 'hidden' },
     '.cm-tooltip-autocomplete > ul': { fontFamily: tk.mono, fontSize: '0.85em', maxHeight: '14em' },
-    '.cm-tooltip-autocomplete > ul > li[aria-selected]': { backgroundColor: d ? 'rgba(60,197,173,0.25)' : 'rgba(13,110,99,0.15)', color: tk.text },
+    '.cm-tooltip-autocomplete > ul > li[aria-selected]': { backgroundColor: d ? 'rgba(52,211,153,0.25)' : 'rgba(4,120,87,0.15)', color: tk.text },
     '.cm-panels': { backgroundColor: d ? '#1a1a24' : '#f4f4f6', color: tk.text, borderTop: `1px solid ${tk.line}` },
     '.cm-panels input, .cm-panels button': { fontSize: '14px' },
     '.cm-textfield': { backgroundColor: tk.editor, border: `1px solid ${tk.line}`, color: tk.text, borderRadius: '6px' },

@@ -4,17 +4,17 @@ import { TITLE, INTRO, MISSION, CREDENTIALS, BOOK_URL, YOUTUBE_URL, EMAIL, LOCAT
 
 export default function About() {
   const navigate = useNavigate();
-  const text1 = "var(--text-primary, #1c1b19)";
-  const text2 = "var(--text-secondary, #3d3b37)";
-  const text3 = "var(--text-muted, #6b6862)";
-  const accent = "var(--accent, #0d6e63)";
-  const line = "var(--border-medium, #e2ded6)";
+  const text1 = "var(--text-primary, #0f1a17)";
+  const text2 = "var(--text-secondary, #334155)";
+  const text3 = "var(--text-muted, #5f6b76)";
+  const accent = "var(--accent, #047857)";
+  const line = "var(--border-medium, #dbe3df)";
   const p = { fontSize: "1rem", lineHeight: 1.8, color: text2, margin: "0 0 14px" };
   const h2 = { fontSize: "1.25rem", fontWeight: 600, color: text1, margin: "36px 0 12px" };
   const btn = { display: "inline-flex", alignItems: "center", gap: "8px", padding: "11px 20px", borderRadius: "8px", fontSize: "0.92rem", fontWeight: 600, textDecoration: "none" };
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg-primary, #fbfaf7)", color: text1 }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-primary, #f7f9f8)", color: text1 }}>
       <main style={{ maxWidth: "760px", margin: "0 auto", padding: "96px 24px 80px" }}>
         <button onClick={() => navigate("/")} style={{ background: "none", border: "none", padding: 0, color: text3, fontSize: "0.88rem", cursor: "pointer", marginBottom: "32px" }}>
           ← Back to ZeroAPI

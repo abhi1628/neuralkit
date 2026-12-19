@@ -5,13 +5,13 @@ export default function Contact({ theme }) {
   const isDark = theme === "dark";
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#f5f5f5", color: isDark ? "#fff" : "#1a1a1a", fontFamily: "'IBM Plex Sans', sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f5f5f5", color: isDark ? "#fff" : "#1a1a1a", fontFamily: "'IBM Plex Sans', sans-serif" }}>
       <div style={{ maxWidth: "800px", margin: "0 auto", padding: "100px 24px 80px" }}>
         <button onClick={() => navigate("/")} style={{ background: "transparent", border: "none", color: isDark ? "rgba(255,255,255,0.45)" : "rgba(0,0,0,0.45)", fontSize: "0.78rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "48px", display: "flex", alignItems: "center", gap: "6px", padding: 0 }}>
           ← Back to ZeroAPI
         </button>
 
-        <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "#0891b2", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "16px" }}>Contact</div>
+        <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "var(--accent)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "16px" }}>Contact</div>
         <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(2rem,5vw,3rem)", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "32px", lineHeight: 1.1 }}>Get in Touch</h1>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -22,7 +22,7 @@ export default function Contact({ theme }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <span style={{ fontSize: "1.2rem" }}>📧</span>
-                <a href="mailto:abhi16.2007@gmail.com" style={{ color: "#0891b2", fontSize: "0.9rem", textDecoration: "none" }}>abhi16.2007@gmail.com</a>
+                <a href="mailto:abhi16.2007@gmail.com" style={{ color: "var(--accent)", fontSize: "0.9rem", textDecoration: "none" }}>abhi16.2007@gmail.com</a>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <span style={{ fontSize: "1.2rem" }}>📍</span>

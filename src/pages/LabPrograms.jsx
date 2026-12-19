@@ -24,8 +24,8 @@ function useColors() {
   const isDark = theme === 'dark';
   return {
     isDark,
-    ac: isDark ? '#3cc5ad' : '#0d6e63',
-    bg: isDark ? '#141413' : '#ffffff',
+    ac: isDark ? '#34d399' : '#047857',
+    bg: isDark ? '#0b1412' : '#ffffff',
     fg: isDark ? '#ffffff' : '#1a1a1a',
     text: isDark ? 'rgba(255,255,255,0.82)' : 'rgba(0,0,0,0.8)',
     muted: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)',

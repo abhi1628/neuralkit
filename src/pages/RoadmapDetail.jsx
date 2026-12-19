@@ -12,9 +12,9 @@ export default function RoadmapDetail() {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#3cc5ad' : '#0d6e63';
+  const ac = isDark ? '#34d399' : '#047857';
   
-  const bgPrimary = isDark ? '#141413' : '#ffffff';
+  const bgPrimary = isDark ? '#0b1412' : '#ffffff';
   const bgSecondary = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
   const textPrimary = isDark ? '#ffffff' : '#1a1a1a';
   const textSecondary = isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.65)';
@@ -157,7 +157,7 @@ export default function RoadmapDetail() {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'center' });
       element.style.transition = 'background 0.5s ease';
-      element.style.background = isDark ? 'rgba(60,197,173,0.12)' : 'rgba(13,110,99,0.08)';
+      element.style.background = isDark ? 'rgba(52,211,153,0.12)' : 'rgba(4,120,87,0.08)';
       setTimeout(() => {
         element.style.background = 'transparent';
       }, 2000);
@@ -180,8 +180,8 @@ export default function RoadmapDetail() {
         <button 
           onClick={() => navigate('/roadmaps')}
           style={{ 
-            background: isDark ? 'rgba(60,197,173,0.1)' : 'rgba(13,110,99,0.07)', 
-            border: `1px solid ${isDark ? 'rgba(60,197,173,0.25)' : 'rgba(13,110,99,0.2)'}`, 
+            background: isDark ? 'rgba(52,211,153,0.1)' : 'rgba(4,120,87,0.07)', 
+            border: `1px solid ${isDark ? 'rgba(52,211,153,0.25)' : 'rgba(4,120,87,0.2)'}`, 
             borderRadius: '8px', 
             color: ac, 
             fontSize: '0.82rem', 
@@ -289,7 +289,7 @@ export default function RoadmapDetail() {
               fontFamily: "'IBM Plex Mono',monospace", 
               fontSize: '0.72rem', 
               color: ac, 
-              background: isDark ? 'rgba(60,197,173,0.12)' : 'rgba(13,110,99,0.08)', 
+              background: isDark ? 'rgba(52,211,153,0.12)' : 'rgba(4,120,87,0.08)', 
               padding: '4px 12px', 
               borderRadius: '6px' 
             }}>
@@ -550,7 +550,7 @@ export default function RoadmapDetail() {
               
               <div style={{ 
                 paddingLeft: '8px', 
-                borderLeft: `2px solid ${isDark ? 'rgba(60,197,173,0.25)' : 'rgba(13,110,99,0.2)'}`, 
+                borderLeft: `2px solid ${isDark ? 'rgba(52,211,153,0.25)' : 'rgba(4,120,87,0.2)'}`, 
                 marginLeft: '18px'
               }}>
                 {phase.why && (
@@ -644,10 +644,10 @@ export default function RoadmapDetail() {
                             fontSize: '0.78rem',
                             color: ac,
                             textDecoration: 'none',
-                            background: isDark ? 'rgba(60,197,173,0.1)' : 'rgba(13,110,99,0.06)',
+                            background: isDark ? 'rgba(52,211,153,0.1)' : 'rgba(4,120,87,0.06)',
                             padding: '4px 12px',
                             borderRadius: '6px',
-                            border: `1px solid ${isDark ? 'rgba(60,197,173,0.2)' : 'rgba(13,110,99,0.12)'}`
+                            border: `1px solid ${isDark ? 'rgba(52,211,153,0.2)' : 'rgba(4,120,87,0.12)'}`
                           }}
                         >
                           {res.name}{/^https?:/.test(res.url) ? ' ↗' : ' →'}
@@ -660,8 +660,8 @@ export default function RoadmapDetail() {
                 {phase.project && !phaseSkipped && (
                   <div style={{
                     marginTop: '14px', padding: '12px 16px', borderRadius: '10px',
-                    background: isDark ? 'rgba(60,197,173,0.06)' : 'rgba(13,110,99,0.04)',
-                    border: `1px solid ${isDark ? 'rgba(60,197,173,0.18)' : 'rgba(13,110,99,0.12)'}`
+                    background: isDark ? 'rgba(52,211,153,0.06)' : 'rgba(4,120,87,0.04)',
+                    border: `1px solid ${isDark ? 'rgba(52,211,153,0.18)' : 'rgba(4,120,87,0.12)'}`
                   }}>
                     <div style={{ fontSize: '0.68rem', color: ac, fontFamily: "'IBM Plex Mono',monospace", marginBottom: '4px', letterSpacing: '0.08em' }}>
                       BUILD THIS
@@ -715,9 +715,9 @@ export default function RoadmapDetail() {
           <div style={{ 
             marginTop: '40px', 
             padding: '24px', 
-            background: isDark ? 'rgba(60,197,173,0.06)' : 'rgba(13,110,99,0.04)', 
+            background: isDark ? 'rgba(52,211,153,0.06)' : 'rgba(4,120,87,0.04)', 
             borderRadius: '14px', 
-            border: `1px solid ${isDark ? 'rgba(60,197,173,0.15)' : 'rgba(13,110,99,0.1)'}` 
+            border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.1)'}` 
           }}>
             <div style={{ 
               fontFamily: "'IBM Plex Mono',monospace", 

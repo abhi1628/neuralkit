@@ -10,7 +10,7 @@ import InterviewCoach from './InterviewCoach';
 export default function DevToolsPanel() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#3cc5ad' : '#0d6e63';
+  const ac = isDark ? '#34d399' : '#047857';
   const [active, setActive] = useState(0);
   const info = DEV_TOOLS[active];
 
@@ -50,7 +50,7 @@ export function AnalyticsDashboardSnippet() {
   
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#3cc5ad' : '#0d6e63';
+  const ac = isDark ? '#34d399' : '#047857';
 
   useEffect(() => {
     fetch('/api/analytics-stats', {
@@ -186,12 +186,12 @@ export function AnalyticsDashboardSnippet() {
           padding: '16px', borderRadius: '12px', 
           border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.08)'
         }}>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.65rem', color: '#fbbf24', marginBottom: '12px' }}>TOOL BREAKDOWN</div>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.65rem', color: '#fb923c', marginBottom: '12px' }}>TOOL BREAKDOWN</div>
           {Object.entries(metrics.toolBreakdown).map(([toolName, data]) => (
             <div key={toolName} style={{ marginBottom: '12px', paddingBottom: '12px', borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)'}` }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                 <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{toolName}</span>
-                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.8rem', color: '#fbbf24', fontWeight: 700 }}>{data.count} total</span>
+                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.8rem', color: '#fb923c', fontWeight: 700 }}>{data.count} total</span>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {Object.entries(data.models).map(([model, count]) => (

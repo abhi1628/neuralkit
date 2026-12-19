@@ -7,14 +7,14 @@ export default function Modal({ title, content, onClose }) {
       role="dialog" aria-modal="true" aria-labelledby="modal-title"
     >
       <div
-        style={{ background: '#1a1a18', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '32px', maxWidth: '600px', width: '100%', maxHeight: '80vh', overflow: 'auto', textAlign: 'left' }}
+        style={{ background: '#0f1f1a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '32px', maxWidth: '600px', width: '100%', maxHeight: '80vh', overflow: 'auto', textAlign: 'left' }}
         onClick={e => e.stopPropagation()}
       >
         <h3 id="modal-title" style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '1.2rem', marginBottom: '16px', color: '#fff' }}>{title}</h3>
         <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', lineHeight: 1.8, whiteSpace: 'pre-line' }}>{content}</div>
         <button
           onClick={onClose}
-          style={{ marginTop: '20px', background: 'var(--accent, #0d6e63)', border: 'none', borderRadius: '8px', padding: '10px 20px', color: '#fff', fontWeight: 600, cursor: 'pointer' }}
+          style={{ marginTop: '20px', background: 'var(--accent, #047857)', border: 'none', borderRadius: '8px', padding: '10px 20px', color: '#fff', fontWeight: 600, cursor: 'pointer' }}
           aria-label="Close modal"
         >
           Close

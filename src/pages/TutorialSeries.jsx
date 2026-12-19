@@ -7,12 +7,13 @@ import oopCppSeriesData from "../posts/oop-cpp-mastery-series";
 import oopCppLandingPost from "../posts/oop-cpp-mastery-landing";
 import mlExamSeriesData from "../posts/ml-exam-mastery-series";
 import mlExamLandingPost from "../posts/ml-exam-mastery-landing";
+import { calloutColor, checklistText } from "../lib/contentUi";
 
 export default function TutorialSeries({ theme }) {
   const navigate = useNavigate();
   const { seriesSlug } = useParams();
   const isDark = theme === "dark";
-  const ac = isDark ? "#3cc5ad" : "#0d6e63";
+  const ac = isDark ? "#34d399" : "#047857";
 
   const series = seriesSlug === "ml-foundations" ? seriesData
                 : seriesSlug === "python-unlocked" ? pythonSeriesData
@@ -28,7 +29,7 @@ export default function TutorialSeries({ theme }) {
 
   if (!series) {
     return (
-      <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
+      <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
         <div style={{ fontSize: "3rem" }}>📭</div>
         <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "1.5rem", fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a" }}>Series not found</div>
         <button onClick={() => navigate("/tutorials")} style={{ background: "var(--accent)", border: "none", borderRadius: "10px", padding: "10px 24px", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace" }}>← All Tutorials</button>
@@ -56,7 +57,7 @@ export default function TutorialSeries({ theme }) {
         return (
           <div key={i} style={{ margin: "24px 0" }}>
             {block.label && <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: seriesColor, letterSpacing: "0.08em", marginBottom: "8px", textTransform: "uppercase", textAlign: "left" }}>{block.label}</div>}
-            <pre style={{ background: isDark ? "#1a1a18" : "#1f1f1d", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.15)"}`, borderRadius: "10px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.78rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
+            <pre style={{ background: isDark ? "#0f1f1a" : "#0f1f1a", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.15)"}`, borderRadius: "10px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.78rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
               <code>{block.code}</code>
             </pre>
           </div>
@@ -64,8 +65,7 @@ export default function TutorialSeries({ theme }) {
 
       case "callout":
         return (
-          <div key={i} style={{ background: isDark ? "rgba(16,185,129,0.06)" : "rgba(16,185,129,0.06)", border: `1px solid ${seriesColor}33`, borderRadius: "12px", padding: "18px 22px", margin: "28px 0", display: "flex", gap: "14px", alignItems: "flex-start" }}>
-            <span style={{ fontSize: "1.3rem", flexShrink: 0 }}>{block.icon}</span>
+          <div key={i} style={{ background: isDark ? "rgba(16,185,129,0.06)" : "rgba(16,185,129,0.06)", borderLeft: `3px solid ${calloutColor(block.icon, seriesColor)}`, borderRadius: "0 12px 12px 0", padding: "16px 20px", margin: "28px 0" }}>
             <p style={{ fontSize: "0.92rem", color: text, lineHeight: 1.75, margin: 0 }}>{block.text}</p>
           </div>
         );
@@ -107,7 +107,7 @@ export default function TutorialSeries({ theme }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
               {block.items.map((item, j) => (
                 <div key={j} style={{ display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "0.85rem", color: text, lineHeight: 1.6 }}>
-                  <span style={{ color: seriesColor, fontWeight: 700, flexShrink: 0 }}>☐</span>{item}
+                  <span aria-hidden="true" style={{ width: 14, height: 14, marginTop: 4, border: `1.5px solid ${seriesColor}`, borderRadius: 3, flexShrink: 0 }} />{checklistText(item)}
                 </div>
               ))}
             </div>
@@ -195,11 +195,11 @@ export default function TutorialSeries({ theme }) {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", width: "100%" }}>
+    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
       {/* Series Header */}
       <div style={{ background: isDark ? "rgba(16,185,129,0.04)" : "rgba(16,185,129,0.03)", borderBottom: `1px solid ${isDark ? "rgba(16,185,129,0.1)" : "rgba(16,185,129,0.15)"}` }}>
         <div style={{ maxWidth: "800px", margin: "0 auto", padding: "72px 24px 40px" }}>
-          <button onClick={() => navigate("/tutorials")} style={{ background: isDark ? "rgba(60,197,173,0.08)" : "rgba(13,110,99,0.07)", border: `1px solid ${isDark ? "rgba(60,197,173,0.2)" : "rgba(13,110,99,0.2)"}`, borderRadius: "8px", color: isDark ? "#3cc5ad" : "#0d6e63", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "32px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
+          <button onClick={() => navigate("/tutorials")} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.07)", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "8px", color: isDark ? "#34d399" : "#047857", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "32px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
             ← All Tutorials
           </button>
 

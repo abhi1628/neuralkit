@@ -1,6 +1,7 @@
 // scripts/retheme.mjs
-// One-time sweep: swaps the old purple palette and the Syne / Space Mono / DM Sans fonts
-// for the new teal palette and IBM Plex in every file under src/.
+// Sweep that swaps hard-coded palette colours for the current ones in every file under src/
+// (Dec 2026: muted teal + warm beige → emerald + saffron on cool white / deep green-black).
+// Earlier rules (purple → teal, fonts) were applied in 2026 and removed.
 // Only exact colour/font strings are replaced, so logic is never touched.
 //
 //   node scripts/retheme.mjs --dry   → list what would change, write nothing
@@ -11,32 +12,32 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, extname, relative } from 'node:path';
 
-const ROOT = join(process.cwd(), 'src');
+const ROOTS = ['src', 'public', 'scripts/prerender.js'].map((p) => join(process.cwd(), p));
 const DRY = process.argv.includes('--dry');
-const EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.css', '.mjs']);
+const EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.css', '.mjs', '.svg', '.html']);
 
 // [pattern, replacement]
 const RULES = [
-  // light-theme accents  → #0d6e63
-  [/#7c3aed/gi, '#0d6e63'], [/#4f46e5/gi, '#0d6e63'], [/#6366f1/gi, '#0d6e63'], [/#6d28d9/gi, '#0d6e63'],
-  // dark-theme accents   → #3cc5ad
-  [/#a78bfa/gi, '#3cc5ad'], [/#818cf8/gi, '#3cc5ad'], [/#c084fc/gi, '#3cc5ad'], [/#8b5cf6/gi, '#3cc5ad'],
-  // purple-tinted neutrals → warm neutrals
-  [/#1e1b4b/gi, '#1c1b19'], [/#4b4580/gi, '#4a4843'], [/#6d6a8a/gi, '#6b6862'], [/#3730a3/gi, '#3d3b37'],
-  [/#faf8ff/gi, '#fbfaf7'], [/#f3f0ff/gi, '#f3f1ec'], [/#ede9fe/gi, '#e3f1ee'],
-  [/#08070f/gi, '#141413'], [/#0d0b1a/gi, '#1a1a18'], [/#1e1b2e/gi, '#1f1f1d'], [/#e2e0ff/gi, '#ecebe6'],
-  // rgba() versions of the accents
-  [/rgba\(\s*167\s*,\s*139\s*,\s*250\s*,/g, 'rgba(60,197,173,'],
-  [/rgba\(\s*124\s*,\s*58\s*,\s*237\s*,/g, 'rgba(13,110,99,'],
-  [/rgba\(\s*139\s*,\s*92\s*,\s*246\s*,/g, 'rgba(13,110,99,'],
-  [/rgba\(\s*129\s*,\s*140\s*,\s*248\s*,/g, 'rgba(60,197,173,'],
-  // fonts
-  [/'Syne'/g, "'IBM Plex Sans'"], [/"Syne"/g, '"IBM Plex Sans"'],
-  [/'Space Mono'/g, "'IBM Plex Mono'"], [/"Space Mono"/g, '"IBM Plex Mono"'],
-  [/'DM Sans'/g, "'IBM Plex Sans'"], [/"DM Sans"/g, '"IBM Plex Sans"'],
-  // decorative section markers
-  [/◆ /g, ''],
+  // accents: light #0d6e63 → #047857, dark #3cc5ad → #34d399
+  [/#0d6e63/gi, '#047857'], [/#0a5a51/gi, '#065f46'], [/#3cc5ad/gi, '#34d399'], [/#5fd3be/gi, '#6ee7b7'], [/#e3f1ee/gi, '#e7f6ef'],
+  [/rgba\(\s*13\s*,\s*110\s*,\s*99\s*,/g, 'rgba(4,120,87,'],
+  [/rgba\(\s*60\s*,\s*197\s*,\s*173\s*,/g, 'rgba(52,211,153,'],
+  // warm beige / brown-grey neutrals → cool white / deep green-black
+  [/#fbfaf7/gi, '#f7f9f8'], [/#f3f1ec/gi, '#eef3f1'],
+  [/#141413/gi, '#0b1412'], [/#1c1c1a/gi, '#111d1a'], [/#232321/gi, '#172521'],
+  // code-block backgrounds (were near-black) → tinted dark green
+  [/#1a1a18/gi, '#0f1f1a'], [/#1f1f1d/gi, '#0f1f1a'],
+  // warm text and border greys → cool slate greys
+  [/#1c1b19/gi, '#0f1a17'], [/#3d3b37/gi, '#334155'], [/#6b6862/gi, '#5f6b76'], [/#4a4843/gi, '#475569'],
+  [/#ecebe6/gi, '#e8f0ed'], [/#c9c7c0/gi, '#c3d0cb'], [/#9b9890/gi, '#8fa39b'],
+  [/#eeebe5/gi, '#e8eeeb'], [/#e2ded6/gi, '#dbe3df'], [/#cfc9bf/gi, '#c3cec9'],
+  [/#262624/gi, '#182722'], [/#2f2f2c/gi, '#1f332c'], [/#45443f/gi, '#2f4a40'], [/#0b1a17/gi, '#022c22'],
+  [/#0b5d54/gi, '#065f46'],
 ];
+// Amber UI highlights → saffron. Not applied to content (src/posts, src/data) or chart palettes (src/lib),
+// where amber is a category or series colour, not a theme colour.
+const UI_ONLY_RULES = [[/#f59e0b/gi, '#f97316'], [/#fbbf24/gi, '#fb923c'], [/#d97706/gi, '#ea580c']];
+const isContent = (f) => /[\\/]src[\\/](posts|data|lib)[\\/]/.test(f);
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -49,11 +50,16 @@ async function* walk(dir) {
 
 let filesChanged = 0;
 let totalHits = 0;
-for await (const file of walk(ROOT)) {
+async function* files() {
+  for (const r of ROOTS) {
+    if (extname(r)) yield r; else yield* walk(r);
+  }
+}
+for await (const file of files()) {
   const before = await readFile(file, 'utf8');
   let after = before;
   let hits = 0;
-  for (const [re, rep] of RULES) {
+  for (const [re, rep] of isContent(file) ? RULES : [...RULES, ...UI_ONLY_RULES]) {
     after = after.replace(re, () => { hits++; return rep; });
   }
   if (hits) {

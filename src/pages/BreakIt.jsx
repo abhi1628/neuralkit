@@ -15,7 +15,7 @@ const LEVEL_COLORS = {
 export default function BreakIt({ theme }) {
   const navigate = useNavigate();
   const isDark = theme === "dark";
-  const ac = isDark ? "#3cc5ad" : "#0d6e63";
+  const ac = isDark ? "#34d399" : "#047857";
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [streak] = useState(() => {
     try { return parseInt(localStorage.getItem("breakit_streak") || "0"); } catch { return 0; }
@@ -26,10 +26,10 @@ export default function BreakIt({ theme }) {
   const totalChallenges = CHALLENGE_CATEGORIES.reduce((acc, cat) => acc + cat.challenges.length, 0);
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", width: "100%" }}>
+    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
       {/* ── Hero ── */}
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "100px 24px 48px" }}>
-        <button onClick={() => navigate("/")} style={{ background: isDark ? "rgba(60,197,173,0.08)" : "rgba(13,110,99,0.07)", border: `1px solid ${isDark ? "rgba(60,197,173,0.2)" : "rgba(13,110,99,0.2)"}`, borderRadius: "8px", color: isDark ? "#3cc5ad" : "#0d6e63", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "36px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
+        <button onClick={() => navigate("/")} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.07)", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "8px", color: isDark ? "#34d399" : "#047857", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "36px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
           ← Back to ZeroAPI
         </button>
 
@@ -37,10 +37,10 @@ export default function BreakIt({ theme }) {
           🔥 BREAKIT
         </div>
 
-        <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(2.2rem,5vw,3.5rem)", fontWeight: 800, color: isDark ? "#f1f5f9" : "#1c1b19", letterSpacing: "-0.03em", marginBottom: "14px", lineHeight: 1.1, textAlign: "left" }}>
+        <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(2.2rem,5vw,3.5rem)", fontWeight: 800, color: isDark ? "#f1f5f9" : "#0f1a17", letterSpacing: "-0.03em", marginBottom: "14px", lineHeight: 1.1, textAlign: "left" }}>
           Break It. Fix It. <span style={{ color: ac }}>Master It.</span>
         </h1>
-        <p style={{ color: isDark ? "rgba(241,245,249,0.55)" : "#4a4843", fontSize: "1.05rem", fontWeight: 300, textAlign: "left", maxWidth: "600px", lineHeight: 1.7 }}>
+        <p style={{ color: isDark ? "rgba(241,245,249,0.55)" : "#475569", fontSize: "1.05rem", fontWeight: 300, textAlign: "left", maxWidth: "600px", lineHeight: 1.7 }}>
           Real bugs from real production code. No signup. No IDE setup. Just you, broken code, and the fix.
         </p>
 
@@ -143,7 +143,7 @@ export default function BreakIt({ theme }) {
         )}
 
         {/* ── Submit Your Bug CTA ── */}
-        <div style={{ marginTop: "48px", background: isDark ? "rgba(60,197,173,0.03)" : "rgba(13,110,99,0.04)", border: `1px dashed ${isDark ? "rgba(60,197,173,0.2)" : "rgba(13,110,99,0.2)"}`, borderRadius: "16px", padding: "32px", textAlign: "center" }}>
+        <div style={{ marginTop: "48px", background: isDark ? "rgba(52,211,153,0.03)" : "rgba(4,120,87,0.04)", border: `1px dashed ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "16px", padding: "32px", textAlign: "center" }}>
           <div style={{ fontSize: "1.8rem", marginBottom: "12px" }}>🐛</div>
           <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontWeight: 700, fontSize: "1.1rem", color: isDark ? "#fff" : "#1a1a1a", marginBottom: "8px" }}>Found a nasty bug in production?</div>
           <div style={{ fontSize: "0.85rem", color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.55)", marginBottom: "16px", lineHeight: 1.6 }}>

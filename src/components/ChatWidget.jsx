@@ -11,7 +11,7 @@ function formatMarkdown(text) {
   return text
     .replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight:700">$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/`(.+?)`/g, '<code style="background:rgba(13,110,99,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;">$1</code>')
+    .replace(/`(.+?)`/g, '<code style="background:rgba(4,120,87,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;">$1</code>')
     .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">$1</a>')
     .replace(/\n/g, '<br/>');
 }
@@ -51,7 +51,7 @@ export default function ChatWidget() {
 
   const handleQuickReply = (text) => { if (isLoading || isLimited) return; sendMessage(text); };
 
-  const ac = isDark ? '#3cc5ad' : '#0d6e63';
+  const ac = isDark ? '#34d399' : '#047857';
   const bg = isDark ? '#0f0f1a' : '#ffffff';
   const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
   const text = isDark ? '#fff' : '#1a1a1a';
@@ -72,7 +72,7 @@ export default function ChatWidget() {
             background: `${ac}`,
             border: 'none', color: '#fff', fontSize: '1.4rem', fontWeight: 700,
             cursor: 'pointer',
-            boxShadow: `0 4px 20px ${isDark ? 'rgba(60,197,173,0.3)' : 'rgba(13,110,99,0.25)'}`,
+            boxShadow: `0 4px 20px ${isDark ? 'rgba(52,211,153,0.3)' : 'rgba(4,120,87,0.25)'}`,
             zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center',
             transition: 'transform 0.2s',
           }}
@@ -110,7 +110,7 @@ export default function ChatWidget() {
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.95rem', color: text }}>Zer0</div>
                 <div style={{ fontSize: '0.7rem', color: textMuted, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: isLimited ? '#ef4444' : isLoading ? '#fbbf24' : '#22c55e', display: 'inline-block' }} />
+                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: isLimited ? '#ef4444' : isLoading ? '#fb923c' : '#22c55e', display: 'inline-block' }} />
                   {isLimited ? 'Limit reached' : isLoading ? 'Thinking...' : 'Online'}
                 </div>
               </div>
@@ -237,8 +237,8 @@ export default function ChatWidget() {
             {isLimited && (
               <div style={{
                 padding: '16px', borderRadius: '14px', textAlign: 'center',
-                background: isDark ? 'rgba(60,197,173,0.06)' : 'rgba(13,110,99,0.04)',
-                border: `1px solid ${isDark ? 'rgba(60,197,173,0.15)' : 'rgba(13,110,99,0.12)'}`,
+                background: isDark ? 'rgba(52,211,153,0.06)' : 'rgba(4,120,87,0.04)',
+                border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.12)'}`,
               }}>
                 <div style={{ fontSize: '1.2rem', marginBottom: '6px' }}>✨</div>
                 <div style={{ fontWeight: 600, color: text, fontSize: '0.9rem', marginBottom: '4px' }}>

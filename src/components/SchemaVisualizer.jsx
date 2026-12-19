@@ -16,7 +16,7 @@ import {
   parseSchema, analyzeSchema, layoutTables, LAYOUT, toMermaid, toDbml, sampleQueries, SAMPLE_SQL,
 } from '../lib/schemaCore';
 
-const ACCENT = '#3cc5ad';
+const ACCENT = '#34d399';
 const MAX_FILE_MB = 4;
 
 function tokens(d) {
@@ -24,11 +24,11 @@ function tokens(d) {
     d, text: d ? '#ffffff' : '#1a1a1a', sub: d ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.72)', mute: d ? 'rgba(255,255,255,0.42)' : 'rgba(0,0,0,0.5)',
     line: d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)', soft: d ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.035)', card: d ? 'rgba(255,255,255,0.03)' : '#ffffff',
     input: d ? 'rgba(255,255,255,0.06)' : '#ffffff', inputLine: d ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.18)',
-    ac: 'var(--accent)', acSoft: d ? 'rgba(60,197,173,0.13)' : 'rgba(13,110,99,0.08)', acLine: d ? 'rgba(60,197,173,0.42)' : 'rgba(13,110,99,0.36)',
-    good: d ? '#34d399' : '#059669', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fbbf24' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
+    ac: 'var(--accent)', acSoft: d ? 'rgba(52,211,153,0.13)' : 'rgba(4,120,87,0.08)', acLine: d ? 'rgba(52,211,153,0.42)' : 'rgba(4,120,87,0.36)',
+    good: d ? '#34d399' : '#059669', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fb923c' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
     mono: "'IBM Plex Mono', monospace", sans: "'IBM Plex Sans', sans-serif",
     // literal colours for the SVG (so SVG / PNG export has no CSS variables)
-    canvas: d ? '#14141c' : '#f7f6fb', tbl: d ? '#1f1f2b' : '#ffffff', tblHead: d ? '#2c2a45' : '#e3f1ee', tblHeadJ: d ? '#3a2f3f' : '#fce7f3', tblLine: d ? '#3a3a4d' : '#d8d4e6',
+    canvas: d ? '#14141c' : '#f7f6fb', tbl: d ? '#1f1f2b' : '#ffffff', tblHead: d ? '#2c2a45' : '#e7f6ef', tblHeadJ: d ? '#3a2f3f' : '#fce7f3', tblLine: d ? '#3a3a4d' : '#d8d4e6',
     svgText: d ? '#e8e9f2' : '#1f2937', svgMute: d ? '#9aa0b4' : '#6b7280', edge: d ? '#8b8fa8' : '#7c7f95',
   };
 }
@@ -331,7 +331,7 @@ export default function SchemaVisualizer() {
                               <rect x="1" y={y} width={p.w - 2} height={LAYOUT.row} fill="transparent" />
                               <text x="12" y={y + 15} fontSize="12" fontWeight={c.pk ? 700 : 400} fill={c.pk ? ACCENT : tk.svgText} pointerEvents="none">{trunc(c.name, showTypes ? 17 : 30)}</text>
                               {showTypes && <text x={p.w - (c.pk || c.fk ? 40 : 12)} y={y + 15} fontSize="10.5" textAnchor="end" fill={tk.svgMute} pointerEvents="none">{trunc(c.type, 16)}</text>}
-                              {(c.pk || c.fk) && <text x={p.w - 10} y={y + 15} fontSize="9.5" fontWeight="700" textAnchor="end" fill={c.pk ? ACCENT : '#f59e0b'} pointerEvents="none">{c.pk && c.fk ? 'PK·FK' : c.pk ? 'PK' : 'FK'}</text>}
+                              {(c.pk || c.fk) && <text x={p.w - 10} y={y + 15} fontSize="9.5" fontWeight="700" textAnchor="end" fill={c.pk ? ACCENT : '#f97316'} pointerEvents="none">{c.pk && c.fk ? 'PK·FK' : c.pk ? 'PK' : 'FK'}</text>}
                             </g>
                           );
                         })}
@@ -345,7 +345,7 @@ export default function SchemaVisualizer() {
             </div>
 
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: '0.72rem', color: tk.mute, alignItems: 'center' }}>
-              <span>Legend:</span><span>┤├ exactly one</span><span>┤○ zero or one</span><span>○&lt; zero or many</span><span style={{ color: ACCENT }}>PK</span><span style={{ color: '#f59e0b' }}>FK</span><span>pink header = junction table</span>
+              <span>Legend:</span><span>┤├ exactly one</span><span>┤○ zero or one</span><span>○&lt; zero or many</span><span style={{ color: ACCENT }}>PK</span><span style={{ color: '#f97316' }}>FK</span><span>pink header = junction table</span>
             </div>
 
             {sel && (

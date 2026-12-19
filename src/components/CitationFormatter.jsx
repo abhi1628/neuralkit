@@ -37,8 +37,8 @@ function tokens(d) {
     d, text: d ? '#ffffff' : '#1a1a1a', sub: d ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.72)', mute: d ? 'rgba(255,255,255,0.42)' : 'rgba(0,0,0,0.5)',
     line: d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)', soft: d ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.035)', card: d ? 'rgba(255,255,255,0.03)' : '#fff',
     input: d ? 'rgba(255,255,255,0.06)' : '#fff', inputLine: d ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.18)',
-    ac: 'var(--accent)', acSoft: d ? 'rgba(60,197,173,0.13)' : 'rgba(13,110,99,0.08)', acLine: d ? 'rgba(60,197,173,0.42)' : 'rgba(13,110,99,0.36)',
-    good: d ? '#34d399' : '#059669', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fbbf24' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
+    ac: 'var(--accent)', acSoft: d ? 'rgba(52,211,153,0.13)' : 'rgba(4,120,87,0.08)', acLine: d ? 'rgba(52,211,153,0.42)' : 'rgba(4,120,87,0.36)',
+    good: d ? '#34d399' : '#059669', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fb923c' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
     grad: 'var(--accent)', mono: "'IBM Plex Mono', monospace", sans: "'IBM Plex Sans', sans-serif",
   };
 }

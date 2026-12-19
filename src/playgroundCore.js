@@ -379,7 +379,7 @@ import matplotlib.pyplot as plt
 marks = {"Maths": 78, "Physics": 65, "Chemistry": 82, "English": 71, "CS": 94}
 
 plt.figure(figsize=(6, 3.5))
-plt.bar(list(marks.keys()), list(marks.values()), color="#0d6e63")
+plt.bar(list(marks.keys()), list(marks.values()), color="#047857")
 plt.title("Marks by subject")
 plt.ylabel("Marks out of 100")
 plt.ylim(0, 100)
