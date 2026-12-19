@@ -1,6 +1,6 @@
 // src/App.jsx
 import { useState, useEffect, useCallback, Suspense } from 'react';
-import { Routes, Route, useNavigate, Link } from 'react-router-dom';
+import { Routes, Route, useNavigate, useLocation, Link } from 'react-router-dom';
 import { useTheme } from './ThemeContext';
 import { TOOLS } from './constants';
 import { fetchVisitorStats, trackEvent } from './utils';
@@ -170,6 +170,22 @@ function AppInner() {
   const [visitorStats,   setVisitorStats]   = useState(null);
 
   useEffect(() => { fetchVisitorStats().then(setVisitorStats); }, []);
+
+  // Links like /#tools or /#playground from other pages: scroll to that section once it has rendered.
+  const { hash } = useLocation();
+  useEffect(() => {
+    const id = decodeURIComponent(hash.slice(1));
+    if (!id) return undefined;
+    let tries = 0;
+    const timer = setInterval(() => {
+      const el = document.getElementById(id);
+      if (el || ++tries > 30) {
+        clearInterval(timer);
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72 }); // clear the fixed top bar
+      }
+    }, 100);
+    return () => clearInterval(timer);
+  }, [hash]);
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', overflowX: 'hidden' }}>
