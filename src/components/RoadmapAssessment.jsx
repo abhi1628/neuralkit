@@ -6,7 +6,7 @@ import { trackEvent } from '../utils';
 export default function RoadmapAssessment({ roadmap, onComplete }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#3cc5ad' : '#0d6e63';
+  const ac = isDark ? '#34d399' : '#047857';
   
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -70,8 +70,8 @@ export default function RoadmapAssessment({ roadmap, onComplete }) {
 
     return (
       <div style={{
-        background: isDark ? 'rgba(60,197,173,0.05)' : 'rgba(13,110,99,0.04)',
-        border: `1px solid ${isDark ? 'rgba(60,197,173,0.15)' : 'rgba(13,110,99,0.12)'}`,
+        background: isDark ? 'rgba(52,211,153,0.05)' : 'rgba(4,120,87,0.04)',
+        border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.12)'}`,
         borderRadius: '16px',
         padding: '28px',
         textAlign: 'center',
@@ -169,8 +169,8 @@ export default function RoadmapAssessment({ roadmap, onComplete }) {
 
   return (
     <div style={{
-      background: isDark ? 'rgba(60,197,173,0.05)' : 'rgba(13,110,99,0.04)',
-      border: `1px solid ${isDark ? 'rgba(60,197,173,0.15)' : 'rgba(13,110,99,0.12)'}`,
+      background: isDark ? 'rgba(52,211,153,0.05)' : 'rgba(4,120,87,0.04)',
+      border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.12)'}`,
       borderRadius: '16px',
       padding: '28px',
       marginBottom: '32px'

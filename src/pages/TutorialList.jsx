@@ -10,12 +10,12 @@ const ALL_SERIES = [seriesData, pythonSeriesData, oopCppSeriesData, mlExamSeries
 export default function TutorialList({ theme }) {
   const navigate = useNavigate();
   const isDark = theme === "dark";
-  const ac = isDark ? "#3cc5ad" : "#0d6e63";
+  const ac = isDark ? "#34d399" : "#047857";
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", width: "100%" }}>
+    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
       <div style={{ maxWidth: "860px", margin: "0 auto", padding: "32px 24px 100px" }}>
-        <button onClick={() => navigate("/")} style={{ background: isDark ? "rgba(60,197,173,0.08)" : "rgba(13,110,99,0.07)", border: `1px solid ${isDark ? "rgba(60,197,173,0.2)" : "rgba(13,110,99,0.2)"}`, borderRadius: "8px", color: isDark ? "#3cc5ad" : "#0d6e63", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "36px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
+        <button onClick={() => navigate("/")} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.07)", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "8px", color: isDark ? "#34d399" : "#047857", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "36px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
           ← Back to ZeroAPI
         </button>
 
@@ -23,8 +23,8 @@ export default function TutorialList({ theme }) {
           <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: isDark ? "rgba(16,185,129,0.1)" : "rgba(16,185,129,0.08)", border: `1px solid ${isDark ? "rgba(16,185,129,0.2)" : "rgba(16,185,129,0.18)"}`, borderRadius: "100px", padding: "5px 16px", marginBottom: "20px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "#10b981", letterSpacing: "0.15em" }}>
             TUTORIALS
           </div>
-          <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(2rem,5vw,3rem)", fontWeight: 800, color: isDark ? "#f1f5f9" : "#1c1b19", letterSpacing: "-0.03em", marginBottom: "12px", lineHeight: 1.1, textAlign: "left" }}>Structured Learning Paths</h1>
-          <p style={{ color: isDark ? "rgba(241,245,249,0.55)" : "#4a4843", fontSize: "1rem", fontWeight: 300, textAlign: "left" }}>Multi-part series with code, quizzes, and real projects. Master topics from zero to production.</p>
+          <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(2rem,5vw,3rem)", fontWeight: 800, color: isDark ? "#f1f5f9" : "#0f1a17", letterSpacing: "-0.03em", marginBottom: "12px", lineHeight: 1.1, textAlign: "left" }}>Structured Learning Paths</h1>
+          <p style={{ color: isDark ? "rgba(241,245,249,0.55)" : "#475569", fontSize: "1rem", fontWeight: 300, textAlign: "left" }}>Multi-part series with code, quizzes, and real projects. Master topics from zero to production.</p>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -33,7 +33,6 @@ export default function TutorialList({ theme }) {
               style={{ background: isDark ? "rgba(255,255,255,0.025)" : "#fff", border: `1px solid ${isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.1)"}`, borderRadius: "16px", padding: "28px", cursor: "pointer", transition: "all 0.2s", display: "flex", gap: "20px", alignItems: "flex-start" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = `${ac}44`; e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 32px rgba(0,0,0,0.2)"; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.1)"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}>
-              <div style={{ fontSize: "2.2rem", flexShrink: 0, lineHeight: 1 }}>{series.coverEmoji}</div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
                   <span style={{ background: `${series.categoryColor}18`, border: `1px solid ${series.categoryColor}33`, borderRadius: "100px", padding: "3px 12px", fontSize: "0.65rem", fontFamily: "'IBM Plex Mono',monospace", color: series.categoryColor, whiteSpace: "nowrap" }}>{series.category}</span>

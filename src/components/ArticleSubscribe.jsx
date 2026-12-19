@@ -3,7 +3,7 @@ import { useState } from "react";
 
 export default function ArticleSubscribe({ theme, postSlug }) {
   const isDark = theme === "dark";
-  const ac     = isDark ? "#3cc5ad" : "#0d6e63";
+  const ac     = isDark ? "#34d399" : "#047857";
 
   const [email,   setEmail]   = useState("");
   const [status,  setStatus]  = useState("idle"); // idle | loading | success | duplicate | error
@@ -61,9 +61,9 @@ export default function ArticleSubscribe({ theme, postSlug }) {
   const containerStyle = {
     marginTop: "40px",
     background: isDark
-      ? "rgba(60,197,173,0.04)"
-      : "rgba(13,110,99,0.04)",
-    border: `1px solid ${isDark ? "rgba(60,197,173,0.15)" : "rgba(13,110,99,0.15)"}`,
+      ? "rgba(52,211,153,0.04)"
+      : "rgba(4,120,87,0.04)",
+    border: `1px solid ${isDark ? "rgba(52,211,153,0.15)" : "rgba(4,120,87,0.15)"}`,
     borderRadius: "16px",
     padding: "28px 32px",
   };
@@ -122,7 +122,7 @@ export default function ArticleSubscribe({ theme, postSlug }) {
   const btnStyle = {
     background:
       status === "loading"
-        ? isDark ? "rgba(60,197,173,0.3)" : "rgba(13,110,99,0.3)"
+        ? isDark ? "rgba(52,211,153,0.3)" : "rgba(4,120,87,0.3)"
         : "var(--accent)",
     border: "none",
     borderRadius: "8px",

@@ -7,7 +7,7 @@ import { fetchWithBackoff } from '../utils';
 export default function InterviewCoach() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#3cc5ad' : '#0d6e63';
+  const ac = isDark ? '#34d399' : '#047857';
 
   const [step,      setStep]      = useState('setup');
   const [role,      setRole]      = useState(INTERVIEW_ROLES[0]);
@@ -88,22 +88,22 @@ export default function InterviewCoach() {
     else { setQNum(q => q + 1); setAnswer(''); setTimeLeft(120); setTimerActive(true); }
   }
 
-  const timerColor = timeLeft <= 30 ? '#ff6b6b' : timeLeft <= 60 ? (isDark ? '#febc2e' : '#d97706') : ac;
+  const timerColor = timeLeft <= 30 ? '#ff6b6b' : timeLeft <= 60 ? (isDark ? '#febc2e' : '#ea580c') : ac;
   const mins = Math.floor(timeLeft / 60), secs = timeLeft % 60;
 
   if (step === 'report') {
     const avg = (results.reduce((a, r) => a + r.score, 0) / results.length).toFixed(1);
-    const grade = avg >= 8 ? { label: 'Excellent', color: '#3cc5ad' } : avg >= 6 ? { label: 'Good', color: '#34d399' } : avg >= 4 ? { label: 'Average', color: '#febc2e' } : { label: 'Needs Work', color: '#ff6b6b' };
+    const grade = avg >= 8 ? { label: 'Excellent', color: '#34d399' } : avg >= 6 ? { label: 'Good', color: '#34d399' } : avg >= 4 ? { label: 'Average', color: '#febc2e' } : { label: 'Needs Work', color: '#ff6b6b' };
     return (
       <div ref={topRef} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        <div style={{ background: 'rgba(60,197,173,0.04)', border: '1px solid rgba(60,197,173,0.2)', borderRadius: '14px', padding: '24px', textAlign: 'center' }}>
+        <div style={{ background: 'rgba(52,211,153,0.04)', border: '1px solid rgba(52,211,153,0.2)', borderRadius: '14px', padding: '24px', textAlign: 'center' }}>
           <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: '0.65rem', color: ac, marginBottom: '8px' }}>INTERVIEW COMPLETE</div>
           <div style={{ fontSize: '3rem', fontWeight: 800, fontFamily: "'IBM Plex Sans',sans-serif", color: grade.color }}>{avg}<span style={{ fontSize: '1.2rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }}>/10</span></div>
           <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: '0.85rem', color: grade.color, marginBottom: '4px' }}>{grade.label}</div>
           <div style={{ fontSize: '0.8rem', color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)' }}>{role} · {level}</div>
         </div>
         {results.map((r, i) => {
-          const sc = r.score >= 7 ? '#3cc5ad' : r.score >= 5 ? '#febc2e' : '#ff6b6b';
+          const sc = r.score >= 7 ? '#34d399' : r.score >= 5 ? '#febc2e' : '#ff6b6b';
           return (
             <div key={i} style={{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)'}`, borderRadius: '12px', padding: '18px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px', gap: '10px' }}>
@@ -172,7 +172,7 @@ export default function InterviewCoach() {
           ))}
         </div>
       </div>
-      <div style={{ background: isDark ? 'rgba(60,197,173,0.04)' : 'rgba(13,110,99,0.04)', border: `1px solid ${isDark ? 'rgba(60,197,173,0.12)' : 'rgba(13,110,99,0.15)'}`, borderRadius: '12px', padding: '16px' }}>
+      <div style={{ background: isDark ? 'rgba(52,211,153,0.04)' : 'rgba(4,120,87,0.04)', border: `1px solid ${isDark ? 'rgba(52,211,153,0.12)' : 'rgba(4,120,87,0.15)'}`, borderRadius: '12px', padding: '16px' }}>
         <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: '0.65rem', color: ac, marginBottom: '8px' }}>WHAT TO EXPECT</div>
         {[`${TOTAL_Q} questions tailored to ${role}`, '2 minutes per question with countdown timer', 'AI scores each answer and gives detailed feedback', 'Final report card with improvement tips'].map((item, i) => (
           <div key={i} style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginBottom: '6px' }}>

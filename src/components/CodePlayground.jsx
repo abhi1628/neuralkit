@@ -65,7 +65,7 @@ function tokens(d) {
     onAc: 'var(--on-accent)',
     good: d ? '#34d399' : '#059669',
     bad: d ? '#ff6b6b' : '#dc2626',
-    warn: d ? '#fbbf24' : '#b45309',
+    warn: d ? '#fb923c' : '#b45309',
     info: d ? '#60a5fa' : '#2563eb',
     grad: 'var(--accent)',
     mono: "'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace",
@@ -73,10 +73,10 @@ function tokens(d) {
 }
 
 const SYNTAX_CSS = (d) => `
-.pgt-kw{color:${d ? '#c4a7ff' : '#0d6e63'};font-weight:600}.pgt-ty{color:${d ? '#67e8f9' : '#0e7490'}}.pgt-bi{color:${d ? '#7dd3fc' : '#0369a1'}}
+.pgt-kw{color:${d ? '#c4a7ff' : '#047857'};font-weight:600}.pgt-ty{color:${d ? '#67e8f9' : '#0e7490'}}.pgt-bi{color:${d ? '#7dd3fc' : '#0369a1'}}
 .pgt-fn{color:${d ? '#93c5fd' : '#1d4ed8'}}.pgt-str{color:${d ? '#86efac' : '#15803d'}}.pgt-num{color:${d ? '#fdba74' : '#c2410c'}}
 .pgt-com{color:${d ? '#7b8294' : '#6b7280'};font-style:italic}.pgt-pp{color:${d ? '#f0abfc' : '#a21caf'}}
-.pg-ta::selection{background:${d ? 'rgba(60,197,173,0.35)' : 'rgba(13,110,99,0.25)'};color:transparent}
+.pg-ta::selection{background:${d ? 'rgba(52,211,153,0.35)' : 'rgba(4,120,87,0.25)'};color:transparent}
 .pg-ta{-webkit-text-fill-color:transparent}
 `;
 
@@ -601,7 +601,7 @@ export default function CodePlayground() {
                       <figure key={i} style={{ margin: 0, background: '#fff', border: `1px solid ${tk.line}`, borderRadius: 10, padding: 8 }}>
                         <img src={src} alt={`Chart ${i + 1} from your program`} style={{ display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' }} />
                         <figcaption style={{ textAlign: 'right', marginTop: 4 }}>
-                          <a href={src} download={`zeroapi-chart-${i + 1}.png`} style={{ fontFamily: tk.mono, fontSize: '0.7rem', color: '#0d6e63' }}>Download PNG</a>
+                          <a href={src} download={`zeroapi-chart-${i + 1}.png`} style={{ fontFamily: tk.mono, fontSize: '0.7rem', color: '#047857' }}>Download PNG</a>
                         </figcaption>
                       </figure>
                     ))}

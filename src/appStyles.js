@@ -5,13 +5,14 @@
 const appStyles = `
   :root {
     color-scheme: light;
-    --bg-primary: #fbfaf7; --bg-secondary: #ffffff; --bg-tertiary: #f3f1ec;
-    --bg-elevated: #ffffff; --bg-code: #1f1f1d;
-    --text-primary: #1c1b19; --text-secondary: #3d3b37; --text-muted: #6b6862; --text-inverse: #ffffff;
-    --accent: #0d6e63; --accent-hover: #0a5a51; --on-accent: #ffffff;
-    --accent-light: #e3f1ee; --accent-glow: rgba(13,110,99,0.15);
-    --border-subtle: #eeebe5; --border-medium: #e2ded6; --border-strong: #cfc9bf;
-    --nav-bg: rgba(251,250,247,0.94);
+    --bg-primary: #f7f9f8; --bg-secondary: #ffffff; --bg-tertiary: #eef3f1;
+    --bg-elevated: #ffffff; --bg-code: #0f1f1a;
+    --text-primary: #0f1a17; --text-secondary: #334155; --text-muted: #5f6b76; --text-inverse: #ffffff;
+    --accent: #047857; --accent-hover: #065f46; --on-accent: #ffffff;
+    --accent-light: #e7f6ef; --accent-glow: rgba(4,120,87,0.15);
+    --highlight: #c2410c; --highlight-bg: #ffedd5; /* saffron, for badges, ratings and "new" tags — use sparingly */
+    --border-subtle: #e8eeeb; --border-medium: #dbe3df; --border-strong: #c3cec9;
+    --nav-bg: rgba(247,249,248,0.94);
     --error: #b42318; --error-bg: rgba(180,35,24,0.07); --warning: #b45309; --success: #067647;
     --gradient: var(--accent);
     --gradient-text: var(--accent);
@@ -21,14 +22,15 @@ const appStyles = `
   }
   [data-theme="dark"] {
     color-scheme: dark;
-    --bg-primary: #141413; --bg-secondary: #1c1c1a; --bg-tertiary: #232321;
-    --bg-elevated: #232321; --bg-code: #1a1a18;
-    --text-primary: #ecebe6; --text-secondary: #c9c7c0; --text-muted: #9b9890; --text-inverse: #141413;
-    --accent: #3cc5ad; --accent-hover: #5fd3be; --on-accent: #0b1a17;
-    --accent-light: rgba(60,197,173,0.12); --accent-glow: rgba(60,197,173,0.2);
-    --border-subtle: #262624; --border-medium: #2f2f2c; --border-strong: #45443f;
-    --nav-bg: rgba(20,20,19,0.94);
-    --error: #f97066; --error-bg: rgba(249,112,102,0.1); --warning: #fbbf24; --success: #47cd89;
+    --bg-primary: #0b1412; --bg-secondary: #111d1a; --bg-tertiary: #172521;
+    --bg-elevated: #172521; --bg-code: #0f1f1a;
+    --text-primary: #e8f0ed; --text-secondary: #c3d0cb; --text-muted: #8fa39b; --text-inverse: #0b1412;
+    --accent: #34d399; --accent-hover: #6ee7b7; --on-accent: #022c22;
+    --accent-light: rgba(52,211,153,0.12); --accent-glow: rgba(52,211,153,0.2);
+    --highlight: #fb923c; --highlight-bg: rgba(251,146,60,0.14);
+    --border-subtle: #182722; --border-medium: #1f332c; --border-strong: #2f4a40;
+    --nav-bg: rgba(11,20,18,0.94);
+    --error: #f97066; --error-bg: rgba(249,112,102,0.1); --warning: #fb923c; --success: #47cd89;
   }
 
   *, *::before, *::after {
@@ -159,7 +161,7 @@ const appStyles = `
   .new-question-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   .text-link { background: none; border: none; color: var(--accent); cursor: pointer; text-decoration: underline; }
-  .code-editor { background: #1a1a18; color: #ecebe6; }
+  .code-editor { background: #0f1f1a; color: #e8f0ed; }
 
   /* Kept for any component still using the old class name */
   .tool-card-inactive { background: var(--bg-secondary) !important; border-color: var(--border-medium) !important; }
@@ -240,14 +242,14 @@ const appStyles = `
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(13,110,99,0.05), transparent);
+    background: linear-gradient(90deg, transparent, rgba(4,120,87,0.05), transparent);
     transition: left 0.5s;
   }
   .zer0-quick-reply:hover::before {
     left: 100%;
   }
   [data-theme="dark"] .zer0-quick-reply::before {
-    background: linear-gradient(90deg, transparent, rgba(60,197,173,0.08), transparent);
+    background: linear-gradient(90deg, transparent, rgba(52,211,153,0.08), transparent);
   }
   @media (max-width: 768px) {
     .zer0-chat-window {
@@ -284,7 +286,7 @@ const appStyles = `
     background: var(--accent);
   }
   .zer0-chat-window pre {
-    color: #ecebe6;
+    color: #e8f0ed;
   }
   .zer0-chat-window code {
     font-family: var(--font-mono);

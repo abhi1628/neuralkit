@@ -11,10 +11,10 @@ export default function BackButton({ to = '/', children = '← Back to ZeroAPI',
       type="button"
       onClick={() => navigate(to)}
       style={{
-        background: isDark ? 'rgba(60,197,173,0.1)' : 'rgba(13,110,99,0.07)',
-        border: isDark ? '1px solid rgba(60,197,173,0.25)' : '1px solid rgba(13,110,99,0.2)',
+        background: isDark ? 'rgba(52,211,153,0.1)' : 'rgba(4,120,87,0.07)',
+        border: isDark ? '1px solid rgba(52,211,153,0.25)' : '1px solid rgba(4,120,87,0.2)',
         borderRadius: '8px',
-        color: isDark ? '#3cc5ad' : '#0d6e63',
+        color: isDark ? '#34d399' : '#047857',
         fontSize: '0.82rem',
         cursor: 'pointer',
         fontFamily: "'IBM Plex Mono',monospace",

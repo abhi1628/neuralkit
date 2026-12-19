@@ -62,11 +62,11 @@ const AFFILIATE_LINKS = {
     cta: 'Watch video tutorials →',
     label: 'From the author',
     icon: '▶️',
-    color: '#0d6e63',
-    bgLight: 'rgba(13,110,99,0.05)',
-    bgDark: 'rgba(60,197,173,0.08)',
-    borderLight: 'rgba(13,110,99,0.18)',
-    borderDark: 'rgba(60,197,173,0.25)',
+    color: '#047857',
+    bgLight: 'rgba(4,120,87,0.05)',
+    bgDark: 'rgba(52,211,153,0.08)',
+    borderLight: 'rgba(4,120,87,0.18)',
+    borderDark: 'rgba(52,211,153,0.25)',
     desc: 'Step-by-step coding walkthroughs on @pyofpython.'
   }
 };

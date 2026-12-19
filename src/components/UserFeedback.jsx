@@ -14,7 +14,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 
 const CATEGORIES = [['praise', 'Praise'], ['idea', 'Idea'], ['bug', 'Problem'], ['question', 'Question']];
-const STAR = '#e8a317';
+const STAR = '#f97316'; // saffron (theme highlight colour)
 const COOLDOWN_MS = 60 * 60 * 1000;
 const REFRESH_AFTER_MS = 5 * 60 * 1000;
 const LS_LAST = 'zeroapi:feedback:last';

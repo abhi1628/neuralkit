@@ -262,7 +262,7 @@ function DocumentTool({ prompt, filename, icon, label }) {
                 </button>
               </div>
               {qaAnswer && (
-                <div style={{ marginTop: '16px', background: isDark ? 'rgba(60,197,173,0.04)' : 'rgba(13,110,99,0.04)', border: `1px solid ${isDark ? 'rgba(60,197,173,0.15)' : 'rgba(13,110,99,0.15)'}`, borderRadius: '12px', padding: '20px', fontSize: '0.85rem', lineHeight: 1.75, color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)' }}>
+                <div style={{ marginTop: '16px', background: isDark ? 'rgba(52,211,153,0.04)' : 'rgba(4,120,87,0.04)', border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.15)'}`, borderRadius: '12px', padding: '20px', fontSize: '0.85rem', lineHeight: 1.75, color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)' }}>
                   <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.6rem', color: ac, marginBottom: '12px', letterSpacing: '0.1em' }}>ANSWER WITH CITATIONS</div>
                   {qaAnswer.split('\n').map((line, i) => <div key={i} style={{ marginBottom: line.trim() === '' ? '12px' : '6px' }}>{line}</div>)}
                 </div>

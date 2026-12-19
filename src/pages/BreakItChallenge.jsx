@@ -33,7 +33,7 @@ export default function BreakItChallenge({ theme }) {
   const { slug } = useParams();
   const navigate = useNavigate();
   const isDark = theme === "dark";
-  const ac = isDark ? "#3cc5ad" : "#0d6e63";
+  const ac = isDark ? "#34d399" : "#047857";
 
   const [hintIndex, setHintIndex] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
@@ -52,7 +52,7 @@ export default function BreakItChallenge({ theme }) {
 
   if (!challenge) {
     return (
-      <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
+      <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
         <div style={{ fontSize: "3rem" }}>🐛</div>
         <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "1.5rem", fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a" }}>Challenge not found</div>
         <button onClick={() => navigate("/breakit")} style={{ background: "var(--accent)", border: "none", borderRadius: "10px", padding: "10px 24px", color: "var(--on-accent)", fontWeight: 700, cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace" }}>
@@ -93,9 +93,9 @@ export default function BreakItChallenge({ theme }) {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", width: "100%" }}>
+    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
       <div style={{ maxWidth: "860px", margin: "0 auto", padding: "100px 24px 80px" }}>
-        <button onClick={() => navigate("/breakit")} style={{ background: isDark ? "rgba(60,197,173,0.08)" : "rgba(13,110,99,0.07)", border: `1px solid ${isDark ? "rgba(60,197,173,0.2)" : "rgba(13,110,99,0.2)"}`, borderRadius: "8px", color: isDark ? "#3cc5ad" : "#0d6e63", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "36px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
+        <button onClick={() => navigate("/breakit")} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.07)", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "8px", color: isDark ? "#34d399" : "#047857", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "36px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
           ← All Challenges
         </button>
 
@@ -147,7 +147,7 @@ export default function BreakItChallenge({ theme }) {
               </button>
             </div>
           </div>
-          <pre style={{ background: isDark ? "#1a1a18" : "#1f1f1d", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "12px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
+          <pre style={{ background: isDark ? "#0f1f1a" : "#0f1f1a", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "12px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
             <code>{challenge.brokenCode}</code>
           </pre>
         </div>
@@ -160,7 +160,7 @@ export default function BreakItChallenge({ theme }) {
             {challenge.hints.map((hint, i) => (
               <div key={i} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 {i < hintIndex ? (
-                  <div style={{ background: isDark ? "rgba(60,197,173,0.06)" : "rgba(13,110,99,0.06)", border: `1px solid ${ac}22`, borderRadius: "10px", padding: "14px 18px" }}>
+                  <div style={{ background: isDark ? "rgba(52,211,153,0.06)" : "rgba(4,120,87,0.06)", border: `1px solid ${ac}22`, borderRadius: "10px", padding: "14px 18px" }}>
                     <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: ac, marginBottom: "6px" }}>
                       HINT {i + 1} / {challenge.hints.length}
                     </div>
@@ -169,7 +169,7 @@ export default function BreakItChallenge({ theme }) {
                     </div>
                   </div>
                 ) : i === hintIndex ? (
-                  <button onClick={() => setHintIndex(i + 1)} style={{ background: isDark ? "rgba(60,197,173,0.08)" : "rgba(13,110,99,0.08)", border: `1px dashed ${ac}44`, borderRadius: "10px", padding: "14px 18px", color: ac, fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", cursor: "pointer", textAlign: "left", width: "100%" }}>
+                  <button onClick={() => setHintIndex(i + 1)} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.08)", border: `1px dashed ${ac}44`, borderRadius: "10px", padding: "14px 18px", color: ac, fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", cursor: "pointer", textAlign: "left", width: "100%" }}>
                     💡 Reveal Hint {i + 1} / {challenge.hints.length}
                   </button>
                 ) : (
@@ -196,7 +196,7 @@ export default function BreakItChallenge({ theme }) {
             <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "#34d399", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "12px" }}>
               The Fix
             </div>
-            <pre style={{ background: isDark ? "#1a1a18" : "#1f1f1d", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "12px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left", marginBottom: "20px" }}>
+            <pre style={{ background: isDark ? "#0f1f1a" : "#0f1f1a", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "12px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left", marginBottom: "20px" }}>
               <code>{challenge.solution}</code>
             </pre>
             
@@ -211,7 +211,7 @@ export default function BreakItChallenge({ theme }) {
           </div>
         )}
 
-        <div style={{ marginBottom: "40px", background: isDark ? "rgba(60,197,173,0.04)" : "rgba(13,110,99,0.05)", border: `1px solid ${ac}22`, borderRadius: "14px", padding: "24px 28px", textAlign: "center" }}>
+        <div style={{ marginBottom: "40px", background: isDark ? "rgba(52,211,153,0.04)" : "rgba(4,120,87,0.05)", border: `1px solid ${ac}22`, borderRadius: "14px", padding: "24px 28px", textAlign: "center" }}>
   <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: ac, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "10px" }}>
     The Lesson
   </div>

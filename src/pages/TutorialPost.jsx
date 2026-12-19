@@ -5,6 +5,7 @@ import mlSeriesData from "../posts/ml-foundations-series";
 import pythonSeriesData from "../posts/python-unlocked-series";
 import oopCppSeriesData from "../posts/oop-cpp-mastery-series";
 import mlExamSeriesData from "../posts/ml-exam-mastery-series";
+import { calloutColor, checklistText } from "../lib/contentUi";
 
 // Each chapter is its own file, downloaded only when opened (was: all ~45 chapters in one 1.7 MB file).
 const CONTENT_MAP = {
@@ -102,8 +103,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
 
     case "callout":
       return (
-        <div key={i} style={{ background: isDark ? "rgba(16,185,129,0.06)" : "rgba(16,185,129,0.06)", border: `1px solid ${seriesColor}33`, borderRadius: "12px", padding: "18px 22px", margin: "28px 0", display: "flex", gap: "14px", alignItems: "flex-start" }}>
-          <span style={{ fontSize: "1.3rem", flexShrink: 0 }}>{block.icon}</span>
+        <div key={i} style={{ background: isDark ? "rgba(16,185,129,0.06)" : "rgba(16,185,129,0.06)", borderLeft: `3px solid ${calloutColor(block.icon, seriesColor)}`, borderRadius: "0 12px 12px 0", padding: "16px 20px", margin: "28px 0" }}>
           <p style={{ fontSize: "0.92rem", color: text, lineHeight: 1.75, margin: 0 }}>{block.text}</p>
         </div>
       );
@@ -145,7 +145,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {block.items.map((item, j) => (
               <div key={j} style={{ display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "0.85rem", color: text, lineHeight: 1.6 }}>
-                <span style={{ color: seriesColor, fontWeight: 700, flexShrink: 0 }}>☐</span>{item}
+                <span aria-hidden="true" style={{ width: 14, height: 14, marginTop: 4, border: `1.5px solid ${seriesColor}`, borderRadius: 3, flexShrink: 0 }} />{checklistText(item)}
               </div>
             ))}
           </div>
@@ -274,7 +274,7 @@ export default function TutorialPost({ theme }) {
   // Loading state
   if (loading) {
     return (
-      <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ fontFamily: "'IBM Plex Mono',monospace", color: seriesColor, fontSize: "0.85rem" }}>Loading tutorial...</div>
       </div>
     );
@@ -283,7 +283,7 @@ export default function TutorialPost({ theme }) {
   // Error state
   if (error) {
     return (
-      <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
+      <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
         <div style={{ fontSize: "3rem" }}>📭</div>
         <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "1.5rem", fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a" }}>{error}</div>
         <button onClick={() => navigate("/tutorials")} style={{ background: "var(--accent)", border: "none", borderRadius: "10px", padding: "10px 24px", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace" }}>
@@ -300,7 +300,7 @@ export default function TutorialPost({ theme }) {
   const nextPart = currentPartIndex < series.parts.length - 1 ? series.parts[currentPartIndex + 1] : null;
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#141413" : "#fbfaf7", width: "100%" }}>
+    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
       {/* Series Header Banner */}
       <div style={{ background: isDark ? "rgba(16,185,129,0.04)" : "rgba(16,185,129,0.03)", borderBottom: `1px solid ${isDark ? "rgba(16,185,129,0.1)" : "rgba(16,185,129,0.15)"}` }}>
         <div style={{ maxWidth: "800px", margin: "0 auto", padding: "72px 24px 24px" }}>
@@ -308,7 +308,7 @@ export default function TutorialPost({ theme }) {
             <button onClick={() => navigate(`/tutorials/${seriesSlug}`)} style={{ background: "transparent", border: `1px solid ${isDark ? "rgba(16,185,129,0.3)" : "rgba(16,185,129,0.3)"}`, borderRadius: "8px", color: seriesColor, fontSize: "0.78rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", padding: "6px 14px", fontWeight: 600 }}>
               ← Series Overview
             </button>
-            <button onClick={() => navigate("/tutorials")} style={{ background: "transparent", border: `1px solid ${isDark ? "rgba(60,197,173,0.2)" : "rgba(13,110,99,0.2)"}`, borderRadius: "8px", color: isDark ? "#3cc5ad" : "#0d6e63", fontSize: "0.78rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", padding: "6px 14px", fontWeight: 600 }}>
+            <button onClick={() => navigate("/tutorials")} style={{ background: "transparent", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "8px", color: isDark ? "#34d399" : "#047857", fontSize: "0.78rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", padding: "6px 14px", fontWeight: 600 }}>
               All Tutorials
             </button>
           </div>

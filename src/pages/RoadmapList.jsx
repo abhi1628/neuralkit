@@ -8,12 +8,12 @@ export default function RoadmapList() {
   const { theme } = useTheme();
   const navigate = useNavigate();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#3cc5ad' : '#0d6e63';
+  const ac = isDark ? '#34d399' : '#047857';
 
   return (
     <div style={{ 
       minHeight: '100vh', 
-      background: isDark ? '#141413' : '#ffffff', 
+      background: isDark ? '#0b1412' : '#ffffff', 
       color: isDark ? '#ffffff' : '#1a1a1a', 
       fontFamily: "'IBM Plex Sans', sans-serif", 
       padding: '100px 32px 80px' 
@@ -23,8 +23,8 @@ export default function RoadmapList() {
         <button 
           onClick={() => navigate('/')} 
           style={{ 
-            background: isDark ? 'rgba(60,197,173,0.1)' : 'rgba(13,110,99,0.07)', 
-            border: isDark ? '1px solid rgba(60,197,173,0.25)' : '1px solid rgba(13,110,99,0.2)', 
+            background: isDark ? 'rgba(52,211,153,0.1)' : 'rgba(4,120,87,0.07)', 
+            border: isDark ? '1px solid rgba(52,211,153,0.25)' : '1px solid rgba(4,120,87,0.2)', 
             borderRadius: '8px', 
             color: ac, 
             fontSize: '0.82rem', 
@@ -102,8 +102,8 @@ export default function RoadmapList() {
                 e.currentTarget.style.borderColor = ac;
                 e.currentTarget.style.transform = 'translateY(-3px)';
                 e.currentTarget.style.boxShadow = isDark 
-                  ? '0 8px 32px rgba(60,197,173,0.15)' 
-                  : '0 8px 32px rgba(13,110,99,0.1)';
+                  ? '0 8px 32px rgba(52,211,153,0.15)' 
+                  : '0 8px 32px rgba(4,120,87,0.1)';
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)';
