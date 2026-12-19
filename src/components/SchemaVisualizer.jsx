@@ -28,7 +28,7 @@ function tokens(d) {
     good: d ? '#34d399' : '#059669', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fb923c' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
     mono: "'IBM Plex Mono', monospace", sans: "'IBM Plex Sans', sans-serif",
     // literal colours for the SVG (so SVG / PNG export has no CSS variables)
-    canvas: d ? '#14141c' : '#f7f6fb', tbl: d ? '#1f1f2b' : '#ffffff', tblHead: d ? '#2c2a45' : '#e7f6ef', tblHeadJ: d ? '#3a2f3f' : '#fce7f3', tblLine: d ? '#3a3a4d' : '#d8d4e6',
+    canvas: d ? '#0e1916' : '#f4f7f6', tbl: d ? '#172521' : '#ffffff', tblHead: d ? '#2c2a45' : '#e7f6ef', tblHeadJ: d ? '#3a2f3f' : '#fce7f3', tblLine: d ? '#3a3a4d' : '#d8d4e6',
     svgText: d ? '#e8e9f2' : '#1f2937', svgMute: d ? '#9aa0b4' : '#6b7280', edge: d ? '#8b8fa8' : '#7c7f95',
   };
 }

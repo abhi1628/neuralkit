@@ -1,5 +1,5 @@
 // src/components/AskAuthor.jsx
-// AI assistant for Prof. Abhishek Singh's books and tutorials. Honest about being an AI.
+// "Ask Prof. Abhishek Singh": an AI assistant for any learning question, pointing to his books and tutorials when they help. Honest about being an AI.
 // Safe markdown (React elements only), conversation memory, grounded "Based on…" references.
 
 import { useState, useRef, useEffect, useCallback, Fragment } from 'react';
@@ -101,7 +101,7 @@ export default function AskAuthor() {
   return (
     <div style={{ display: 'grid', gap: 12 }}>
       <Notice tk={tk} kind="info">
-        An <b>AI assistant</b> for Prof. Abhishek Singh’s books and tutorials. It is not Prof. Singh himself and can make mistakes — verify important details.
+        Answers come from an <b>AI assistant</b>, not from Prof. Singh himself. It can make mistakes, so check important details.
       </Notice>
 
       {msgs.length === 0 && (
@@ -145,7 +145,7 @@ export default function AskAuthor() {
       <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <textarea
           ref={taRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} rows={2} maxLength={2000}
-          placeholder="Ask about AI, agents, LLMs or Python…" aria-label="Ask a question"
+          placeholder="Ask anything: code, AI, exams, careers…" aria-label="Ask a question"
           style={{ flex: '1 1 220px', minWidth: 0, boxSizing: 'border-box', background: tk.input, border: `1px solid ${tk.inputLine}`, borderRadius: 10, padding: '11px 12px', color: tk.text, fontFamily: tk.sans, fontSize: 16, lineHeight: 1.5, resize: 'vertical', outline: 'none' }}
         />
         <Btn tk={tk} disabled={loading || !q.trim()} onClick={() => send(q)}>{loading ? '…' : 'Ask →'}</Btn>

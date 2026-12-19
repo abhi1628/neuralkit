@@ -33,6 +33,9 @@ const RULES = [
   [/#eeebe5/gi, '#e8eeeb'], [/#e2ded6/gi, '#dbe3df'], [/#cfc9bf/gi, '#c3cec9'],
   [/#262624/gi, '#182722'], [/#2f2f2c/gi, '#1f332c'], [/#45443f/gi, '#2f4a40'], [/#0b1a17/gi, '#022c22'],
   [/#0b5d54/gi, '#065f46'],
+  // leftover violet-tinted surfaces (editor, menus, diagram canvas) → green-tinted
+  [/#14141c/gi, '#0e1916'], [/#1a1a24/gi, '#13221e'], [/#1f1f2b/gi, '#172521'],
+  [/#f7f6fb/gi, '#f4f7f6'], [/#fbfbfd/gi, '#fbfcfc'], [/#f4f4f6/gi, '#eef3f1'],
 ];
 // Amber UI highlights → saffron. Not applied to content (src/posts, src/data) or chart palettes (src/lib),
 // where amber is a category or series colour, not a theme colour.
