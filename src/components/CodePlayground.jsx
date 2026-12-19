@@ -58,7 +58,7 @@ function tokens(d) {
     line: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)',
     soft: d ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.04)',
     panel: d ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.03)',
-    editor: d ? '#14141c' : '#fbfbfd',
+    editor: d ? '#0e1916' : '#fbfcfc',
     ac: 'var(--accent)',
     acSoft: 'var(--accent-light)',
     acLine: 'var(--accent)',
@@ -462,7 +462,7 @@ export default function CodePlayground() {
           <div style={{ position: 'relative' }}>
             <Btn tk={tk} kind="accent" onClick={() => setMenu(menu === 'examples' ? '' : 'examples')} aria-label="Examples">Examples</Btn>
             {menu === 'examples' && (
-              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 230, maxWidth: '85vw', background: tk.d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
+              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 230, maxWidth: '85vw', background: tk.d ? '#13221e' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
                 {examples.map((ex) => (
                   <button key={ex.title} type="button" onClick={() => loadExample(ex)} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', color: tk.text, padding: '9px 10px', borderRadius: 8, cursor: 'pointer', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem' }}>
                     {ex.title}{ex.stdin ? <span style={{ color: tk.mute, fontSize: '0.7rem' }}>  · uses input</span> : null}
@@ -477,7 +477,7 @@ export default function CodePlayground() {
             <div style={{ position: 'relative' }}>
               <Btn tk={tk} onClick={() => setMenu(menu === 'more' ? '' : 'more')} aria-expanded={menu === 'more'} aria-label="More actions">More ▾</Btn>
               {menu === 'more' && (
-                <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 210, background: tk.d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6, display: 'grid', gap: 2 }}>
+                <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 210, background: tk.d ? '#13221e' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6, display: 'grid', gap: 2 }}>
                   {[
                     ['Larger text', () => { const n = Math.min(22, fontSize + 1); setFontSize(n); lsSet(LS.fs, n); }],
                     ['Smaller text', () => { const n = Math.max(11, fontSize - 1); setFontSize(n); lsSet(LS.fs, n); }],
@@ -504,7 +504,7 @@ export default function CodePlayground() {
           <div style={{ position: narrow ? 'static' : 'relative' }}>
             {!narrow && <Btn tk={tk} kind={recent.length ? 'accent' : 'soft'} onClick={() => setMenu(menu === 'history' ? '' : 'history')} title="Recent runs">History{recent.length ? ` (${recent.length})` : ''}</Btn>}
             {menu === 'history' && (
-              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 30, width: 300, maxWidth: '85vw', ...(narrow ? { left: 0, width: 'auto', maxWidth: 'none' } : {}), maxHeight: 360, overflowY: 'auto', background: tk.d ? '#1a1a24' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
+              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 30, width: 300, maxWidth: '85vw', ...(narrow ? { left: 0, width: 'auto', maxWidth: 'none' } : {}), maxHeight: 360, overflowY: 'auto', background: tk.d ? '#13221e' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 12, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
                 {recent.length === 0 && <div style={{ padding: 12, color: tk.mute, fontSize: '0.8rem' }}>No runs yet.</div>}
                 {recent.length > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 8px 8px', borderBottom: `1px solid ${tk.line}` }}><span style={{ fontFamily: tk.mono, fontSize: '0.62rem', color: tk.ac, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Recent runs</span><button type="button" onClick={clearHistory} style={{ background: 'none', border: 'none', color: tk.bad, fontSize: '0.65rem', cursor: 'pointer', fontFamily: tk.mono }}>Clear</button></div>}
                 {recent.map((e) => (
@@ -521,7 +521,7 @@ export default function CodePlayground() {
             )}
           </div>
           <Btn tk={tk} onClick={() => { setMenu(''); setFocus((f) => !f); trackEvent('playground_focus', { on: !focus }); }} aria-pressed={focus}
-            title={focus ? 'Leave full screen (Esc)' : 'Editor and output full screen'} aria-label={focus ? 'Leave full screen' : 'Full screen'}>{focus ? '✕ Exit' : '⛶ Focus'}</Btn>
+            title={focus ? 'Leave full screen (Esc)' : 'Editor and output full screen'} aria-label={focus ? 'Leave full screen' : 'Full screen'}>{narrow ? (focus ? '✕' : '⛶') : (focus ? '✕ Exit' : '⛶ Focus')}</Btn>
           <Btn tk={tk} kind="primary" onClick={runCode} disabled={running} aria-label="Run code" style={{ padding: '8px 18px' }}>
             {running ? <><span className="spinner" style={{ width: 10, height: 10 }} /> Running…</> : '▶ Run'}
           </Btn>

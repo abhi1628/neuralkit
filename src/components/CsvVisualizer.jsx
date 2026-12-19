@@ -42,7 +42,7 @@ function tokens(d) {
     good: d ? '#34d399' : '#059669', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fb923c' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
     grad: 'var(--accent)', mono: "'IBM Plex Mono', monospace", sans: "'IBM Plex Sans', sans-serif",
     // SVG colours must be literal (the PNG/SVG export has no CSS variables)
-    axis: d ? '#9ca3b8' : '#6b7280', grid: d ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.09)', bg: d ? '#14141c' : '#ffffff', svgText: d ? '#e5e7f0' : '#1f2937',
+    axis: d ? '#9ca3b8' : '#6b7280', grid: d ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.09)', bg: d ? '#0e1916' : '#ffffff', svgText: d ? '#e5e7f0' : '#1f2937',
   };
 }
 
@@ -554,7 +554,7 @@ export default function CsvVisualizer() {
             <div style={{ background: tk.card, border: `1px solid ${tk.line}`, borderRadius: 14, padding: 14, display: 'grid', gap: 8 }}>
               <div style={{ overflowX: 'auto', maxHeight: 480, overflowY: 'auto' }}>
                 <table style={{ borderCollapse: 'collapse', fontFamily: tk.mono, fontSize: '0.74rem', minWidth: '100%' }}>
-                  <thead><tr>{columns.map((c) => <th key={c.index} style={{ textAlign: 'left', padding: '8px 12px', borderBottom: `1px solid ${tk.acLine}`, color: tk.ac, whiteSpace: 'nowrap', position: 'sticky', top: 0, background: tk.d ? '#1b1b25' : '#f7f6fb' }}>{c.name}<div style={{ fontSize: '0.58rem', color: tk.mute, fontWeight: 400 }}>{c.type}</div></th>)}</tr></thead>
+                  <thead><tr>{columns.map((c) => <th key={c.index} style={{ textAlign: 'left', padding: '8px 12px', borderBottom: `1px solid ${tk.acLine}`, color: tk.ac, whiteSpace: 'nowrap', position: 'sticky', top: 0, background: tk.d ? '#1b1b25' : '#f4f7f6' }}>{c.name}<div style={{ fontSize: '0.58rem', color: tk.mute, fontWeight: 400 }}>{c.type}</div></th>)}</tr></thead>
                   <tbody>{table.rows.slice(0, TABLE_ROWS).map((r, ri) => <tr key={ri}>{r.map((v, ci) => <td key={ci} style={{ padding: '6px 12px', borderBottom: `1px solid ${tk.line}`, color: tk.sub, whiteSpace: 'nowrap', textAlign: columns[ci]?.type === 'number' ? 'right' : 'left' }}>{v}</td>)}</tr>)}</tbody>
                 </table>
               </div>
