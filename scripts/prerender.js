@@ -92,7 +92,64 @@ const FOOTER = `<footer class="pr pr-foot"><nav>${[
   ['/playground', 'Code Playground'], ['/lab-programs', 'Lab Programs'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
 ].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
+/* ───────── reader feedback, written into the static pages ─────────
+   Rules (thresholds, masking, ordering) live in src/lib/feedback.js. Reviews come from Supabase at build time
+   when SUPABASE_URL / SUPABASE_SECRET_KEY are set (Vercel builds); otherwise pages are built without them.
+   Page feedback needs the columns from api/feedback-migration.sql; article comments come from blog_comments. */
+const FB = await import(pathToFileURL(path.join(ROOT, 'src', 'lib', 'feedback.js')).href);
+const REVIEWS = new Map(); // path → { count, average, reviews: [{ name, rating?, message, created_at }], kind }
+async function sbRows(table, query) {
+  const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key } = process.env;
+  if (!url || !key) return null;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    const r = await fetch(`${url}/rest/v1/${table}?${query}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: ctrl.signal });
+    return r.ok ? await r.json() : null;
+  } catch { return null; } finally { clearTimeout(t); }
+}
+{
+  const strip = (v) => String(v || '').replace(/<[^>]*>/g, '').trim().slice(0, 500);
+  const fb = await sbRows('feedback', 'select=name,rating,message,created_at,page&page=not.is.null&approved=eq.true&order=created_at.desc&limit=5000');
+  if (Array.isArray(fb)) {
+    const by = new Map();
+    for (const x of fb) { const k = FB.pageKey(x.page); if (!by.has(k)) by.set(k, []); by.get(k).push(x); }
+    for (const [k, list] of by) {
+      const rated = list.filter((x) => FB.clampStars(x.rating));
+      const { count, average } = FB.summarize(rated);
+      const reviews = FB.orderReviews(rated).filter((x) => strip(x.message)).map((x) => ({ name: FB.maskName(x.name), rating: FB.clampStars(x.rating), message: strip(x.message), created_at: x.created_at }));
+      REVIEWS.set(k, { count, average, reviews, kind: 'ratings' });
+    }
+  }
+  const cm = await sbRows('blog_comments', 'select=post_slug,name,message,created_at&order=created_at.desc&limit=5000');
+  if (Array.isArray(cm)) {
+    const by = new Map();
+    for (const x of cm) { if (!x.post_slug || !strip(x.message)) continue; const k = `/learn/${x.post_slug}`; if (!by.has(k)) by.set(k, []); by.get(k).push({ name: FB.maskName(x.name), message: strip(x.message), created_at: x.created_at }); }
+    for (const [k, reviews] of by) if (!REVIEWS.has(k)) REVIEWS.set(k, { count: 0, average: 0, reviews, kind: 'comments' });
+  }
+  console.log(Array.isArray(fb) || Array.isArray(cm) ? `✓ reader feedback: ${REVIEWS.size} pages` : '· reader feedback: not available at build time (pages built without it)');
+}
+
+/** "What readers say" block for a page, or '' when it has too few written reviews. */
+function readerFeedbackHtml(urlPath) {
+  const d = REVIEWS.get(FB.pageKey(urlPath));
+  if (!d || d.reviews.length < FB.MIN_REVIEWS_TO_SHOW) return '';
+  const date = (iso) => { const t = new Date(iso); return Number.isNaN(t.getTime()) ? '' : t.toISOString().slice(0, 10); };
+  const head = d.kind === 'ratings' && d.count >= FB.MIN_REVIEWS_TO_SHOW ? `<p class="meta">★ ${d.average.toFixed(1)} from ${d.count} ratings</p>` : '';
+  return `<section class="reader-feedback"><h2>${d.kind === 'comments' ? 'Reader comments' : 'What readers say'}</h2>${head}${d.reviews.slice(0, FB.MAX_REVIEWS_SHOWN).map((r) => `<blockquote><p>${esc(r.message)}</p><footer>${r.rating ? `${'★'.repeat(r.rating)} · ` : ''}${esc(r.name)}${date(r.created_at) ? ` · ${date(r.created_at)}` : ''}</footer></blockquote>`).join('')}</section>`;
+}
+
+/** AggregateRating for a tool page's structured data, or null below the threshold. */
+function toolRating(urlPath) {
+  const d = REVIEWS.get(FB.pageKey(urlPath));
+  if (!d || d.kind !== 'ratings' || d.count < FB.MIN_RATINGS_FOR_STARS) return null;
+  return { '@type': 'AggregateRating', ratingValue: d.average, ratingCount: d.count, bestRating: 5, worstRating: 1 };
+}
+
 function write(urlPath, html) {
+  // reader feedback goes at the end of the page's main content (before the site footer)
+  const fbHtml = readerFeedbackHtml(urlPath);
+  if (fbHtml) { const i = html.lastIndexOf('</main>'); if (i !== -1) html = html.slice(0, i) + fbHtml + html.slice(i); }
   const file = urlPath === '/404' ? path.join(DIST, '404.html') : path.join(DIST, ...urlPath.split('/').filter(Boolean), 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
@@ -101,6 +158,7 @@ function write(urlPath, html) {
 // Readable styling for the static HTML (what crawlers and no-JS readers see, and the split second
 // before React takes over). Same palette as the site.
 const STATIC_CSS = [
+  '.pr .reader-feedback blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #047857;background:#f4f7f6}.pr .reader-feedback footer{font-size:.8rem;color:#5f6b76;margin-top:4px}',
   '.pr{max-width:760px;margin:0 auto;padding:96px 24px 80px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#0f1a17;line-height:1.7}',
   '.pr a{color:#047857}.pr h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px}',
   '.pr h2{font-size:1.35rem;line-height:1.3;margin:40px 0 12px}.pr h3{font-size:1.05rem;margin:20px 0 6px}',
@@ -404,6 +462,7 @@ ${t.tips ? `<h2>Tips for better results</h2><ul>${t.tips.map((x) => `<li>${esc(x
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'WebApplication', name: t.name, description: clip(t.description), url: `${SITE}${urlPath}`,
+          ...(toolRating(urlPath) ? { aggregateRating: toolRating(urlPath) } : {}),
           applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
           author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` } },

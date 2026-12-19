@@ -12,6 +12,7 @@
 //  • Restyled to the site palette (CSS variables from appStyles.js) — no hard-coded colours, fonts or emoji
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { orderReviews } from '../lib/feedback';
 
 const CATEGORIES = [['praise', 'Praise'], ['idea', 'Idea'], ['bug', 'Problem'], ['question', 'Question']];
 const STAR = '#f97316'; // saffron (theme highlight colour)
@@ -66,6 +67,9 @@ export default function UserFeedback({ embedded = false }) {
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, [load]);
+
+  // Only reviews with a written comment are listed (newest first); star-only ratings still count in the summary.
+  const written = useMemo(() => orderReviews(feedbacks).filter((f) => String(f.message || '').trim()), [feedbacks]);
 
   // summary falls back to the loaded list when the server cannot provide it
   const stats = useMemo(() => {
@@ -219,9 +223,9 @@ export default function UserFeedback({ embedded = false }) {
 
           {loading && <div style={{ padding: '16px 0', color: text3, fontSize: '0.85rem' }}>Loading reviews…</div>}
           {!loading && feedbacks.length === 0 && <div style={{ padding: '16px 0', color: text3, fontSize: '0.85rem' }}>No feedback yet.</div>}
-          {feedbacks.length > 0 && (
+          {written.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '480px', overflowY: 'auto', paddingRight: '4px' }}>
-              {feedbacks.map((fb, i) => {
+              {written.map((fb, i) => {
                 const stars = clampStars(fb.rating);
                 const when = new Date(fb.created_at);
                 const cat = CATEGORIES.find(([k]) => k === fb.category)?.[1] || (fb.category ? String(fb.category) : '');
@@ -241,6 +245,11 @@ export default function UserFeedback({ embedded = false }) {
                   </div>
                 );
               })}
+            </div>
+          )}
+          {!loading && feedbacks.length > written.length && (
+            <div style={{ marginTop: 10, fontSize: '0.75rem', color: text3 }}>
+              {written.length ? '+ ' : ''}{feedbacks.length - written.length} {feedbacks.length - written.length === 1 ? 'rating' : 'ratings'} without a comment
             </div>
           )}
         </div>

@@ -14,6 +14,7 @@ import {
   MCQPanel, UploadTool, ResumeBuilderTool, LabLens, RegexTool, CitationFormatter,
   SchemaVisualizer, CsvVisualizer, InterviewCoach,
 } from '../lazyPages';
+import PageFeedback from '../components/PageFeedback';
 
 const SITE = 'https://zeroapi.in';
 
@@ -151,6 +152,8 @@ export default function ToolDetailView() {
               <p style={{ margin: 0 }}>{f.a}</p>
             </div>
           ))}
+
+          <PageFeedback what="tool" />
 
           <h2 style={S.h2}>More free tools</h2>
           <div style={S.related}>

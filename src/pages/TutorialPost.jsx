@@ -7,6 +7,7 @@ import oopCppSeriesData from "../posts/oop-cpp-mastery-series";
 import mlExamSeriesData from "../posts/ml-exam-mastery-series";
 import { calloutColor, checklistText } from "../lib/contentUi";
 import AdSlot from "../components/AdSlot";
+import PageFeedback from "../components/PageFeedback";
 
 // Each chapter is its own file, downloaded only when opened (was: all ~45 chapters in one 1.7 MB file).
 const CONTENT_MAP = {
@@ -394,6 +395,8 @@ export default function TutorialPost({ theme }) {
             )}
           </div>
         </div>
+
+        <PageFeedback what="part" />
       </div>
     </div>
   );
