@@ -3,6 +3,26 @@
 
 export const POST_INDEX = [
   {
+    "slug": "avengers-doomsday-box-office-python-prediction",
+    "title": "Can Python Predict Avengers: Doomsday's Box Office? A Beginner Data Science Project",
+    "date": "December 20, 2026",
+    "readTime": "11 min read",
+    "category": "Data Science",
+    "categoryColor": "#8b5cf6",
+    "excerpt": "Avengers: Doomsday just had the biggest opening ever. How much will it make in the end? We answer it with 38 Marvel films, pandas, NumPy and one regression, compare two models that disagree, and list what no model can see. Runs in your browser.",
+    "coverEmoji": "🎬",
+    "tags": [
+      "Data Science",
+      "Python",
+      "pandas",
+      "NumPy",
+      "Regression",
+      "Forecasting",
+      "Box Office",
+      "Avengers"
+    ]
+  },
+  {
     "slug": "network-code-timeouts-and-hangs",
     "title": "Network Code That Never Hangs: Timeouts, Slow Clients and Dirty Data (Python & C++)",
     "date": "December 17, 2026",
@@ -442,6 +462,7 @@ export const POST_INDEX = [
 ];
 
 export const POST_LOADERS = {
+  "avengers-doomsday-box-office-python-prediction": () => import("../posts/avengers-doomsday-box-office-python-prediction.js"),
   "network-code-timeouts-and-hangs": () => import("../posts/network-code-timeouts-and-hangs.js"),
   "concurrency-bugs-race-deadlock-leaks": () => import("../posts/concurrency-bugs-race-deadlock-leaks.js"),
   "docker-kubernetes-production-mistakes": () => import("../posts/docker-kubernetes-production-mistakes.js"),
