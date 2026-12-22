@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol!=="file:"&&/\/patchcord$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<title>PatchCord</title>
+<meta name="claude:search" content="PatchCord is a computer networks lab that runs in the browser. A person builds a network of PCs, switches and routers, types Cisco IOS-style commands, watches each packet travel hop by hop, asks why a ping failed, hunts for planted faults, and works networking numericals such as CRC, subnetting, sliding window and Dijkstra. Cable orange, black label tape and a terminal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free computer networks lab in the browser. Type Cisco IOS-style commands, watch packets hop by hop, find out why a ping failed, and solve subnetting, CRC and routing numericals step by step.">
+<link rel="canonical" href="https://zeroapi.in/patchcord/">
+<meta property="og:title" content="PatchCord: build a network and see why it works, or doesn't">
+<meta property="og:description" content="56 router and switch labs, 25 step-by-step numericals and a full computer networks tutorial.">
+<meta name="theme-color" content="#f26a1b">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="lab" data-view="map">
+<header>
+  <a class="brand" href="#lab">PatchCord</a>
+  <nav class="top" aria-label="Main"><a href="#lab" data-p="lab">Lab</a><a href="#programs" data-p="programs">Labs</a><a href="#machines" data-p="machines">Numericals</a><a href="#learn" data-p="learn">Learn</a><a id="labs" href="https://zeroapi.in/lab-programs">Lab Programs</a><a href="#about" data-p="about">About</a></nav>
+  <span class="grow"></span>
+  <a id="home" class="quiet" href="/" hidden>ZeroAPI</a>
+  <button id="record" class="quiet">Lab record</button>
+  <button id="share" class="quiet">Share</button>
+  <button id="save" class="quiet">Download</button>
+</header>
+<div id="job"></div>
+<main>
+  <section id="net" aria-label="Network">
+    <div class="tools" id="tools"></div>
+    <div id="map"></div>
+    <div id="card" aria-live="polite"></div>
+  </section>
+  <section id="packet" aria-label="Packet"></section>
+  <section id="side" aria-label="Terminal and tables">
+    <div class="bar" role="tablist"><button role="tab" data-t="term" aria-selected="true">Terminal</button><button role="tab" data-t="tables" aria-selected="false">Tables</button><button role="tab" data-t="goal" aria-selected="false">Goal</button><button role="tab" data-t="answer" aria-selected="false">Solution</button><button role="tab" data-t="past" aria-selected="false">History</button></div>
+    <div id="who"></div>
+    <div id="term" class="pane"></div><div id="tables" class="pane" hidden></div><div id="goal" class="pane" hidden></div><div id="answer" class="pane" hidden></div><div id="past" class="pane" hidden></div>
+  </section>
+</main>
+<nav id="nav" aria-label="Views"><button data-v="map">Map</button><button data-v="term">Terminal</button><button data-v="packet">Packet</button><button data-v="goal">Goal</button><button data-v="more">More</button></nav>
+<div id="programs" class="page"></div>
+<div id="machines" class="page"></div>
+<div id="learn" class="page"></div>
+<div id="about" class="page"></div>
+<div id="recordp" class="page"></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
