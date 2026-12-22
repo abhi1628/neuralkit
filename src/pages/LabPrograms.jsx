@@ -72,6 +72,11 @@ function Hub() {
           <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Digital design · 60 programs</div>
           <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Gates, adders, multiplexers, flip-flops, counters, state machines, memory, a FIFO, a UART transmitter and a tiny processor, each with a testbench. Opens in RegWire.</div>
         </a>
+        <a href="/busstop/#programs" style={{ textDecoration: 'none', color: 'inherit', border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px', display: 'block' }}>
+          <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>8086 assembly lab programs</div>
+          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Computer organization · 53 programs</div>
+          <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Arithmetic, bits, arrays, strings, sorting, searching, keyboard and screen, the stack, procedures and interrupts, plus 17 step-by-step numericals. Opens in BusStop.</div>
+        </a>
       </div>
     </Shell>
   );

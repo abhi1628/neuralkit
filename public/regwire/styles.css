@@ -21,7 +21,7 @@ code,.mono{font-family:Mono,ui-monospace,monospace;font-weight:400;font-size:.9e
 .grow{flex:1}
 header{background:var(--panel);color:var(--print);display:flex;align-items:center;gap:10px;padding:8px 16px}
 .brand{font:600 26px/1 "Barlow Semi",Barlow,sans-serif;margin:0 14px 0 0;color:#fff;text-decoration:none}
-.top{display:flex}.top a{color:#dfeafa;text-decoration:none;padding:9px 12px;border-bottom:3px solid transparent}.top a:hover{color:#fff}.top [aria-current]{color:#fff;font-weight:600;border-color:var(--jack)}
+.top{display:flex}.top a{white-space:nowrap;color:#dfeafa;text-decoration:none;padding:9px 12px;border-bottom:3px solid transparent}.top a:hover{color:#fff}.top [aria-current]{color:#fff;font-weight:600;border-color:var(--jack)}
 .ribbon{height:12px;flex:none;background:linear-gradient(180deg,#7a4320 0% 10%,#d02c20 10% 20%,#ee7a1a 20% 30%,#f3c51d 30% 40%,#2f8f46 40% 50%,#2563c4 50% 60%,#7d3fb2 60% 70%,#8b8f94 70% 80%,#fff 80% 90%,#1a1a1a 90% 100%)}
 .pick{display:flex;align-items:center;gap:8px}
 select{background:var(--bench);color:var(--ink);border:1px solid var(--rule);border-radius:4px;min-height:36px;padding:0 8px;max-width:230px}
@@ -68,7 +68,7 @@ button.nm:hover{text-decoration:underline}
 .disp{background:#1a0f0e;border-radius:6px;padding:8px 10px;min-height:0}.disp svg{display:block;height:84px}
 .off{padding:26px 20px;font-size:17px;max-width:46ch}
 .fine{color:#dfeafa;font-weight:400;font-size:14px;margin:26px 0 0}.fine a{color:#fff}
-.mk{margin-top:18px}
+.mks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 /* circuit */
 #circuit{position:relative}#circuit svg{display:block}.crumb{position:sticky;left:0;top:0;padding:8px 14px;display:flex;gap:6px;align-items:center;background:var(--bench);z-index:1;border-bottom:1px solid var(--rule)}
 .w{fill:none;stroke:var(--w0);stroke-width:2}.w.b1{stroke:var(--w1);stroke-width:3}.w.bx{stroke:var(--bad);stroke-width:3;stroke-dasharray:5 3}.w.bus{stroke:var(--blue);stroke-width:3.5}.w.sel{stroke:var(--jack);stroke-width:6}
@@ -117,7 +117,7 @@ article :not(pre)>code{background:var(--tint);padding:1px 5px;border-radius:3px;
 .wide h2{font:600 23px "Barlow Semi",sans-serif;margin:32px 0 4px}.pl-l{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.pl-l a{display:grid;grid-template-columns:46px minmax(0,17em) minmax(0,1fr) 22px;gap:14px;align-items:baseline;padding:10px 6px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}.pl-l a:hover{background:var(--tint)}.pl-l b{font-weight:600}.pl-l span{font-weight:400;color:var(--soft);font-size:15px}.pl-l .res{align-self:center}.pl-l .dn{color:var(--good);font-weight:600}
 .legal{font-size:17px;font-weight:400;line-height:1.6}.legal h2{margin-top:28px}.legal p{max-width:66ch;margin:8px 0}.legal a{color:var(--blue)}.big-c{font:600 30px/1.2 "Barlow Semi",sans-serif!important;margin:18px 0!important}
 @media(max-width:900px){
- header{padding:6px 10px;gap:2px 4px;flex-wrap:wrap}.brand{font-size:22px;margin:0 auto 0 2px;padding:9px 0}.top{order:5;flex:1 1 100%}.top a{padding:8px 10px;flex:1;text-align:center}header .grow{display:none}.quiet{padding:9px 8px;font-size:14.5px}header .go{padding:0 12px;min-height:40px}body:not([data-page=editor]) header button{display:none}.ribbon{height:10px}
+ header{padding:6px 10px;gap:2px 4px;flex-wrap:wrap}.brand{font-size:22px;margin:0 auto 0 2px;padding:9px 0}.top{order:5;flex:1 1 100%}.top{overflow-x:auto;scrollbar-width:none}.top a{padding:8px 10px;flex:1 0 auto;text-align:center;white-space:nowrap}header .grow{display:none}.quiet{padding:9px 8px;font-size:14.5px}header .go{padding:0 12px;min-height:40px}body:not([data-page=editor]) header button{display:none}.ribbon{height:10px}
  #job{padding:6px 12px;font-size:14.5px;line-height:1.35}#job p{flex-basis:100%}#job .btn{min-height:40px}
  main,main.why{display:block;position:relative;overflow:hidden}
  main>section{position:absolute;inset:0;visibility:hidden;border:0!important}

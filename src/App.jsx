@@ -105,6 +105,14 @@ function AIToolsSection({ activeTool, setActiveTool }) {
           Write Verilog, flip switches on a board, and click any value to see why it is what it is. With a tutorial and 60 commented programs.
         </div>
       </a>
+      {/* BusStop is the same kind of page, in public/busstop */}
+      <a href="/busstop/" className="panel" onClick={() => trackEvent('tool_selected', { tool_name: 'BusStop' })}
+        style={{ display: 'block', marginTop: '16px', padding: '24px 32px', textDecoration: 'none' }}>
+        <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>BusStop: computer organization and 8086 lab</div>
+        <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.6 }}>
+          Write 8086 assembly, watch every value travel on the bus, and solve Booth, cache and pipeline numericals step by step. With a tutorial and 53 commented programs.
+        </div>
+      </a>
     </section>
   );
 }
