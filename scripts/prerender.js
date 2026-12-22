@@ -21,6 +21,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { publishTools } from './tools.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -532,21 +533,11 @@ write('/lab-programs', page({
   description: 'Free lab programs for C, C++ (OOP), Java and Python with aim, code, sample input and real output. Open any program in the online playground and run it.',
   body: `<main class="pr"><h1>Lab programs with output</h1>
 <p class="lede">Programs from typical university lab syllabuses for C, C++ (OOP), Java and Python, each with its aim, full code, sample input and the output it really prints.</p>
-<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}<li><a href="/regwire/">Verilog lab programs (60)</a>Gates, adders, flip-flops, counters, state machines and memory, each with a testbench.</li><li><a href="/busstop/">8086 assembly lab programs (53)</a>Arithmetic, arrays, strings, sorting, stack, procedures and interrupts for the computer organization lab.</li><li><a href="/patchcord/">Computer networks labs (56)</a>VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists and IPv6 with Cisco IOS-style commands.</li><li><a href="/probetip/">Circuit labs (101)</a>Network theorems, resonance, diodes, transistors, op-amps, filters, logic gates, multiplexers, counters and control systems, with a multimeter and an oscilloscope.</li></ul></main>`,
+<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}<li><a href="/regwire/">Verilog lab programs (60)</a>Gates, adders, flip-flops, counters, state machines and memory, each with a testbench.</li><li><a href="/busstop/">8086 assembly lab programs (53)</a>Arithmetic, arrays, strings, sorting, stack, procedures and interrupts for the computer organization lab.</li><li><a href="/patchcord/">Computer networks labs (56)</a>VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists and IPv6 with Cisco IOS-style commands.</li><li><a href="/probetip/">Circuit labs (101)</a>Network theorems, resonance, diodes, transistors, op-amps, filters, logic gates, multiplexers, counters and control systems, with a multimeter and an oscilloscope.</li></ul><p>Tutorials: <a href="/regwire/learn/">Verilog</a>, <a href="/busstop/learn/">Computer organization and 8086</a>, <a href="/patchcord/learn/">Computer networks</a>, <a href="/probetip/learn/">Circuits, signals and control</a></p></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
-// RegWire (Verilog lab) is copied as it is from public/regwire; only its URLs are added here.
-extraUrls.push({ loc: `${SITE}/regwire/`, lastmod: null, priority: '0.8' });
-for (const f of fs.readdirSync('public/regwire/learn')) extraUrls.push({ loc: `${SITE}/regwire/learn/${f}`, lastmod: null, priority: '0.7' });
-// BusStop (computer organization lab), in the same way.
-extraUrls.push({ loc: `${SITE}/busstop/`, lastmod: null, priority: '0.8' });
-for (const f of fs.readdirSync('public/busstop/learn')) extraUrls.push({ loc: `${SITE}/busstop/learn/${f}`, lastmod: null, priority: '0.7' });
-// PatchCord (computer networks lab), in the same way.
-extraUrls.push({ loc: `${SITE}/patchcord/`, lastmod: null, priority: '0.8' });
-for (const f of fs.readdirSync('public/patchcord/learn')) extraUrls.push({ loc: `${SITE}/patchcord/learn/${f}`, lastmod: null, priority: '0.7' });
-// ProbeTip (circuits, signals and control lab), in the same way.
-extraUrls.push({ loc: `${SITE}/probetip/`, lastmod: null, priority: '0.8' });
-for (const f of fs.readdirSync('public/probetip/learn')) extraUrls.push({ loc: `${SITE}/probetip/learn/${f}`, lastmod: null, priority: '0.7' });
+// RegWire, BusStop, PatchCord and ProbeTip: see scripts/tools.js.
+extraUrls.push(...await publishTools(DIST, SITE));
 console.log(`✓ /lab-programs + ${LABS.length} languages`);
 
 /* ───────── /roadmaps ───────── */

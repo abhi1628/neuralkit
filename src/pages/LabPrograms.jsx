@@ -88,6 +88,11 @@ function Hub() {
           <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Theorems, resonance, diodes, transistors, op-amps, logic gates, multiplexers and counters, plus 30 practicals for signals and control systems. Opens in ProbeTip.</div>
         </a>
       </div>
+      <p style={{ fontSize: '0.9rem', color: c.muted, lineHeight: 1.9, marginTop: 24 }}>
+        Tutorials: {[['regwire', 'Verilog'], ['busstop', 'Computer organization and 8086'], ['patchcord', 'Computer networks'], ['probetip', 'Circuits, signals and control']].map(([id, label], i) => (
+          <span key={id}>{i ? ', ' : ''}<a href={`/${id}/learn/`} style={{ color: c.ac }}>{label}</a></span>
+        ))}
+      </p>
     </Shell>
   );
 }
