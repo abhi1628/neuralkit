@@ -96,6 +96,15 @@ function AIToolsSection({ activeTool, setActiveTool }) {
         </div>
         <Suspense fallback={<PanelLoading />}>{renderPanel()}</Suspense>
       </div>
+
+      {/* RegWire lives in public/regwire as its own page, so this is a plain link */}
+      <a href="/regwire/" className="panel" onClick={() => trackEvent('tool_selected', { tool_name: 'RegWire' })}
+        style={{ display: 'block', marginTop: '24px', padding: '24px 32px', textDecoration: 'none' }}>
+        <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>RegWire: Verilog lab</div>
+        <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.6 }}>
+          Write Verilog, flip switches on a board, and click any value to see why it is what it is. With a tutorial and 60 commented programs.
+        </div>
+      </a>
     </section>
   );
 }

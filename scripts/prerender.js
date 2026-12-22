@@ -89,7 +89,7 @@ function page({ urlPath, title, description, type = 'website', body, jsonLd, noi
 // Same links as src/components/SiteFooter.jsx, so crawlers see About/Contact/Privacy on every page.
 const FOOTER = `<footer class="pr pr-foot"><nav>${[
   ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'],
-  ['/playground', 'Code Playground'], ['/lab-programs', 'Lab Programs'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
+  ['/playground', 'Code Playground'], ['/lab-programs', 'Lab Programs'], ['/regwire/', 'Verilog Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
 ].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
 /* ───────── reader feedback, written into the static pages ─────────
@@ -532,9 +532,12 @@ write('/lab-programs', page({
   description: 'Free lab programs for C, C++ (OOP), Java and Python with aim, code, sample input and real output. Open any program in the online playground and run it.',
   body: `<main class="pr"><h1>Lab programs with output</h1>
 <p class="lede">Programs from typical university lab syllabuses for C, C++ (OOP), Java and Python, each with its aim, full code, sample input and the output it really prints.</p>
-<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}</ul></main>`,
+<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}<li><a href="/regwire/">Verilog lab programs (60)</a>Gates, adders, flip-flops, counters, state machines and memory, each with a testbench.</li></ul></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
+// RegWire (Verilog lab) is copied as it is from public/regwire; only its URLs are added here.
+extraUrls.push({ loc: `${SITE}/regwire/`, lastmod: null, priority: '0.8' });
+for (const f of fs.readdirSync('public/regwire/learn')) extraUrls.push({ loc: `${SITE}/regwire/learn/${f}`, lastmod: null, priority: '0.7' });
 console.log(`✓ /lab-programs + ${LABS.length} languages`);
 
 /* ───────── /roadmaps ───────── */
@@ -618,7 +621,7 @@ const homeHtml = page({
 <h1>Free AI tools and tutorials for engineering students and developers</h1>
 <p class="lede">No signup, no API key, no paywall. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>
 <h2 id="tools">Free tools</h2>
-<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li></ul>
+<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li><li><a href="/regwire/">RegWire: Verilog lab</a>Write Verilog, flip switches on a board, and click any value to see why. With a tutorial and 60 commented programs.</li></ul>
 <h2>Learn</h2>
 <ul class="list"><li><a href="/tutorials">Tutorials</a>Python from zero, OOP in C++, ML exam prep and ML maths.</li><li><a href="/breakit">BreakIt</a>Find and fix real-world bugs in short challenges.</li><li><a href="/roadmaps">Career roadmaps</a>Step-by-step paths for data, ML, DevOps and software roles.</li></ul>
 <h2>Latest articles</h2>
