@@ -15,7 +15,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bench);color:var(--ink);font:500 15px/1.45 Barlow,system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0 12px;min-height:36px;border-radius:4px}
-:focus-visible{outline:3px solid var(--jack);outline-offset:1px}
+:focus-visible{outline:3px solid #14212c;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 *,.cm-editor *{font-variant-ligatures:none!important}
 code,.mono{font-family:Mono,ui-monospace,monospace;font-weight:400;font-size:.9em}
 .grow{flex:1}
@@ -24,7 +24,7 @@ header{background:var(--panel);color:var(--print);display:flex;align-items:cente
 .top{display:flex}.top a{white-space:nowrap;color:#dfeafa;text-decoration:none;padding:9px 12px;border-bottom:3px solid transparent}.top a:hover{color:#fff}.top [aria-current]{color:#fff;font-weight:600;border-color:var(--jack)}
 .ribbon{height:12px;flex:none;background:linear-gradient(180deg,#7a4320 0% 10%,#d02c20 10% 20%,#ee7a1a 20% 30%,#f3c51d 30% 40%,#2f8f46 40% 50%,#2563c4 50% 60%,#7d3fb2 60% 70%,#8b8f94 70% 80%,#fff 80% 90%,#1a1a1a 90% 100%)}
 .pick{display:flex;align-items:center;gap:8px}
-select{background:var(--bench);color:var(--ink);border:1px solid var(--rule);border-radius:4px;min-height:36px;padding:0 8px;max-width:230px}
+select{background:var(--bench);color:var(--ink);border:1px solid var(--soft);border-radius:4px;min-height:36px;padding:0 8px;max-width:230px}
 .quiet{color:var(--print);text-decoration:none;padding:7px 12px}.quiet:hover{background:var(--panel2)}
 .go{background:var(--jack);color:#14212c;font-weight:600;padding:0 18px}.go:hover{background:#ffd34d}
 #job{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 16px;border-bottom:1px solid var(--rule)}#job:empty{display:none}#job p{margin:0;flex:1 1 320px;font-weight:400}#job b{font-weight:600}#job.hunt{background:var(--jack);color:#14212c;border:0}#job .btn{border:1.5px solid currentColor;min-height:36px;padding:0 12px}#job .btn:hover{background:var(--tint)}#job.hunt .btn:hover{background:#ffd95c}#job details{flex:0 0 auto;font-weight:400}#job details[open]{flex:1 1 100%}#job summary{cursor:pointer;padding:4px 0}
@@ -132,3 +132,10 @@ article :not(pre)>code{background:var(--tint);padding:1px 5px;border-radius:3px;
  .read{display:block}.toc{border:0;border-bottom:1px solid var(--rule);padding:12px 8px}article{padding:18px 16px 50px}article h1,.wide h1{font-size:32px}#learn .toc:not(.open) a:not([aria-current]),#learn .toc:not(.open) p{display:none}.pl-l a{grid-template-columns:46px minmax(0,1fr) 20px;row-gap:1px}.pl-l span{grid-column:2/-1;grid-row:2}#modpick select{max-width:200px;min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* keyboard and screen readers */
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}h1:focus{outline:none;box-shadow:none}
+.skip{position:fixed;left:8px;top:-80px;z-index:99;background:#fff;color:#14212c;padding:12px 18px;border-radius:4px;font-weight:600}.skip:focus{top:8px}
+::placeholder{color:var(--soft);opacity:1}.cellb{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.cellb:focus-visible{outline:3px solid #14212c;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.leave{display:none}.by-keys :focus-within>.leave{display:block;margin:0;padding:3px 12px;font-size:14px;color:var(--soft)}.by-keys .leave kbd{font:inherit;font-weight:600;color:var(--ink)}@media print{.skip,.leave{display:none!important}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #14212c}}:root[data-theme=dark] :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #14212c}
+.tl{display:flex}.nd{outline:none}.nd:focus-visible{box-shadow:none}.nd:focus-visible .s,.nd:focus-visible .io{stroke:var(--blue);stroke-width:4;fill:var(--hl)}.nd:focus-visible .iot{fill:var(--ink)}#cv:focus-visible{outline-offset:-3px;outline-color:var(--blue)}
