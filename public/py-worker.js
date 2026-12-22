@@ -5,10 +5,12 @@
  *
  * Messages in:  { type: 'run', id, code, stdin, indexURL }
  *               { type: 'trace', id, code, stdin, indexURL, maxSteps }   step-by-step visualiser
+ *               { type: 'viva', id, code, stdin, indexURL, focus, seed }  questions about the program (public/viva.py)
  * Messages out: { type: 'status', id, text }            progress while Python or packages load
  *               { type: 'started', id }                  user code is about to run (time limit starts now)
  *               { type: 'result', id, ok, stdout, stderr, images, exitCode }
  *               { type: 'trace', id, json }              steps recorded for the visualiser (JSON text)
+ *               { type: 'viva', id, json }               questions with checked answers (JSON text)
  *               { type: 'fatal', id, message }           Python itself could not start
  */
 /* eslint-disable no-restricted-globals */
@@ -239,9 +241,22 @@ function cleanTraceback(msg) {
   return out.join('\n').trim();
 }
 
+// The viva engine is a separate Python file, fetched the first time it is needed.
+let vivaReady = null;
+function loadViva(py) {
+  vivaReady ||= (async () => {
+    const res = await fetch('/viva.py');
+    if (!res.ok) throw new Error('The viva questions could not be loaded. Check your connection and try again.');
+    py.FS.writeFile('viva.py', await res.text());
+    py.runPython("import sys, importlib\nif '' not in sys.path: sys.path.insert(0, '')\nimportlib.invalidate_caches()");
+  })();
+  vivaReady.catch(() => { vivaReady = null; });
+  return vivaReady;
+}
+
 self.onmessage = async (ev) => {
-  const { type, id, code, stdin = '', indexURL, maxSteps = 1000 } = ev.data || {};
-  if (type !== 'run' && type !== 'trace') return;
+  const { type, id, code, stdin = '', indexURL, maxSteps = 1000, focus = [], seed = 1 } = ev.data || {};
+  if (type !== 'run' && type !== 'trace' && type !== 'viva') return;
 
   let py;
   try {
@@ -280,6 +295,19 @@ self.onmessage = async (ev) => {
       self.postMessage({ type: 'trace', id, json });
     } catch (e) {
       self.postMessage({ type: 'trace', id, json: JSON.stringify({ steps: [], out: '', error: cleanTraceback(String(e && e.message ? e.message : e)), errorLine: 0, limit: false }) });
+    }
+    return;
+  }
+
+  if (type === 'viva') {
+    try {
+      await loadViva(py);
+      self.postMessage({ type: 'started', id });
+      py.globals.set('_zero_req', JSON.stringify({ code, stdin: String(stdin), focus, seed }));
+      const json = py.runPython("import json as _zj, viva as _zv; _zj.dumps(_zv.questions(**_zj.loads(_zero_req)))");
+      self.postMessage({ type: 'viva', id, json });
+    } catch (e) {
+      self.postMessage({ type: 'viva', id, json: JSON.stringify({ ok: false, reason: cleanTraceback(String(e && e.message ? e.message : e)) }) });
     }
     return;
   }
