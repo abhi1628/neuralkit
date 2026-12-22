@@ -77,6 +77,11 @@ function Hub() {
           <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Computer organization · 53 programs</div>
           <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Arithmetic, bits, arrays, strings, sorting, searching, keyboard and screen, the stack, procedures and interrupts, plus 17 step-by-step numericals. Opens in BusStop.</div>
         </a>
+        <a href="/patchcord/#programs" style={{ textDecoration: 'none', color: 'inherit', border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px', display: 'block' }}>
+          <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>Computer networks labs</div>
+          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Cisco IOS-style commands · 56 labs</div>
+          <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Switches, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists and IPv6, plus 25 step-by-step numericals. Opens in PatchCord.</div>
+        </a>
       </div>
     </Shell>
   );

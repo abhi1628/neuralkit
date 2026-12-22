@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'dist-ssr', 'public/regwire', 'public/busstop']),
+  globalIgnores(['dist', 'dist-ssr', 'public/regwire', 'public/busstop', 'public/patchcord']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
