@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol!=="file:"&&/\/regwire$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<title>RegWire</title>
+<meta name="claude:search" content="RegWire is a Verilog editor, simulator and tutorial that runs in the browser. A person writes a circuit, flips switches on a board with lamps, clicks any value in the waveform to see which line caused it, hunts for bugs it plants, and reads a 12-chapter Verilog course with 60 commented programs. Blue lab-trainer panel, white pages, a ribbon-cable stripe and resistor colour codes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn Verilog and run it in your browser. 60 commented programs, a 12-chapter tutorial, and a simulator that tells you why a signal has its value.">
+<link rel="canonical" href="https://zeroapi.in/regwire/">
+<meta property="og:title" content="RegWire: learn Verilog and see why">
+<meta property="og:description" content="A free Verilog editor with a lab board, 60 commented programs, a tutorial, and a simulator that explains every value.">
+<meta name="theme-color" content="#1b559e">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="editor">
+<header>
+  <a class="brand" href="#editor">RegWire</a>
+  <nav class="top" aria-label="Main"><a href="#editor" data-p="editor">Editor</a><a href="#learn" data-p="learn">Learn</a><a href="#programs" data-p="programs">Programs</a><a href="#about" data-p="about">About</a></nav>
+  <span class="grow"></span>
+  <a id="home" class="quiet" href="/" hidden>ZeroAPI</a>
+  <button id="share" class="quiet">Share</button>
+  <button id="save" class="quiet">Download</button>
+  <button id="run" class="go">Run testbench</button>
+</header>
+<div class="ribbon"></div>
+<div id="job"></div>
+<main data-view="code">
+  <section id="code" aria-label="Code">
+    <div class="bar" role="tablist"><button role="tab" id="t-design" aria-selected="true">Design</button><button role="tab" id="t-testbench" aria-selected="false">Testbench</button></div>
+    <div id="ed"></div>
+    <div id="keys" aria-label="Verilog keys"></div>
+    <div id="checks" aria-live="polite"></div>
+  </section>
+  <section id="right" aria-label="Board and circuit">
+    <div class="bar" role="tablist"><button role="tab" data-r="board" aria-selected="true">Board</button><button role="tab" data-r="circuit" aria-selected="false">Circuit</button><button role="tab" data-r="beh" aria-selected="false">Table</button><button role="tab" data-r="output" aria-selected="false">Output</button><span class="grow"></span><label class="pick" id="modpick" hidden><span>Module</span><select id="mod"></select></label></div>
+    <div id="board" class="pane"></div>
+    <div id="circuit" class="pane" hidden></div>
+    <div id="beh" class="pane" hidden></div>
+    <div id="output" class="pane" hidden></div>
+  </section>
+  <section id="waves" aria-label="Waveform">
+    <div class="bar"><strong>Waveform</strong><div class="seg" id="src"><button data-s="board" aria-pressed="true">Board</button><button data-s="tb" aria-pressed="false">Testbench</button></div><span class="grow"></span><output id="curt"></output><button id="zo" class="sq" aria-label="Zoom out">−</button><button id="fit" class="sq wide">Fit</button><button id="zi" class="sq" aria-label="Zoom in">+</button></div>
+    <div id="wv"><div id="names"></div><canvas id="cv" tabindex="0" aria-label="Waveform. Click a value to see why."></canvas></div>
+  </section>
+  <aside id="why" aria-label="Why" aria-live="polite"></aside>
+</main>
+<nav id="nav" aria-label="Views"><button data-v="code" aria-pressed="true">Code</button><button data-v="board">Board</button><button data-v="waves">Waves</button><button data-v="circuit">Circuit</button><button data-v="beh">Table</button><button data-v="output">Output</button></nav>
+<div id="learn" class="page"></div>
+<div id="programs" class="page"></div>
+<div id="about" class="page"></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

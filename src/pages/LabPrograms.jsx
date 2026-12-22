@@ -67,6 +67,11 @@ function Hub() {
             <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>{L.programs.map((p) => p.title).join(' · ')}</div>
           </Link>
         ))}
+        <a href="/regwire/#programs" style={{ textDecoration: 'none', color: 'inherit', border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px', display: 'block' }}>
+          <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>Verilog lab programs</div>
+          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Digital design · 60 programs</div>
+          <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Gates, adders, multiplexers, flip-flops, counters, state machines, memory, a FIFO, a UART transmitter and a tiny processor, each with a testbench. Opens in RegWire.</div>
+        </a>
       </div>
     </Shell>
   );

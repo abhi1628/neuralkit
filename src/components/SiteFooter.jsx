@@ -11,6 +11,7 @@ const FOOTER_LINKS = [
   { to: '/roadmaps', label: 'Roadmaps' },
   { to: '/playground', label: 'Code Playground' },
   { to: '/lab-programs', label: 'Lab Programs' },
+  { href: '/regwire/', label: 'Verilog Lab' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
   { to: '/privacy', label: 'Privacy Policy' },
@@ -28,7 +29,9 @@ export default function SiteFooter() {
     <footer style={S.footer}>
       <div style={S.inner}>
         <nav aria-label="Site" style={S.nav}>
-          {FOOTER_LINKS.map((l) => <Link key={l.to} to={l.to} style={S.link}>{l.label}</Link>)}
+          {FOOTER_LINKS.map((l) => (l.href
+            ? <a key={l.href} href={l.href} style={S.link}>{l.label}</a> // RegWire is a separate page, not a React route
+            : <Link key={l.to} to={l.to} style={S.link}>{l.label}</Link>))}
         </nav>
         <div>
           © {new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India ·
