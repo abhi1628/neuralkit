@@ -1,6 +1,7 @@
 // src/pages/LabPrograms.jsx — /lab-programs and /lab-programs/:lang
 // Every program, its sample input and its real output come from src/data/labPrograms.js.
 // scripts/prerender.js writes the same content as static HTML.
+import { PROGRAM_PAGES } from '../data/programPages';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
@@ -93,6 +94,10 @@ function Hub() {
           <span key={id}>{i ? ', ' : ''}<a href={`/${id}/learn/`} style={{ color: c.ac }}>{label}</a></span>
         ))}
       </p>
+      <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: c.fg, margin: '30px 0 6px' }}>Complete code, topic by topic</h2>
+      <ul style={{ fontSize: '0.9rem', lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
+        {PROGRAM_PAGES.map((p) => <li key={p.slug}><a href={`/${p.tool}/${p.dir}/${p.slug}.html`} style={{ color: c.ac }}>{p.label}</a></li>)}
+      </ul>
     </Shell>
   );
 }

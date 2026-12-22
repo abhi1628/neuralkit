@@ -10,6 +10,8 @@
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import { PROGRAM_PAGES } from '../src/data/programPages.js';
+import { TEXT } from './programText.js';
 
 const CLIENT = 'ca-pub-5748273843361979';
 const TOOLS = [
@@ -75,6 +77,33 @@ function finish(html, t, { url, title, desc, article, jsonld, mid }) {
     .replace('</body>', () => `${PUSH}\n</body>`);
 }
 
+/* ───────── pages with complete code ───────── */
+const KEYWORDS = {
+  regwire: /\b(module|endmodule|input|output|inout|wire|reg|integer|parameter|localparam|assign|always|initial|begin|end|if|else|case|casez|endcase|default|posedge|negedge|for|repeat|forever|generate|endgenerate|genvar|function|endfunction|task|endtask)\b/g,
+  busstop: /(?<![\w@])(\.MODEL|\.STACK|\.DATA|\.CODE|MOV|ADD|ADC|SUB|SBB|MUL|IMUL|DIV|IDIV|INC|DEC|NEG|CMP|AND|OR|XOR|NOT|TEST|SHL|SHR|SAL|SAR|ROL|ROR|RCL|RCR|PUSH|POP|CALL|RET|IRET|INT|LEA|XCHG|LOOP|JMP|J[A-Z]{1,3}|CBW|CWD|DAA|REP|MOVSB|CLD|PROC|ENDP|END|DB|DW|DD|DUP)\b/g,
+  patchcord: /^( *)(interface|router|ip|no|vlan|switchport|access-list|network|hostname|enable|line|spanning-tree|encapsulation|ipv6)\b/g,
+};
+const COMMENT = { regwire: '//', busstop: ';', patchcord: '!' };
+const code = (t, src) => `<pre>${src.replace(/\s+$/, '').split('\n').map((l) => { const i = l.indexOf(COMMENT[t]); const a = esc(i < 0 ? l : l.slice(0, i)).replace(KEYWORDS[t], (m, x, y) => (typeof y === 'string' ? `${x}<b>${y}</b>` : `<b>${m}</b>`)); return a + (i < 0 ? '' : `<i>${esc(l.slice(i))}</i>`); }).join('\n')}</pre>`;
+const PROTO = { O: 'an OSPF', R: 'a RIP', D: 'an EIGRP', S: 'a static' };
+/** The lab's own checks in words. Checks without a simple wording are left out. */
+const checks = (tests) => tests.map((x) => { let m; if (x.includes('||')) return x.split('||')[1].trim(); if ((m = /^(no)?ping (\S+) (\S+)$/.exec(x))) return `${m[2]} ${m[1] ? "can't" : 'can'} ping ${m[3]}`; if ((m = /^route (\S+) (\S+) ([ORDS])$/.exec(x))) return `${m[1]} has ${PROTO[m[3]]} route to ${m[2]}`; return null; }).filter(Boolean);
+
+function programPage(t, page, pages, labs, extra) {
+  const groups = [].concat(page.group), items = labs.filter((x) => groups.includes(x.group));
+  if (!items.length) throw new Error(`${t.id}: no programs in "${page.group}"`);
+  const [title, intro] = TEXT[page.slug].map((x) => x.replace('{n}', items.length));
+  const part = (p, i) => {
+    const q = Array.isArray(p.viva[0]) ? p.viva : [p.viva];
+    const body = t.id === 'regwire' ? `${code(t.id, p.design)}${p.testbench ? `<h3>Testbench</h3>${code(t.id, p.testbench)}` : ''}`
+      : t.id === 'busstop' ? `${code(t.id, p.code)}${p.expect ? `<p><strong>Result:</strong> <code>${esc(p.expect)}</code></p>` : ''}`
+        : `${p.blocks.map((b) => `<h3>${esc(b.d)}</h3>${code(t.id, b.lines.join('\n'))}`).join('')}${checks(p.tests).length ? `<p><strong>Check:</strong> ${esc([...new Set(checks(p.tests))].join('. '))}.</p>` : ''}`;
+    return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p>${esc(p.note)}</p><p><a href="../#run-${esc(p.id)}">Run it in ${t.name}</a></p>${body}<p><strong>Try:</strong> ${esc(p.try)}</p>${q.map(([a, b]) => `<p><strong>${esc(a)}</strong> ${esc(b)}</p>`).join('')}`;
+  };
+  const article = `<article><h1>${esc(title)}</h1><p>${esc(intro)}</p>${extra}<p><strong>On this page:</strong> ${items.map((p) => `<a href="#${esc(p.id)}">${esc(p.name)}</a>`).join(', ')}.</p>${items.map(part).join('')}<h2>More</h2><ul>${pages.filter((x) => x !== page).map((x) => `<li><a href="${x.slug}.html">${esc(x.label)}</a></li>`).join('')}<li><a href="../learn/">${esc(t.list)}</a></li></ul></article>`;
+  return { title, desc: `${items.slice(0, 5).map((p) => p.name).join(', ')} and more. Complete commented code, results and viva answers. Run each one free in the browser.`, article };
+}
+
 export async function publishTools(DIST, SITE) {
   const urls = [];
   for (const t of TOOLS) {
@@ -103,13 +132,25 @@ ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name
       urls.push({ loc: url, lastmod: null, priority: '0.7' });
     }
 
+    /* the pages with complete code */
+    const pages = PROGRAM_PAGES.filter((x) => x.tool === t.id);
+    const note = t.id === 'patchcord' ? '<p>The router and switch commands follow Cisco IOS. In Packet Tracer the interface names depend on the model, and a PC gets its address under Desktop, IP Configuration instead of the <code>ip</code> line shown here.</p>' : '';
+    for (const pg of pages) {
+      const { title, desc: d, article } = programPage(t, pg, pages, labs, note), url = `${base}${pg.dir}/${pg.slug}.html`;
+      const toc = `<nav class="toc" aria-label="Pages"><h2>${t.id === 'patchcord' ? 'Configurations' : 'Programs'}</h2>${pages.map((x, i) => `<a href="${x.slug}.html"${x === pg ? ' aria-current="page"' : ''}>${t.id === 'regwire' ? '' : `<i>${i + 1}</i>`}<span>${esc(x.label.replace(/^[^:]*: /, '').replace(/^./, (c) => c.toUpperCase()))}</span></a>`).join('')}</nav>`;
+      const html = finish(shell.replace(/<nav class="toc[\s\S]*?<\/nav>/, () => toc), t, { url, title: `${title} | ${t.name}`, desc: d, article, mid: true, jsonld: [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description: d, url, inLanguage: 'en', isAccessibleForFree: true, author: person, image: `${SITE}/images/tools/${t.id}.jpg` }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ZeroAPI', `${SITE}/`], [t.name, base], [title, url]].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) }] }).replace('<a href="./">All chapters and labs</a>', '<a href="../learn/">All chapters and labs</a>');
+      fs.mkdirSync(path.join(dir, pg.dir), { recursive: true });
+      fs.writeFileSync(path.join(dir, pg.dir, `${pg.slug}.html`), html);
+      urls.push({ loc: url, lastmod: null, priority: '0.8' });
+    }
+
     /* the list of everything */
     const groups = [...new Set(labs.map((x) => x.group))], li = (href, n, d) => `<li><a href="${esc(href)}">${esc(n)}</a>${d ? `: ${esc(d)}` : ''}</li>`;
-    const article = `<article><h1>${esc(t.list)}</h1><p>${esc(desc)}</p><p><a href="../">Open ${t.name}</a></p><h2>Chapters</h2><ol>${list.map(([l, d]) => li(`${l.id}.html`, l.title, d)).join('')}</ol>${groups.map((g) => `<h2>${esc(g)}</h2><ul>${labs.filter((x) => x.group === g).map((x) => li(`../#run-${x.id}`, x.name, x.note)).join('')}</ul>`).join('')}${extra.length ? `<h2>${t.extraName}</h2><ul>${extra.map((x) => li(`../#${t.hash}${x.id}`, x.name, x.note || x.about)).join('')}</ul>` : ''}</article>`;
+    const article = `<article><h1>${esc(t.list)}</h1><p>${esc(desc)}</p><p><a href="../">Open ${t.name}</a></p><h2>Chapters</h2><ol>${list.map(([l, d]) => li(`${l.id}.html`, l.title, d)).join('')}</ol>${groups.map((g) => `<h2>${esc(g)}</h2>${pages.filter((x) => [].concat(x.group).includes(g)).map((x) => `<p><a href="../${x.dir}/${x.slug}.html">All of these with complete ${t.id === 'patchcord' ? 'commands' : 'code'} on one page</a></p>`).join('')}<ul>${labs.filter((x) => x.group === g).map((x) => li(`../#run-${x.id}`, x.name, x.note)).join('')}</ul>`).join('')}${extra.length ? `<h2>${t.extraName}</h2><ul>${extra.map((x) => li(`../#${t.hash}${x.id}`, x.name, x.note || x.about)).join('')}</ul>` : ''}</article>`;
     const url = `${base}learn/`, d = `${lessons.length} chapters and ${labs.length} ${t.what}, each with a short explanation. Free, in the browser, with nothing to install.`;
     fs.writeFileSync(path.join(dir, 'learn', 'index.html'), finish(shell.replace(/(<nav class="toc[\s\S]*?) aria-current="page"/, '$1'), t, { url, title: `${t.list} | ${t.name}`, desc: d, article, mid: false, jsonld: [crumbs([])] }));
     urls.push({ loc: url, lastmod: null, priority: '0.8' });
-    console.log(`✓ /${t.id}: ${lessons.length} chapters, ${labs.length} labs, ${extra.length} more`);
+    console.log(`✓ /${t.id}: ${lessons.length} chapters, ${labs.length} labs, ${extra.length} more, ${pages.length} code pages`);
   }
   console.log(`  ads on tool chapters: ${SLOT.mid || SLOT.end ? 'on' : 'off (VITE_ADS_ENABLED and the slot numbers are not set)'}`);
   return urls;
