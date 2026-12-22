@@ -99,6 +99,9 @@ function Hub() {
           <span key={id}>{i ? ', ' : ''}<a href={`/${id}/solve/`} style={{ color: c.ac }}>{label}</a></span>
         ))}
       </p>
+      <p style={{ fontSize: '0.9rem', color: c.muted, lineHeight: 1.9 }}>
+        For colleges in Nepal: <a href="/ioe-labs/" style={{ color: c.ac }}>labs matched to the IOE syllabus</a>
+      </p>
       <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: c.fg, margin: '30px 0 6px' }}>Complete code, topic by topic</h2>
       <ul style={{ fontSize: '0.9rem', lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
         {PROGRAM_PAGES.map((p) => <li key={p.slug}><a href={`/${p.tool}/${p.dir}/${p.slug}.html`} style={{ color: c.ac }}>{p.label}</a></li>)}
