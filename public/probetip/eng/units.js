@@ -1,0 +1,5 @@
+// 4.7k -> 4700, and 4700 -> "4.7 k". Capital M is mega, small m is milli.
+const P = { T: 1e12, G: 1e9, Meg: 1e6, meg: 1e6, MEG: 1e6, M: 1e6, k: 1e3, K: 1e3, m: 1e-3, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, n: 1e-9, p: 1e-12, f: 1e-15 };
+export function num(s) { if (typeof s === 'number') return s; const m = /^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*(Meg|MEG|meg|[TGMkKmuµμnpf])?\s*(?:Ohm|ohm|Ω|Hz|V|A|F|H|W|s)?\s*$/.exec(String(s)); return m ? +m[1] * (P[m[2]] || 1) : NaN; }
+export const sig = (v, n = 4) => { if (!isFinite(v)) return '-'; if (v === 0) return '0'; const r = +v.toPrecision(n); return Math.abs(r) >= 1e6 || Math.abs(r) < 1e-4 ? r.toExponential(2) : String(r); };
+export function eng(v, u = '', n = 4) { if (v == null || Number.isNaN(v)) return '-'; if (!isFinite(v)) return v > 0 ? 'infinite' : '-infinite'; const a = Math.abs(v); if (a < 1e-13) return '0' + (u ? ' ' + u : ''); for (const [s, k] of [['G', 1e9], ['M', 1e6], ['k', 1e3], ['', 1], ['m', 1e-3], ['µ', 1e-6], ['n', 1e-9], ['p', 1e-12]]) { const r = +(v / k).toPrecision(n); if (Math.abs(r) >= 1 && a >= k * .99999 || k === 1e-12) return `${r}${s || u ? ' ' : ''}${s}${u}`; } return String(v); }

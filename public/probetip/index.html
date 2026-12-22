@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol!=="file:"&&/\/probetip$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<title>ProbeTip</title>
+<meta name="claude:search" content="ProbeTip is an electronics lab that runs in the browser. A person builds circuits with resistors, diodes, transistors, op-amps, 555 timers and logic chips, measures them with a multimeter, oscilloscope, Bode plotter and curve tracer, touches any point to see why its voltage is what it is, hunts for planted faults, and works through signals and systems and control system practicals. Multimeter yellow, green graph paper, a red and a black probe.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free electronics lab in the browser. Build circuits, measure them with a multimeter, oscilloscope and Bode plotter, and touch any point to see why its voltage is what it is. Electrical, electronics, digital, signals and control practicals.">
+<link rel="canonical" href="https://zeroapi.in/probetip/">
+<meta property="og:title" content="ProbeTip: touch a circuit and see why">
+<meta property="og:description" content="Circuit simulator with ready labs for basic electrical, electronics, digital circuits, signals and systems, and control systems.">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="lab" data-view="board">
+<header>
+  <a class="brand" href="#lab">ProbeTip</a>
+  <nav class="top" aria-label="Main"><a href="#lab" data-p="lab">Bench</a><a href="#programs" data-p="programs">Labs</a><a href="#practicals" data-p="practicals">Signals and control</a><a href="#learn" data-p="learn">Learn</a><a id="labs" href="https://zeroapi.in/lab-programs">Lab Programs</a><a href="#about" data-p="about">About</a></nav>
+  <span class="grow"></span>
+  <a id="home" class="quiet" href="/" hidden>ZeroAPI</a>
+  <button id="record" class="quiet">Lab record</button>
+  <button id="share" class="quiet">Share</button>
+  <button id="save" class="quiet">Save</button>
+</header>
+<div id="job"></div>
+<main>
+  <section id="work" aria-label="Circuit">
+    <div class="tools" id="tools"></div>
+    <div id="board"><div id="bin" hidden></div></div>
+    <div id="info" aria-live="polite"></div>
+  </section>
+  <section id="inst" aria-label="Instruments">
+    <div class="bar" role="tablist" id="itabs"><button role="tab" data-i="meter">Multimeter</button><button role="tab" data-i="scope">Oscilloscope</button><button role="tab" data-i="bode">Bode plot</button><button role="tab" data-i="curve">Curves</button><button role="tab" data-i="logic">Logic</button></div>
+    <div id="ipane" class="pane"></div>
+  </section>
+  <section id="notes" aria-label="Notes">
+    <div class="bar" role="tablist" id="ntabs"><button role="tab" data-n="theory">Theory</button><button role="tab" data-n="readings">Readings</button><button role="tab" data-n="check">Check</button></div>
+    <div id="npane" class="pane"></div>
+  </section>
+</main>
+<nav id="nav" aria-label="Views"><button data-v="board">Circuit</button><button data-v="inst">Instruments</button><button data-v="notes">Notes</button></nav>
+<div id="programs" class="page"></div>
+<div id="practicals" class="page"></div>
+<div id="learn" class="page"></div>
+<div id="about" class="page"></div>
+<div id="recordp" class="page"></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
