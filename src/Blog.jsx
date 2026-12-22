@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, Fragment } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import CodeBlock from "./components/CodeBlock";
 import ArticleSubscribe from "./components/ArticleSubscribe";
-import AffiliateBanner from "./components/AffiliateBanner";
+import ChannelBanner from "./components/ChannelBanner";
 import AdSlot from "./components/AdSlot";
 
 
@@ -886,8 +886,8 @@ export function BlogPost({ theme }) {
         {/* Related tools CTA — dynamic per article */}
         <ArticleToolCTA slug={post.slug} theme={theme} />
 
-        {/* ── Affiliate Recommendation ── */}
-        <AffiliateBanner slug={post.slug} theme={theme} />
+        {/* ── The author's YouTube channel ── */}
+        <ChannelBanner slug={post.slug} theme={theme} />
       
         {/* ── Subscribe ── */}
         <ArticleSubscribe theme={theme} postSlug={post.slug} />

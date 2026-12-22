@@ -11,7 +11,6 @@ export const SUMMARY = [
   "Text you paste into a tool is sent to an AI provider to get your answer; ZeroAPI does not keep a copy.",
   "Google Analytics and Google AdSense use cookies. Visitors in Europe, the UK and Switzerland are asked for consent first.",
   "Feedback, comments and newsletter sign-ups are stored so they can be shown or sent. Email addresses are never shown publicly.",
-  "Some links are affiliate links; they cost you nothing extra.",
 ];
 
 export const SECTIONS = [
@@ -58,25 +57,19 @@ export const SECTIONS = [
     ],
   },
   {
-    title: "6. Affiliate links",
-    body: [
-      "Some articles link to services such as Hostinger, Scaler Academy, Udemy and Coursera. If you buy through these links we may earn a commission at no extra cost to you. We only recommend things we think are useful to students.",
-    ],
-  },
-  {
-    title: "7. Children",
+    title: "6. Children",
     body: [
       "ZeroAPI is meant for college students, developers and researchers. It is not directed at children under 13, and we do not knowingly collect their personal data.",
     ],
   },
   {
-    title: "8. Your choices and rights",
+    title: "7. Your choices and rights",
     body: [
       "You can block or delete cookies in your browser settings, opt out of personalised ads with the links above, and ask us to see or delete any feedback, comment or email address you gave us. We reply within 30 days.",
     ],
   },
   {
-    title: "9. Changes",
+    title: "8. Changes",
     body: [
       "If we change how we handle data, we update this page and the date at the top.",
     ],
