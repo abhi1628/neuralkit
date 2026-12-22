@@ -448,6 +448,7 @@ export function renderResumePdf(jsPDFCtor, resume, { template = 'modern', order,
   if (fit) {
     let found = null;
     for (const s of [1, 0.96, 0.92, 0.88, 0.84, 0.8]) {
+      if (st.body * s < 8.5) break; // smaller text is hard to read, so use a second page instead
       if (layoutPdf(doc, blocks, st, s, false, branding) === 1) { found = s; break; }
     }
     scale = found || 1;

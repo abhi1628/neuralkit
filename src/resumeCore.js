@@ -260,6 +260,7 @@ export function cleanResumeText(t) {
     .replace(/\r\n?/g, '\n')
     .replace(/[\uFB00-\uFB04]/g, (m) => LIGATURES[m] || m)
     .replace(/[\uF0B7\uF0A7\uF0D8\uF076\u25AA\u25AB\u2023\u2043]/g, '•')
+    .replace(/^(\s*)[\uE000-\uF8FF]/gm, '$1•')
     .replace(/[\u00A0\u2007\u202F]/g, ' ')
     .replace(/\t/g, '  ')
     .replace(/[ ]+\n/g, '\n')
@@ -402,12 +403,12 @@ const SECTION_ALIASES = {
   summary: ['summary', 'professional summary', 'career summary', 'profile', 'professional profile', 'objective', 'career objective', 'about me', 'about', 'personal statement', 'executive summary'],
   experience: ['experience', 'work experience', 'professional experience', 'employment', 'employment history', 'work history', 'internships', 'internship', 'internship experience', 'industrial training', 'training', 'relevant experience', 'academic experience', 'teaching experience', 'research experience'],
   education: ['education', 'academic background', 'academic qualifications', 'educational qualifications', 'qualifications', 'academics', 'education and qualifications', 'academic profile', 'educational background'],
-  skills: ['skills', 'technical skills', 'core competencies', 'key skills', 'skills and tools', 'technologies', 'tech stack', 'areas of expertise', 'expertise', 'competencies', 'tools', 'technical proficiency', 'skills and expertise', 'technical expertise'],
+  skills: ['skills', 'technical skills', 'core competencies', 'key skills', 'skills and tools', 'technologies', 'tech stack', 'areas of expertise', 'expertise', 'competencies', 'tools', 'technical proficiency', 'technical knowledge', 'skills and expertise', 'technical expertise'],
   projects: ['projects', 'academic projects', 'personal projects', 'key projects', 'selected projects', 'project work', 'portfolio', 'major projects', 'technical projects'],
   certifications: ['certifications', 'certificates', 'licenses', 'courses', 'training and certifications', 'certifications and courses', 'online courses', 'licenses and certifications', 'professional certifications'],
   achievements: ['achievements', 'accomplishments', 'awards', 'honors', 'honours', 'awards and achievements', 'honors and awards', 'scholarships', 'recognition', 'awards and honors'],
   publications: ['publications', 'research', 'research papers', 'papers', 'books', 'patents', 'research and publications', 'selected publications', 'books and publications'],
-  extracurricular: ['extracurricular', 'extra curricular', 'activities', 'extracurricular activities', 'positions of responsibility', 'leadership', 'volunteering', 'volunteer experience', 'co-curricular', 'volunteer and mentorship', 'mentorship', 'leadership and activities'],
+  extracurricular: ['extracurricular', 'extra curricular', 'activities', 'extracurricular activities', 'positions of responsibility', 'leadership', 'volunteering', 'volunteer experience', 'co-curricular', 'volunteer and mentorship', 'mentorship', 'leadership and activities', 'coding profiles'],
   languages: ['languages', 'language skills', 'languages known'],
   personal: ['personal details', 'personal information', 'personal profile', 'personal data'],
   declaration: ['declaration'],
@@ -420,11 +421,51 @@ const ALIAS_LOOKUP = (() => {
   return m;
 })();
 
+// Word → section, for headings that are not in the exact list ("Work Experience & Internships", "Skill Set").
+const HEADING_WORDS = {
+  experience: 'experience experiences exp employment internship internships history',
+  education: 'education educational academic academics qualification qualifications credentials',
+  skills: 'skill skills skillset competencies competency technologies proficiency proficiencies expertise',
+  projects: 'project projects',
+  certifications: 'certification certifications certificate certificates licenses courses coursework',
+  achievements: 'achievement achievements accomplishment accomplishments award awards honors honours hackathon hackathons',
+  publications: 'publication publications patents',
+  extracurricular: 'extracurricular extracurriculars volunteering volunteer activities',
+  summary: 'summary objective goal profile',
+};
+const HEADING_LOOKUP = new Map(Object.entries(HEADING_WORDS).flatMap(([k, v]) => v.split(' ').map((w) => [w, k])));
+const HEADING_FILLER = new Set('work professional career key technical it programming software computer soft core relevant industry industrial academic major minor personal other additional details detail background set knowledge undertaken years year yrs training online my brief section highlights notable professionals tools and of in the'.split(' '));
+const ALIAS_NOSPACE = new Map([...ALIAS_LOOKUP].map(([a, k]) => [a.replace(/\s/g, ''), k]));
+
 function headingKey(line) {
   const raw = line.trim();
   if (!raw || raw.length > 48) return null;
+  // Letter-spaced headings: "S K I L L S"
+  if (/^(?:[A-Za-z&]\s+){3,}[A-Za-z]:?$/.test(raw)) {
+    const joined = ALIAS_NOSPACE.get(raw.toLowerCase().replace(/&/g, 'and').replace(/[^a-z]/g, ''));
+    if (joined) return joined;
+  }
   const norm = raw.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  return ALIAS_LOOKUP.get(norm) || null;
+  const exact = ALIAS_LOOKUP.get(norm);
+  if (exact) return exact;
+  // Flexible match: a short capitalised line made only of heading words
+  if (!/^[A-Z]/.test(raw) || /[,;|.@]/.test(raw) || /\d/.test(raw.replace(/\([^)]*\)/g, ''))) return null;
+  const words = norm.split(' ');
+  if (words.length > 6 || !words.every((w) => HEADING_LOOKUP.has(w) || HEADING_FILLER.has(w))) return null;
+  const first = norm.split(/\band\b/).map((part) => part.trim().split(' ').map((w) => HEADING_LOOKUP.get(w)).filter(Boolean)).find((k) => k.length);
+  if (!first) return null;
+  const strong = first.filter((k) => k !== 'summary' && k !== 'education'); // "Skills Summary" → skills, "Academic Projects" → projects
+  return strong[strong.length - 1] || first[first.length - 1];
+}
+
+// "Skills: Python, Java" written on one line
+const INLINE_HEADINGS = new Set(['skills', 'technical skills', 'key skills', 'objective', 'career objective', 'summary', 'professional summary', 'education', 'languages known', 'certifications', 'achievements', 'hobbies', 'interests']);
+function inlineHeading(line, sections) {
+  const m = line.match(/^\s*([A-Z][A-Za-z ]{4,24}?)\s*:\s+(\S.*)$/);
+  if (!m) return null;
+  const label = m[1].toLowerCase();
+  const key = INLINE_HEADINGS.has(label) ? ALIAS_LOOKUP.get(label) : null;
+  return key && !sections[key] ? { key, rest: m[2] } : null;
 }
 
 export function splitSections(text) {
@@ -438,6 +479,13 @@ export function splitSections(text) {
     if (key) {
       current = key;
       if (!sections[key]) { sections[key] = []; order.push(key); }
+      continue;
+    }
+    const inline = inlineHeading(line, sections);
+    if (inline) {
+      current = inline.key;
+      sections[current] = [inline.rest];
+      order.push(current);
       continue;
     }
     if (current) sections[current].push(line);
@@ -457,22 +505,39 @@ const ACTION_VERBS = (() => {
     if (/([bdfglmnprst])\1ed$/.test(w)) set.add(w.slice(0, -3));
     set.add(w + 's');
   }
+  const extra = 'accelerated scraped visualized pitched onboarded halved tripled annotated crafted curated hosted ranked cleaned collected fetched gathered mentored attained labelled labeled utilized organized curated secured scored debugged simulated wired soldered fabricated synthesised transcribed illustrated animated budgeted audited negotiated liaised volunteered moderated anchored hosted'.split(' ');
+  extra.forEach((w) => { set.add(w); set.add(w.slice(0, -1)); set.add(w.slice(0, -2)); });
+  // British spelling, and present tense for a current role ("Optimised", "Leading", "Manages")
+  for (const w of [...set]) if (/iz(e|ed|es)$/.test(w)) set.add(w.replace(/iz(e|ed|es)$/, 'is$1'));
+  'leading building managing developing designing overseeing creating driving running writing teaching mentoring maintaining coordinating analyzing analysing implementing testing training delivering partnering supporting supervising researching automating optimizing optimising conducting handling planning'.split(' ').forEach((w) => set.add(w));
+  ['oversee', 'oversees', 'partners', 'leads', 'builds', 'writes', 'drives', 'teaches', 'runs'].forEach((w) => set.add(w));
   ['led', 'built', 'wrote', 'won', 'drove', 'ran', 'taught', 'sold', 'saw', 'made', 'began', 'grew', 'took', 'gave', 'found', 'set', 'cut', 'put', 'ran', 'lead', 'build', 'write', 'run', 'drive', 'teach', 'make', 'grow', 'take', 'give', 'find'].forEach((w) => set.add(w));
   return set;
 })();
 
 const WEAK_STARTS = /^(responsible for|worked on|worked with|helped|assisted|involved in|duties included|tasked with|participated in|was part of|part of|handled|dealt with|exposure to|knowledge of|familiar with|learned|learnt|attended|was responsible)/i;
 
-const BUZZWORDS = ['hard-working', 'hardworking', 'hard working', 'team player', 'go-getter', 'self-motivated', 'self motivated', 'results-oriented', 'results oriented', 'detail-oriented', 'detail oriented', 'synergy', 'think outside the box', 'fast learner', 'quick learner', 'people person', 'highly motivated', 'proven track record', 'rockstar', 'ninja', 'guru', 'passionate about', 'excellent communication skills', 'strong communication skills', 'dynamic', 'seasoned'];
+const BUZZWORDS = ['hard-working', 'hardworking', 'hard working', 'team player', 'go-getter', 'self-motivated', 'self motivated', 'results-oriented', 'results oriented', 'detail-oriented', 'detail oriented', 'synergy', 'think outside the box', 'fast learner', 'quick learner', 'people person', 'highly motivated', 'proven track record', 'rockstar', 'ninja', 'guru', 'passionate about', 'excellent communication skills', 'strong communication skills', 'dynamic individual', 'dynamic professional', 'dynamic personality', 'dynamic environment', 'seasoned professional'];
 
-const BULLET_RE = /^\s*(?:[•●▪◦‣∙·▸►➢✓✔■□○*]|[-–—](?=\s)|\d{1,2}[.)](?=\s))\s*/;
+const BULLET_RE = /^\s*(?:[•●▪◦‣∙·▸►▶➢➤➔→»❖◆♦⁃✓✔✦■□○*]|[-–—‐‑](?=\s)|o(?=\s+[A-Z])|\d{1,2}[.)](?=\s))\s*/;
 const DATE_LINE_RE = /((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{4}|\b(?:19|20)\d{2}\b)\s*[-–—to]+\s*((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{4}|\b(?:19|20)\d{2}\b|present|current|now|ongoing|till date)/i;
 
 const NUMBER_IN_BULLET = /\d|%|₹|\$|€|£|\b(?:lakh|lakhs|crore|crores|million|billion|thousand)\b/i;
 
+const NUMBER_WORD_RE = /\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|hundred|thousand)\b/i;
+/** True when a bullet has a real quantity — not just a year, a version number or an unfilled placeholder. */
+function hasQuantity(t) {
+  const s = t.replace(PLACEHOLDER_RE, ' ')
+    .replace(/\b(?:in|during|since|until|till|by|from|to|batch|summer|winter|spring|jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december)[\s,.]+(?:of\s+)?(?:19|20)\d{2}\b(?!\s+[a-z]+s\b)/gi, ' ')
+    .replace(/[(–-]\s*(?:19|20)\d{2}\s*\)?/g, ' ')
+    .replace(/\b(?:python|java|angular|bootstrap|windows|android|ios|version|v|phase|class|tier|semester|sem|year|html|css|es|web|vue|react|php|unity|stage)\s?\d[\d.]*\b(?!\s*%)/gi, ' ')
+    .replace(/\b[A-Za-z]+\d+\w*/g, ' ');
+  return NUMBER_IN_BULLET.test(s) || NUMBER_WORD_RE.test(s);
+}
+
 function countMatches(re, s) { return (s.match(re) || []).length; }
 
-function findContacts(text) {
+function findContacts(text, header) {
   const email = (text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/) || [])[0] || '';
   let phone = '';
   const phoneRe = /(?:\+?\d{1,3}[\s-]?)?(?:\(?\d{2,5}\)?[\s.-]?){1,4}\d{2,5}/g;
@@ -480,10 +545,15 @@ function findContacts(text) {
     const digits = m[0].replace(/\D/g, '');
     if (digits.length >= 10 && digits.length <= 13 && !/^(19|20)\d{2}(19|20)\d{2}/.test(digits)) { phone = m[0].trim(); break; }
   }
-  const linkedin = /linkedin\.com\/(?:in|pub)\/[\w\-%]+/i.test(text) || /\blinkedin\b/i.test(text);
-  const github = /github\.com\/[\w-]+/i.test(text) || /\bgithub\b/i.test(text);
-  const otherUrl = /(?:https?:\/\/|www\.)(?!(?:www\.)?(?:linkedin|github)\.com)[\w.-]+\.[a-z]{2,}/i.test(text);
-  return { email, phone, linkedin, github, portfolio: otherUrl };
+  // ATS software reads text, so a clickable word "LinkedIn" is not the same as a visible URL
+  const linkedin = /linkedin\.com\/(?:in|pub)\/[\w\-%]+/i.test(text);
+  const github = /github\.com\/[\w-]+/i.test(text);
+  const head = header.slice(0, 8).join('\n');
+  const linkedinLabel = !linkedin && /\blinkedin\b/i.test(head);
+  const githubLabel = !github && /\bgithub\b/i.test(head);
+  const portfolio = /(?:https?:\/\/|www\.)(?!(?:www\.)?(?:linkedin|github)\.com)[\w.-]+\.[a-z]{2,}/i.test(text)
+    || /(?:^|[\s|•,(])[\w-]+(?:\.[\w-]+)*\.(?:dev|me|io|app|tech|site|xyz)\b/im.test(head);
+  return { email, phone, linkedin, github, portfolio, linkedinLabel, githubLabel };
 }
 
 function extractBullets(sections, header) {
@@ -507,7 +577,8 @@ function extractBullets(sections, header) {
         prev.text += ' ' + t; // wrapped line of the previous bullet
         continue;
       }
-      if (implicitMode && t.split(/\s+/).length >= 7 && !DATE_LINE_RE.test(t) && /[a-z]/.test(t)) {
+      const firstWord = (t.split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z-]/g, '');
+      if (implicitMode && t.split(/\s+/).length >= (ACTION_VERBS.has(firstWord) ? 4 : 7) && !DATE_LINE_RE.test(t) && /[a-z]/.test(t)) {
         prev = { text: t };
         bullets.push(prev);
         continue;
@@ -522,16 +593,55 @@ function extractBullets(sections, header) {
   return { bullets, implicit };
 }
 
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const DATE_POINT = "(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?[\\s,]*(?:'|’)?((?:19|20)?\\d{2})|(0?[1-9]|1[0-2])[/.]((?:19|20)\\d{2})|((?:19|20)\\d{2}))";
+const RANGE_RE = new RegExp(`\\b${DATE_POINT}\\s*(?:-|–|—|to|until|till)\\s*(?:${DATE_POINT}\\b|(present|current|now|ongoing|date|today))`, 'i');
+const SINCE_RE = new RegExp(`\\b(?:since\\s+${DATE_POINT}|${DATE_POINT}\\s+onwards?)`, 'i');
+
+/** [month index since year 0, hasMonth] for five consecutive DATE_POINT groups */
+function datePoint(g) {
+  const [mon, monYear, num, numYear, year] = g;
+  if (mon) return [(Number(monYear) < 100 ? 2000 + Number(monYear) : Number(monYear)) * 12 + MONTHS.indexOf(mon.toLowerCase()), true];
+  if (num) return [Number(numYear) * 12 + Number(num) - 1, true];
+  return year ? [Number(year) * 12, false] : null;
+}
+
+/** Years of real work: adds up job date ranges, counts overlaps once, ignores internships and dates inside bullets. */
 function yearsFromExperience(lines) {
-  const txt = lines.join(' ');
-  const years = [...txt.matchAll(/\b((?:19|20)\d{2})\b/g)].map((m) => Number(m[1]));
-  if (!years.length) return 0;
-  const present = /present|current|till date|ongoing|\bnow\b/i.test(txt);
-  const thisYear = new Date().getFullYear();
-  const min = Math.min(...years);
-  const max = present ? thisYear : Math.max(...years);
-  const span = max - min;
-  return span >= 0 && span <= 45 ? span : 0;
+  const now = new Date();
+  const thisMonth = now.getFullYear() * 12 + now.getMonth();
+  const body = lines.filter((l) => l.trim());
+  const rangeOf = (l) => {
+    if (BULLET_RE.test(l)) return null;
+    let m = l.match(RANGE_RE);
+    if (m) {
+      const a = datePoint(m.slice(1, 6));
+      const b = m[11] ? [thisMonth, true] : datePoint(m.slice(6, 11));
+      if (!a || !b) return null;
+      if (!a[1] && b[1]) a[0] += 6; // only a year is given, so assume mid-year
+      let end = Math.min(b[0], thisMonth) + (b[1] ? 1 : 0);
+      if (!b[1] && a[0] === b[0]) end += 6; // "2023 - 2023"
+      return end > a[0] ? [a[0], end] : null;
+    }
+    m = l.match(SINCE_RE);
+    if (!m) return null;
+    const a = datePoint(m.slice(1, 6)) || datePoint(m.slice(6, 11));
+    return a && a[0] <= thisMonth ? [a[0], thisMonth + 1] : null;
+  };
+  const isIntern = (l) => l && !BULLET_RE.test(l) && l.split(/\s+/).length <= 14 && /\b(?:intern|internship|trainee|apprentice)\b/i.test(l);
+  const spans = [];
+  body.forEach((l, i) => {
+    const range = rangeOf(l);
+    if (!range) return;
+    const near = [l];
+    for (let k = i - 1; k >= Math.max(0, i - 2) && !BULLET_RE.test(body[k]) && !rangeOf(body[k]); k--) near.push(body[k]);
+    if (body[i + 1] && !rangeOf(body[i + 1]) && !rangeOf(body[i + 2] || '')) near.push(body[i + 1]);
+    if (!near.some(isIntern)) spans.push(range);
+  });
+  spans.sort((a, b) => a[0] - b[0]);
+  let months = 0; let end = 0;
+  spans.forEach(([a, b]) => { if (b > end) { months += b - Math.max(a, end); end = b; } });
+  return Math.min(45, Math.round((months / 12) * 10) / 10);
 }
 
 function dateStyleMix(text) {
@@ -547,8 +657,8 @@ export function analyzeSignals(text) {
   const clean = cleanResumeText(text);
   const { header, sections, order } = splitSections(clean);
   const lines = clean.split('\n').filter((l) => l.trim());
-  const words = (clean.match(/\b[\w'+#.-]+\b/g) || []).length;
-  const contacts = findContacts(header.join('\n') + '\n' + clean.slice(0, 1200));
+  const words = (clean.replace(PLACEHOLDER_RE, ' ').match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’+#.-]*/gu) || []).length;
+  const contacts = findContacts(header.join('\n') + '\n' + clean, header);
 
   const { bullets, implicit } = extractBullets(sections, header);
   const bulletInfo = bullets.map((b) => {
@@ -557,7 +667,7 @@ export function analyzeSignals(text) {
     return {
       text: t,
       words: t.split(/\s+/).filter(Boolean).length,
-      hasNumber: NUMBER_IN_BULLET.test(t),
+      hasNumber: hasQuantity(t),
       strong: ACTION_VERBS.has(first),
       weak: WEAK_STARTS.test(t),
       first,
@@ -577,33 +687,40 @@ export function analyzeSignals(text) {
   const repeated = Object.entries(firstCounts).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([w, n]) => ({ word: w, count: n }));
 
   const bodyText = bulletInfo.map((b) => b.text).join(' ') + ' ' + (sections.summary || []).join(' ');
-  const pronouns = countMatches(/(?:^|[\s(])(I|I'm|I've|my|me|myself)(?=[\s.,;:)])/g, bodyText);
+  // "Phase I", "Class I and II" are numerals, not pronouns
+  const pronounText = bodyText.replace(/\b(phase|class|level|part|type|tier|grade|stage|unit|semester|paper|division|category|mark)\s+I\b/gi, '$1').replace(/\bI(?=\s*(?:and|&|,|-|–|\/|to)\s*I)/g, '');
+  const pronouns = countMatches(/(?:^|[\s(])(I|I'm|I've|[Mm]y|me|[Mm]yself)(?=[\s.,;:)])/g, pronounText);
   const lowerAll = clean.toLowerCase();
-  const buzz = BUZZWORDS.filter((w) => lowerAll.includes(w));
+  const buzz = BUZZWORDS.filter((w) => new RegExp(`\\b${w}\\b`).test(lowerAll));
 
   const personal = [];
   if (/date of birth|\bd\.?o\.?b\b|born on/i.test(clean)) personal.push('date of birth');
-  if (/marital status|\bunmarried\b|\bmarried\b/i.test(clean)) personal.push('marital status');
-  if (/father'?s? name|mother'?s? name|son of|daughter of|\bs\/o\b|\bd\/o\b/i.test(clean)) personal.push('parents’ names');
-  if (/\breligion\b|\bnationality\b|\bcaste\b/i.test(clean)) personal.push('religion / nationality');
+  if (/marital status|^\s*(?:un)?married\s*$/im.test(clean)) personal.push('marital status');
+  if (/father['’]?s? name|mother['’]?s? name|\bs\/o\b|\bd\/o\b/i.test(clean)) personal.push('parents’ names');
+  if (/\b(?:religion|nationality|caste)\s*[:–-]/i.test(clean)) personal.push('religion / nationality');
   if (/\bgender\s*:|\bsex\s*:/i.test(clean)) personal.push('gender');
   const hasDeclaration = !!sections.declaration || /i hereby declare/i.test(clean);
   if (hasDeclaration) personal.push('“I hereby declare” statement');
 
   const expLines = sections.experience || [];
   const yearsExp = yearsFromExperience(expLines);
-  const expText = expLines.join(' ').toLowerCase();
-  const onlyInterns = expLines.length > 0 && /intern|trainee|apprentice|training/.test(expText) && !/(engineer|developer|analyst|manager|consultant|lead|professor|lecturer|scientist|executive|associate)(?!.*intern)/.test(expText.replace(/intern[a-z]*/g, ''));
   let level = 'fresher';
-  if (expLines.join('').trim() && !onlyInterns) {
+  if (expLines.join('').trim()) {
     level = yearsExp >= 7 ? 'senior' : yearsExp >= 3 ? 'mid' : yearsExp >= 1 ? 'junior' : 'fresher';
   }
   const pubCount = (sections.publications || []).filter((l) => l.trim()).length;
   const profile = pubCount >= 4 ? 'academic' : level === 'fresher' ? 'fresher' : 'experienced';
 
-  const skillsRaw = (sections.skills || []).join(' , ');
-  const skillList = skillsRaw.split(/[,;|•●▪·\n]|\s{3,}/).map((s) => s.replace(/^[A-Za-z &/]{2,24}:\s*/, '').trim()).filter((s) => s && s.length <= 40 && s.split(/\s+/).length <= 5);
-  const techFound = [...TECH_TERMS].filter((t) => hasTerm(normalizeForTerms(clean), t)).length;
+  const skillsRaw = (sections.skills || []).map((l) => l.replace(BULLET_RE, '').replace(/^[A-Za-z &/]{2,40}:\s*/, '')).join(' , ');
+  const skillList = [...new Set(skillsRaw.split(/[,;|•●▪·\n()]|\s{3,}|\s+(?:\/|and|&)\s+/)
+    .map((s) => s.replace(/^[A-Za-z &/]{2,40}:\s*/, '').replace(/[.\s]+$/, '').trim())
+    .filter((s) => s && s.length <= 40 && s.split(/\s+/).length <= 5))];
+  const cleanNorm = normalizeForTerms(clean);
+  const foundTerms = [...TECH_TERMS].filter((t) => hasTerm(cleanNorm, t));
+  const techFound = foundTerms.length;
+  // Keyword stuffing: one tool repeated far more than a real resume would
+  const stuffed = foundTerms.map((t) => ({ term: t, count: countTerm(cleanNorm, t) }))
+    .filter((x) => x.count >= 12 && x.count / Math.max(1, words) > 0.03).sort((a, b) => b.count - a.count);
 
   const dates = dateStyleMix(clean);
 
@@ -632,7 +749,7 @@ export function analyzeSignals(text) {
       items: bulletInfo,
       repeated,
     },
-    writing: { pronouns, buzzwords: buzz, personal },
+    writing: { pronouns, buzzwords: buzz, personal, stuffed },
     skills: { count: skillList.length, list: skillList.slice(0, 80), techFound },
     dates,
     yearsExp,
@@ -655,7 +772,7 @@ selenium junit pytest jest cypress postman playwright unit-testing tdd
 jira figma vs-code jupyter intellij eclipse
 agile scrum kanban microservices oop data-structures algorithms system-design design-patterns devops sdlc api-design oauth jwt
 cybersecurity penetration-testing owasp encryption networking tcp/ip
-verilog vhdl systemverilog fpga rtl embedded-c arduino raspberry-pi iot stm32 microcontroller asic vlsi cadence synopsys spice uvm
+verilog vhdl systemverilog fpga c-language r-language rtl embedded-c arduino raspberry-pi iot stm32 microcontroller asic vlsi cadence synopsys spice uvm
 project-management stakeholder-management leadership communication problem-solving teamwork customer-service salesforce sap erp seo content-writing digital-marketing google-analytics`
   .split(/\s+/).filter(Boolean).map((t) => t.replace(/-/g, ' '));
 
@@ -671,13 +788,29 @@ const SYNONYMS = [
   [/\bvisual studio code\b|\bvscode\b/g, 'vs code'], [/\bspringboot\b/g, 'spring boot'], [/\bamazon web services\b/g, 'aws'], [/\bgoogle cloud( platform)?\b/g, 'gcp'],
 ];
 
+// Everyday English that looks like a tool name: "excel in", "express ideas", "swift delivery"
+const NOT_A_TOOL = [
+  /\bexcel(?:s|led)?\s+(?:in|at|as|under|within|academically)\b/gi, /\bexpress\s+(?:ideas?|your|our|their|yourself|interest|thoughts|delivery|written)\b/gi,
+  /\bswift\s+(?:delivery|response|action|execution|resolution|turnaround|communication|problem)\b/gi, /\bspark\s+(?:ideas?|innovation|change|interest|joy|curiosity|conversation)\b/gi,
+  /\bspring\s+(?:(?:19|20)\d{2}|semester|term|intake|fest|break)\b/gi,
+];
+
 export function normalizeForTerms(s) {
-  let t = ' ' + String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[–—]/g, '-') + ' ';
+  let raw = String(s || '');
+  for (const re of NOT_A_TOOL) raw = raw.replace(re, ' ');
+  // One-letter languages only count where a list or a clear word shows they are languages
+  raw = raw.replace(/((?:^|[,(/:|•;])\s*|\b(?:in|using|with|and|or)\s+)(C|R|Go)(?=\s*(?:$|[,)/|;]|\.(?:\s|$)|(?:and|or|programming|language|developer)\b))/gm, (m, pre, l) => `${pre}${{ C: 'c language', R: 'r language', Go: 'golang' }[l]}`)
+    .replace(/\bGo(?=\s*lang\b)/g, 'go');
+  let t = ' ' + raw.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[–—]/g, '-') + ' ';
   for (const [re, to] of SYNONYMS) t = t.replace(re, to);
   return t;
 }
 
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+
+function countTerm(normText, term) {
+  return (normText.match(new RegExp(`(^|[^a-z0-9+#.])${escRe(term.toLowerCase())}(?![a-z0-9+#])`, 'gi')) || []).length;
+}
 
 export function hasTerm(normText, term) {
   if (!term) return false;
@@ -688,7 +821,10 @@ export function hasTerm(normText, term) {
 
 const STOP = new Set(`a about above after again against all also am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers him his how i if in into is it its just me more most my no nor not now of off on once only or other our out over own same she should so some such than that the their them then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours`.split(/\s+/));
 
-const JD_NOISE = new Set(`experience work team will looking ability strong skills role job candidate requirements responsibilities preferred required years year etc including plus good excellent knowledge understanding must using new use used well working across within based related ideal proven demonstrated successful opportunity company join help support make ensure part full time position apply benefits salary location minimum degree bachelor master equivalent least both able need needs highly high level high-level seeking responsible environment business client clients customers customer product products services service solutions solution drive passion passionate collaborate collaboration key variety day daily general various overall like etc ensure provide providing understand develop developing development`.split(/\s+/));
+const JD_NOISE = new Set(`experience work team will looking ability strong skills role job candidate requirements responsibilities preferred required years year etc including plus good excellent knowledge understanding must using new use used well working across within based related ideal proven demonstrated successful opportunity company join help support make ensure part full time position apply benefits salary location minimum degree bachelor master equivalent least both able need needs highly high level high-level seeking responsible environment business client clients customers customer product products services service solutions solution drive passion passionate collaborate collaboration key variety day daily general various overall like etc ensure provide providing understand develop developing development language languages`.split(/\s+/));
+
+// Soft skills in a job post count, but less than tools
+const SOFT_TERMS = new Set(['leadership', 'communication', 'problem solving', 'teamwork', 'project management', 'stakeholder management', 'customer service']);
 
 export function matchJobDescription(resumeText, jd) {
   const jdText = String(jd || '').trim();
@@ -708,6 +844,7 @@ export function matchJobDescription(resumeText, jd) {
   for (const term of TECH_TERMS) {
     if (hasTerm(jdNorm, term)) {
       const count = (jdNorm.match(new RegExp(`(^|[^a-z0-9+#.])${escRe(term)}(?![a-z0-9+#])`, 'gi')) || []).length;
+      if (SOFT_TERMS.has(term)) { add(term, 1, count); continue; }
       add(term, 2 + Math.min(2, count - 1) * 0.5 + (isRequiredLine(term) ? 1 : 0), count);
     }
   }
@@ -759,10 +896,10 @@ export function scoreSignals(sig, { jdMatch = null, multiColumn = false } = {}) 
     let s = 0;
     if (c.email) { s += 35; } else n.push(note('bad', 'No email address found.'));
     if (c.phone) { s += 25; } else n.push(note('bad', 'No phone number found.'));
-    if (c.linkedin) { s += 20; } else n.push(note('warn', 'Add your LinkedIn URL — recruiters check it.'));
+    if (c.linkedin) { s += 20; } else if (c.linkedinLabel) { s += 10; n.push(note('warn', 'We can see the word “LinkedIn” but no address. Many ATS systems lose hidden links, so write the full URL.')); } else n.push(note('warn', 'Add your LinkedIn URL — recruiters check it.'));
     const techy = sig.skills.techFound >= 3;
-    if (c.github || c.portfolio) { s += 20; } else n.push(note(techy ? 'warn' : 'info', techy ? 'Add a GitHub or portfolio link to back up your skills.' : 'A portfolio or website link is optional but helpful.'));
-    if (!techy && !(c.github || c.portfolio)) s += 12;
+    if (c.github || c.portfolio) { s += 20; } else if (c.githubLabel) { s += 10; n.push(note('warn', 'Write out your full GitHub URL, not just the word “GitHub”.')); } else n.push(note(techy ? 'warn' : 'info', techy ? 'Add a GitHub or portfolio link to back up your skills.' : 'A portfolio or website link is optional but helpful.'));
+    if (!techy && !(c.github || c.portfolio || c.githubLabel)) s += 12;
     if (s >= 80) n.unshift(note('good', 'Contact details are complete.'));
     cats.push({ key: 'contact', label: 'Contact details', score: clamp(s), notes: n });
   }
@@ -827,6 +964,7 @@ export function scoreSignals(sig, { jdMatch = null, multiColumn = false } = {}) 
       if (b.periodShare > 0.25 && b.periodShare < 0.75) { s -= 4; n.push(note('info', 'Inconsistent end punctuation across bullets — either use full stops everywhere or nowhere.')); }
       if (b.repeated.length) { s -= Math.min(12, b.repeated.length * 5); n.push(note('warn', `Repeated openers: ${b.repeated.slice(0, 3).map((r) => `“${r.word}” ×${r.count}`).join(', ')}. Vary your verbs.`)); }
     }
+    if (w.stuffed?.length) { s -= 40; n.push(note('bad', `Keyword stuffing: ${w.stuffed.slice(0, 3).map((x) => `“${x.term}” ×${x.count}`).join(', ')}. Recruiters reject this. Mention each tool where you used it.`)); }
     if (w.personal.length) { s -= Math.min(15, w.personal.length * 5); n.push(note('warn', `Outdated personal details: ${w.personal.join(', ')}. Modern resumes leave these out.`)); }
     if (!n.length) n.push(note('good', 'Clear, professional writing.'));
     cats.push({ key: 'writing', label: 'Writing quality', score: clamp(Math.round(s)), notes: n });
@@ -856,7 +994,15 @@ export function scoreSignals(sig, { jdMatch = null, multiColumn = false } = {}) 
   const W = jdMatch ? SCORE_WEIGHTS_JD : SCORE_WEIGHTS;
   let sum = 0, wsum = 0;
   for (const c of cats) { c.weight = W[c.key]; sum += c.score * c.weight; wsum += c.weight; }
-  const overall = Math.round(sum / wsum);
+  let overall = Math.round(sum / wsum);
+  // A resume that is mostly empty cannot be "Excellent", however tidy the few lines are
+  const minWords = sig.level === 'fresher' ? 250 : 350;
+  const realWords = Math.max(0, sig.words - (sig.writing.stuffed || []).reduce((n, x) => n + x.count, 0)); // repeats do not count
+  const cap = Math.round(50 + 50 * Math.min(1, realWords / minWords));
+  if (overall > cap) {
+    overall = cap;
+    cats.find((c) => c.key === 'structure').notes.unshift(note('bad', `Your total is limited to ${cap} because the resume has only ${realWords} useful words. Reach about ${minWords} to lift this limit.`));
+  }
   return { overall, categories: cats, label: scoreLabel(overall) };
 }
 
@@ -928,6 +1074,22 @@ export function validateFindings(list, idx, { allowEmpty = true } = {}) {
 const REWRITE_OK_TERMS = new Set(['leadership', 'communication', 'problem solving', 'teamwork', 'statistics', 'excel', 'spark', 'express', 'go', 'r', 'c']);
 const REWRITE_NUM_RE = /(^|[^\w.])(\d+(?:,\d+)*(?:\.\d+)?)(\s?%|[kKxXmM]\b|\+)?(?![A-Za-z\d])/g;
 
+const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+
+/** numberSet() plus spelled-out numbers, so "three classes" in the resume supports "3 classes". */
+function resumeNumbers(text) {
+  const set = numberSet(text);
+  const words = new Set(String(text || '').toLowerCase().match(/[a-z]+/g) || []);
+  NUMBER_WORDS.forEach((w, i) => { if (words.has(w)) set.add(String(i + 1)); });
+  return set;
+}
+
+/** Known tools named in `text` that the resume never mentions. */
+function unknownTools(text, srcTerms) {
+  const norm = normalizeForTerms(text);
+  return [...TECH_TERMS].filter((term) => !REWRITE_OK_TERMS.has(term) && hasTerm(norm, term) && !hasTerm(srcTerms, term));
+}
+
 /**
  * Makes an AI-suggested rewrite safe to copy:
  *  - a number that is not in the resume becomes a placeholder
@@ -936,10 +1098,7 @@ const REWRITE_NUM_RE = /(^|[^\w.])(\d+(?:,\d+)*(?:\.\d+)?)(\s?%|[kKxXmM]\b|\+)?(
 export function groundRewrite(rewrite, srcNums, srcTerms) {
   const t = S(rewrite);
   if (!t) return '';
-  const norm = normalizeForTerms(t);
-  for (const term of TECH_TERMS) {
-    if (!REWRITE_OK_TERMS.has(term) && hasTerm(norm, term) && !hasTerm(srcTerms, term)) return '';
-  }
+  if (unknownTools(t, srcTerms).length) return '';
   return t.replace(REWRITE_NUM_RE, (m, pre, num, unit) => (
     srcNums.has(num.replace(/,/g, '')) ? m : `${pre}${/%/.test(unit || '') ? '[add %]' : '[add number]'}`
   ));
@@ -948,16 +1107,21 @@ export function groundRewrite(rewrite, srcNums, srcTerms) {
 /** Checks a generated resume against the user's source text. */
 export function groundingCheck(resume, sourceText) {
   const idx = makeSourceIndex(sourceText);
-  const srcNums = numberSet(sourceText);
+  const srcNums = resumeNumbers(sourceText);
+  const srcTerms = normalizeForTerms(sourceText);
   const r = normalizeResume(resume);
   const numbers = [];
+  const skills = [];
   const scanText = (where, text) => {
-    const bad = ungroundedNumbers(text, srcNums);
-    bad.forEach((v) => numbers.push({ value: v, where }));
+    for (const m of String(text || '').matchAll(REWRITE_NUM_RE)) {
+      const v = m[2].replace(/,/g, '');
+      if (!YEAR_RE.test(v) && !srcNums.has(v)) numbers.push({ value: m[2], where });
+    }
+    skills.push(...unknownTools(text, srcTerms));
   };
   scanText('Summary', r.summary);
   r.experience.forEach((e) => e.bullets.forEach((b) => scanText(`${e.title || 'Experience'}`, b)));
-  r.projects.forEach((p) => { scanText(p.name || 'Project', p.description); p.bullets.forEach((b) => scanText(p.name || 'Project', b)); });
+  r.projects.forEach((p) => { scanText(p.name || 'Project', p.description); scanText(p.name || 'Project', p.tech); p.bullets.forEach((b) => scanText(p.name || 'Project', b)); });
   r.achievements.forEach((a) => scanText('Achievements', a));
   r.awards.forEach((a) => scanText('Awards', a));
 
@@ -965,16 +1129,27 @@ export function groundingCheck(resume, sourceText) {
     const n = normForMatch(s);
     return !n || ` ${idx.norm} `.includes(` ${n} `) || idx.norm.includes(n);
   };
-  const skills = [];
   [...r.skills.technical, ...r.skills.tools].forEach((s) => { if (!hasInSource(s)) skills.push(s); });
   const entities = [];
   r.experience.forEach((e) => { if (e.company && !hasInSource(e.company)) entities.push(e.company); });
   r.education.forEach((e) => { if (e.institution && !hasInSource(e.institution)) entities.push(e.institution); });
+  // Titles, degrees and certificates: every word must appear somewhere in the source
+  const srcWords = new Set(idx.norm.split(' ').map((w) => w.replace(/^[.-]+|[.-]+$/g, '')));
+  const wordsInSource = (s) => normForMatch(s).split(' ').map((w) => w.replace(/^[.-]+|[.-]+$/g, '')).every((w) => w.length < 3 || srcWords.has(w));
+  [...r.experience.map((e) => e.title), ...r.education.map((e) => e.degree), ...r.certifications]
+    .forEach((s) => { if (s && !hasInSource(s) && !wordsInSource(s)) entities.push(s); });
+  r.education.forEach((e) => {
+    const gpa = (String(e.gpa || '').match(/\d+(?:\.\d+)?/) || [])[0];
+    if (gpa && !srcNums.has(gpa)) numbers.push({ value: gpa, where: 'Grade' });
+  });
+  [...r.experience, ...r.education].forEach((e) => {
+    (String(e.dates || '').match(/\b(?:19|20)\d{2}\b/g) || []).forEach((y) => { if (!srcNums.has(y)) numbers.push({ value: y, where: 'Dates' }); });
+  });
 
-  const uniq = (a) => [...new Set(a)];
+  const uniq = (a) => a.filter((x, i) => a.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i);
   const out = {
     numbers: numbers.filter((n, i, a) => a.findIndex((m) => m.value === n.value && m.where === n.where) === i),
-    skills: uniq(skills),
+    skills: uniq(skills.sort((a, b) => (b !== b.toLowerCase()) - (a !== a.toLowerCase()))),
     entities: uniq(entities),
   };
   out.clean = !out.numbers.length && !out.skills.length && !out.entities.length;
@@ -1166,7 +1341,7 @@ export function computeDeterministic(text, { jd = '', multiColumn = false } = {}
 }
 
 function cleanLlm(parsed, idx, sig, sourceText) {
-  const srcNums = numberSet(sourceText);
+  const srcNums = resumeNumbers(sourceText);
   const srcTerms = normalizeForTerms(sourceText);
   const issues = validateFindings(Array.isArray(parsed.issues) ? parsed.issues : [], idx);
   const strengths = validateFindings(Array.isArray(parsed.strengths) ? parsed.strengths : [], idx, { allowEmpty: false });

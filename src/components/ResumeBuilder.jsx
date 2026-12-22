@@ -73,7 +73,7 @@ export default function ResumeBuilder({ sourceText, analysis, jd = '', role = ''
           <>
             <div style={{ fontFamily: tk.sans, fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6 }}>
               We’ll rebuild your resume using {issues.length ? `the ${issues.length} fixes from your review` : 'your resume'}{jd ? ' and tailor it to the job description' : ''}.
-              Your employers, dates, degrees and numbers stay exactly as written.
+              We ask the AI to keep your employers, dates, degrees and numbers, and we flag changes we detect.
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               {choice({ active: polish === 'strong', onClick: () => setPolish('strong'), title: 'Strong rewrite', desc: 'Sharper verbs, tighter bullets, a better summary.' })}
@@ -82,7 +82,7 @@ export default function ResumeBuilder({ sourceText, analysis, jd = '', role = ''
             {polish === 'strong' && (
               <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontFamily: tk.sans, fontSize: '0.82rem', color: tk.sub, cursor: 'pointer', lineHeight: 1.5 }}>
                 <input type="checkbox" checked={placeholders} onChange={(e) => setPlaceholders(e.target.checked)} style={{ marginTop: 3 }} />
-                <span>Mark where a number would help with a placeholder like <b>[add %]</b>, so you can fill in the real figure. (We never make numbers up.)</span>
+                <span>Mark where a number would help with a placeholder like <b>[add %]</b>, so you can fill in the real figure. We flag numbers and tools that aren’t in your resume, so you can check them.</span>
               </label>
             )}
             {error && <Notice tk={tk} kind="bad">{error}</Notice>}
@@ -104,8 +104,8 @@ export default function ResumeBuilder({ sourceText, analysis, jd = '', role = ''
             </div>
             <div style={{ flex: 1, minWidth: 200, fontFamily: tk.sans, fontSize: '0.86rem', color: tk.sub, lineHeight: 1.6 }}>
               {beforeScore != null && afterScore.overall > beforeScore
-                ? <>Up <b style={{ color: tk.good }}>{afterScore.overall - beforeScore} points</b> on the same fixed scoring rules.</>
-                : 'Re-scored with the same fixed rules as your review.'}
+                ? <>Up <b style={{ color: tk.good }}>{afterScore.overall - beforeScore} points</b> on the same fixed rules (without the AI rating).</>
+                : 'Re-scored with the same fixed rules as your review, without the AI rating.'}
               <div style={{ marginTop: 6, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 <Chip tk={tk} color={tk.good}>{profile === 'fresher' ? 'Fresher layout' : profile === 'academic' ? 'Academic layout' : 'Experienced layout'}</Chip>
               </div>

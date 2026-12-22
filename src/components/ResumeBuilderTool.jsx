@@ -338,7 +338,7 @@ export default function ResumeBuilderTool() {
                   <input type="checkbox" checked={e.current} onChange={(ev) => patchList('experience', e.id, { current: ev.target.checked })} /> I currently work here
                 </label>
                 <Field tk={tk} multiline rows={5} label="What you did — one line each" value={e.bullets} onChange={(v) => patchList('experience', e.id, { bullets: v })}
-                  placeholder={'Built a dashboard in React for the sales team\nWrote unit tests with Jest\nReduced report time by 40%'} hint="Include real numbers when you have them. Never invent any — we won’t either." />
+                  placeholder={'Built a dashboard in React for the sales team\nWrote unit tests with Jest\nReduced report time by 40%'} hint="Include real numbers when you have them. Never invent any, and check ours too." />
                 <div><Btn tk={tk} kind="danger" small onClick={() => removeFrom('experience', e.id)}>Remove</Btn></div>
               </div>
             ))}
