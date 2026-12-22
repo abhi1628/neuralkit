@@ -82,7 +82,7 @@ export default function ResumeBuilder({ sourceText, analysis, jd = '', role = ''
             {polish === 'strong' && (
               <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontFamily: tk.sans, fontSize: '0.82rem', color: tk.sub, cursor: 'pointer', lineHeight: 1.5 }}>
                 <input type="checkbox" checked={placeholders} onChange={(e) => setPlaceholders(e.target.checked)} style={{ marginTop: 3 }} />
-                <span>Mark where a number would help with a placeholder like <b>[add %]</b>, so you can fill in the real figure. (We never make numbers up.)</span>
+                <span>Mark where a number would help with a placeholder like <b>[add %]</b>, so you can fill in the real figure. We flag numbers and tools that aren’t in your resume, so you can check them.</span>
               </label>
             )}
             {error && <Notice tk={tk} kind="bad">{error}</Notice>}
