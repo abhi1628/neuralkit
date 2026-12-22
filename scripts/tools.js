@@ -12,6 +12,7 @@ import path from 'path';
 import { pathToFileURL } from 'url';
 import { PROGRAM_PAGES } from '../src/data/programPages.js';
 import { TEXT } from './programText.js';
+import { publishSolvers, solverUrl } from './solvers.js';
 
 const CLIENT = 'ca-pub-5748273843361979';
 const TOOLS = [
@@ -144,9 +145,12 @@ ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name
       urls.push({ loc: url, lastmod: null, priority: '0.8' });
     }
 
+    /* one page per solver */
+    urls.push(...await publishSolvers({ t, dir, base, site: SITE, load, list: extra, lessons, shell, finish, person }));
+
     /* the list of everything */
     const groups = [...new Set(labs.map((x) => x.group))], li = (href, n, d) => `<li><a href="${esc(href)}">${esc(n)}</a>${d ? `: ${esc(d)}` : ''}</li>`;
-    const article = `<article><h1>${esc(t.list)}</h1><p>${esc(desc)}</p><p><a href="../">Open ${t.name}</a></p><h2>Chapters</h2><ol>${list.map(([l, d]) => li(`${l.id}.html`, l.title, d)).join('')}</ol>${groups.map((g) => `<h2>${esc(g)}</h2>${pages.filter((x) => [].concat(x.group).includes(g)).map((x) => `<p><a href="../${x.dir}/${x.slug}.html">All of these with complete ${t.id === 'patchcord' ? 'commands' : 'code'} on one page</a></p>`).join('')}<ul>${labs.filter((x) => x.group === g).map((x) => li(`../#run-${x.id}`, x.name, x.note)).join('')}</ul>`).join('')}${extra.length ? `<h2>${t.extraName}</h2><ul>${extra.map((x) => li(`../#${t.hash}${x.id}`, x.name, x.note || x.about)).join('')}</ul>` : ''}</article>`;
+    const article = `<article><h1>${esc(t.list)}</h1><p>${esc(desc)}</p><p><a href="../">Open ${t.name}</a></p><h2>Chapters</h2><ol>${list.map(([l, d]) => li(`${l.id}.html`, l.title, d)).join('')}</ol>${groups.map((g) => `<h2>${esc(g)}</h2>${pages.filter((x) => [].concat(x.group).includes(g)).map((x) => `<p><a href="../${x.dir}/${x.slug}.html">All of these with complete ${t.id === 'patchcord' ? 'commands' : 'code'} on one page</a></p>`).join('')}<ul>${labs.filter((x) => x.group === g).map((x) => li(`../#run-${x.id}`, x.name, x.note)).join('')}</ul>`).join('')}${extra.length ? `<h2>${t.extraName}</h2><ul>${extra.map((x) => li(`../solve/${solverUrl(t.id, x.id)}`, x.name, x.note)).join('')}</ul>` : ''}</article>`;
     const url = `${base}learn/`, d = `${lessons.length} chapters and ${labs.length} ${t.what}, each with a short explanation. Free, in the browser, with nothing to install.`;
     fs.writeFileSync(path.join(dir, 'learn', 'index.html'), finish(shell.replace(/(<nav class="toc[\s\S]*?) aria-current="page"/, '$1'), t, { url, title: `${t.list} | ${t.name}`, desc: d, article, mid: false, jsonld: [crumbs([])] }));
     urls.push({ loc: url, lastmod: null, priority: '0.8' });
