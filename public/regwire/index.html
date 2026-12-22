@@ -16,6 +16,7 @@
 </head>
 <body data-page="editor">
 <header>
+  <a class="skip" href="#main">Skip to the main part</a>
   <a class="brand" href="#editor">RegWire</a>
   <nav class="top" aria-label="Main"><a href="#editor" data-p="editor">Editor</a><a href="#learn" data-p="learn">Learn</a><a href="#programs" data-p="programs">Programs</a><a id="labs" href="https://zeroapi.in/lab-programs">Lab Programs</a><a href="#about" data-p="about">About</a></nav>
   <span class="grow"></span>
@@ -25,16 +26,18 @@
   <button id="run" class="go">Run testbench</button>
 </header>
 <div class="ribbon"></div>
-<div id="job"></div>
-<main data-view="code">
+<div id="job" role="region" aria-label="Current program"></div>
+<main id="main" data-view="code">
+  <h1 class="sr">RegWire: Verilog editor and simulator</h1>
   <section id="code" aria-label="Code">
-    <div class="bar" role="tablist"><button role="tab" id="t-design" aria-selected="true">Design</button><button role="tab" id="t-testbench" aria-selected="false">Testbench</button></div>
+    <div class="bar" role="tablist" aria-label="Files"><button role="tab" id="t-design" aria-selected="true">Design</button><button role="tab" id="t-testbench" aria-selected="false">Testbench</button></div>
     <div id="ed"></div>
-    <div id="keys" aria-label="Verilog keys"></div>
+    <p class="leave"><kbd>Tab</kbd> indents the line. To leave the editor, press <kbd>Esc</kbd>, then <kbd>Tab</kbd>.</p>
+    <div id="keys" role="group" aria-label="Verilog keys"></div>
     <div id="checks" aria-live="polite"></div>
   </section>
   <section id="right" aria-label="Board and circuit">
-    <div class="bar" role="tablist"><button role="tab" data-r="board" aria-selected="true">Board</button><button role="tab" data-r="circuit" aria-selected="false">Circuit</button><button role="tab" data-r="beh" aria-selected="false">Table</button><button role="tab" data-r="output" aria-selected="false">Output</button><span class="grow"></span><label class="pick" id="modpick" hidden><span>Module</span><select id="mod"></select></label></div>
+    <div class="bar"><div role="tablist" aria-label="Board, circuit, table and output" class="tl"><button role="tab" data-r="board" aria-selected="true">Board</button><button role="tab" data-r="circuit" aria-selected="false">Circuit</button><button role="tab" data-r="beh" aria-selected="false">Table</button><button role="tab" data-r="output" aria-selected="false">Output</button></div><span class="grow"></span><label class="pick" id="modpick" hidden><span>Module</span><select id="mod"></select></label></div>
     <div id="board" class="pane"></div>
     <div id="circuit" class="pane" hidden></div>
     <div id="beh" class="pane" hidden></div>
@@ -42,15 +45,16 @@
   </section>
   <section id="waves" aria-label="Waveform">
     <div class="bar"><strong>Waveform</strong><div class="seg" id="src"><button data-s="board" aria-pressed="true">Board</button><button data-s="tb" aria-pressed="false">Testbench</button></div><span class="grow"></span><output id="curt"></output><button id="zo" class="sq" aria-label="Zoom out">−</button><button id="fit" class="sq wide">Fit</button><button id="zi" class="sq" aria-label="Zoom in">+</button></div>
-    <div id="wv"><div id="names"></div><canvas id="cv" tabindex="0" aria-label="Waveform. Click a value to see why."></canvas></div>
+    <div id="wv"><div id="names" role="group" aria-label="Signals and their values at the cursor"></div><canvas id="cv" tabindex="0" role="application" aria-label="Waveform. Up and down choose a signal. Left and right go to its next change and explain it. The signal list before this drawing gives every value as text."></canvas></div>
   </section>
   <aside id="why" aria-label="Why" aria-live="polite"></aside>
 </main>
 <nav id="nav" aria-label="Views"><button data-v="code" aria-pressed="true">Code</button><button data-v="board">Board</button><button data-v="waves">Waves</button><button data-v="circuit">Circuit</button><button data-v="beh">Table</button><button data-v="output">Output</button></nav>
-<div id="learn" class="page"></div>
-<div id="programs" class="page"></div>
-<div id="about" class="page"></div>
+<div id="learn" class="page" role="main"></div>
+<div id="programs" class="page" role="main"></div>
+<div id="about" class="page" role="main"></div>
 <div id="toast" role="status"></div>
 <script type="module" src="app.js"></script>
+<script type="module" src="a11y.js"></script>
 </body>
 </html>

@@ -45,6 +45,13 @@ const social = (t, title, desc, url) => `<meta property="og:type" content="websi
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">`;
 
+/** One main landmark, named menus, a skip link and the keyboard file, for every page that is only read. */
+const access = (html) => html
+  .replace('<header>', '<header><a class="skip" href="#main">Skip to the main part</a>')
+  .replace('<nav class="top">', '<nav class="top" aria-label="Main">')
+  .replace(/<article>/, '<article id="main" role="main">')
+  .replace('</body>', '<script type="module" src="../a11y.js"></script>\n</body>');
+
 /** The exported list whose entries have an id and a name. */
 const rows = (m, f) => { const r = Object.values(m).find((v) => Array.isArray(v) && v[0]?.id && v[0]?.name); if (!r) throw new Error(`${f}: no list found`); return r; };
 
@@ -70,12 +77,12 @@ function middle(article) {
 
 function finish(html, t, { url, title, desc, article, jsonld, mid }) {
   const body = (mid ? middle(article) : article).replace(/<\/article>\s*$/, `${unit(SLOT.end)}${FOOT}</article>`);
-  return html
+  return access(html
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}">`)
     .replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${url}">\n${social(t, title, desc, url)}\n${jsonld.map(ld).join('\n')}\n${HEAD}`)
     .replace(/<article>[\s\S]*<\/article>/, () => body)
-    .replace('</body>', () => `${PUSH}\n</body>`);
+    .replace('</body>', () => `${PUSH}\n</body>`));
 }
 
 /* ───────── pages with complete code ───────── */

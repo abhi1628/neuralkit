@@ -16,6 +16,7 @@
 </head>
 <body data-page="lab">
 <header>
+  <a class="skip" href="#main">Skip to the main part</a>
   <a class="brand" href="#lab">BusStop</a>
   <nav class="top" aria-label="Main"><a href="#lab" data-p="lab">Lab</a><a href="#machines" data-p="machines">Machines</a><a href="#learn" data-p="learn">Learn</a><a href="#programs" data-p="programs">Programs</a><a id="labs" href="https://zeroapi.in/lab-programs">Lab Programs</a><a href="#about" data-p="about">About</a></nav>
   <span class="grow"></span>
@@ -25,13 +26,14 @@
   <button id="save" class="quiet">Download</button>
 </header>
 <section id="board" aria-label="What is happening">
-  <div id="no" aria-label="Step number">0</div>
+  <div id="no" role="img" aria-label="Step number">0</div>
   <div id="led"><p id="now">READY</p><p id="say" aria-live="polite"></p></div>
   <div id="ctl"><button id="reset">Reset</button><button id="back">Step back</button><button id="step" class="go">Step</button><button id="run">Run</button></div>
 </section>
-<div id="job"></div>
-<main data-view="code">
-  <section id="code" aria-label="Program"><div id="ed"></div><div id="keys" aria-label="Keys"></div><div id="checks" aria-live="polite"></div></section>
+<div id="job" role="region" aria-label="Current program"></div>
+<main id="main" data-view="code">
+  <h1 class="sr">BusStop: 8086 and computer organization lab</h1>
+  <section id="code" aria-label="Program"><div id="ed"></div><p class="leave"><kbd>Tab</kbd> indents the line. To leave the editor, press <kbd>Esc</kbd>, then <kbd>Tab</kbd>. <kbd>F9</kbd> makes Run stop at this line.</p><div id="keys" role="group" aria-label="Keys"></div><div id="checks" aria-live="polite"></div></section>
   <section id="mid" aria-label="Inside the computer">
     <div class="opts"><label class="tk"><input type="checkbox" id="micro"><span>Show every part of a step</span></label><label class="tk"><input type="checkbox" id="guess"><span>Guess first</span></label></div>
     <div id="ask" hidden></div>
@@ -39,18 +41,19 @@
     <div id="regs"></div>
   </section>
   <section id="side" aria-label="Memory, stack and screen">
-    <div class="bar" role="tablist"><button role="tab" data-t="memory" aria-selected="true">Memory</button><button role="tab" data-t="stack" aria-selected="false">Stack</button><button role="tab" data-t="screen" aria-selected="false">Screen</button><button role="tab" data-t="machine" aria-selected="false">Machine code</button></div>
+    <div class="bar" role="tablist" aria-label="Memory, stack, screen and machine code"><button role="tab" data-t="memory" aria-selected="true">Memory</button><button role="tab" data-t="stack" aria-selected="false">Stack</button><button role="tab" data-t="screen" aria-selected="false">Screen</button><button role="tab" data-t="machine" aria-selected="false">Machine code</button></div>
     <div id="memory" class="pane"></div><div id="stack" class="pane" hidden></div><div id="screen" class="pane" hidden></div><div id="machine" class="pane" hidden></div>
   </section>
   <aside id="why" aria-label="Why" aria-live="polite"></aside>
 </main>
 <nav id="nav" aria-label="Views"><button data-v="code" aria-pressed="true">Code</button><button data-v="map">Inside</button><button data-v="memory">Memory</button><button data-v="stack">Stack</button><button data-v="screen">Screen</button><button data-v="machine">Bytes</button></nav>
-<div id="machines" class="page"></div>
-<div id="learn" class="page"></div>
-<div id="programs" class="page"></div>
-<div id="about" class="page"></div>
-<div id="recordp" class="page"></div>
+<div id="machines" class="page" role="main"></div>
+<div id="learn" class="page" role="main"></div>
+<div id="programs" class="page" role="main"></div>
+<div id="about" class="page" role="main"></div>
+<div id="recordp" class="page" role="main"></div>
 <div id="toast" role="status"></div>
 <script type="module" src="app.js"></script>
+<script type="module" src="a11y.js"></script>
 </body>
 </html>
