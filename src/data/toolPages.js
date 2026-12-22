@@ -127,8 +127,8 @@ export const TOOL_PAGES = [
     uploadKey: 'resume',
     name: 'Resume Analyzer & ATS Checker',
     seoTitle: 'Free Resume Analyzer & ATS Score Checker (No Signup)',
-    description: 'Upload your resume (PDF or Word) and get honest feedback, an ATS score estimate and improvement suggestions that never invent achievements. Free.',
-    intro: 'Upload your resume and get specific feedback: strengths, weaknesses, an ATS score estimate and concrete improvements. The analyzer is instructed never to invent numbers or achievements; where a metric is missing it leaves a placeholder for you to fill in.',
+    description: 'Upload your resume (PDF or Word) and get honest feedback, an ATS score estimate and improvement suggestions you can check against your own resume. Free.',
+    intro: 'Upload your resume and get specific feedback: strengths, weaknesses, an ATS score estimate and concrete improvements. Where a number is missing, it leaves a placeholder for you to fill in with your real figure.',
     steps: [
       'Upload your resume as PDF, Word (.docx) or text.',
       'Run the analysis.',
@@ -141,9 +141,9 @@ export const TOOL_PAGES = [
     tips: ["Upload the same file you send to recruiters, so the check matches what their software reads.", "Fill every [placeholder] with a real number or remove it. Never submit a resume with placeholders.", "Single-column layouts are read more reliably by ATS software than two-column templates."],
     faq: [
       { q: 'Is the ATS score official?', a: 'No. There is no single official ATS score; each company uses different software. The score is an estimate of how parseable and relevant your resume is.' },
-      { q: 'Will it make up achievements?', a: 'It is explicitly instructed not to. Example bullets only use figures from your resume, and missing numbers appear as placeholders like [X users].' },
+      { q: 'Will it make up achievements?', a: 'It is told not to, and numbers that are not in your resume are replaced with placeholders like [add number]. AI can still choose words that overstate your work, so read every suggestion before you use it.' },
       { q: 'Is my resume stored?', a: 'No. ZeroAPI does not store your resume or the analysis. The text is sent to the AI model provider (currently Groq) to produce the feedback.' },
-      { q: "Can I check my resume against a job description?", a: "Use the Resume Builder, which can tailor a resume for a target role, then run the result through the analyzer." },
+      { q: "Can I check my resume against a job description?", a: "Yes. Choose “Add a job description” before you run the analysis to get a match score and the keywords you are missing." },
     ],
   },
   {

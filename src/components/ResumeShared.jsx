@@ -429,7 +429,7 @@ export function ExportBar({ resume, template, onTemplate, order, onePage, onOneP
       await loadExportLibs();
       const { doc, pages } = renderResumePdf(window.jspdf.jsPDF, r, { template, order, onePage, branding });
       downloadBlob(doc.output('blob'), `${fname}-resume.pdf`);
-      flash(`PDF saved (${pages} page${pages > 1 ? 's' : ''}).`);
+      flash(onePage && pages > 1 ? `PDF saved, but it needs ${pages} pages at a readable size. Trim a few bullets to fit one page.` : `PDF saved (${pages} page${pages > 1 ? 's' : ''}).`);
       onDownloaded?.('pdf');
     } catch { flash('Could not create the PDF. Try Print / Save as PDF.'); }
     finally { setBusy(''); }

@@ -314,7 +314,7 @@ export default function ResumeAnalyzer() {
             <Card tk={tk} style={{ display: 'grid', gap: 10 }}>
               <Label tk={tk}>Next step</Label>
               <div style={{ fontFamily: tk.sans, fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6 }}>
-                Build a cleaner version that applies these fixes without inventing anything, then edit it line by line and download it as PDF or Word.
+                Build a cleaner version that applies these fixes and flags numbers and tools to check, then edit it line by line and download it as PDF or Word.
               </div>
               {!builderOpen && <Btn tk={tk} onClick={() => setBuilderOpen(true)} disabled={!result} full>✨ Build my improved resume</Btn>}
               {!result && <div style={{ fontFamily: tk.sans, fontSize: '0.78rem', color: tk.mute }}>Available once the AI review finishes.</div>}
