@@ -924,6 +924,27 @@ export function validateFindings(list, idx, { allowEmpty = true } = {}) {
   return { kept, dropped };
 }
 
+// Generic words from the keyword list that are fine in a rewrite even if the resume never says them.
+const REWRITE_OK_TERMS = new Set(['leadership', 'communication', 'problem solving', 'teamwork', 'statistics', 'excel', 'spark', 'express', 'go', 'r', 'c']);
+const REWRITE_NUM_RE = /(^|[^\w.])(\d+(?:,\d+)*(?:\.\d+)?)(\s?%|[kKxXmM]\b|\+)?(?![A-Za-z\d])/g;
+
+/**
+ * Makes an AI-suggested rewrite safe to copy:
+ *  - a number that is not in the resume becomes a placeholder
+ *  - a rewrite naming a tool that is not in the resume is dropped (the written advice stays)
+ */
+export function groundRewrite(rewrite, srcNums, srcTerms) {
+  const t = S(rewrite);
+  if (!t) return '';
+  const norm = normalizeForTerms(t);
+  for (const term of TECH_TERMS) {
+    if (!REWRITE_OK_TERMS.has(term) && hasTerm(norm, term) && !hasTerm(srcTerms, term)) return '';
+  }
+  return t.replace(REWRITE_NUM_RE, (m, pre, num, unit) => (
+    srcNums.has(num.replace(/,/g, '')) ? m : `${pre}${/%/.test(unit || '') ? '[add %]' : '[add number]'}`
+  ));
+}
+
 /** Checks a generated resume against the user's source text. */
 export function groundingCheck(resume, sourceText) {
   const idx = makeSourceIndex(sourceText);
@@ -1144,14 +1165,16 @@ export function computeDeterministic(text, { jd = '', multiColumn = false } = {}
   return { sig, jdMatch, det, multiColumn };
 }
 
-function cleanLlm(parsed, idx, sig) {
+function cleanLlm(parsed, idx, sig, sourceText) {
+  const srcNums = numberSet(sourceText);
+  const srcTerms = normalizeForTerms(sourceText);
   const issues = validateFindings(Array.isArray(parsed.issues) ? parsed.issues : [], idx);
   const strengths = validateFindings(Array.isArray(parsed.strengths) ? parsed.strengths : [], idx, { allowEmpty: false });
   const sev = { high: 0, medium: 1, low: 2 };
   const cleanIssues = issues.kept
     .map((i) => ({
       severity: ['high', 'medium', 'low'].includes(i.severity) ? i.severity : 'medium',
-      section: S(i.section) || 'other', quote: S(i.quote), problem: S(i.problem), fix: S(i.fix), rewrite: S(i.rewrite),
+      section: S(i.section) || 'other', quote: S(i.quote), problem: S(i.problem), fix: S(i.fix), rewrite: groundRewrite(i.rewrite, srcNums, srcTerms),
     }))
     .filter((i) => i.problem || i.fix)
     .sort((a, b) => sev[a.severity] - sev[b.severity])
@@ -1183,7 +1206,7 @@ export async function analyzeResume({ text, jd = '', role = '', model, multiColu
     toolId: 'resume-analyzer', model, json: true, reasoning: 'low', maxTokens: 6000, temperature: 0.2,
     messages: buildAnalysisMessages({ text, sig: base.sig, jd, role, jdMatch: base.jdMatch }),
   });
-  const llm = cleanLlm(parseJsonLoose(raw), makeSourceIndex(text), base.sig);
+  const llm = cleanLlm(parseJsonLoose(raw), makeSourceIndex(text), base.sig, text);
   const overall = blendScore(base.det.overall, llm.quality);
   return { ...base, llm, overall, label: scoreLabel(overall) };
 }
