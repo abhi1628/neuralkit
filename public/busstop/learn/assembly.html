@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Writing assembly language | BusStop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Machine code is numbers. Assembly language gives each of these instructions a short name, and an assembler translates the names into numbers. One line of">
+<link rel="canonical" href="https://zeroapi.in/busstop/learn/assembly.html">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="plain">
+<header><a class="brand" href="../">BusStop</a><nav class="top"><a href="../">Lab</a><a href="../#machines">Machines</a><a href="../#learn" aria-current="page">Learn</a><a href="../#programs">Programs</a><a href="https://zeroapi.in/lab-programs">Lab Programs</a></nav></header>
+<div class="read"><nav class="toc" aria-label="Chapters"><h2>Chapters</h2><a href="what-is-inside.html"><i>1</i><span>What is inside a computer?</span></a><a href="numbers.html"><i>2</i><span>Numbers and integer arithmetic</span></a><a href="floating-point.html"><i>3</i><span>Floating-point numbers</span></a><a href="registers-and-bus.html"><i>4</i><span>Registers, ALU and the system bus</span></a><a href="instructions.html"><i>5</i><span>Instructions and addressing modes</span></a><a href="8086.html"><i>6</i><span>Case study: the Intel 8086</span></a><a href="assembly.html" aria-current="page"><i>7</i><span>Writing assembly language</span></a><a href="cycle-and-interrupts.html"><i>8</i><span>The instruction cycle and interrupts</span></a><a href="control-unit.html"><i>9</i><span>The control unit</span></a><a href="memory.html"><i>10</i><span>Memory: RAM, ROM and the address map</span></a><a href="cache.html"><i>11</i><span>Cache memory</span></a><a href="storage.html"><i>12</i><span>Secondary storage</span></a><a href="input-output.html"><i>13</i><span>Input and output</span></a><a href="buses.html"><i>14</i><span>PCI, PCI Express, SCSI and USB</span></a><a href="parallel.html"><i>15</i><span>Pipelining and parallel processing</span></a><a href="risc-and-arm.html"><i>16</i><span>RISC, CISC and ARM</span></a><a href="syllabus.html"><i>17</i><span>Your syllabus, topic by topic</span></a></nav>
+<article><h1>Writing assembly language</h1><p>Machine code is numbers. <b>Assembly language</b> gives each of these instructions a short name, and an <b>assembler</b> translates the names into numbers. One line of assembly makes one machine instruction, which is why it shows you exactly what the processor does.</p><h2>The shape of a program</h2><pre><b>.MODEL</b> SMALL          <i>; one segment for code and one for data</i>
+<b>.STACK</b> <u>100H</u>           <i>; 256 bytes for the stack</i>
+<b>.DATA</b>                 <i>; variables go here</i>
+    X <b>DB</b> <u>5</u>
+<b>.CODE</b>                 <i>; instructions go here</i>
+START:
+    <b>MOV</b> AX, @DATA     <i>; point DS at the data</i>
+    <b>MOV</b> DS, AX
+
+    <i>; ... your work ...</i>
+
+    <b>MOV</b> AH, <u>4CH</u>       <i>; back to DOS</i>
+    <b>INT</b> <u>21H</u>
+<b>END</b> START             <i>; START is where the program begins</i></pre><p>Lines such as <code>.DATA</code>, <code>DB</code> and <code>END</code> are <b>directives</b>. They are orders to the assembler, and no machine code is made for them.</p><div class="tw"><table><thead><tr><th>Directive</th><th>Meaning</th></tr></thead><tbody><tr><td><code>DB</code>, <code>DW</code>, <code>DD</code></td><td>Keep a byte, a word (2 bytes) or a double word (4 bytes)</td></tr><tr><td><code>10 DUP(0)</code></td><td>Ten copies of 0</td></tr><tr><td><code>?</code></td><td>Keep the place, but give no value</td></tr><tr><td><code>EQU</code></td><td>Give a name to a number. It takes no memory</td></tr><tr><td><code>OFFSET X</code></td><td>The address of X, not its value</td></tr><tr><td><code>BYTE PTR</code>, <code>WORD PTR</code></td><td>Say the size when it isn't clear</td></tr><tr><td><code>PROC</code>, <code>ENDP</code></td><td>The start and end of a procedure</td></tr></tbody></table></div><h2>Writing numbers</h2><p><code>25</code> is decimal, <code>19H</code> is hex and <code>11001B</code> is binary. A hex number must begin with a digit, so write <code>0FFH</code> and not <code>FFH</code>. Otherwise the assembler takes it for a name.</p><h2>Four rules that beginners trip over</h2><ul><li>Both operands must have the <b>same size</b>. <code>MOV AX, BL</code> is not allowed.</li><li>An instruction can touch memory only <b>once</b>. <code>MOV X, Y</code> is not allowed if both are in memory.</li><li>A number can't go <b>straight into a segment register</b>.</li><li>The 8086 can shift only <b>by 1 or by CL</b>.</li></ul><h2>Why two passes?</h2><p>A jump can go forward to a label that the assembler hasn't seen yet. So it reads the program twice. The <b>first pass</b> finds the address of every label and puts it in the <b>symbol table</b>. The <b>second pass</b> makes the machine code.</p><h2>Talking to the screen and keyboard</h2><p>The program asks DOS by putting a service number in AH and calling <code>INT 21H</code>.</p><div class="tw"><table><thead><tr><th>AH</th><th>What it does</th><th>Uses</th></tr></thead><tbody><tr><td>1</td><td>Reads a key and shows it</td><td>The key comes in AL</td></tr><tr><td>2</td><td>Prints one letter</td><td>The letter is in DL</td></tr><tr><td>8</td><td>Reads a key without showing it</td><td>The key comes in AL</td></tr><tr><td>9</td><td>Prints text up to <code>$</code></td><td>The address is in DX</td></tr><tr><td>0AH</td><td>Reads a line</td><td>The buffer is at DX</td></tr><tr><td>4CH</td><td>Ends the program</td><td></td></tr></tbody></table></div><div class="ex"><h3>Print, read, and print again</h3><pre><i>; Ask for a letter and repeat it</i>
+<b>.MODEL</b> SMALL
+<b>.STACK</b> <u>100H</u>
+<b>.DATA</b>
+    ASK <b>DB</b> <u>'Press a key: $'</u>
+<b>.CODE</b>
+START:
+    <b>MOV</b> AX, @DATA
+    <b>MOV</b> DS, AX
+    <b>LEA</b> DX, ASK
+    <b>MOV</b> AH, <u>9</u>
+    <b>INT</b> <u>21H</u>
+    <b>MOV</b> AH, <u>8</u>
+    <b>INT</b> <u>21H</u>           <i>; type a letter under the screen</i>
+    <b>MOV</b> DL, AL
+    <b>MOV</b> AH, <u>2</u>
+    <b>INT</b> <u>21H</u>
+    <b>MOV</b> AH, <u>4CH</u>
+    <b>INT</b> <u>21H</u>
+<b>END</b> START</pre><a class="runit" href="../#run-assembly-1">Run it in the Lab</a></div><div class="task"><h2>Now see it happen</h2><p>Open "Print a number in decimal" and use Guess first on it.</p><a class="runit" href="../#run-print-number">Open it in the Lab</a><details><summary>What you should find</summary><p>The digits are pushed as 6, 9, 0, 4 and popped as 4, 0, 9, 6.</p></details></div><details class="viva"><summary>What is the difference between an instruction and a directive?</summary><p>An instruction becomes machine code and is run by the processor. A directive tells the assembler something and makes no machine code.</p></details><details class="viva"><summary>Why does an assembler need two passes?</summary><p>A program can use a label before it is defined. The first pass collects the addresses of all the labels and the second pass uses them.</p></details><details class="viva"><summary>What is the difference between MOV BX, X and LEA BX, X?</summary><p>MOV copies the value stored in X. LEA puts the address of X in BX.</p></details>
+<nav class="nextprev"><a href="8086.html">Before: Case study: the Intel 8086</a><a href="cycle-and-interrupts.html">Next: The instruction cycle and interrupts</a></nav>
+<p class="fineprint">© 2026 Abhishek Singh. All rights reserved.</p></article></div>
+</body>
+</html>
