@@ -557,7 +557,7 @@ export function analyzeSignals(text) {
     return {
       text: t,
       words: t.split(/\s+/).filter(Boolean).length,
-      hasNumber: NUMBER_IN_BULLET.test(t),
+      hasNumber: NUMBER_IN_BULLET.test(t.replace(PLACEHOLDER_RE, '')), // an unfilled [add %] is not evidence
       strong: ACTION_VERBS.has(first),
       weak: WEAK_STARTS.test(t),
       first,
@@ -928,6 +928,22 @@ export function validateFindings(list, idx, { allowEmpty = true } = {}) {
 const REWRITE_OK_TERMS = new Set(['leadership', 'communication', 'problem solving', 'teamwork', 'statistics', 'excel', 'spark', 'express', 'go', 'r', 'c']);
 const REWRITE_NUM_RE = /(^|[^\w.])(\d+(?:,\d+)*(?:\.\d+)?)(\s?%|[kKxXmM]\b|\+)?(?![A-Za-z\d])/g;
 
+const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+
+/** numberSet() plus spelled-out numbers, so "three classes" in the resume supports "3 classes". */
+function resumeNumbers(text) {
+  const set = numberSet(text);
+  const words = new Set(String(text || '').toLowerCase().match(/[a-z]+/g) || []);
+  NUMBER_WORDS.forEach((w, i) => { if (words.has(w)) set.add(String(i + 1)); });
+  return set;
+}
+
+/** Known tools named in `text` that the resume never mentions. */
+function unknownTools(text, srcTerms) {
+  const norm = normalizeForTerms(text);
+  return [...TECH_TERMS].filter((term) => !REWRITE_OK_TERMS.has(term) && hasTerm(norm, term) && !hasTerm(srcTerms, term));
+}
+
 /**
  * Makes an AI-suggested rewrite safe to copy:
  *  - a number that is not in the resume becomes a placeholder
@@ -936,10 +952,7 @@ const REWRITE_NUM_RE = /(^|[^\w.])(\d+(?:,\d+)*(?:\.\d+)?)(\s?%|[kKxXmM]\b|\+)?(
 export function groundRewrite(rewrite, srcNums, srcTerms) {
   const t = S(rewrite);
   if (!t) return '';
-  const norm = normalizeForTerms(t);
-  for (const term of TECH_TERMS) {
-    if (!REWRITE_OK_TERMS.has(term) && hasTerm(norm, term) && !hasTerm(srcTerms, term)) return '';
-  }
+  if (unknownTools(t, srcTerms).length) return '';
   return t.replace(REWRITE_NUM_RE, (m, pre, num, unit) => (
     srcNums.has(num.replace(/,/g, '')) ? m : `${pre}${/%/.test(unit || '') ? '[add %]' : '[add number]'}`
   ));
@@ -948,16 +961,21 @@ export function groundRewrite(rewrite, srcNums, srcTerms) {
 /** Checks a generated resume against the user's source text. */
 export function groundingCheck(resume, sourceText) {
   const idx = makeSourceIndex(sourceText);
-  const srcNums = numberSet(sourceText);
+  const srcNums = resumeNumbers(sourceText);
+  const srcTerms = normalizeForTerms(sourceText);
   const r = normalizeResume(resume);
   const numbers = [];
+  const skills = [];
   const scanText = (where, text) => {
-    const bad = ungroundedNumbers(text, srcNums);
-    bad.forEach((v) => numbers.push({ value: v, where }));
+    for (const m of String(text || '').matchAll(REWRITE_NUM_RE)) {
+      const v = m[2].replace(/,/g, '');
+      if (!YEAR_RE.test(v) && !srcNums.has(v)) numbers.push({ value: m[2], where });
+    }
+    skills.push(...unknownTools(text, srcTerms));
   };
   scanText('Summary', r.summary);
   r.experience.forEach((e) => e.bullets.forEach((b) => scanText(`${e.title || 'Experience'}`, b)));
-  r.projects.forEach((p) => { scanText(p.name || 'Project', p.description); p.bullets.forEach((b) => scanText(p.name || 'Project', b)); });
+  r.projects.forEach((p) => { scanText(p.name || 'Project', p.description); scanText(p.name || 'Project', p.tech); p.bullets.forEach((b) => scanText(p.name || 'Project', b)); });
   r.achievements.forEach((a) => scanText('Achievements', a));
   r.awards.forEach((a) => scanText('Awards', a));
 
@@ -965,16 +983,27 @@ export function groundingCheck(resume, sourceText) {
     const n = normForMatch(s);
     return !n || ` ${idx.norm} `.includes(` ${n} `) || idx.norm.includes(n);
   };
-  const skills = [];
   [...r.skills.technical, ...r.skills.tools].forEach((s) => { if (!hasInSource(s)) skills.push(s); });
   const entities = [];
   r.experience.forEach((e) => { if (e.company && !hasInSource(e.company)) entities.push(e.company); });
   r.education.forEach((e) => { if (e.institution && !hasInSource(e.institution)) entities.push(e.institution); });
+  // Titles, degrees and certificates: every word must appear somewhere in the source
+  const srcWords = new Set(idx.norm.split(' ').map((w) => w.replace(/^[.-]+|[.-]+$/g, '')));
+  const wordsInSource = (s) => normForMatch(s).split(' ').map((w) => w.replace(/^[.-]+|[.-]+$/g, '')).every((w) => w.length < 3 || srcWords.has(w));
+  [...r.experience.map((e) => e.title), ...r.education.map((e) => e.degree), ...r.certifications]
+    .forEach((s) => { if (s && !hasInSource(s) && !wordsInSource(s)) entities.push(s); });
+  r.education.forEach((e) => {
+    const gpa = (String(e.gpa || '').match(/\d+(?:\.\d+)?/) || [])[0];
+    if (gpa && !srcNums.has(gpa)) numbers.push({ value: gpa, where: 'Grade' });
+  });
+  [...r.experience, ...r.education].forEach((e) => {
+    (String(e.dates || '').match(/\b(?:19|20)\d{2}\b/g) || []).forEach((y) => { if (!srcNums.has(y)) numbers.push({ value: y, where: 'Dates' }); });
+  });
 
-  const uniq = (a) => [...new Set(a)];
+  const uniq = (a) => a.filter((x, i) => a.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i);
   const out = {
     numbers: numbers.filter((n, i, a) => a.findIndex((m) => m.value === n.value && m.where === n.where) === i),
-    skills: uniq(skills),
+    skills: uniq(skills.sort((a, b) => (b !== b.toLowerCase()) - (a !== a.toLowerCase()))),
     entities: uniq(entities),
   };
   out.clean = !out.numbers.length && !out.skills.length && !out.entities.length;
@@ -1166,7 +1195,7 @@ export function computeDeterministic(text, { jd = '', multiColumn = false } = {}
 }
 
 function cleanLlm(parsed, idx, sig, sourceText) {
-  const srcNums = numberSet(sourceText);
+  const srcNums = resumeNumbers(sourceText);
   const srcTerms = normalizeForTerms(sourceText);
   const issues = validateFindings(Array.isArray(parsed.issues) ? parsed.issues : [], idx);
   const strengths = validateFindings(Array.isArray(parsed.strengths) ? parsed.strengths : [], idx, { allowEmpty: false });
