@@ -89,7 +89,7 @@ function page({ urlPath, title, description, type = 'website', body, jsonLd, noi
 // Same links as src/components/SiteFooter.jsx, so crawlers see About/Contact/Privacy on every page.
 const FOOTER = `<footer class="pr pr-foot"><nav>${[
   ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'],
-  ['/playground', 'Code Playground'], ['/lab-programs', 'Lab Programs'], ['/regwire/', 'Verilog Lab'], ['/busstop/', '8086 Lab'], ['/patchcord/', 'Networks Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
+  ['/playground', 'Code Playground'], ['/lab-programs', 'Lab Programs'], ['/regwire/', 'Verilog Lab'], ['/busstop/', '8086 Lab'], ['/patchcord/', 'Networks Lab'], ['/probetip/', 'Circuits Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
 ].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
 /* ───────── reader feedback, written into the static pages ─────────
@@ -532,7 +532,7 @@ write('/lab-programs', page({
   description: 'Free lab programs for C, C++ (OOP), Java and Python with aim, code, sample input and real output. Open any program in the online playground and run it.',
   body: `<main class="pr"><h1>Lab programs with output</h1>
 <p class="lede">Programs from typical university lab syllabuses for C, C++ (OOP), Java and Python, each with its aim, full code, sample input and the output it really prints.</p>
-<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}<li><a href="/regwire/">Verilog lab programs (60)</a>Gates, adders, flip-flops, counters, state machines and memory, each with a testbench.</li><li><a href="/busstop/">8086 assembly lab programs (53)</a>Arithmetic, arrays, strings, sorting, stack, procedures and interrupts for the computer organization lab.</li><li><a href="/patchcord/">Computer networks labs (56)</a>VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists and IPv6 with Cisco IOS-style commands.</li></ul></main>`,
+<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}<li><a href="/regwire/">Verilog lab programs (60)</a>Gates, adders, flip-flops, counters, state machines and memory, each with a testbench.</li><li><a href="/busstop/">8086 assembly lab programs (53)</a>Arithmetic, arrays, strings, sorting, stack, procedures and interrupts for the computer organization lab.</li><li><a href="/patchcord/">Computer networks labs (56)</a>VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists and IPv6 with Cisco IOS-style commands.</li><li><a href="/probetip/">Circuit labs (101)</a>Network theorems, resonance, diodes, transistors, op-amps, filters, logic gates, multiplexers, counters and control systems, with a multimeter and an oscilloscope.</li></ul></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
 // RegWire (Verilog lab) is copied as it is from public/regwire; only its URLs are added here.
@@ -544,6 +544,9 @@ for (const f of fs.readdirSync('public/busstop/learn')) extraUrls.push({ loc: `$
 // PatchCord (computer networks lab), in the same way.
 extraUrls.push({ loc: `${SITE}/patchcord/`, lastmod: null, priority: '0.8' });
 for (const f of fs.readdirSync('public/patchcord/learn')) extraUrls.push({ loc: `${SITE}/patchcord/learn/${f}`, lastmod: null, priority: '0.7' });
+// ProbeTip (circuits, signals and control lab), in the same way.
+extraUrls.push({ loc: `${SITE}/probetip/`, lastmod: null, priority: '0.8' });
+for (const f of fs.readdirSync('public/probetip/learn')) extraUrls.push({ loc: `${SITE}/probetip/learn/${f}`, lastmod: null, priority: '0.7' });
 console.log(`✓ /lab-programs + ${LABS.length} languages`);
 
 /* ───────── /roadmaps ───────── */
@@ -627,7 +630,7 @@ const homeHtml = page({
 <h1>Free AI tools and tutorials for engineering students and developers</h1>
 <p class="lede">No signup, no API key, no paywall. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>
 <h2 id="tools">Free tools</h2>
-<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li><li><a href="/regwire/">RegWire: Verilog lab</a>Write Verilog, flip switches on a board, and click any value to see why. With a tutorial and 60 commented programs.</li><li><a href="/busstop/">BusStop: computer organization and 8086 lab</a>Write 8086 assembly, watch every value travel on the bus, and solve Booth, cache and pipeline numericals step by step.</li><li><a href="/patchcord/">PatchCord: computer networks lab</a>Build a network, type Cisco IOS-style commands and follow every packet. With a tutorial, 56 labs and 25 numericals.</li></ul>
+<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li><li><a href="/regwire/">RegWire: Verilog lab</a>Write Verilog, flip switches on a board, and click any value to see why. With a tutorial and 60 commented programs.</li><li><a href="/busstop/">BusStop: computer organization and 8086 lab</a>Write 8086 assembly, watch every value travel on the bus, and solve Booth, cache and pipeline numericals step by step.</li><li><a href="/patchcord/">PatchCord: computer networks lab</a>Build a network, type Cisco IOS-style commands and follow every packet. With a tutorial, 56 labs and 25 numericals.</li><li><a href="/probetip/">ProbeTip: circuits, signals and control lab</a>Draw a circuit, touch it with the probes, and ask why the voltage is what it is. With 101 labs and 30 practicals.</li></ul>
 <h2>Learn</h2>
 <ul class="list"><li><a href="/tutorials">Tutorials</a>Python from zero, OOP in C++, ML exam prep and ML maths.</li><li><a href="/breakit">BreakIt</a>Find and fix real-world bugs in short challenges.</li><li><a href="/roadmaps">Career roadmaps</a>Step-by-step paths for data, ML, DevOps and software roles.</li></ul>
 <h2>Latest articles</h2>

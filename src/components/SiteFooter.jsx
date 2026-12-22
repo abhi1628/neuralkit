@@ -14,6 +14,7 @@ const FOOTER_LINKS = [
   { href: '/regwire/', label: 'Verilog Lab' },
   { href: '/busstop/', label: '8086 Lab' },
   { href: '/patchcord/', label: 'Networks Lab' },
+  { href: '/probetip/', label: 'Circuits Lab' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
   { to: '/privacy', label: 'Privacy Policy' },
@@ -32,7 +33,7 @@ export default function SiteFooter() {
       <div style={S.inner}>
         <nav aria-label="Site" style={S.nav}>
           {FOOTER_LINKS.map((l) => (l.href
-            ? <a key={l.href} href={l.href} style={S.link}>{l.label}</a> // RegWire, BusStop and PatchCord are separate pages, not a React route
+            ? <a key={l.href} href={l.href} style={S.link}>{l.label}</a> // RegWire, BusStop, PatchCord and ProbeTip are separate pages, not a React route
             : <Link key={l.to} to={l.to} style={S.link}>{l.label}</Link>))}
         </nav>
         <div>
