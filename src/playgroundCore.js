@@ -284,8 +284,8 @@ async function pipe(bytes, stream) {
   return new Uint8Array(await new Response(stream.readable).arrayBuffer());
 }
 
-export async function encodeShare({ lang, code, stdin = '' }) {
-  const bytes = new TextEncoder().encode(JSON.stringify({ l: lang, c: code, i: stdin || undefined }));
+export async function encodeShare({ lang, code, stdin = '', viva = false }) {
+  const bytes = new TextEncoder().encode(JSON.stringify({ l: lang, c: code, i: stdin || undefined, v: viva ? 1 : undefined }));
   if (typeof CompressionStream !== 'undefined') {
     try { return `z.${b64url(await pipe(bytes, new CompressionStream('deflate-raw')))}`; } catch { /* fall through */ }
   }
@@ -299,7 +299,7 @@ export async function decodeShare(token) {
   else if (kind !== 'p.') throw new Error('Unknown link format');
   const o = JSON.parse(new TextDecoder().decode(bytes));
   if (typeof o?.c !== 'string') throw new Error('Bad link');
-  return { lang: String(o.l || ''), code: o.c, stdin: String(o.i || '') };
+  return { lang: String(o.l || ''), code: o.c, stdin: String(o.i || ''), viva: o.v === 1 };
 }
 
 /* ═══════════════════════════════════════════════════════════════

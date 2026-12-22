@@ -22,7 +22,18 @@ function describe(step, isLast, trace) {
   return `Line ${step.line} runs next`;
 }
 
-export default function PyVisualizer({ code, stdin, tk, onStepLine, compact }) {
+/** Step index just after `line` finished its nth run (or where it starts, when `after` is false). */
+function findStep(steps, { line, nth = 1, after = true }) {
+  let seen = 0;
+  const at = steps.findIndex((s) => s.ev === 'line' && s.line === line && ++seen === nth);
+  if (at < 0) return 0;
+  if (!after) return at;
+  const next = steps.findIndex((s, i) => i > at && s.stack.length <= steps[at].stack.length);
+  return next < 0 ? at : next;
+}
+
+// `jump` ({ line, nth, after }) starts recording at once and opens at that moment (used by the viva).
+export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jump = null }) {
   const [trace, setTrace] = useState(null); // { steps, out, error, errorLine, limit, timedOut }
   const [traceCode, setTraceCode] = useState('');
   const [idx, setIdx] = useState(0);
@@ -48,7 +59,7 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact }) {
     trackEvent('playground_visualize', { lines: code.split('\n').length });
     try {
       const t = await tracePython(code, stdin, { onStatus: setStatus, maxSteps: MAX_STEPS });
-      setTrace(t); setTraceCode(code); setIdx(0);
+      setTrace(t); setTraceCode(code); setIdx(jump ? findStep(t.steps, jump) : 0);
       setTimeout(() => boxRef.current?.focus({ preventScroll: true }), 0);
     } catch (e) {
       setFailure(e instanceof BrowserPythonUnavailable ? `${e.message} The visualiser needs Python in the browser; try reloading the page.` : String(e?.message || e));
@@ -56,6 +67,12 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact }) {
       setBusy(false); setStatus('');
     }
   };
+
+  useEffect(() => {
+    if (!jump) return undefined;
+    const t = setTimeout(start, 0);
+    return () => clearTimeout(t);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const go = (n) => setIdx(Math.max(0, Math.min(last, n)));
   const onKey = (e) => {

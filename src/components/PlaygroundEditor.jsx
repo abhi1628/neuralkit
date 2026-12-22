@@ -158,13 +158,14 @@ function KeyBar({ viewRef, tk }) {
   );
 }
 
-export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, onRun, errors = [], stepLine = 0, followStep = true, apiRef, showKeyBar = false, minHeight = '280px', maxHeight = 'none' }) {
+export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, onRun, errors = [], stepLine = 0, followStep = true, apiRef, showKeyBar = false, readOnly = false, onPasteText, minHeight = '280px', maxHeight = 'none' }) {
   const hostRef = useRef(null);
   const viewRef = useRef(null);
   const onChangeRef = useRef(onChange);
   const onRunRef = useRef(onRun);
-  const comp = useRef({ lang: new Compartment(), theme: new Compartment(), complete: new Compartment(), indent: new Compartment() });
-  useEffect(() => { onChangeRef.current = onChange; onRunRef.current = onRun; });
+  const onPasteRef = useRef(onPasteText);
+  const comp = useRef({ lang: new Compartment(), theme: new Compartment(), complete: new Compartment(), indent: new Compartment(), lock: new Compartment() });
+  useEffect(() => { onChangeRef.current = onChange; onRunRef.current = onRun; onPasteRef.current = onPasteText; });
 
   // create once
   useEffect(() => {
@@ -180,11 +181,15 @@ export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, 
           Prec.highest(keymap.of([{ key: 'Mod-Enter', preventDefault: true, run: () => { onRunRef.current?.(); return true; } }])),
           keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...foldKeymap, ...completionKeymap, indentWithTab]),
           c.lang.of([]),
+          c.lock.of(EditorState.readOnly.of(readOnly)),
           c.complete.of(completionFor(lang)),
           c.indent.of(indentUnit.of(indentFor(lang))),
           c.theme.of([themeFor(tk, fontSize, minHeight, maxHeight), syntaxHighlighting(highlightFor(tk.d))]),
           EditorView.contentAttributes.of({ 'aria-label': 'Code editor', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }),
           EditorView.updateListener.of((u) => {
+            for (const tr of u.transactions) {
+              if (tr.isUserEvent('input.paste')) tr.changes.iterChanges((a, b, c1, d1, text) => onPasteRef.current?.(text.toString()));
+            }
             if (u.docChanged && !u.transactions.some((tr) => tr.annotation(External))) onChangeRef.current?.(u.state.doc.toString());
           }),
         ],
@@ -232,6 +237,10 @@ export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, 
     viewRef.current?.dispatch({ effects: comp.current.theme.reconfigure([themeFor(tk, fontSize, minHeight, maxHeight), syntaxHighlighting(highlightFor(tk.d))]) });
   }, [tk, fontSize, minHeight, maxHeight]);
 
+  useEffect(() => {
+    viewRef.current?.dispatch({ effects: comp.current.lock.reconfigure(EditorState.readOnly.of(readOnly)) });
+  }, [readOnly]);
+
   const errorKey = errors.join(',');
   useEffect(() => {
     viewRef.current?.dispatch({ effects: setErrorLines.of(errorKey ? errorKey.split(',').map(Number) : []) });
@@ -248,7 +257,7 @@ export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, 
 
   return (
     <div>
-      {showKeyBar && <KeyBar viewRef={viewRef} tk={tk} />}
+      {showKeyBar && !readOnly && <KeyBar viewRef={viewRef} tk={tk} />}
       <div ref={hostRef} style={{ minHeight }} />
     </div>
   );

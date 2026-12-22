@@ -27,6 +27,7 @@ import { runPython, BrowserPythonUnavailable, browserPythonSupported } from '../
 // CodeMirror editor, loaded on demand; the lightweight editor below is shown until it arrives.
 const PlaygroundEditor = lazy(() => import('./PlaygroundEditor'));
 const PyVisualizer = lazy(() => import('./PyVisualizer'));
+const PyViva = lazy(() => import('./PyViva'));
 
 const LS = { history: 'zeroapi:playground:history', last: 'zeroapi:playground:v2:last', fs: 'zeroapi:playground:v2:fs', code: (l) => `zeroapi:playground:v2:${l}`, pyEngine: 'zeroapi:playground:pyengine' };
 const MAX_OUT = 20000;
@@ -207,7 +208,7 @@ function DiffView({ before, after, tk }) {
 }
 
 const TABS = [['input', 'Input'], ['output', 'Output'], ['tests', 'Tests'], ['ai', 'AI help']];
-const PY_TABS = [['input', 'Input'], ['output', 'Output'], ['visualize', 'Visualize'], ['tests', 'Tests'], ['ai', 'AI help']];
+const PY_TABS = [['input', 'Input'], ['output', 'Output'], ['visualize', 'Visualize'], ['viva', 'Viva'], ['tests', 'Tests'], ['ai', 'AI help']];
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 /* ═════════════════════ main component ═════════════════════ */
@@ -265,6 +266,10 @@ export default function CodePlayground() {
   const [menu, setMenu] = useState(''); // '' | examples | history | more
   const narrow = useMedia('(max-width: 599px)');
   const [stepLine, setStepLine] = useState(0); // line highlighted by the visualiser
+  // Viva: while questions are being answered, the code is locked and Run, AI help and the other tabs are off.
+  const [vivaOn, setVivaOn] = useState(false);
+  const pastedLines = useRef(new Set()); // lines the viva asks about first
+  const onPasteText = useCallback((text) => { text.split('\n').forEach((l) => { if (l.trim()) pastedLines.current.add(l.trim()); }); }, []);
   // Focus: editor and output fill the whole screen (Esc or the button to leave).
   const [focus, setFocus] = useState(false);
   useEffect(() => {
@@ -291,7 +296,8 @@ export default function CodePlayground() {
       const l = LANGUAGES.find((x) => x.value === s.lang);
       if (l) setLang(l);
       setCode(s.code); setStdin(s.stdin || ''); setCases([]); setResult(null);
-      setSharedNote('Loaded shared code. Review it before running.');
+      if (s.viva && s.lang === 'python') { setTab('viva'); setSharedNote('Someone shared this program with you for a viva. Read it first, then start.'); }
+      else setSharedNote('Loaded shared code. Review it before running.');
       try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch { /* ignore */ }
     }).catch(() => setSharedNote('That share link is damaged or too old.'));
   }, []);
@@ -308,7 +314,7 @@ export default function CodePlayground() {
     const saved = lsGet(LS.code(l.value));
     setLang(l); setCode(saved?.code ?? l.starter); setStdin(saved?.stdin ?? ''); setCases(saved?.cases ?? []);
     setResult(null); setRunErr(''); setExplanation(''); setFix(null); setAiErr(''); setUndoCode(null); setMenu('');
-    if (l.value !== 'python') setTab((t) => (t === 'visualize' ? 'output' : t));
+    if (l.value !== 'python') setTab((t) => (t === 'visualize' || t === 'viva' ? 'output' : t));
   };
 
   const resetCode = () => {
@@ -358,7 +364,7 @@ export default function CodePlayground() {
   };
 
   const runCode = useCallback(async () => {
-    if (!code.trim() || running) return;
+    if (!code.trim() || running || vivaOn) return;
     setRunning(true); setRunErr(''); setFix(null); setAiErr(''); setTab('output'); setEngineNote('');
     trackEvent('playground_run', { language: lang.label, engine: lang.value === 'python' ? pyEngine : 'server' });
     try {
@@ -367,7 +373,7 @@ export default function CodePlayground() {
     } catch (e) { setResult(null); setRunErr(e?.message || 'Connection error. Check your internet and try again.'); }
     setRunning(false);
     if (!wide) setTimeout(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-  }, [code, stdin, running, execute, lang.label, wide]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [code, stdin, running, execute, lang.label, wide, vivaOn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ── tests ── */
   const addCase = (input = '', expected = '') => { if (cases.length >= MAX_CASES) return; setCases([...cases, { id: newId(), input, expected, status: 'idle' }]); setTab('tests'); };
@@ -421,6 +427,14 @@ export default function CodePlayground() {
       trackEvent('playground_share', { language: lang.label });
     } catch { flashMsg('Could not create a link'); }
   };
+  const shareViva = async () => {
+    try {
+      const token = await encodeShare({ lang: 'python', code, stdin, viva: true });
+      const ok = await copyTo(`${window.location.origin}/playground#s=${token}`);
+      trackEvent('playground_viva_share');
+      return ok;
+    } catch { return false; }
+  };
   const openReplit = async () => {
     await copyTo(code);
     window.open(`https://replit.com/new/${REPLIT_TEMPLATE[lang.value] || 'python'}?name=ZeroAPI-Export`, '_blank', 'noopener,noreferrer');
@@ -458,7 +472,7 @@ export default function CodePlayground() {
             <span style={{ fontFamily: tk.mono, fontSize: '0.75rem', color: tk.sub }}>{lang.label}</span>
           </div>
         )}
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', position: 'relative' }}>
+        <fieldset disabled={vivaOn} style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', position: 'relative', border: 0, margin: 0, padding: 0, minWidth: 0, opacity: vivaOn ? 0.45 : 1 }}>
           <div style={{ position: 'relative' }}>
             <Btn tk={tk} kind="accent" onClick={() => setMenu(menu === 'examples' ? '' : 'examples')} aria-label="Examples">Examples</Btn>
             {menu === 'examples' && (
@@ -525,11 +539,11 @@ export default function CodePlayground() {
           <Btn tk={tk} kind="primary" onClick={runCode} disabled={running} aria-label="Run code" style={{ padding: '8px 18px' }}>
             {running ? <><span className="spinner" style={{ width: 10, height: 10 }} /> Running…</> : '▶ Run'}
           </Btn>
-        </div>
+        </fieldset>
       </div>
       {nearView ? (
         <Suspense fallback={<CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} minHeight={edMin} />}>
-          <PlaygroundEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} errors={errLines} stepLine={tab === 'visualize' ? stepLine : 0} followStep={wide || focus} apiRef={editorApi} showKeyBar={coarse} minHeight={edMin} maxHeight={edMax} />
+          <PlaygroundEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} errors={errLines} stepLine={tab === 'visualize' || tab === 'viva' ? stepLine : 0} readOnly={vivaOn} onPasteText={onPasteText} followStep={wide || focus} apiRef={editorApi} showKeyBar={coarse} minHeight={edMin} maxHeight={edMax} />
         </Suspense>
       ) : <CodeEditor value={code} onChange={setCode} lang={lang.value} fontSize={effFont} tk={tk} onRun={runCode} taRef={taRef} minHeight={edMin} />}
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '7px 14px', borderTop: `1px solid ${tk.line}`, fontFamily: tk.mono, fontSize: '0.62rem', color: tk.mute, flexWrap: 'wrap' }}>
@@ -553,7 +567,8 @@ export default function CodePlayground() {
     <div ref={panelRef} style={{ background: tk.panel, border: `1px solid ${tk.line}`, borderRadius: 16, overflow: 'hidden', minWidth: 0, scrollMarginTop: 80, display: 'flex', flexDirection: 'column', ...(wide || focus ? { position: 'absolute', inset: 0 } : {}) }}>
       <div role="tablist" style={{ flex: 'none', display: 'flex', borderBottom: `1px solid ${tk.line}`, background: tk.d ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.04)', overflowX: 'auto' }}>
         {(lang.value === 'python' ? PY_TABS : TABS).map(([k, l]) => (
-          <button key={k} role="tab" aria-selected={tab === k} type="button" onClick={() => setTab(k)} style={{
+          <button key={k} role="tab" aria-selected={tab === k} type="button" onClick={() => setTab(k)} disabled={vivaOn && k !== 'viva'} title={vivaOn && k !== 'viva' ? 'Finish or stop the viva first' : undefined} style={{
+            opacity: vivaOn && k !== 'viva' ? 0.4 : 1,
             flex: '1 0 auto', padding: '11px 14px', cursor: 'pointer', background: tab === k ? tk.acSoft : 'transparent', border: 'none', borderBottom: `2px solid ${tab === k ? 'var(--accent)' : 'transparent'}`,
             color: tab === k ? tk.ac : tk.sub, fontSize: '0.8rem', fontWeight: tab === k ? 600 : 500, whiteSpace: 'nowrap',
           }}>
@@ -563,7 +578,7 @@ export default function CodePlayground() {
       </div>
 
       <div style={{ padding: 16, display: 'grid', gap: 12, minHeight: 200, alignContent: 'start', ...(wide || focus ? { flex: 1, minHeight: 0, overflowY: 'auto' } : {}) }}>
-        {sharedNote && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem', color: tk.info, background: `${tk.info}14`, border: `1px solid ${tk.info}44`, borderRadius: 10, padding: '8px 12px' }}>{sharedNote}</div>}
+        {sharedNote && !vivaOn && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.8rem', color: tk.info, background: `${tk.info}14`, border: `1px solid ${tk.info}44`, borderRadius: 10, padding: '8px 12px' }}>{sharedNote}</div>}
 
         {tab === 'input' && (
           <>
@@ -619,6 +634,7 @@ export default function CodePlayground() {
                   {!result.ok && <Btn tk={tk} kind="primary" onClick={runFix} disabled={fixing}>{fixing ? 'Finding the fix…' : 'Explain error & fix it'}</Btn>}
                   <Btn tk={tk} kind="accent" onClick={runExplain} disabled={explaining}>{explaining ? 'Explaining…' : 'Explain my code'}</Btn>
                   {result.ok && <Btn tk={tk} onClick={() => addCase(stdin, result.stdout.trim())} disabled={cases.length >= MAX_CASES}>+ Save as test case</Btn>}
+                  {result.ok && lang.value === 'python' && <Btn tk={tk} onClick={() => setTab('viva')}>Can you explain it? Take the viva</Btn>}
                 </div>
               </>
             )}
@@ -661,6 +677,13 @@ export default function CodePlayground() {
         {tab === 'visualize' && lang.value === 'python' && (
           <Suspense fallback={<div role="status" style={{ color: tk.mute, fontSize: '0.8rem' }}>Loading the visualiser…</div>}>
             <PyVisualizer code={code} stdin={stdin} tk={tk} onStepLine={setStepLine} compact={!wide} />
+          </Suspense>
+        )}
+
+        {tab === 'viva' && lang.value === 'python' && (
+          <Suspense fallback={<div role="status" style={{ color: tk.mute, fontSize: '0.8rem' }}>Loading the viva…</div>}>
+            <PyViva code={code} stdin={stdin} tk={tk} wide={wide} pasted={pastedLines} onStepLine={setStepLine} onActive={setVivaOn} onShare={shareViva}
+              onInput={() => setTab('input')} onLine={goToLine} />
           </Suspense>
         )}
 
@@ -721,7 +744,7 @@ export default function CodePlayground() {
 
       <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
         {LANGUAGES.map((l) => (
-          <button key={l.value} type="button" onClick={() => switchLang(l)} aria-label={`Switch to ${l.label}`} aria-pressed={lang.value === l.value} style={{
+          <button key={l.value} type="button" onClick={() => switchLang(l)} disabled={vivaOn} aria-label={`Switch to ${l.label}`} aria-pressed={lang.value === l.value} style={{
             background: lang.value === l.value ? tk.grad : 'transparent', border: `1px solid ${lang.value === l.value ? 'transparent' : tk.line}`, borderRadius: 8, padding: '8px 14px', cursor: 'pointer',
             color: lang.value === l.value ? tk.onAc : tk.sub, fontSize: '0.85rem', fontWeight: lang.value === l.value ? 600 : 500, minHeight: 38,
           }}>{l.label}</button>
