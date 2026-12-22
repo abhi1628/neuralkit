@@ -79,6 +79,9 @@ PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademark
 48 programs with aim, code, sample input and real output: C (13), C++ (12), Java (11) and Python (12).
 18 more pages list the complete code of the Verilog and 8086 programs and the network configurations, topic by topic.
 
+**72 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (25),
+[computer organization](https://zeroapi.in/busstop/solve/) (17), and [signals, control and K-map](https://zeroapi.in/probetip/solve/) (30).
+
 ### 4. Articles ([/learn](https://zeroapi.in/learn))
 
 26 in-depth articles, including data science projects, interview question guides (Python, SQL, data science, system design),
@@ -149,7 +152,7 @@ The site is a single-page React app, but every content page is also written as r
 
 1. `vite build` builds the app.
 2. `vite build --ssr src/prerender-data.js` bundles the content (articles, tutorials, challenges, roadmaps, tool pages).
-3. `node scripts/prerender.js` writes about 270 HTML pages with full text, titles, descriptions,
+3. `node scripts/prerender.js` writes about 340 HTML pages with full text, titles, descriptions,
    canonical links, Open Graph tags and JSON-LD (Article, Course, WebApplication, FAQPage, LearningResource),
    plus `sitemap.xml` and `404.html`. `scripts/tools.js` prepares the pages of the four virtual labs.
 
@@ -197,6 +200,7 @@ neuralkit/
 │   ├── gen-post-index.mjs    Builds src/data/postIndex.js from src/posts (runs before dev/build)
 │   ├── prerender.js          Writes static HTML for every page + sitemap.xml
 │   ├── tools.js              Titles, share images and code pages for the four virtual labs
+│   ├── solvers.js            One page for each calculator in the virtual labs
 │   ├── check-lab-programs.mjs  Checks the lab programs
 │   └── retheme.mjs           One-off palette/font migration helper
 ├── src/
