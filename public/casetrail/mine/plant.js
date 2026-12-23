@@ -1,6 +1,6 @@
 // Hides one problem in a calm log. The student has to find the cases it touches.
 import { len, median, dur } from './log.js';
-const I = (n, r) => Math.floor(r() * n), later = (c, i, ms) => { for (let k = i; k < c.t.length; k++) { c.t[k] += ms; c.s[k] += ms; } }, copy = c => ({ ...c, a: [...c.a], t: [...c.t], s: [...c.s], r: [...c.r], row: [...c.row] });
+const I = (n, r) => Math.floor(r() * n), later = (c, i, ms) => { for (let k = i; k < c.t.length; k++) { c.t[k] += ms; c.s[k] += ms; } }, copy = c => { const t = [...c.t], s = [...c.s]; return { ...c, a: [...c.a], t, s, T: t, S: s, r: [...c.r], row: [...c.row] }; };
 const out = (c, i) => ['a', 't', 's', 'r', 'row'].forEach(k => c[k].splice(i, 1));
 export const TYPES = ['skip', 'slow', 'swap', 'repeat', 'eyes'];
 export function plant(log, r = Math.random, type = TYPES[I(5, r)]) {

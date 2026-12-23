@@ -1,6 +1,6 @@
 // One kind of sentence for everything: a question, a filter, a rule and one side of a comparison.
-import { DAY, HOUR, MIN, len } from './log.js';
-export const UNIT = { min: MIN, hours: HOUR, days: DAY };
+import { unit, HOUR, MIN, len } from './log.js';
+export const UNIT = { min: MIN, hours: HOUR, get days() { return unit.day; } };
 /** what each sentence needs. a, b = activities; w = person; v,u = a number with a unit */
 export const KINDS = [
   { k: 'has', t: 'A step happens', f: ['a', 'op'], op: [['some', 'happens'], ['never', 'never happens'], ['twice', 'happens more than once'], ['once', 'happens exactly once']] },
@@ -14,7 +14,7 @@ export const KINDS = [
   { k: 'attr', t: 'A detail of the case', f: ['n', 'op', 'x'], attr: 1 },
   { k: 'steps', t: 'Number of steps', f: ['op', 'num'], op: [['more', 'more than'], ['less', 'at most']] },
   { k: 'route', t: '', f: [] }, { k: 'ids', t: '', f: [] }, { k: 'set', t: '', f: [] }];
-const time = (v, u) => `${v} ${+v === 1 ? { min: 'min', hours: 'hour', days: 'day' }[u] : u}`;
+const time = (v, u) => `${v} ${+v === 1 ? { min: 'min', hours: 'hour', days: 'day' }[u] : u === 'days' && unit.name !== 'day' ? 'working days' : u}`;
 /** The sentence after "Cases where …" */
 export function words(log, q) {
   const A = i => log.acts[i], op = q.op;

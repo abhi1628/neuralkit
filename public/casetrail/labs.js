@@ -1519,6 +1519,307 @@ export const labs = [
   ]
  },
  {
+  "id": "real-first",
+  "group": "Real data",
+  "log": "bpi2019",
+  "name": "Your first real log",
+  "note": "3,000 purchase items of a real paint company. Names are replaced by codes.",
+  "asks": [
+   {
+    "q": "How many different routes do these 3,000 cases take?",
+    "kind": "n",
+    "a": 441,
+    "show": {
+     "tab": "routes"
+    },
+    "why": "Compare this with the invented logs. Real work has far more routes."
+   },
+   {
+    "q": "How many purchase items were deleted?",
+    "kind": "n",
+    "a": 135,
+    "show": {
+     "ask": [
+      {
+       "k": "has",
+       "a": 9,
+       "op": "some"
+      }
+     ]
+    },
+    "why": "Ask for \"delete\"."
+   },
+   {
+    "q": "What is the median time of a case, in days?",
+    "kind": "n",
+    "a": 77.86,
+    "tol": 1,
+    "unit": "days",
+    "show": {
+     "tab": "what"
+    },
+    "why": "Weeks can lie between the order, the goods, the invoice and the payment."
+   },
+   {
+    "q": "Which line eats the most time?",
+    "kind": "pick",
+    "a": "Record Invoice Receipt to Clear Invoice",
+    "opts": [
+     "Record Invoice Receipt to Clear Invoice",
+     "Record Goods Receipt to Record Invoice Receipt",
+     "Remove Payment Block to Clear Invoice",
+     "Create Purchase Order Item to Vendor creates invoice"
+    ],
+    "show": {
+     "mode": "t",
+     "edge": "6>22"
+    },
+    "why": "Clearing an invoice means paying it. Many companies use all the time that the supplier allows."
+   }
+  ],
+  "try": "Look under People. What does a name that begins with \"batch\" stand for?",
+  "viva": [
+   "Name two differences between a real log and a teaching log.",
+   "A real log has far more routes, and its activity names come from the system, not from a teacher. Some steps are done by programs, and many cases have no clear end."
+  ]
+ },
+ {
+  "id": "real-match",
+  "group": "Real data",
+  "log": "bpi2019",
+  "name": "Invoice before goods",
+  "note": "For some items the invoice may come first. The log says which rule belongs to which item.",
+  "asks": [
+   {
+    "q": "In how many cases was an invoice recorded before any goods arrived?",
+    "kind": "n",
+    "a": 262,
+    "show": {
+     "ask": [
+      {
+       "k": "before",
+       "a": 5,
+       "b": 6,
+       "op": "no"
+      }
+     ]
+    },
+    "why": "Ask for \"invoice receipt before goods receipt\" and choose the sentence with \"without ... before it\"."
+   },
+   {
+    "q": "Which item category has most of them?",
+    "kind": "pick",
+    "a": "3-way match, invoice before GR",
+    "opts": [
+     "3-way match, invoice before GR",
+     "3-way match, invoice after GR",
+     "2-way match",
+     "Consignment"
+    ],
+    "show": {
+     "compare": [
+      {
+       "k": "before",
+       "a": 5,
+       "b": 6,
+       "op": "no"
+      }
+     ]
+    },
+    "why": "In this category it is allowed. So most of these cases break no rule at all."
+   }
+  ],
+  "try": "Are there cases in the category \"invoice after GR\" that did it anyway? Add the category as a second condition.",
+  "viva": [
+   "Why must you know the business rules before you call something a violation?",
+   "The same order of steps can be forbidden for one kind of case and allowed for another. Without the rule, the log shows only that it happened."
+  ]
+ },
+ {
+  "id": "office-hours",
+  "group": "Time and waiting",
+  "log": "admission",
+  "name": "Only office hours",
+  "note": "The office is open from Monday to Saturday, 10:00 to 17:30. Leave out the rest.",
+  "asks": [
+   {
+    "q": "With these working hours, what is the median time of an admission, in working days?",
+    "kind": "n",
+    "a": 6,
+    "tol": 0.3,
+    "unit": "working days",
+    "show": {
+     "tab": "hours"
+    },
+    "why": "Press \"Count these hours only\". The median stands at the bottom of the page."
+   },
+   {
+    "q": "Who feels the calendar time and not the working time?",
+    "kind": "pick",
+    "a": "The applicant",
+    "opts": [
+     "The applicant",
+     "The clerk",
+     "Nobody"
+    ],
+    "show": {
+     "tab": "hours"
+    },
+    "why": "For somebody who waits, Sunday is also a day."
+   }
+  ],
+  "try": "Add 2026-06-15 as a holiday and see what changes.",
+  "viva": [
+   "When should a report use working time?",
+   "When it is about the work of the office. When it is about the customer, calendar time is fairer. Always say which one was used."
+  ]
+ },
+ {
+  "id": "alpha-plus",
+  "group": "Models",
+  "log": "hostel",
+  "name": "Alpha+ repairs the loop",
+  "note": "The alpha miner took a loop for parallel work. Alpha+ looks for a b a in the log first.",
+  "asks": [
+   {
+    "q": "Which routes tell alpha+ that Inspect and Repair form a loop?",
+    "kind": "pick",
+    "a": "Routes with Inspect, Repair, Inspect and with Repair, Inspect, Repair",
+    "opts": [
+     "Routes with Inspect, Repair, Inspect and with Repair, Inspect, Repair",
+     "Routes in which Inspect is missing",
+     "The commonest route"
+    ],
+    "show": {
+     "model": "plus"
+    },
+    "why": "Truly parallel steps would hardly ever come back in this pattern."
+   },
+   {
+    "q": "What does alpha+ do with a step that follows itself, such as a a?",
+    "kind": "pick",
+    "a": "It takes the step out, mines the rest and puts it back",
+    "opts": [
+     "It takes the step out, mines the rest and puts it back",
+     "It deletes the step",
+     "It makes two different steps"
+    ],
+    "show": {
+     "model": "plus"
+    },
+    "why": "Afterwards the step is tied to the place between its neighbours, where it can happen any number of times."
+   }
+  ],
+  "try": "Compare the fitness of Alpha and Alpha+ on this log.",
+  "viva": [
+   "What does alpha+ still not solve?",
+   "Noise. Like the alpha miner, it looks only at whether something happened, not how often."
+  ]
+ },
+ {
+  "id": "bpmn-check",
+  "group": "Models",
+  "log": "loan",
+  "name": "Check the log against a BPMN diagram",
+  "note": "Draw the diagram from the log, change it and see which cases no longer fit.",
+  "asks": [
+   {
+    "q": "The sign × in a diamond means",
+    "kind": "pick",
+    "a": "exactly one of the ways",
+    "opts": [
+     "exactly one of the ways",
+     "all ways, in any order",
+     "one or more ways"
+    ],
+    "show": {
+     "bpmn": 0.8
+    },
+    "why": "It is the exclusive gateway, also called XOR."
+   },
+   {
+    "q": "And the sign +?",
+    "kind": "pick",
+    "a": "all ways, in any order",
+    "opts": [
+     "exactly one of the ways",
+     "all ways, in any order",
+     "one or more ways"
+    ],
+    "show": {
+     "bpmn": 0.8
+    },
+    "why": "It is the parallel gateway. The second + waits until every way is done."
+   },
+   {
+    "q": "You delete the task Verify papers from the drawing and check again. What does the tool report?",
+    "kind": "pick",
+    "a": "Verify papers is extra in many cases",
+    "opts": [
+     "Verify papers is extra in many cases",
+     "Verify papers is missing in many cases",
+     "Nothing changes"
+    ],
+    "show": {
+     "bpmn": 0.8
+    },
+    "why": "The cases still have the step, but the drawing no longer does."
+   }
+  ],
+  "try": "Add a task that the log doesn't know and check again.",
+  "viva": [
+   "What is BPMN?",
+   "Business Process Model and Notation, the standard drawing language for processes. It is maintained by the OMG."
+  ]
+ },
+ {
+  "id": "objects",
+  "group": "Models",
+  "log": "orders",
+  "name": "One event, many objects",
+  "note": "An online shop: orders, items, parcels and invoices in one log.",
+  "asks": [
+   {
+    "q": "How many parcels were sent?",
+    "kind": "n",
+    "a": 250,
+    "show": {
+     "shop": 1
+    },
+    "why": "The number stands beside each kind of object."
+   },
+   {
+    "q": "How many items does one parcel hold on average when it is packed?",
+    "kind": "n",
+    "a": 3.04,
+    "tol": 0.11,
+    "show": {
+     "shop": 1
+    },
+    "why": "Press the station Pack parcel. The table shows how many objects of each kind take part."
+   },
+   {
+    "q": "You make a log with one case for each item. What happens to the event Pack parcel?",
+    "kind": "pick",
+    "a": "It is counted once for each item",
+    "opts": [
+     "It is counted once for each item",
+     "It disappears",
+     "It is counted once for each parcel"
+    ],
+    "show": {
+     "shop": 1
+    },
+    "why": "This is called convergence. The numbers in an ordinary log are then too high."
+   }
+  ],
+  "try": "Analyse each Order and then each Parcel. Which one shows the slow delivery in the East?",
+  "viva": [
+   "What is the main idea of object-centric process mining?",
+   "Real events belong to several things at once. An object-centric log keeps all these links, so nobody has to choose one single case ID."
+  ]
+ },
+ {
   "id": "alpha-first",
   "group": "Models",
   "log": "hostel",
