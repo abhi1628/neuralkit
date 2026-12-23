@@ -92,6 +92,7 @@ const appStyles = `
   .hero-map { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; border-top: 1px solid var(--border-medium); }
   .labs-section { max-width: 1040px; margin: 0 auto; padding: 56px 32px 24px; }
   .labs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 26px; }
+  @media (min-width: 901px) { .labs-grid .lab-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; } }
   .lab-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid var(--border-medium); border-radius: 10px; overflow: hidden; background: var(--bg-secondary); transition: border-color 0.15s ease; }
   .lab-card:hover { border-color: var(--accent); }
   .lab-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--border-medium); }
