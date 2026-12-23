@@ -1981,6 +1981,121 @@ export const labs = [
   "group": "Switches and VLANs"
  },
  {
+  "id": "l3-switch",
+  "name": "A layer 3 switch joins the VLANs",
+  "devs": [
+   {
+    "n": "MLS1",
+    "t": "l3switch",
+    "x": 500,
+    "y": 170
+   },
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 200,
+    "y": 400
+   },
+   {
+    "n": "PC2",
+    "t": "pc",
+    "x": 500,
+    "y": 420
+   },
+   {
+    "n": "PC3",
+    "t": "pc",
+    "x": 800,
+    "y": 400
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "MLS1",
+    "f0/1"
+   ],
+   [
+    "PC2",
+    "f0",
+    "MLS1",
+    "f0/2"
+   ],
+   [
+    "PC3",
+    "f0",
+    "MLS1",
+    "f0/3"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "MLS1",
+    "lines": [
+     "ip routing                                      ! work as a router too",
+     "vlan 10",
+     "vlan 20",
+     "vlan 30",
+     "interface f0/1",
+     " switchport mode access",
+     " switchport access vlan 10",
+     "interface f0/2",
+     " switchport mode access",
+     " switchport access vlan 20",
+     "interface f0/3",
+     " switchport mode access",
+     " switchport access vlan 30",
+     "interface vlan 10                               ! the gateway of VLAN 10",
+     " ip address 192.168.10.1 255.255.255.0",
+     " no shutdown",
+     "interface vlan 20",
+     " ip address 192.168.20.1 255.255.255.0",
+     " no shutdown",
+     "interface vlan 30",
+     " ip address 192.168.30.1 255.255.255.0",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.10.10 255.255.255.0 192.168.10.1"
+    ]
+   },
+   {
+    "d": "PC2",
+    "lines": [
+     "ip 192.168.20.10 255.255.255.0 192.168.20.1"
+    ]
+   },
+   {
+    "d": "PC3",
+    "lines": [
+     "ip 192.168.30.10 255.255.255.0 192.168.30.1"
+    ]
+   }
+  ],
+  "tests": [
+   "ping PC1 PC2",
+   "ping PC1 PC3",
+   "route MLS1 192.168.20.0/24 C",
+   "vlan MLS1 f0/2 20"
+  ],
+  "given": [
+   "PC1",
+   "PC2",
+   "PC3"
+  ],
+  "note": "No router is needed here. MLS1 is a switch that can also route. Each VLAN gets an interface with an address, and that address is the gateway for its PCs.",
+  "try": "Type \"show ip route\" on MLS1. Then type \"no ip routing\" and ping again.",
+  "viva": [
+   "Why is a layer 3 switch better than a router on a stick?",
+   "All traffic between VLANs would share the one cable to the router. A layer 3 switch routes inside itself, at the speed of the switch."
+  ],
+  "group": "Switches and VLANs"
+ },
+ {
   "id": "static",
   "name": "Static routes between two routers",
   "devs": [
@@ -4444,6 +4559,152 @@ export const labs = [
   "group": "Routing protocols"
  },
  {
+  "id": "ospf-l3",
+  "name": "OSPF between a layer 3 switch and a router",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 170
+   },
+   {
+    "n": "PC2",
+    "t": "pc",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": "MLS1",
+    "t": "l3switch",
+    "x": 380,
+    "y": 280
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 640,
+    "y": 280
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 880,
+    "y": 280
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "MLS1",
+    "f0/1"
+   ],
+   [
+    "PC2",
+    "f0",
+    "MLS1",
+    "f0/2"
+   ],
+   [
+    "MLS1",
+    "g0/1",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "MLS1",
+    "lines": [
+     "ip routing",
+     "vlan 10",
+     "vlan 20",
+     "vlan 99",
+     "interface f0/1",
+     " switchport mode access",
+     " switchport access vlan 10",
+     "interface f0/2",
+     " switchport mode access",
+     " switchport access vlan 20",
+     "interface g0/1",
+     " switchport mode access",
+     " switchport access vlan 99                      ! the way to the router",
+     "interface vlan 10",
+     " ip address 192.168.10.1 255.255.255.0",
+     " no shutdown",
+     "interface vlan 20",
+     " ip address 192.168.20.1 255.255.255.0",
+     " no shutdown",
+     "interface vlan 99",
+     " ip address 172.16.99.1 255.255.255.252",
+     " no shutdown",
+     "router ospf 1",
+     " network 192.168.10.0 0.0.0.255 area 0",
+     " network 192.168.20.0 0.0.0.255 area 0",
+     " network 172.16.99.0 0.0.0.3 area 0"
+    ]
+   },
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 172.16.99.2 255.255.255.252",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 10.0.0.1 255.255.255.0",
+     " no shutdown",
+     "router ospf 1",
+     " network 172.16.99.0 0.0.0.3 area 0",
+     " network 10.0.0.0 0.0.0.255 area 0"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.10.10 255.255.255.0 192.168.10.1"
+    ]
+   },
+   {
+    "d": "PC2",
+    "lines": [
+     "ip 192.168.20.10 255.255.255.0 192.168.20.1"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 10.0.0.10 255.255.255.0 10.0.0.1"
+    ]
+   }
+  ],
+  "tests": [
+   "ping PC1 PC2",
+   "ping PC1 SRV",
+   "web PC2 SRV",
+   "route R1 192.168.10.0/24 O",
+   "route MLS1 10.0.0.0/24 O"
+  ],
+  "given": [
+   "PC1",
+   "PC2",
+   "SRV"
+  ],
+  "note": "The building has a layer 3 switch, and R1 leads to the server. The two share a small network in VLAN 99 and tell each other their routes with OSPF.",
+  "try": "Type \"show ip ospf neighbor\" on MLS1.",
+  "viva": [
+   "Why do the switch and the router need a VLAN of their own?",
+   "They need a common network to become neighbours. VLAN 99 is used only for that, so no PC is in it."
+  ],
+  "group": "Routing protocols"
+ },
+ {
   "id": "dhcp",
   "name": "Addresses by themselves",
   "devs": [
@@ -5382,6 +5643,104 @@ export const labs = [
   "group": "Addresses, names and NAT"
  },
  {
+  "id": "dhcp-server",
+  "name": "A server gives out the addresses",
+  "devs": [
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 160,
+    "y": 180
+   },
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 160,
+    "y": 400
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 400,
+    "y": 280
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 640,
+    "y": 280
+   },
+   {
+    "n": "PC2",
+    "t": "pc",
+    "x": 880,
+    "y": 280
+   }
+  ],
+  "cables": [
+   [
+    "SRV",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "S1",
+    "g0/1",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "PC2",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.1.5 255.255.255.0 192.168.1.1",
+     "service dhcp 192.168.1.100 255.255.255.0 192.168.1.1     ! first address, mask, gateway",
+     "service dhcp 192.168.2.100 255.255.255.0 192.168.2.1     ! for the network behind R1"
+    ]
+   },
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " ip helper-address 192.168.1.5                           ! pass the requests on to the server",
+     " no shutdown"
+    ]
+   }
+  ],
+  "tests": [
+   "dhcp PC1 192.168.1.0/24",
+   "dhcp PC2 192.168.2.0/24",
+   "ping PC1 PC2",
+   "ping PC2 SRV"
+  ],
+  "given": [],
+  "note": "In many colleges a server does DHCP, not the router. PC1 is next to the server. PC2 is behind R1, which passes its request on.",
+  "try": "Type \"service dhcp off\" on SRV and ask for an address again.",
+  "viva": [
+   "What does a DHCP server need to know for each network?",
+   "The first free address, the subnet mask, the gateway, and usually the DNS server."
+  ],
+  "group": "Addresses, names and NAT"
+ },
+ {
   "id": "acl-standard",
   "name": "A standard access list",
   "devs": [
@@ -6239,6 +6598,614 @@ export const labs = [
    "Running IPv4 and IPv6 side by side on the same devices, so that both kinds of network can be reached."
   ],
   "group": "IPv6"
+ },
+ {
+  "id": "wifi-first",
+  "name": "Your first wireless network",
+  "devs": [
+   {
+    "n": "AP1",
+    "t": "ap",
+    "x": 500,
+    "y": 200
+   },
+   {
+    "n": "Laptop1",
+    "t": "laptop",
+    "x": 330,
+    "y": 340
+   },
+   {
+    "n": "Phone1",
+    "t": "phone",
+    "x": 670,
+    "y": 340
+   }
+  ],
+  "cables": [],
+  "blocks": [
+   {
+    "d": "AP1",
+    "lines": [
+     "dot11 ssid CAMPUS                  ! the name of the network",
+     " authentication open               ! anyone may ask to join",
+     " guest-mode                        ! send the name, so that devices see it",
+     "interface dot11radio 0             ! the 2.4 GHz radio",
+     " ssid CAMPUS                       ! send this network",
+     " channel 6",
+     " no shutdown                       ! the radio is off until you type this"
+    ]
+   },
+   {
+    "d": "Laptop1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0",
+     "wifi join CAMPUS"
+    ]
+   },
+   {
+    "d": "Phone1",
+    "lines": [
+     "ip 192.168.1.11 255.255.255.0",
+     "wifi join CAMPUS"
+    ]
+   }
+  ],
+  "tests": [
+   "wifi Laptop1 AP1",
+   "wifi Phone1 AP1",
+   "ping Laptop1 Phone1"
+  ],
+  "given": [
+   "Laptop1",
+   "Phone1"
+  ],
+  "note": "One access point, a laptop and a phone. The access point sends the name CAMPUS, and both devices join it. There is no password yet.",
+  "try": "Drag Laptop1 out of the shaded circle and ping again. Then type \"wifi\" on it to see the signal.",
+  "viva": [
+   "What is an SSID?",
+   "The name of a wireless network. The access point sends it several times a second in a beacon frame, so that devices can find it."
+  ],
+  "group": "Wi-Fi"
+ },
+ {
+  "id": "wifi-wpa2",
+  "name": "A password for the Wi-Fi: WPA2",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 160,
+    "y": 330
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 340,
+    "y": 200
+   },
+   {
+    "n": "AP1",
+    "t": "ap",
+    "x": 610,
+    "y": 170
+   },
+   {
+    "n": "Laptop1",
+    "t": "laptop",
+    "x": 760,
+    "y": 330
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "AP1",
+    "g0",
+    "S1",
+    "g0/1"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "AP1",
+    "lines": [
+     "dot11 ssid STAFF",
+     " authentication open",
+     " authentication key-management wpa version 2    ! WPA2",
+     " wpa-psk ascii 0 chalk2026board                 ! 8 to 63 characters",
+     " guest-mode",
+     "interface dot11radio 0",
+     " encryption mode ciphers aes-ccm                ! AES, the method of WPA2",
+     " ssid STAFF",
+     " channel 1",
+     " no shutdown",
+     "interface bvi 1                                 ! the access point's own address",
+     " ip address 192.168.1.2 255.255.255.0"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0"
+    ]
+   },
+   {
+    "d": "Laptop1",
+    "lines": [
+     "ip 192.168.1.20 255.255.255.0",
+     "wifi join STAFF chalk2026board"
+    ]
+   }
+  ],
+  "tests": [
+   "wifi Laptop1 AP1",
+   "ping PC1 Laptop1",
+   "ping Laptop1 AP1",
+   "has AP1 key-management wpa version 2 || AP1 uses WPA2"
+  ],
+  "given": [
+   "PC1",
+   "Laptop1"
+  ],
+  "note": "The network STAFF is protected with WPA2. A PC on the cable and a laptop on the air are in the same network, because an access point is a bridge.",
+  "try": "On Laptop1, type \"wifi join STAFF wrongpass\". Follow the steps and see where it stops.",
+  "viva": [
+   "Is the password sent through the air when you join?",
+   "No. Both sides mix it with two random numbers and compare the results. Only someone who knows the password gets the same check value."
+  ],
+  "group": "Wi-Fi"
+ },
+ {
+  "id": "wifi-home",
+  "name": "A home network: Wi-Fi, DHCP and one public address",
+  "devs": [
+   {
+    "n": "Laptop1",
+    "t": "laptop",
+    "x": 120,
+    "y": 180
+   },
+   {
+    "n": "Phone1",
+    "t": "phone",
+    "x": 120,
+    "y": 380
+   },
+   {
+    "n": "AP1",
+    "t": "ap",
+    "x": 290,
+    "y": 280
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 520,
+    "y": 280
+   },
+   {
+    "n": "ISP",
+    "t": "router",
+    "x": 700,
+    "y": 280
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 890,
+    "y": 280
+   }
+  ],
+  "cables": [
+   [
+    "AP1",
+    "g0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "ISP",
+    "g0/1"
+   ],
+   [
+    "ISP",
+    "g0/0",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "AP1",
+    "lines": [
+     "dot11 ssid HOME",
+     " authentication open",
+     " authentication key-management wpa version 2",
+     " wpa-psk ascii 0 mango-tree-9",
+     " guest-mode",
+     "interface dot11radio 0",
+     " encryption mode ciphers aes-ccm",
+     " ssid HOME",
+     " channel 11",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " ip nat inside                                  ! the private side",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 203.0.113.2 255.255.255.252",
+     " ip nat outside                                 ! the public side",
+     " no shutdown",
+     "ip dhcp excluded-address 192.168.1.1",
+     "ip dhcp pool HOME",
+     " network 192.168.1.0 255.255.255.0",
+     " default-router 192.168.1.1",
+     "access-list 1 permit 192.168.1.0 0.0.0.255",
+     "ip nat inside source list 1 interface g0/1 overload",
+     "ip route 0.0.0.0 0.0.0.0 203.0.113.1            ! everything else goes to the provider"
+    ]
+   },
+   {
+    "d": "ISP",
+    "lines": [
+     "interface g0/1",
+     " ip address 203.0.113.1 255.255.255.252",
+     " no shutdown",
+     "interface g0/0",
+     " ip address 203.0.113.81 255.255.255.240",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 203.0.113.82 255.255.255.240 203.0.113.81"
+    ]
+   },
+   {
+    "d": "Laptop1",
+    "lines": [
+     "wifi join HOME mango-tree-9"
+    ]
+   },
+   {
+    "d": "Phone1",
+    "lines": [
+     "wifi join HOME mango-tree-9"
+    ]
+   }
+  ],
+  "tests": [
+   "wifi Laptop1 AP1",
+   "dhcp Laptop1 192.168.1.0/24",
+   "dhcp Phone1 192.168.1.0/24",
+   "ping Laptop1 SRV",
+   "web Phone1 SRV",
+   "nat R1"
+  ],
+  "given": [
+   "ISP",
+   "SRV",
+   "Laptop1",
+   "Phone1"
+  ],
+  "note": "What a home router does in one box is done here by two devices. AP1 brings the laptop and the phone in, and R1 gives them addresses and shares one public address. Begin with \"ip dhcp\" on Laptop1.",
+  "try": "Type \"ip dhcp\" on Phone1 too, then \"web 203.0.113.82\". Look at \"show ip nat translations\" on R1.",
+  "viva": [
+   "Which three devices are inside a home Wi-Fi router?",
+   "An access point, a switch, and a router with NAT and a DHCP server."
+  ],
+  "group": "Wi-Fi"
+ },
+ {
+  "id": "wifi-roaming",
+  "name": "Two access points, one network",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 500,
+    "y": 60
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 500,
+    "y": 190
+   },
+   {
+    "n": "AP1",
+    "t": "ap",
+    "x": 230,
+    "y": 270
+   },
+   {
+    "n": "AP2",
+    "t": "ap",
+    "x": 770,
+    "y": 270
+   },
+   {
+    "n": "Laptop1",
+    "t": "laptop",
+    "x": 160,
+    "y": 420
+   },
+   {
+    "n": "Phone1",
+    "t": "phone",
+    "x": 840,
+    "y": 420
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "AP1",
+    "g0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "AP2",
+    "g0",
+    "S1",
+    "f0/3"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "AP1",
+    "lines": [
+     "dot11 ssid CAMPUS",
+     " authentication open",
+     " authentication key-management wpa version 2",
+     " wpa-psk ascii 0 library-first",
+     " guest-mode",
+     "interface dot11radio 0",
+     " encryption mode ciphers aes-ccm",
+     " ssid CAMPUS",
+     " channel 1",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "AP2",
+    "lines": [
+     "dot11 ssid CAMPUS                               ! the same name",
+     " authentication open",
+     " authentication key-management wpa version 2",
+     " wpa-psk ascii 0 library-first                  ! and the same password",
+     " guest-mode",
+     "interface dot11radio 0",
+     " encryption mode ciphers aes-ccm",
+     " ssid CAMPUS",
+     " channel 6                                      ! but another channel",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0"
+    ]
+   },
+   {
+    "d": "Laptop1",
+    "lines": [
+     "ip 192.168.1.20 255.255.255.0",
+     "wifi join CAMPUS library-first"
+    ]
+   },
+   {
+    "d": "Phone1",
+    "lines": [
+     "ip 192.168.1.21 255.255.255.0",
+     "wifi join CAMPUS library-first"
+    ]
+   }
+  ],
+  "tests": [
+   "wifi Laptop1 AP1",
+   "wifi Phone1 AP2",
+   "channels AP1 AP2",
+   "ping Laptop1 PC1",
+   "ping Phone1 Laptop1"
+  ],
+  "given": [
+   "PC1",
+   "Laptop1",
+   "Phone1"
+  ],
+  "note": "Both access points send the same name with the same password. Laptop1 can walk through the building and stay connected. The channels 1 and 6 don't overlap.",
+  "try": "Drag Laptop1 slowly from AP1 to AP2. Ping PC1 on the way and see which access point it uses.",
+  "viva": [
+   "Why should neighbouring access points use the channels 1, 6 and 11?",
+   "Each channel is wider than the step to the next one. Only channels that are 5 apart don't disturb each other, and 1, 6 and 11 are the three that fit."
+  ],
+  "group": "Wi-Fi"
+ },
+ {
+  "id": "wifi-guest",
+  "name": "Guest Wi-Fi in its own VLAN",
+  "devs": [
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 500,
+    "y": 70
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 500,
+    "y": 210
+   },
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 200,
+    "y": 210
+   },
+   {
+    "n": "AP1",
+    "t": "ap",
+    "x": 760,
+    "y": 250
+   },
+   {
+    "n": "Laptop1",
+    "t": "laptop",
+    "x": 620,
+    "y": 400
+   },
+   {
+    "n": "Phone1",
+    "t": "phone",
+    "x": 880,
+    "y": 400
+   }
+  ],
+  "cables": [
+   [
+    "R1",
+    "g0/0",
+    "S1",
+    "g0/1"
+   ],
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "AP1",
+    "g0",
+    "S1",
+    "f0/24"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "AP1",
+    "lines": [
+     "dot11 ssid STAFF",
+     " vlan 10                                        ! frames get the tag 10",
+     " authentication open",
+     " authentication key-management wpa version 2",
+     " wpa-psk ascii 0 staffroom22",
+     " mbssid guest-mode                              ! visible, although there are two networks",
+     "dot11 ssid GUEST",
+     " vlan 20",
+     " authentication open                            ! no password for guests",
+     " mbssid guest-mode",
+     "interface dot11radio 0",
+     " encryption vlan 10 mode ciphers aes-ccm",
+     " mbssid",
+     " ssid STAFF",
+     " ssid GUEST",
+     " channel 6",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "S1",
+    "lines": [
+     "vlan 10",
+     " name STAFF",
+     "vlan 20",
+     " name GUEST",
+     "interface f0/1",
+     " switchport mode access",
+     " switchport access vlan 10",
+     "interface f0/24                                 ! to the access point",
+     " switchport mode trunk",
+     "interface g0/1                                  ! to the router",
+     " switchport mode trunk"
+    ]
+   },
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " no shutdown",
+     "interface g0/0.10",
+     " encapsulation dot1Q 10",
+     " ip address 192.168.10.1 255.255.255.0",
+     "interface g0/0.20",
+     " encapsulation dot1Q 20",
+     " ip address 192.168.20.1 255.255.255.0",
+     " ip access-group 100 in                         ! check what comes from the guests",
+     "ip dhcp excluded-address 192.168.10.1 192.168.10.10",
+     "ip dhcp excluded-address 192.168.20.1",
+     "ip dhcp pool STAFF",
+     " network 192.168.10.0 255.255.255.0",
+     " default-router 192.168.10.1",
+     "ip dhcp pool GUEST",
+     " network 192.168.20.0 255.255.255.0",
+     " default-router 192.168.20.1",
+     "access-list 100 deny ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255",
+     "access-list 100 permit ip any any               ! this also lets the DHCP requests in"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.10.10 255.255.255.0 192.168.10.1"
+    ]
+   },
+   {
+    "d": "Laptop1",
+    "lines": [
+     "wifi join STAFF staffroom22"
+    ]
+   },
+   {
+    "d": "Phone1",
+    "lines": [
+     "wifi join GUEST"
+    ]
+   }
+  ],
+  "tests": [
+   "dhcp Laptop1 192.168.10.0/24",
+   "dhcp Phone1 192.168.20.0/24",
+   "ping Laptop1 PC1",
+   "noping Phone1 PC1",
+   "ping Phone1 R1:g0/0.20",
+   "trunk S1 f0/24"
+  ],
+  "given": [
+   "PC1",
+   "Laptop1",
+   "Phone1"
+  ],
+  "note": "One access point sends two networks. STAFF is VLAN 10 and GUEST is VLAN 20. An access list keeps guests away from the staff. Type \"ip dhcp\" on both devices first.",
+  "try": "Let Phone1 join STAFF with the password staffroom22 and ask for a new address with \"ip dhcp\".",
+  "viva": [
+   "How does one cable carry both wireless networks?",
+   "It is a trunk. The access point puts the VLAN tag of the network on each frame."
+  ],
+  "group": "Wi-Fi"
  },
  {
   "id": "vlsm",

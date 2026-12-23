@@ -1,6 +1,7 @@
 // Which lab belongs to which practical of a syllabus. Used by scripts/syllabus.js (pages and tags in the tools).
 // One line: [practical in short words, 'yes' | 'part' | 'no', [[tool, 'run' | 'solve', id or page, label], …], remark]
 const P = (i, n) => ['probetip', 'run', i, n], R = (i, n) => ['regwire', 'run', i, n], C = (t, s, n) => [t, 'solve', s, n];
+const S = (s, n) => C('probetip', s, n);
 const Y = 'yes', H = 'part', X = 'no';
 
 export const RGPV = [
@@ -102,6 +103,67 @@ export const RGPV = [
       ['Photo conductive and photo voltaic transducers', Y, [P('ldr', 'LDR'), P('solarcell', 'Solar cell')], ''],
       ['Study of the digital multimeter', H, [P('dmm', 'What the meter changes')], 'Using the meter, not its inside'],
     ] },
+  { name: 'Signals and Systems', code: 'EC402', when: 'ECE, fourth semester', tool: 'ProbeTip',
+    units: [['1', 'Signals, systems and their properties', [['signals', 'Signals and systems']]], ['2', 'LTI systems, convolution, block diagrams', [['signals', 'Convolution'], ['laplace', 'Digital filters']]], ['3', 'z-transform and its region of convergence', [['laplace', 'Laplace and z-transform']]], ['4', 'Fourier analysis of discrete-time signals', [['fourier', 'Fourier']]], ['5', 'State space, sampling and reconstruction', [['controllers', 'State space'], ['fourier', 'Sampling']]]],
+    items: [
+      ['Delta, step, ramp and parabola in continuous time', Y, [S('standard-signals', 'Standard signals')], 'Choose “continuous”'],
+      ['Delta, step, ramp and parabola in discrete time', Y, [S('standard-signals', 'Standard signals')], 'Choose “discrete”'],
+      ['Rectangle, triangle, sinc and signum in continuous time', Y, [S('standard-signals', 'Standard signals')], ''],
+      ['Rectangle, triangle, sinc and signum in discrete time', Y, [S('standard-signals', 'Standard signals')], ''],
+      ['Even and odd symmetry', Y, [S('even-and-odd-signal-calculator', 'Even and odd parts')], ''],
+      ['Amplitude scaling, time scaling and shifting', Y, [S('signal-shifting-scaling', 'Shift, stretch and fold'), S('standard-signals', 'Height and shift')], ''],
+      ['Time variance and time invariance', Y, [S('system-properties-linear-time-invariant-causal', 'Test a system')], ''],
+      ['Causal and non-causal systems', Y, [S('system-properties-linear-time-invariant-causal', 'Test a system')], ''],
+      ['Convolution of two continuous-time signals', Y, [S('continuous-convolution', 'Slide one over the other')], ''],
+      ['Correlation of two continuous-time signals', Y, [S('continuous-correlation', 'Correlation in time')], ''],
+      ['Convolution of two discrete-time signals', Y, [S('discrete-convolution-calculator', 'Two lists')], ''],
+      ['Correlation of two discrete-time signals', Y, [S('cross-correlation-calculator', 'Two lists')], ''],
+      ['Magnitude and phase of the Fourier transform', Y, [S('fourier-transform-visualizer', 'Continuous signals'), S('dtft-calculator', 'Discrete signals')], ''],
+    ] },
+  { name: 'Analog Communication', code: 'EC403', when: 'ECE, fourth semester', tool: 'ProbeTip', more: 'The carriers are 20 to 100 kHz, about ten times lower than in a real radio, so that single waves can be seen.',
+    units: [['1 to 4', 'Spectra, AM, FM, transmitters and receivers', [['analogcomm', 'Analog communication'], ['fourier', 'Fourier']]]],
+    items: [
+      ['AM modulator and demodulators', Y, [P('ammod', 'Modulator'), P('amdemod', 'Envelope detector'), P('ampll', 'With a PLL')], ''],
+      ['FM modulator and demodulators', Y, [P('fmmod', 'Modulator'), P('fmslope', 'Slope detector'), P('fmpll', 'With a PLL'), S('fm-bandwidth-carson-rule-bessel', 'Spectrum')], ''],
+      ['Superheterodyne receiver', Y, [P('mixer', 'Mixer'), P('superhet', 'Complete receiver'), S('image-frequency-calculator', 'Image frequency')], ''],
+      ['FM receiver', Y, [P('fmreceiver', 'Mixer, limiter and PLL')], ''],
+      ['Pre-emphasis and de-emphasis', Y, [P('emphasis', 'Both, one after the other')], ''],
+      ['Automatic volume control and automatic frequency control', Y, [P('avc', 'AVC'), P('afc', 'AFC')], ''],
+      ['Frequency multiplier', Y, [P('fmult', 'Tripler')], ''],
+      ['FM modulator and AM demodulator using a PLL', H, [P('fmmod', 'FM with a VCO'), P('ampll', 'AM demodulator'), P('pll', 'The loop itself')], 'The FM modulator uses the VCO alone, not a locked loop'],
+    ] },
+  { name: 'Control System', code: 'EC404', when: 'ECE, fourth semester', tool: 'ProbeTip', topics: true, more: 'This subject has no list of experiments in the document we used, so its topics are listed here.',
+    items: [
+      ['Models, transfer function, block diagram reduction', Y, [S('block-diagram-reduction', 'Block diagram'), C('probetip', 'first-order-system-response', 'First order')], ''],
+      ['Signal flow graphs', Y, [S('masons-gain-formula-calculator', "Mason's rule")], ''],
+      ['Open and closed loop, effect of feedback on disturbances', Y, [S('dc-motor-speed-control-simulator', 'Motor with a load'), P('ontemp', 'Temperature control')], ''],
+      ['Time response of first- and second-order systems', Y, [S('first-order-system-response', 'First order'), S('second-order-system-calculator', 'Second order'), P('secondorder', 'As a circuit')], ''],
+      ['Steady-state error and error constants', Y, [S('steady-state-error-calculator', 'Kp, Kv, Ka')], ''],
+      ['Routh-Hurwitz criterion', Y, [S('routh-hurwitz-calculator', 'Routh table')], ''],
+      ['Root locus', Y, [S('root-locus-plotter', 'Root locus')], ''],
+      ['Polar plot and Nyquist criterion', Y, [S('nyquist-plot-stability', 'Nyquist plot')], ''],
+      ['Bode plot, gain and phase margin', Y, [S('bode-plot-gain-phase-margin', 'Bode plot')], ''],
+      ['All-pass and minimum-phase systems', Y, [S('minimum-phase-all-pass-system', 'Compare the two')], ''],
+      ['Log-magnitude versus phase plot, closed-loop frequency response', Y, [S('closed-loop-frequency-response-bandwidth', 'Peak and bandwidth')], ''],
+      ['Lag, lead and lag-lead compensators', Y, [S('lead-compensator-design', 'Lead'), S('lag-compensator-design', 'Lag'), S('lead-lag-compensator-design', 'Lead-lag'), P('leadnet', 'Lead circuit'), P('lagnet', 'Lag circuit')], ''],
+      ['P, I, D and composite controllers', Y, [S('pid-tuning-simulator', 'Tuning'), P('pidcircuit', 'With op-amps')], ''],
+      ['State space, transfer matrix, controllability, observability', Y, [S('state-space-calculator', 'State space')], 'One input and one output'],
+      ['Solution of the state equation', Y, [S('state-transition-matrix-calculator', 'State-transition matrix')], 'Two states, without an input'],
+    ] },
+  { name: 'Analog Circuits', code: 'EC405', when: 'ECE, fourth semester', tool: 'ProbeTip',
+    units: [['1 to 2', 'Feedback amplifiers and oscillators', [['amplifiers', 'Amplifiers'], ['filters', 'Oscillators']]], ['3 to 4', 'Differential and operational amplifiers', [['opamps', 'Operational amplifiers'], ['realparts', 'Real parts']]], ['5', 'Applications, filters, 555, regulators', [['filters', 'Filters, oscillators and the 555'], ['regulators', 'Voltage regulators']]]],
+    items: [
+      ['Offset voltage, bias current, CMRR and slew rate: LM741 and TL082', Y, [P('opoffset', 'Offset and bias'), P('cmrr', 'CMRR of both'), P('slewrate', 'Slew rate')], 'Change the type of U1 to compare the two'],
+      ['Inverting and non-inverting amplifier with TL082', Y, [P('inverting', 'Inverting'), P('noninverting', 'Non-inverting'), P('gbw', 'Gain and bandwidth')], 'Change U1 to TL082'],
+      ['Instrumentation amplifier with TL082', Y, [P('instamp', 'Three op-amps')], ''],
+      ['Integrator (low-pass filter): frequency response', Y, [P('intfreq', 'Frequency response'), P('integrator', 'In time')], ''],
+      ['Differentiator (high-pass filter): frequency response', Y, [P('difffreq', 'Frequency response'), P('differentiator', 'In time')], ''],
+      ['Second-order Butterworth filter, universal active filter with LM741', Y, [P('uaf', 'High-, band- and low-pass')], ''],
+      ['Astable, monostable and bistable with the 555', Y, [P('timer555', 'Astable'), P('mono555', 'Monostable'), P('bistable555', 'Bistable')], ''],
+      ['AGC and AVC with the multiplier MPY634', Y, [P('avc', 'Automatic volume control')], ''],
+      ['PLL with the MPY634: free frequency, capture and lock range', Y, [P('pll', 'The loop'), P('pllrange', 'Both ranges'), S('pll-565-lock-range-capture-range', 'Calculator for the 565')], 'The VCO is one ready part, not built from op-amps'],
+      ['Low-dropout regulator with op-amps, compared with TPS7250', Y, [P('ldo', 'With an op-amp'), P('ldoic', 'TPS7250 and 7805')], ''],
+    ] },
 ];
 
 export const IOE = [
@@ -129,8 +191,8 @@ export const IOE = [
       ["Static and default routes", "yes", [["patchcord", "run", "static", "Static routes"], ["patchcord", "run", "default", "A default route"]], ""],
       ["RIP, EIGRP, OSPF and BGP", "part", [["patchcord", "run", "rip", "RIP"], ["patchcord", "run", "eigrp", "EIGRP"], ["patchcord", "run", "ospf", "OSPF"], ["patchcord", "run", "ospf-areas", "OSPF areas"]], "BGP is not included"],
       ["Switches, VLANs, inter-VLAN routing", "yes", [["patchcord", "run", "vlan", "VLANs"], ["patchcord", "run", "trunk", "Trunk"], ["patchcord", "run", "stick", "Router on a stick"]], ""],
-      ["DHCP, web and DNS servers", "yes", [["patchcord", "run", "dhcp", "DHCP"], ["patchcord", "run", "dns-web", "A name and a web page"]], ""],
-      ["Wireless network, packet analysis", "part", [["patchcord", "run", "two-pcs", "Follow a packet step by step"]], "No wireless"],
+      ["DHCP, web and DNS servers", "yes", [["patchcord", "run", "dhcp", "DHCP"], ["patchcord", "run", "dhcp-server", "DHCP on a server"], ["patchcord", "run", "dns-web", "A name and a web page"]], ""],
+      ["Wireless network, packet analysis", "yes", [["patchcord", "run", "wifi-first", "First wireless network"], ["patchcord", "run", "wifi-wpa2", "WPA2"], ["patchcord", "run", "two-pcs", "Follow a packet step by step"]], ""],
       ["Diagnosing network problems", "yes", [["patchcord", "run", "ospf", "“Plant a fault” in any lab"]], "Hides one wrong line to be found"],
       ["Designing a complete network", "yes", [["patchcord", "run", "two-offices", "Two offices"], ["patchcord", "run", "college", "A small college network"]], ""],
       ["Presentation and review", "no", [], "Lab record can be printed"],

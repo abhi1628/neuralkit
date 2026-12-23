@@ -14,9 +14,9 @@ const slug = (c) => c.toLowerCase().split(' ')[0] + (c.includes(' ') && !c.inclu
 const href = ([t, k, i]) => (k === 'solve' ? `${SITE}/${t}/solve/${i}.html` : `${SITE}/${t}/#run-${i}`);
 
 const PAGES = [
-  { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, CS304, EC303 to EC306 | ZeroAPI',
-    desc: 'Free browser labs matched to the experiments of six RGPV subjects: basic electrical, digital systems, electronic devices, network analysis and measurements.',
-    intro: 'This page matches the experiments of six subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
+  { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, CS304, EC303 to EC405 | ZeroAPI',
+    desc: 'Free browser labs matched to ten RGPV subjects: electrical, digital, electronic devices, networks, signals, communication, control and analog circuits.',
+    intro: 'This page matches the experiments of ten subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
     after: `<p>Two more subjects are matched topic by topic: <a href="${SITE}/busstop/learn/syllabus.html">Computer Organization and Architecture, CD504 (C)</a> and <a href="${SITE}/patchcord/learn/syllabus.html">Computer Networks</a>.</p>`,
     who: 'Compared with the syllabus documents of the AICTE-based scheme published by RGPV, December 2026. ZeroAPI is not connected with RGPV. Check the current scheme of your branch before you plan a course.' },
   { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Practicals in the Browser: Digital Logic, Networks, 8086 | ZeroAPI',
@@ -46,7 +46,7 @@ function html(p) {
     rows += `<tr><td><a href="#${slug(s.code)}">${e(s.name)}</a></td><td>${e(s.code)}</td><td>${e(s.tool)}</td>${cells(k)}</tr>`;
     body += `<section id="${slug(s.code)}"><h2>${e(s.name)}</h2><p class="m">${e(s.code)}, ${e(s.when)}. Tool: ${e(s.tool)}.${s.url ? ` <a href="${s.url}">Official syllabus</a>` : ''}</p>`
       + (s.units ? `<table><thead><tr><th>Unit</th><th>Topic</th><th>Read</th></tr></thead><tbody>${s.units.map(([u, t, l]) => `<tr><td>${u}</td><td>${e(t)}</td><td>${l.map(([c, name]) => `<a href="${SITE}/probetip/learn/${c}.html">${e(name)}</a>`).join(', ') || '<span class="k">Not covered</span>'}</td></tr>`).join('')}</tbody></table>` : '')
-      + `<table class="x"><thead><tr><th>No.</th><th>${p.dir === 'rgpv-labs' ? 'Experiment' : 'Practical in the syllabus'}</th><th>Match</th><th>Open the lab</th></tr></thead><tbody>${s.items.map(([t, m, l, note]) => { const w = weight(t), no = w > 1 ? `${n + 1}-${n + w}` : n + 1; n += w; return `<tr><td>${no}</td><td>${e(t.replace(/ \(practicals.*\)/, ''))}</td><td><b class="${m}">${WORD[m]}</b></td><td>${l.map((x) => `<a href="${href(x)}">${e(x[3])}</a>`).join(', ')}${l.length && note ? '<br>' : ''}${note ? `<span class="k">${e(note)}</span>` : ''}</td></tr>`; }).join('')}</tbody></table>${s.more ? `<p class="k">${e(s.more)}</p>` : ''}</section>`;
+      + `<table class="x"><thead><tr><th>No.</th><th>${s.topics ? 'Topic' : p.dir === 'rgpv-labs' ? 'Experiment' : 'Practical in the syllabus'}</th><th>Match</th><th>Open the lab</th></tr></thead><tbody>${s.items.map(([t, m, l, note]) => { const w = weight(t), no = w > 1 ? `${n + 1}-${n + w}` : n + 1; n += w; return `<tr><td>${no}</td><td>${e(t.replace(/ \(practicals.*\)/, ''))}</td><td><b class="${m}">${WORD[m]}</b></td><td>${l.map((x) => `<a href="${href(x)}">${e(x[3])}</a>`).join(', ')}${l.length && note ? '<br>' : ''}${note ? `<span class="k">${e(note)}</span>` : ''}</td></tr>`; }).join('')}</tbody></table>${s.more ? `<p class="k">${e(s.more)}</p>` : ''}</section>`;
   }
   const url = `${SITE}/${p.dir}/`, ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: p.h1, description: p.desc, url, inLanguage: 'en', author: { '@type': 'Person', name: 'Prof. Abhishek Singh', url: `${SITE}/about` } };
   return { total, html: `<!DOCTYPE html>
@@ -78,7 +78,7 @@ async function known(root) {
 }
 function check(k) {
   for (const s of [...RGPV, ...IOE]) for (const [t, , l] of s.items) for (const [tool, kind, id] of l) if (kind === 'run' ? !k[tool].labs.some((x) => x.id === id) : !k[tool].pages.has(id)) throw new Error(`syllabus ${s.code}, "${t}": ${tool} has no ${id}`);
-  for (const s of RGPV) for (const u of s.units) for (const [c] of u[2]) if (!k.probetip.lessons.some((x) => x.id === c)) throw new Error(`syllabus ${s.code}: no chapter ${c}`);
+  for (const s of RGPV) for (const u of s.units || []) for (const [c] of u[2]) if (!k.probetip.lessons.some((x) => x.id === c)) throw new Error(`syllabus ${s.code}: no chapter ${c}`);
 }
 
 /** Writes both pages into dist. @returns their addresses for the sitemap */
@@ -89,14 +89,15 @@ export async function publishSyllabus(dist) {
 
 /* ───────── the line above each lab in the tools ───────── */
 const SUBJECT = {
-  probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements' },
+  probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements', 'Analog communication': 'Analog Communication' },
   regwire: 'Digital System Design', busstop: 'Computer Organization and 8086', patchcord: 'Computer Networks',
 };
 // The topic of each ProbeTip lab. Labs that are not listed show the name of their group.
 const TOPIC = Object.fromEntries(Object.entries({
   'DC circuits': 'ohm kvl kcl divider bridge', 'Network theorems': 'superposition thevenin norton maxpower reciprocity stardelta millman', Transients: 'rc rl rlcstep parallelstep discharge', 'AC circuits and resonance': 'acseries resonance parallelres powerfactor', 'Three-phase systems': 'threephase twowattmeter', Transformers: 'transformer octest sctest trafoload noload', 'Two-port networks': 'zparams yparams yparallel hparams abcd',
-  'Diodes and wave shaping': 'diode zener clipper clipper2 clamper doubler schottky leds', 'Rectifiers and power supplies': 'halfwave fullwave bridgerect filter zenerreg regulator reg7805 lm317 dualsupply', 'Bipolar transistors': 'bjtout bjtin cbout cbin divbias switch powerswitch', 'Transistor amplifiers': 'ceamp cefreq follower twostage diffamp mirror ceres directamp trafoamp', 'Power amplifiers': 'classa classb classab', 'Field-effect transistors': 'jfetout mosfet jfetamp mosamp sourcefollower mosswitch', 'Unijunction transistor': 'ujt ujtosc',
-  'Op-amp circuits': 'inverting noninverting adder subtractor integrator differentiator comparator schmitt precision slewrate opoffset gbw', 'Active filters': 'lowpass highpass sallenkey bandpass', 'Oscillators and timers': 'wien phaseshift astable timer555 mono555 bistable555',
+  'Diodes and wave shaping': 'diode zener clipper clipper2 clamper doubler schottky leds', 'Rectifiers and power supplies': 'halfwave fullwave bridgerect filter zenerreg regulator reg7805 lm317 dualsupply ldo ldoic', 'Bipolar transistors': 'bjtout bjtin cbout cbin divbias switch powerswitch', 'Transistor amplifiers': 'ceamp cefreq follower twostage diffamp mirror ceres directamp trafoamp', 'Power amplifiers': 'classa classb classab', 'Field-effect transistors': 'jfetout mosfet jfetamp mosamp sourcefollower mosswitch', 'Unijunction transistor': 'ujt ujtosc',
+  'Op-amp circuits': 'inverting noninverting adder subtractor integrator differentiator comparator schmitt precision slewrate opoffset gbw instamp intfreq difffreq cmrr', 'Active filters': 'lowpass highpass sallenkey bandpass uaf', 'Oscillators and timers': 'wien phaseshift astable timer555 mono555 bistable555',
+  'Amplitude modulation': 'ammod amdemod ampll avc', 'Frequency modulation': 'fmmod fmslope fmpll emphasis fmult', 'Phase-locked loop': 'pll pllrange afc', 'Receivers': 'mixer superhet fmreceiver',
   'Gates and Boolean algebra': 'gates universal noruniversal demorgan', 'Combinational circuits': 'halfadder fulladder halfsub fullsub addsub multiplier parity graycode muxgates mux8 demux decoder decadder encoder sevenseg comparator4', 'Flip-flops': 'srlatch dff jkff tff masterslave jkconvert', 'Counters and registers': 'ripple synccounter decade mod6 shift johnson ring', 'A/D and D/A converters': 'r2r flashadc', 'Logic families': 'cmos ttl families',
 }).flatMap(([t, l]) => l.split(' ').map((i) => [i, t])));
 async function tags(root) {
@@ -107,7 +108,7 @@ async function tags(root) {
     for (const x of labs) {
       const s = SUBJECT[t], sub = typeof s === 'string' ? s : s[x.group];
       if (!sub) throw new Error(`${t}: no subject for the group ${x.group}`);
-      const r = []; for (const q of RGPV) { let n = 0; for (const [, , l] of q.items) { n++; if (l.some((z) => z[0] === t && z[1] === 'run' && z[2] === x.id)) { const h = r.find((z) => z[0] === q.code); if (h) h[1].push(n); else r.push([q.code, [n], slug(q.code)]); } } }
+      const r = []; for (const q of RGPV) { if (q.topics) continue; let n = 0; for (const [, , l] of q.items) { n++; if (l.some((z) => z[0] === t && z[1] === 'run' && z[2] === x.id)) { const h = r.find((z) => z[0] === q.code); if (h) h[1].push(n); else r.push([q.code, [n], slug(q.code)]); } } }
       o[x.id] = [`${sub}: ${(t === 'probetip' && TOPIC[x.id]) || x.group}`, r];
     }
     fs.writeFileSync(path.join(root, t, 'syllabus.js'), `// Subject and syllabus of each lab. Written by scripts/syllabus.js in the website, from scripts/syllabusData.js.
