@@ -20,7 +20,7 @@ const PAGES = [
     intro: 'This page matches the experiments of ten subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
     after: `<p>Two more subjects are matched topic by topic: <a href="${SITE}/busstop/learn/syllabus.html">Computer Organization and Architecture, CD504 (C)</a> and <a href="${SITE}/patchcord/learn/syllabus.html">Computer Networks</a>.</p>`,
     who: 'Compared with the syllabus documents of the AICTE-based scheme published by RGPV, December 2026. ZeroAPI is not connected with RGPV. Check the current scheme of your branch before you plan a course.' },
-  { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Labs Online (BCT, BEI): Digital Logic, Networks, Control, 8086 | ZeroAPI',
+  { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Labs Online (BCT, BEI): Digital Logic, Networks, 8085, 8086 | ZeroAPI',
     desc: `Free browser labs matched to the practicals of ${IOE.length} subjects in the IOE (Tribhuvan University) computer and electronics engineering syllabus.`,
     intro: `This page matches the practicals in ${IOE.length} subjects of the Institute of Engineering (Tribhuvan University) syllabus with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.`,
     after: '', who: 'Lab tests and project presentations are left out of the count, except in Computer Networks. Compared with the syllabus documents published by Tribhuvan University, December 2026. ZeroAPI is not connected with Tribhuvan University or the Institute of Engineering.' },
@@ -94,15 +94,15 @@ export async function publishSyllabus(dist) {
 
 /* ───────── the line above each lab in the tools ───────── */
 const SUBJECT = {
-  probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements', 'Analog communication': 'Analog Communication' },
-  regwire: 'Digital System Design', busstop: 'Computer Organization and 8086', patchcord: 'Computer Networks',
+  probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements', 'Communication': 'Communication Systems', 'Power electronics': 'Power Electronics' },
+  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: 'Computer Networks',
 };
 // The topic of each ProbeTip lab. Labs that are not listed show the name of their group.
 const TOPIC = Object.fromEntries(Object.entries({
   'DC circuits': 'ohm kvl kcl divider bridge', 'Network theorems': 'superposition thevenin norton maxpower reciprocity stardelta millman', Transients: 'rc rl rlcstep parallelstep discharge', 'AC circuits and resonance': 'acseries resonance parallelres powerfactor', 'Three-phase systems': 'threephase twowattmeter', Transformers: 'transformer octest sctest trafoload noload', 'Two-port networks': 'zparams yparams yparallel hparams abcd',
   'Diodes and wave shaping': 'diode zener clipper clipper2 clamper doubler schottky leds', 'Rectifiers and power supplies': 'halfwave fullwave bridgerect filter zenerreg regulator reg7805 lm317 dualsupply ldo ldoic', 'Bipolar transistors': 'bjtout bjtin cbout cbin divbias switch powerswitch', 'Transistor amplifiers': 'ceamp cefreq follower twostage diffamp mirror ceres directamp trafoamp', 'Power amplifiers': 'classa classb classab', 'Field-effect transistors': 'jfetout mosfet jfetamp mosamp sourcefollower mosswitch', 'Unijunction transistor': 'ujt ujtosc',
-  'Op-amp circuits': 'inverting noninverting adder subtractor integrator differentiator comparator schmitt precision slewrate opoffset gbw instamp intfreq difffreq cmrr', 'Active filters': 'lowpass highpass sallenkey bandpass uaf', 'Oscillators and timers': 'wien phaseshift astable timer555 mono555 bistable555',
-  'Amplitude modulation': 'ammod amdemod ampll avc', 'Frequency modulation': 'fmmod fmslope fmpll emphasis fmult', 'Phase-locked loop': 'pll pllrange afc', 'Receivers': 'mixer superhet fmreceiver',
+  'Op-amp circuits': 'inverting noninverting adder subtractor integrator differentiator comparator schmitt precision slewrate opoffset gbw instamp intfreq difffreq cmrr logamp antilog squarer rmsdc', 'Active filters': 'lowpass highpass sallenkey bandpass uaf ladder towthomas gyrator fdnr leapfrog', 'Oscillators and timers': 'wien phaseshift astable timer555 mono555 bistable555',
+  'Amplitude modulation': 'ammod amdemod ampll avc', 'Frequency modulation': 'fmmod fmslope fmpll emphasis fmult', 'Phase-locked loop': 'pll pllrange afc', 'Receivers': 'mixer superhet fmreceiver', 'Pulse modulation': 'pwm ppm', 'Digital modulation': 'ask', Multiplexing: 'fdm', Thyristors: 'scrvi scrlatch scrcomm scrcrowbar', 'Phase control': 'scrhalf scrrc scrujt scrsemi scrfull', 'Switching regulators': 'buck boost invert buckreg',
   'Gates and Boolean algebra': 'gates universal noruniversal demorgan', 'Combinational circuits': 'halfadder fulladder halfsub fullsub addsub multiplier parity graycode muxgates mux8 demux decoder decadder encoder sevenseg comparator4', 'Flip-flops': 'srlatch dff jkff tff masterslave jkconvert', 'Counters and registers': 'ripple synccounter decade mod6 shift johnson ring', 'A/D and D/A converters': 'r2r flashadc', 'Logic families': 'cmos ttl families',
 }).flatMap(([t, l]) => l.split(' ').map((i) => [i, t])));
 async function tags(root) {
@@ -112,7 +112,7 @@ async function tags(root) {
   for (const [t, { labs }] of Object.entries(k)) {
     const o = {};
     for (const x of labs) {
-      const s = SUBJECT[t], sub = typeof s === 'string' ? s : s[x.group];
+      const s = SUBJECT[t], sub = typeof s === 'string' ? s : s[x.group] || s['*'];
       if (!sub) throw new Error(`${t}: no subject for the group ${x.group}`);
       const r = []; for (const q of RGPV) { if (q.topics) continue; let n = 0; for (const [, , l] of q.items) { n++; if (l.some((z) => z[0] === t && z[1] === 'run' && z[2] === x.id)) { const h = r.find((z) => z[0] === q.code); if (h) h[1].push(n); else r.push([q.code, [n], slug(q.code)]); } } }
       o[x.id] = [`${sub}: ${(t === 'probetip' && TOPIC[x.id]) || x.group}`, r];

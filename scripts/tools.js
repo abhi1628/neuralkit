@@ -19,7 +19,7 @@ import { TEACHERS, FORM_JS } from './teacherPages.js';
 const CLIENT = 'ca-pub-5748273843361979';
 const TOOLS = [
   { id: 'regwire', name: 'RegWire', subject: 'Verilog tutorial', data: 'programs.js', list: 'Verilog tutorial and commented programs', what: 'Verilog programs', button: 'Lab' },
-  { id: 'busstop', name: 'BusStop', subject: 'Computer organization and 8086', data: 'programs.js', extra: 'lessons.js', list: 'Computer organization tutorial and 8086 programs', what: '8086 assembly programs', extraName: 'Calculators with steps', hash: 'machine-' },
+  { id: 'busstop', name: 'BusStop', subject: 'Computer organization, 8085 and 8086', data: 'programs.js', extra: 'lessons.js', list: 'Computer organization tutorial, 8086 and 8085 programs', what: 'assembly programs', extraName: 'Calculators with steps', hash: 'machine-' },
   { id: 'patchcord', name: 'PatchCord', subject: 'Computer networks tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Computer networks tutorial and labs', what: 'networking labs', extraName: 'Calculators with steps', hash: 'machine-' },
   { id: 'probetip', name: 'ProbeTip', subject: 'Electronics tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Circuits, signals and control: tutorial and labs', what: 'circuit labs', extraName: 'Calculators with steps', hash: 'prac-' },
 ];

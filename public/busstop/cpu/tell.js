@@ -1,12 +1,14 @@
 // Turns the record of one step into plain sentences, trips on the bus map, and answers to "why?"
 import { hx, h, bin, R16, R8, SEG, FLAG_NAMES, sg } from './cpu.js';
-const val = (v, w) => `${h(v, w)}`, ch = v => /[A-Za-z]/.test(String.fromCharCode(v)) ? `, or the letter ${String.fromCharCode(v)}` : '', dec = (v, w) => { const s = v >= (w ? 0x8000 : 0x80); return s ? `${v}, or ${v - (w ? 65536 : 256)} if signed` : String(v); };
+import { tell85, trips85, why85, place85 } from './i85.js'; const val = (v, w) => `${h(v, w)}`, ch = v => /[A-Za-z]/.test(String.fromCharCode(v)) ? `, or the letter ${String.fromCharCode(v)}` : '', dec = (v, w) => { const s = v >= (w ? 0x8000 : 0x80); return s ? `${v}, or ${v - (w ? 65536 : 256)} if signed` : String(v); };
 export const full = (v, w) => `${val(v, w)} = ${dec(v, w)}${w ? '' : ch(v)}`;
 export function place(pc, a, sr) { // the name of a memory byte
+  if (pc.k85) return place85(pc, a, sr);
   const v = pc.vars().filter(x => a >= x.addr && a < x.addr + x.len * x.size).at(-1); if (v) { const i = Math.floor((a - v.addr) / v.size); return v.len > 1 ? `${v.n}[${i}]` : v.n; } const st = pc.prog.sseg << 4; if (sr === 2 || a >= st && a < st + pc.prog.sp) return `stack ${hx(a - st & 0xffff)}`; return `memory ${hx(a, 5)}`;
 }
 const wOf = q => q.k === 's' ? 1 : q.w;
 export function tell(r, pc) {
+  if (r?.k85) return tell85(r, pc);
   if (!r) return ''; const o = []; const F = n => { const f = r.fl.find(q => q.n === n); return f ? f.v : null; }; if (r.sys) { o.push(r.sys + '.'); if (r.sys === 'End the program') return 'The program has ended.'; }
   if (r.reps > 1) { const m = r.wr.filter(q => q.k === 'm').length; return `Repeated ${r.reps} times.${m ? ` ${m} places in memory were written.` : ''} CX is now ${r.wr.filter(q => q.n === 'CX').at(-1)?.v ?? 0}.`; }
   const W = r.wr.filter(q => !(q.k === 'r' && q.n === 'SP' && r.wr.length + (r.jump ? 1 : 0) > 1)); for (const q of W.slice(0, 3)) { const n = q.k === 'm' ? place(pc, q.a, q.sr) : q.k === 'p' ? `Port ${hx(q.n)}` : q.n; o.push(`${n[0].toUpperCase() + n.slice(1)} is now ${full(q.v, wOf(q))}.`); }
@@ -16,6 +18,7 @@ export function tell(r, pc) {
 }
 // ---- the trips of one instruction: [from, to, what is carried, sentence, control signal]
 export function trips(r, pc) {
+  if (r.k85) return trips85(r, pc);
   const t = [], T = (a, b, v, say, sig) => t.push({ a, b, v, say, sig }), phys = hx((r.cs << 4) + r.ip & 0xfffff, 5), by = r.bytes.map(b => hx(b, 2)).join(' '); T('IP', 'MAR', hx(r.ip), `IP holds ${hx(r.ip)}, the address of this instruction. It goes to MAR.`); T('MAR', 'MEM', phys, `CS x 16 + IP = ${phys}. This address goes to memory, and the control unit asks for a read.`, 'Read'); T('MEM', 'MDR', by, `Memory sends the instruction: ${r.bytes.length} byte${r.bytes.length > 1 ? 's' : ''}.`); T('MDR', 'IR', by, 'The bytes move to the instruction register.'); T('IR', 'CTL', r.op, `The control unit works out that this is ${r.op}. IP has moved on to the next instruction.`);
   const mr = r.rd.filter(q => q.k === 'm'), mw = r.wr.filter(q => q.k === 'm'), rr = r.rd.filter(q => q.k === 'r' && !q.ea), rw = r.wr.filter(q => q.k === 'r' || q.k === 's'), one = r.reps > 1; const adr = q => { const e = r.ea, reg = e && e.parts.length || q.sr === 2 || /S[BW]$/.test(r.op) || !e; const s = q.sr === 2 && !(e && e.off === q.off) ? `SP gives the address ${hx(q.off)} in the stack.` : e && e.parts.length ? `The address is worked out: ${e.parts.map(p => `${p[0]} (${hx(p[1])})`).join(' + ')}${e.hasDisp && e.sdisp ? ` ${e.sdisp < 0 ? '-' : '+'} ${hx(Math.abs(e.sdisp))}` : ''} = ${hx(e.off)}.` : e ? `The address ${hx(e.off)} is part of the instruction.` : `The address is in a register: ${hx(q.off)}.`; T(reg ? 'REG' : 'IR', 'MAR', hx(q.off), s); };
   const op = r.op.replace(/^REP\w* /, ''), alu = !!r.alu, jm = r.op === 'RET' || r.op === 'IRET' || r.op === 'RETF' || r.op === 'JMP' && mr.length || r.op === 'CALL' && mr.length; for (const q of mr.slice(0, one ? 1 : 3)) { adr(q); T('MAR', 'MEM', hx(q.a, 5), `${SEG[q.sr]} x 16 + ${hx(q.off)} = ${hx(q.a, 5)}. Memory is asked to read.`, 'Read'); T('MEM', 'MDR', hx(q.v, q.w ? 4 : 2), `Memory sends ${full(q.v, q.w)}.`); if (r.sys) continue; if (r.op === 'IRET' && q !== mr[0]) { T('MDR', q === mr[1] ? 'REG' : 'FLG', hx(q.v), q === mr[1] ? 'It goes back to CS.' : 'The old flags come back.'); continue; } if (!alu && mw.length && !rw.some(z => z.n !== 'SP') && !jm) continue; T('MDR', q.why === 'ret' || jm ? 'IP' : alu ? 'ALU' : 'REG', hx(q.v, q.w ? 4 : 2), q.why === 'ret' || jm ? 'It goes to IP, so the next instruction comes from there.' : alu ? 'It goes to the ALU.' : 'It goes on to where it is needed.'); }
@@ -27,7 +30,8 @@ export function trips(r, pc) {
 // ---- why?  target: { k: 'r'|'s'|'f'|'m'|'ip', n, a, w }
 const span = n => { const i = R16.indexOf(n); if (i >= 0) return [i * 2, i * 2 + 1]; const j = R8.indexOf(n); return j < 4 ? [j * 2] : [(j - 4) * 2 + 1]; }, meets = (a, b) => span(a).some(x => span(b).includes(x));
 export function why(pc, t, before) { // the last step before `before` that changed the target
+  if (pc.k85) return why85(pc, t, before);
   const c = pc.cpu, L = c.log; let i = Math.min(before ?? L.length, L.length); while (--i >= 0) { const r = L[i]; if (t.k === 'ip') return { i, r, q: { v: r.ip1, how: r.jump ? r.jump.how : 'it moved on to the next instruction', w: 1 } }; if (t.k === 'f') { const q = r.fl.filter(z => z.n === t.n).at(-1); if (q) return { i, r, q }; if (r.op === 'POPF' || r.op === 'IRET' || r.op === 'SAHF') return { i, r, q: { v: null, why: 'all the flags were loaded together' } }; continue; } const q = r.wr.filter(z => t.k === 'm' ? z.k === 'm' && (z.a === t.a || z.w && z.a2 === t.a || t.w && z.a === t.a + 1) : t.k === z.k && (t.k === 's' ? z.n === t.n : meets(z.n, t.n))).at(-1); if (q) return { i, r, q }; } return null;
 }
-export const label = (t, pc) => t.k === 'm' ? place(pc, t.a, t.sr) : t.k === 'ip' ? 'IP' : t.n;
+export const label = (t, pc) => t.k === 'm' ? place(pc, t.a, t.sr) : t.k === 'ip' ? pc.k85 ? 'PC' : 'IP' : t.n;
 export const flagText = n => `${n}, the ${FLAG_NAMES[n]} flag`; export { bin, hx, h };

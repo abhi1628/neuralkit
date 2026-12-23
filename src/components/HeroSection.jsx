@@ -2,7 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 
 const MAP = [
-  { title: 'Labs',     desc: 'Circuits, Verilog, 8086 and computer networks, matched to the syllabus.', target: 'labs' },
+  { title: 'Labs',     desc: 'Circuits, Verilog, 8085, 8086 and computer networks, matched to the syllabus.', target: 'labs' },
   { title: 'AI tools', desc: 'Research summarizer, code explainer, MCQ generator, resume analyzer and builder, LabLens, regex and citation helpers.', target: 'tools' },
   { title: 'Learn',    desc: 'Guides, tutorial series and roadmaps for engineering students.', route: '/learn' },
   { title: 'Practice', desc: 'Run Python, C, C++, Java and JavaScript in the browser, with test cases and AI help.', target: 'playground' },

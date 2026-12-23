@@ -620,7 +620,7 @@ fs.writeFileSync(path.join(DIST, 'app.html'), template.replace('<meta name="robo
 const latest = BLOG_POSTS.filter((p) => p?.slug).slice().sort((x, y) => (isoDate(y.date) || '').localeCompare(isoDate(x.date) || '')).slice(0, 8);
 const homeHtml = page({
   urlPath: '/', title: 'ZeroAPI: Free Virtual Labs, AI Tools & Tutorials for Students',
-  description: 'Free virtual labs for circuits, Verilog, 8086 and networks, plus AI tools, tutorials and coding practice for engineering students. No signup, no installation.',
+  description: 'Free virtual labs for circuits, Verilog, 8085, 8086 and networks, plus AI tools, tutorials and coding practice for engineering students. No signup, no installation.',
   body: `<main class="pr">
 <h1>Free virtual labs and AI tools for engineering students</h1>
 <p class="lede">No signup, no API key, no paywall. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>

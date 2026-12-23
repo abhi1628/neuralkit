@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.protocol!=="file:"&&/\/busstop$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
-<title>BusStop: 8086 Emulator and Computer Organization Lab</title>
+<title>BusStop: 8086 and 8085 Emulator, Computer Organization Lab</title>
 <meta name="claude:search" content="BusStop is a computer organization and 8086 assembly lab that runs in the browser. A person writes 8086 programs, steps forwards and backwards, watches each value travel on a bus map between registers, memory and the ALU, asks why any value is what it is, and works exam numericals such as Booth, cache and pipeline step by step. Red city-bus signage with an amber LED display.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A free computer organization lab. Write 8086 assembly, watch every value travel on the bus, and solve Booth, cache, IEEE 754 and pipeline numericals step by step.">
+<meta name="description" content="A free computer organization lab. Write 8086 or 8085 assembly, watch every value travel on the bus, and solve Booth, cache, IEEE 754 and pipeline numericals step by step.">
 <link rel="canonical" href="https://zeroapi.in/busstop/">
 <meta property="og:title" content="BusStop: see inside a computer while it works">
-<meta property="og:description" content="8086 assembly in the browser, 50 commented programs, 17 step-by-step machines for COA numericals, and a full tutorial.">
+<meta property="og:description" content="8086 and 8085 assembly in the browser, 80 commented programs, 17 step-by-step machines for COA numericals, and a full tutorial.">
 <meta name="theme-color" content="#c4161c">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="styles.css">
@@ -32,7 +32,7 @@
 </section>
 <div id="job" role="region" aria-label="Current program"></div>
 <main id="main" data-view="code">
-  <h1 class="sr">BusStop: 8086 and computer organization lab</h1>
+  <h1 class="sr">BusStop: 8086, 8085 and computer organization lab</h1>
   <section id="code" aria-label="Program"><div id="ed"></div><p class="leave"><kbd>Tab</kbd> indents the line. To leave the editor, press <kbd>Esc</kbd>, then <kbd>Tab</kbd>. <kbd>F9</kbd> makes Run stop at this line.</p><div id="keys" role="group" aria-label="Keys"></div><div id="checks" aria-live="polite"></div></section>
   <section id="mid" aria-label="Inside the computer">
     <div class="opts"><label class="tk"><input type="checkbox" id="micro"><span>Show every part of a step</span></label><label class="tk"><input type="checkbox" id="guess"><span>Guess first</span></label><label class="tk">Speed <select id="pace"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></label></div>

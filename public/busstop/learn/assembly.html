@@ -11,7 +11,7 @@
 </head>
 <body class="plain">
 <header><a class="brand" href="../">BusStop</a><nav class="top"><a href="../">Lab</a><a href="../#programs">Experiments</a><a href="../#machines">Calculators</a><a href="../#learn" aria-current="page">Learn</a><a href="https://zeroapi.in/lab-programs">All Labs</a></nav></header>
-<div class="read"><nav class="toc" aria-label="Chapters"><h2>Chapters</h2><a href="what-is-inside.html"><i>1</i><span>What is inside a computer?</span></a><a href="numbers.html"><i>2</i><span>Numbers and integer arithmetic</span></a><a href="floating-point.html"><i>3</i><span>Floating-point numbers</span></a><a href="registers-and-bus.html"><i>4</i><span>Registers, ALU and the system bus</span></a><a href="instructions.html"><i>5</i><span>Instructions and addressing modes</span></a><a href="8086.html"><i>6</i><span>Case study: the Intel 8086</span></a><a href="assembly.html" aria-current="page"><i>7</i><span>Writing assembly language</span></a><a href="cycle-and-interrupts.html"><i>8</i><span>The instruction cycle and interrupts</span></a><a href="control-unit.html"><i>9</i><span>The control unit</span></a><a href="memory.html"><i>10</i><span>Memory: RAM, ROM and the address map</span></a><a href="cache.html"><i>11</i><span>Cache memory</span></a><a href="storage.html"><i>12</i><span>Secondary storage</span></a><a href="input-output.html"><i>13</i><span>Input and output</span></a><a href="buses.html"><i>14</i><span>PCI, PCI Express, SCSI and USB</span></a><a href="parallel.html"><i>15</i><span>Pipelining and parallel processing</span></a><a href="risc-and-arm.html"><i>16</i><span>RISC, CISC and ARM</span></a><a href="syllabus.html"><i>17</i><span>Your syllabus, topic by topic</span></a></nav>
+<div class="read"><nav class="toc" aria-label="Chapters"><h2>Chapters</h2><a href="what-is-inside.html"><i>1</i><span>What is inside a computer?</span></a><a href="numbers.html"><i>2</i><span>Numbers and integer arithmetic</span></a><a href="floating-point.html"><i>3</i><span>Floating-point numbers</span></a><a href="registers-and-bus.html"><i>4</i><span>Registers, ALU and the system bus</span></a><a href="instructions.html"><i>5</i><span>Instructions and addressing modes</span></a><a href="8086.html"><i>6</i><span>Case study: the Intel 8086</span></a><a href="assembly.html" aria-current="page"><i>7</i><span>Writing assembly language</span></a><a href="8085.html"><i>8</i><span>The 8085 microprocessor</span></a><a href="cycle-and-interrupts.html"><i>9</i><span>The instruction cycle and interrupts</span></a><a href="control-unit.html"><i>10</i><span>The control unit</span></a><a href="memory.html"><i>11</i><span>Memory: RAM, ROM and the address map</span></a><a href="cache.html"><i>12</i><span>Cache memory</span></a><a href="storage.html"><i>13</i><span>Secondary storage</span></a><a href="input-output.html"><i>14</i><span>Input and output</span></a><a href="buses.html"><i>15</i><span>PCI, PCI Express, SCSI and USB</span></a><a href="parallel.html"><i>16</i><span>Pipelining and parallel processing</span></a><a href="risc-and-arm.html"><i>17</i><span>RISC, CISC and ARM</span></a><a href="syllabus.html"><i>18</i><span>Your syllabus, topic by topic</span></a></nav>
 <article><h1>Writing assembly language</h1><p>Machine code is numbers. <b>Assembly language</b> gives each of these instructions a short name, and an <b>assembler</b> translates the names into numbers. One line of assembly makes one machine instruction, which is why it shows you exactly what the processor does.</p><h2>The shape of a program</h2><pre><b>.MODEL</b> SMALL          <i>; one segment for code and one for data</i>
 <b>.STACK</b> <u>100H</u>           <i>; 256 bytes for the stack</i>
 <b>.DATA</b>                 <i>; variables go here</i>
@@ -19,7 +19,7 @@
 <b>.CODE</b>                 <i>; instructions go here</i>
 START:
     <b>MOV</b> AX, @DATA     <i>; point DS at the data</i>
-    <b>MOV</b> DS, AX
+    <b>MOV</b> <b>DS</b>, AX
 
     <i>; ... your work ...</i>
 
@@ -33,7 +33,7 @@ START:
 <b>.CODE</b>
 START:
     <b>MOV</b> AX, @DATA
-    <b>MOV</b> DS, AX
+    <b>MOV</b> <b>DS</b>, AX
     <b>LEA</b> DX, ASK
     <b>MOV</b> AH, <u>9</u>
     <b>INT</b> <u>21H</u>
@@ -45,7 +45,7 @@ START:
     <b>MOV</b> AH, <u>4CH</u>
     <b>INT</b> <u>21H</u>
 <b>END</b> START</pre><a class="runit" href="../#run-assembly-1">Run it in the Lab</a></div><div class="task"><h2>Now see it happen</h2><p>Open "Print a number in decimal" and use Guess first on it.</p><a class="runit" href="../#run-print-number">Open it in the Lab</a><details><summary>What you should find</summary><p>The digits are pushed as 6, 9, 0, 4 and popped as 4, 0, 9, 6.</p></details></div><details class="viva"><summary>What is the difference between an instruction and a directive?</summary><p>An instruction becomes machine code and is run by the processor. A directive tells the assembler something and makes no machine code.</p></details><details class="viva"><summary>Why does an assembler need two passes?</summary><p>A program can use a label before it is defined. The first pass collects the addresses of all the labels and the second pass uses them.</p></details><details class="viva"><summary>What is the difference between MOV BX, X and LEA BX, X?</summary><p>MOV copies the value stored in X. LEA puts the address of X in BX.</p></details>
-<nav class="nextprev"><a href="8086.html">Before: Case study: the Intel 8086</a><a href="cycle-and-interrupts.html">Next: The instruction cycle and interrupts</a></nav>
+<nav class="nextprev"><a href="8086.html">Before: Case study: the Intel 8086</a><a href="8085.html">Next: The 8085 microprocessor</a></nav>
 <p class="fineprint">© 2026 Abhishek Singh. All rights reserved.</p></article></div>
 </body>
 </html>

@@ -3,6 +3,7 @@
 const P = (i, n) => ['probetip', 'run', i, n], R = (i, n) => ['regwire', 'run', i, n], C = (t, s, n) => [t, 'solve', s, n];
 const S = (s, n) => C('probetip', s, n);
 const N = (i, n) => ['patchcord', 'run', i, n];
+const B = (i, n) => ['busstop', 'run', i, n];
 const Y = 'yes', H = 'part', X = 'no';
 
 export const RGPV = [
@@ -198,11 +199,11 @@ export const IOE = [
       ["Designing a complete network", "yes", [["patchcord", "run", "two-offices", "Two offices"], ["patchcord", "run", "college", "A small college network"]], ""],
       ["Presentation and review", "no", [], "Lab record can be printed"],
     ] },
-  { name: "Microprocessors", code: "ENEX 201", when: "Year 2, Part I", tool: "BusStop (8086 only)",
+  { name: "Microprocessors", code: "ENEX 201", when: "Year 2, Part I", tool: "BusStop (8085 and 8086)",
     url: "https://portal.tu.edu.np/downloads/2025_10_09_19_16_55.pdf",
     items: [
       ["The programming kit", "no", [], "Needs the kit"],
-      ["8085: data transfer, arithmetic, logic, branching, stack, multiplication (practicals 2 to 6)", "no", [], "BusStop runs 8086 code, not 8085"],
+      ["8085: data transfer, arithmetic, logic, branching, stack, multiplication (practicals 2 to 6)", "yes", [B("x85-move", "Move data"), B("x85-add", "Add"), B("x85-sub", "Subtract"), B("x85-bcd", "BCD addition"), B("x85-logic", "Logic"), B("x85-larger", "Compare and branch"), B("x85-sort", "Sorting"), B("x85-stack", "Stack"), B("x85-call", "Subroutine"), B("x85-mul-add", "Multiply by adding"), B("x85-mul-shift", "Multiply by shifting"), B("x85-div", "Divide")], "27 ready 8085 programs"],
       ["Entering and running programs with DEBUG", "part", [["busstop", "run", "first", "Your first program"]], "Own step-by-step view, not DEBUG"],
       ["Simple 8086 programs", "yes", [["busstop", "run", "add8", "Add two numbers"], ["busstop", "run", "mul8", "Multiply"], ["busstop", "run", "largest", "Largest in an array"]], ""],
       ["Input and output with INT 21H", "yes", [["busstop", "run", "echo", "Read a key"], ["busstop", "run", "print-number", "Print a number"], ["busstop", "run", "read-number", "Read a number"]], ""],
@@ -262,9 +263,9 @@ export const IOE = [
       ['Characteristics of an op-amp', Y, [P('slewrate', 'Slew rate'), P('opoffset', 'Offset and bias current'), P('gbw', 'Gain-bandwidth'), P('cmrr', 'CMRR')], ''],
       ['4-bit D-to-A converter', Y, [P('r2r', 'R-2R ladder')], ''],
       ['Differential and instrumentation amplifiers', Y, [P('subtractor', 'Difference amplifier'), P('instamp', 'Instrumentation amplifier')], ''],
-      ['Logarithmic amplifier, multiplier, RMS to DC', H, [P('ammod', 'Multiplier (MPY634)'), P('precision', 'Precision rectifier')], 'No ready lab for the logarithmic amplifier or for RMS to DC'],
-      ['Switched voltage regulator', X, [], 'ProbeTip has linear regulators only'],
-      ['SCR circuits', X, [], 'There is no SCR in ProbeTip'],
+      ['Logarithmic amplifier, multiplier, RMS to DC', Y, [P('logamp', 'Logarithmic amplifier'), P('antilog', 'Antilog amplifier'), P('squarer', 'Multiplier'), P('rmsdc', 'RMS to DC')], ''],
+      ['Switched voltage regulator', Y, [P('buck', 'Buck'), P('boost', 'Boost'), P('invert', 'Inverting'), P('buckreg', 'With feedback')], ''],
+      ['SCR circuits', Y, [P('scrvi', 'V-I curve'), P('scrlatch', 'Latching'), P('scrrc', 'RC firing'), P('scrujt', 'UJT firing'), P('scrhalf', 'Half-wave'), P('scrsemi', 'Half-controlled bridge'), P('scrfull', 'Full converter'), P('scrcomm', 'Switching off')], ''],
       ['Stepper motor with a driver and Arduino', X, [], 'Needs the hardware'],
     ] },
   { name: 'Control System', code: 'ENEE 204', when: 'Year 2, Part I', tool: 'ProbeTip', url: 'https://portal.tu.edu.np/downloads/2025_10_14_15_05_52.pdf',
@@ -280,8 +281,8 @@ export const IOE = [
       ['Measurement and accuracy: analog and digital meters', H, [P('dmm', 'Digital multimeter'), P('bridge', 'Wheatstone bridge')], 'Digital meter only'],
       ['Modelling an instrumentation system', H, [P('instamp', 'Instrumentation amplifier'), P('strain', 'Bridge and strain gauge')], 'In ProbeTip instead of LabVIEW, Proteus or MATLAB'],
       ['Resistive, capacitive and inductive transducers', H, [P('strain', 'Strain gauge'), P('rtd', 'RTD'), P('thermistor', 'Thermistor'), P('lvdt', 'LVDT'), P('rvdt', 'RVDT')], 'No capacitive transducer, no actuators'],
-      ['Assembly and simple I/O with 8085 and 8255', X, [], 'BusStop runs 8086 code, without the 8255'],
-      ['LEDs, seven-segment display, motors', H, [P('leds', 'LEDs'), P('sevenseg', 'BCD to 7-segment'), P('powerswitch', 'Switching 1 A')], 'The circuits only, without a processor'],
+      ['Assembly and simple I/O with 8085 and 8255', Y, [B('x85-lamps', 'Running light'), B('x85-switches', 'Switches and lamps'), B('x85-interrupt', 'Interrupt')], '8255 in mode 0'],
+      ['LEDs, seven-segment display, motors', H, [B('x85-lamps', 'LEDs'), B('x85-seven', '7-segment display'), B('x85-stepper', 'Stepper motor'), P('powerswitch', 'Switching 1 A')], 'No DC motor on the processor'],
       ['ADC and DAC', H, [P('flashadc', 'Flash ADC'), P('r2r', 'R-2R DAC'), S('quantization-error-calculator', 'Quantization error')], 'The converters only, without a processor'],
     ] },
   { name: 'Signals and Systems', code: 'ENEX 255', when: 'Year 2, Part II', tool: 'ProbeTip step-by-step calculators', url: 'https://portal.tu.edu.np/downloads/2025_10_09_19_16_43.pdf',
@@ -295,24 +296,24 @@ export const IOE = [
   { name: 'Filter Design', code: 'ENEX 301', when: 'Year 3, Part I', tool: 'ProbeTip with the Bode plotter', url: 'https://portal.tu.edu.np/downloads/2025_11_12_13_12_33.pdf',
     items: [
       ['Analysis of passive and active filters', Y, [P('lpfstep', 'Passive RC'), P('resonance', 'Passive RLC'), P('lowpass', 'Active low-pass'), P('highpass', 'Active high-pass'), P('bandpass', 'Band-pass')], ''],
-      ['Passive filter design from a normalized circuit', H, [P('lpfstep', 'RC'), P('resonance', 'RLC')], 'Scale the values by hand, then check them on the Bode plotter'],
-      ['Tow-Thomas biquad', H, [P('uaf', 'Universal active filter')], 'A related circuit with two integrators, not Tow-Thomas itself'],
+      ['Passive filter design from a normalized circuit', H, [P('ladder', 'LC ladder'), P('lpfstep', 'RC'), P('resonance', 'RLC')], 'Scale the values by hand, then check them on the Bode plotter'],
+      ['Tow-Thomas biquad', Y, [P('towthomas', 'Tow-Thomas'), P('uaf', 'Universal active filter')], ''],
       ['Sallen-Key biquad', Y, [P('sallenkey', 'Second-order low-pass')], ''],
-      ['Simulated inductors and FDNR', X, [], 'No ready lab'],
-      ['Leapfrog simulation', X, [], 'No ready lab'],
+      ['Simulated inductors and FDNR', Y, [P('gyrator', 'Simulated inductor'), P('fdnr', 'Low-pass with an FDNR')], ''],
+      ['Leapfrog simulation', Y, [P('ladder', 'The LC ladder'), P('leapfrog', 'The same as a leapfrog filter')], ''],
     ] },
   { name: 'Communication Systems', code: 'ENEX 351', when: 'Year 3, Part II', tool: 'ProbeTip', url: 'https://portal.tu.edu.np/downloads/ENEX351COMMUNICATIONSYSTEMS_2026_04_25_10_08_51.pdf',
     items: [
       ['Review of signals', Y, [S('standard-signals', 'Standard signals')], 'In the browser instead of MATLAB'],
       ['Amplitude modulation and demodulation', Y, [P('ammod', 'Modulator'), P('amdemod', 'Envelope detector'), P('superhet', 'Superhet receiver'), S('amplitude-modulation-calculator', 'Calculator')], ''],
       ['Frequency modulation and demodulation', Y, [P('fmmod', 'Modulator with a VCO'), P('fmslope', 'Slope detector'), P('fmpll', 'PLL'), S('fm-bandwidth-carson-rule-bessel', "Carson's rule")], ''],
-      ['Pulse modulation', H, [S('natural-and-flat-top-sampling-simulator', 'PAM: natural and flat-top')], 'No PWM or PPM'],
-      ['ASK', H, [P('ammod', 'AM modulator')], 'Change the message to a square wave. No detector for it'],
+      ['Pulse modulation', Y, [S('natural-and-flat-top-sampling-simulator', 'PAM: natural and flat-top'), P('pwm', 'PWM'), P('ppm', 'PPM')], ''],
+      ['ASK', Y, [P('ask', 'Modulator and detector')], ''],
       ['FSK', Y, [S('bpsk-qpsk-bfsk-simulator', 'Choose BFSK')], 'With noise and a receiver'],
       ['Line coding', Y, [C('patchcord', 'line-coding-nrz-manchester', 'NRZ, AMI and Manchester')], ''],
       ['PCM', Y, [S('pcm-tdm-calculator', 'PCM'), S('quantization-error-calculator', 'Quantization')], ''],
-      ['DPCM and delta modulation', X, [], 'Not included'],
-      ['FDM and TDM', H, [S('pcm-tdm-calculator', 'TDM')], 'No FDM'],
+      ['DPCM and delta modulation', Y, [S('delta-modulation-calculator', 'Delta modulation'), S('dpcm-calculator', 'DPCM')], ''],
+      ['FDM and TDM', Y, [P('fdm', 'FDM with two channels'), S('fdm-bandwidth-calculator', 'FDM plan'), S('pcm-tdm-calculator', 'TDM')], ''],
     ] },
   { name: 'Telecommunication and Computer Networks', code: 'ENEX 352', when: 'Year 3, Part II', tool: 'PatchCord', url: 'https://portal.tu.edu.np/downloads/ENEX352TELECOMMUNICATIONAND_2026_04_25_10_09_08.pdf',
     items: [

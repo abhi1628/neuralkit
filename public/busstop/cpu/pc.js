@@ -1,5 +1,7 @@
 // The rest of the computer: loads a program, provides the DOS screen and keyboard services (INT 21H and friends), and runs it.
-import { Cpu, CpuError, hx, R8 } from './cpu.js'; import { assemble, AsmError } from './asm.js'; export { AsmError, CpuError };
+import { Cpu, CpuError, hx, R8 } from './cpu.js'; import { assemble, AsmError } from './asm.js'; import { PC85, which } from './i85.js'; export { AsmError, CpuError };
+/** The right computer for a program: 8085 or 8086. `k85` decides when the text doesn't tell. */
+export const boot = (src, prog, k85) => (k85 ?? (prog ? prog.k85 : which(src) === 85)) ? new PC85(src, prog) : new PC(src, prog);
 export class PC {
   constructor(src, prog) { this.src = src; this.prog = prog || assemble(src); this.input = ''; this.reset(); }
   reset(input = this.typed || '') {
