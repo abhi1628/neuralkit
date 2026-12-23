@@ -1,0 +1,950 @@
+Roll Request,Status,Date,Handled by,Subject
+R547,Apply for revaluation,02/11/2026 10:07,Student,Mathematics
+R591,Apply for revaluation,02/11/2026 11:54,Student,DBMS
+R642,Apply for revaluation,02/11/2026 12:45,Student,Mathematics
+R547,Pay fee,02/11/2026 13:10,Student,Mathematics
+R547,Pay fee,02/11/2026 13:10,Student,Mathematics
+R591,Pay fee,02/11/2026 14:22,Student,DBMS
+R656,Apply for revaluation,02/11/2026 14:50,Student,DBMS
+R670,Apply for revaluation,03/11/2026 10:21,Student,Mathematics
+R600,Apply for revaluation,03/11/2026 10:24,Student,DBMS
+R606,Apply for revaluation,03/11/2026 10:45,Student,Physics
+R656,pay fee,03/11/2026 10:46,Student,DBMS
+R525,Apply for revaluation,03/11/2026 10:56,Student,Physics
+R530,Apply for revaluation,03/11/2026 10:58,Student,Physics
+R642,Pay fee,03/11/2026 11:01,Student,Mathematics
+R524,Apply for revaluation,03/11/2026 11:08,Student,DBMS
+R599,Apply for revaluation,03/11/2026 11:14,Student,Data Structures
+R595,Apply for revaluation,03/11/2026 11:19,Student,Data Structures
+R600,Pay Fee ,03/11/2026 11:58,Student,DBMS
+R530,Pay fee,03/11/2026 12:31,Student,Physics
+R530,Pay fee,03/11/2026 12:31,Student,Physics
+R670,Pay fee,03/11/2026 12:45,Student,Mathematics
+R606,Pay fee,03/11/2026 13:53,Student,Physics
+R606,Pay fee,03/11/2026 13:53,Student,Physics
+R599,Pay fee,03/11/2026 14:23,Student,Data Structures
+R524,Pay fee,03/11/2026 14:53,Student,DBMS
+R524,Pay fee,03/11/2026 14:53,Student,DBMS
+R595,Pay Fee ,03/11/2026 15:08,Student,Data Structures
+R525,Pay fee,03/11/2026 16:43,Student,Physics
+R616,Apply for revaluation,04/11/2026 10:11,Student,Mathematics
+R537,Apply for revaluation,04/11/2026 10:14,Student,DBMS
+R591,Get answer book,04/11/2026 10:24,Exam cell,DBMS
+R609,Apply for revaluation,04/11/2026 10:27,Student,DBMS
+R545,Apply for revaluation,04/11/2026 10:45,Student,Mathematics
+R653,Apply for revaluation,04/11/2026 10:46,Student,Data Structures
+R578,Apply for revaluation,04/11/2026 10:47,Student,Data Structures
+R647,Apply for revaluation,04/11/2026 10:49,Student,Data Structures
+R623,Apply for revaluation,04/11/2026 11:09,Student,Physics
+R587,Apply for revaluation,04/11/2026 11:18,Student,Mathematics
+R537,Pay fee,04/11/2026 12:12,Student,DBMS
+R595,Get answer book,04/11/2026 12:17,Exam cell,Data Structures
+R647,Pay fee,04/11/2026 12:21,Student,Data Structures
+R616,Pay fee,04/11/2026 12:57,Student,Mathematics
+R623,Pay fee,04/11/2026 13:24,Student,Physics
+R578,Pay fee,04/11/2026 13:46,Student,Data Structures
+R587,Pay fee,04/11/2026 14:36,Student,Mathematics
+R599,Get answer book,04/11/2026 14:51,Exam cell,Data Structures
+R609,Pay fee,04/11/2026 16:41,Student,DBMS
+R638,Apply for revaluation,04/11/2026 16:54,Student,Data Structures
+R575,Apply for revaluation,05/11/2026 10:00,Student,Data Structures
+,pay fee,05/11/2062 10:17,Student,Data Structures
+R549,Apply for revaluation,05/11/2026 10:25,Student,Mathematics
+R670,Get answer book,05/11/2026 10:26,Exam cell,Mathematics
+R668,Apply for revaluation,05/11/2026 10:32,Student,DBMS
+R668,Apply for revaluation,05/11/2026 10:32,Student,DBMS
+R524,Get answer book,05/11/2026 10:43,Exam cell,DBMS
+R530,Get answer book,05/11/2026 10:46,Exam cell,Physics
+R547,Get answer book,05/11/2026 10:51,Exam cell,Mathematics
+R526,Apply for revaluation,05/11/2026 10:53,Student,DBMS
+R605,Apply for revaluation,05/11/2026 11:04,Student,Physics
+R545,Pay fee,05/11/2026 11:16,Student,Mathematics
+R638,Pay fee,05/11/2026 11:22,Student,Data Structures
+R649,Apply for revaluation,05/11/2026 11:25,Student,Data Structures
+R526,PAY FEE,05/11/2026 12:40,Student,DBMS
+R609,Get answer book,05/11/2026 13:01,Exam cell,DBMS
+R642,Get answer book,05/11/2026 13:10,Exam cell,Mathematics
+R575,Pay fee,05/11/2026 13:11,Student,Data Structures
+R649,Pay fee,05/11/2026 13:14,Student,Data Structures
+R605,Pay fee,05/11/2026 14:20,Student,Physics
+R656,Get answer book,05/11/2026 15:13,Exam cell,DBMS
+R549,pay fee,05/11/2026 15:13,Student,Mathematics
+R668,Pay fee,05/11/2026 16:11,Student,DBMS
+R525,Check again,06/11/2026 10:00,Examiner 3,Physics
+R668,Get answer book,06/11/2026 10:08,Exam cell,DBMS
+R501,Apply for revaluation,06/11/2026 10:09,Student,DBMS
+R587,Get answer book,06/11/2026 10:14,Exam cell,Mathematics
+R670,Check again,06/11/2026 10:23,Examiner 3,Mathematics
+R604,Apply for revaluation,06/11/2026 10:28,Student,DBMS
+R646,Apply for revaluation,06/11/2026 10:32,Student,Mathematics
+R623,Get answer book,06/11/2026 10:33,Exam cell,Physics
+R667,Apply for revaluation,06/11/2026 10:39,Student,DBMS
+R600,Get answer book,06/11/2026 10:57,Exam cell,DBMS
+R600,Get answer book,06/11/2026 10:57,Exam cell,DBMS
+R616,Get answer book,06/11/2026 11:00,Exam cell,Mathematics
+R679,Apply for revaluation,06/11/2026 11:12,Student,Data Structures
+R531,Apply for revaluation,06/11/2026 11:21,Student,DBMS
+R605,Get answer book,06/11/2026 11:22,Exam cell,Physics
+,Pay fee,06/11/2026 11:49,Student,Mathematics
+R604,Pay fee,06/11/2026 12:00,Student,DBMS
+R604,Pay fee,06/11/2026 12:00,Student,DBMS
+R501,Pay fee,06/11/2026 13:09,Student,DBMS
+R567,Apply for revaluation,06/11/2026 13:12,Student,Mathematics
+R571,Apply for revaluation,06/11/2026 13:47,Student,Physics
+R531,Pay fee,06/11/2026 14:00,Student,DBMS
+R667,Pay fee,06/11/2026 14:49,Student,DBMS
+R667,Pay fee,06/11/2026 14:49,Student,DBMS
+R537,Get answer book,06/11/2026 14:51,Exam cell,DBMS
+R679,Pay fee,06/11/2026 15:07,Student,Data Structures
+R606,Get answer book,06/11/2026 15:14,Exam cell,Physics
+R571,pay fee,06/11/2026 17:19,Student,Physics
+R634,Apply for revaluation,07/11/2026 10:01,Student,Data Structures
+R578,Check again,07/11/2026 10:13,Examiner 2,Data Structures
+R567,Pay fee,07/11/2026 10:18,Student,Mathematics
+R629,Apply for revaluation,07/11/2026 10:23,Student,Physics
+R629,Apply for revaluation,07/11/2026 10:23,Student,Physics
+R654,Apply for revaluation,07/11/2026 10:34,Student,Physics
+R525,Publish result,07/11/2026 10:36,Exam cell,Physics
+R557,Apply for revaluation,07/11/2026 11:02,Student,Mathematics
+R552,Apply for revaluation,07/11/2026 11:11,Student,Mathematics
+R638,Get answer book,07/11/2026 11:16,Exam cell,Data Structures
+R670,Publish result,07/11/2026 11:26,Exam cell,Mathematics
+R512,Apply for revaluation,07/11/2026 11:29,Student,DBMS
+R615,Apply for revaluation,07/11/2026 11:52,Student,DBMS
+R538,Apply for revaluation,07/11/2026 11:53,Student,Data Structures
+R629,PAY FEE,07/11/2026 11:59,Student,Physics
+R654,Pay fee,07/11/2026 12:46,Student,Physics
+R549,Get answer book,07/11/2026 13:18,Exam cell,Mathematics
+R552,PAY FEE,07/11/2026 13:24,Student,Mathematics
+R526,Get answer book,07/11/2026 14:04,Exam cell,DBMS
+R634,Pay fee,07/11/2026 14:08,Student,Data Structures
+R512,Pay fee,07/11/2026 14:31,Student,DBMS
+R557,Pay fee,07/11/2026 14:35,Student,Mathematics
+R565,Apply for revaluation,07/11/2026 14:39,Student,Data Structures
+R572,Apply for revaluation,07/11/2026 15:30,Student,Physics
+R656,Check again,07/11/2026 15:41,Examiner 3,DBMS
+R565,Pay fee,07/11/2026 16:37,Student,Data Structures
+R575,Get answer book,07/11/2026 16:50,Exam cell,Data Structures
+R538,Pay fee,07/11/2026 16:58,Student,Data Structures
+R679,Get answer book,07/11/2026 16:59,Exam cell,Data Structures
+,Pay Fee ,07/11/2026 17:26,Student,Physics
+R534,Apply for revaluation,09/11/2026 10:08,Student,Mathematics
+R554,Apply for revaluation,09/11/2026 10:11,Student,Mathematics
+R591,Check again,09/11/2026 10:22,Examiner 1,DBMS
+R527,Apply for revaluation,09/11/2026 10:23,Student,Data Structures
+R547,Check again,09/11/2026 10:25,Examiner 2,Mathematics
+R512,Get answer book,09/11/2026 10:26,Exam cell,DBMS
+R512,Get answer book,09/11/2026 10:26,Exam cell,DBMS
+R629,Get answer book,09/11/2026 10:28,Exam cell,Physics
+R637,Apply for revaluation,09/11/2026 10:30,Student,Data Structures
+R615,Pay fee,09/11/2026 10:32,Student,DBMS
+R679,Check again,09/11/2026 10:33,Examiner 2,Data Structures
+R596,Apply for revaluation,09/11/2026 10:33,Student,Mathematics
+R660,Apply for revaluation,09/11/2026 10:34,Student,Data Structures
+R593,Apply for revaluation,09/11/2026 10:40,Student,DBMS
+R623,Check again,09/11/2062 10:40,Examiner 3,Physics
+R658,Apply for revaluation,09/11/2026 10:42,Student,Physics
+R531,Get answer book,09/11/2026 10:43,Exam cell,DBMS
+R651,Apply for revaluation,09/11/2026 10:46,Student,Data Structures
+R578,Change marks,09/11/2026 10:50,Exam cell,Data Structures
+R549,Check again,09/11/2026 10:50,Examiner 1,Mathematics
+R552,Get answer book,09/11/2026 10:51,Exam cell,Mathematics
+R598,Apply for revaluation,09/11/2026 10:56,Student,DBMS
+R580,Apply for revaluation,09/11/2026 10:59,Student,Mathematics
+R567,Get answer book,09/11/2026 10:59,Exam cell,Mathematics
+R656,Change marks,09/11/2026 11:00,Exam cell,DBMS
+R574,Apply for revaluation,09/11/2026 11:00,Student,DBMS
+R561,Apply for revaluation,09/11/2026 11:02,Student,Physics
+R664,Apply for revaluation,09/11/2026 11:04,Student,Data Structures
+R649,Check again,09/11/2026 11:05,Examiner 1,Data Structures
+R572,Get answer book,09/11/2026 11:09,Exam cell,Physics
+R667,Get answer book,09/11/2026 11:13,Exam cell,DBMS
+R582,Apply for revaluation,09/11/2026 11:13,Student,Mathematics
+R524,Check again,09/11/2026 11:14,Examiner 3,DBMS
+R609,Check again,09/11/2026 11:15,Examiner 2,DBMS
+R537,Check again,09/11/2026 11:17,Examiner 3,DBMS
+R562,Apply for revaluation,09/11/2026 11:18,Student,DBMS
+R604,Check again,09/11/2026 11:19,Examiner 3,DBMS
+R653,Get answer book,09/11/2026 11:20,Exam cell,Data Structures
+R642,Check again,09/11/2026 11:21,Examiner 2,Mathematics
+R666,Apply for revaluation,09/11/2026 11:22,Student,DBMS
+R527,Pay fee,09/11/2026 11:37,Student,Data Structures
+R596,Pay fee,09/11/2026 11:53,Student,Mathematics
+R660,Pay fee,09/11/2026 12:08,Student,Data Structures
+R534,Pay fee,09/11/2026 12:11,Student,Mathematics
+R598,Pay fee,09/11/2026 12:46,Student,DBMS
+R561,Pay fee,09/11/2026 12:54,Student,Physics
+R658,Pay fee,09/11/2026 12:54,Student,Physics
+R580,Pay fee,09/11/2026 13:11,Student,Mathematics
+R602,Apply for revaluation,09/11/2026 13:20,Student,Data Structures
+R666,pay fee,09/11/2026 13:28,Student,DBMS
+R651,Pay fee,09/11/2026 13:29,Student,Data Structures
+R646,Check again,09/11/2026 13:31,Examiner 3,Mathematics
+R664,Pay fee,09/11/2026 13:51,Student,Data Structures
+R562,Pay fee,09/11/2026 14:16,Student,DBMS
+R539,Apply for revaluation,09/11/2026 14:19,Student,Physics
+R530,Check again,09/11/2026 14:23,Examiner 2,Physics
+R593,PAY FEE,09/11/2026 14:31,Student,DBMS
+R582,pay fee,09/11/2026 14:51,Student,Mathematics
+,PAY FEE,09/11/2026 15:14,Student,Data Structures
+R637,Pay fee,09/11/2026 16:06,Student,Data Structures
+R554,Pay fee,09/11/2026 16:11,Student,Mathematics
+,Get answer book,09/11/2026 16:25,Exam cell,Data Structures
+R545,Get answer book,09/11/2026 16:35,Exam cell,Mathematics
+R574,PAY FEE,09/11/2026 17:29,Student,DBMS
+R533,Apply for revaluation,10/11/2026 10:05,Student,Mathematics
+R571,Get answer book,10/11/2026 10:10,Exam cell,Physics
+R668,Check again,10/11/2026 10:12,Examiner 3,DBMS
+R565,Get answer book,10/11/2026 10:19,Exam cell,Data Structures
+R567,Check again,10/11/2026 10:22,Examiner 2,Mathematics
+R651,Get answer book,10/11/2026 10:27,Exam cell,Data Structures
+R524,Publish result,10/11/2026 10:27,Exam cell,DBMS
+R625,Apply for revaluation,10/11/2026 10:30,Student,Mathematics
+R595,Check again,10/11/2026 10:34,Examiner 1,Data Structures
+R547,Publish result,10/11/2026 10:34,Exam cell,Mathematics
+R606,Check again,10/11/2026 10:35,Examiner 2,Physics
+R563,Apply for revaluation,10/11/2026 10:36,Student,Physics
+R539,Pay fee,10/11/2026 10:37,Student,Physics
+R611,Apply for revaluation,10/11/2026 10:39,Student,DBMS
+R605,Check again,10/11/2026 10:42,Examiner 1,Physics
+R604,Publish result,10/11/2026 10:43,Exam cell,DBMS
+R599,Check again,10/11/2026 10:55,Examiner 3,Data Structures
+R645,Apply for revaluation,10/11/2026 10:55,Student,Mathematics
+R633,Apply for revaluation,10/11/2026 10:57,Student,Physics
+R530,Change marks,10/11/2026 11:00,Exam cell,Physics
+R557,Get answer book,10/11/2026 11:04,Exam cell,Mathematics
+R656,Publish result,10/11/2026 11:09,Exam cell,DBMS
+R634,Get answer book,10/11/2026 11:17,Exam cell,Data Structures
+R538,Check again,10/11/2026 11:19,Examiner 1,Data Structures
+R679,Publish result,10/11/2026 12:50,Exam cell,Data Structures
+R629,Check again,10/11/2026 12:54,Examiner 2,Physics
+R673,Apply for revaluation,10/11/2026 12:56,Student,Physics
+R504,Apply for revaluation,10/11/2026 12:59,Student,Mathematics
+R611,pay fee,10/11/2026 13:00,Student,DBMS
+R633,PAY FEE,10/11/2026 13:11,Student,Physics
+R645,Pay fee,10/11/2026 13:48,Student,Mathematics
+R645,Pay fee,10/11/2026 13:48,Student,Mathematics
+R623,Publish result,10/11/2026 14:00,Exam cell,Physics
+R625,Pay fee,10/11/2026 14:04,Student,Mathematics
+R563,Pay fee,10/11/2026 14:06,Student,Physics
+R609,Publish result,10/11/2026 14:17,Exam cell,DBMS
+R533,Pay fee,10/11/2026 14:17,Student,Mathematics
+R526,Check again,10/11/2026 15:24,Examiner 3,DBMS
+R541,Apply for revaluation,11/11/2026 10:14,Student,DBMS
+R646,Change marks,11/11/2026 10:18,Exam cell,Mathematics
+R668,Publish result,11/11/2026 10:19,Exam cell,DBMS
+R638,Check again,11/11/2026 10:19,Examiner 3,Data Structures
+R673,Pay fee,11/11/2026 10:20,Student,Physics
+R554,Get answer book,11/11/2026 10:28,Exam cell,Mathematics
+R600,Check again,11/11/2026 10:30,Examiner 2,DBMS
+,Get answer book,11/11/2026 10:43,Exam cell,DBMS
+R605,Publish result,11/11/2026 10:46,Exam cell,Physics
+R605,Publish result,11/11/2026 10:46,Exam cell,Physics
+R676,Apply for revaluation,11/11/2026 10:48,Student,Mathematics
+R578,Publish result,11/11/2026 10:49,Exam cell,Data Structures
+R534,Get answer book,11/11/2026 10:53,Exam cell,Mathematics
+R580,Check again,11/11/2026 10:57,Examiner 1,Mathematics
+,Check again,11/11/2026 10:58,Examiner 3,DBMS
+R629,Publish result,11/11/2026 10:58,Exam cell,Physics
+R549,Publish result,11/11/2026 11:01,Exam cell,Mathematics
+R591,Publish result,11/11/2026 11:03,Exam cell,DBMS
+R504,Pay fee,11/11/2026 11:03,Student,Mathematics
+R515,Apply for revaluation,11/11/2026 11:09,Student,DBMS
+R510,Apply for revaluation,11/11/2026 11:13,Student,DBMS
+R661,Apply for revaluation,11/11/2026 11:14,Student,Physics
+R542,Apply for revaluation,11/11/2026 11:15,Student,Physics
+R649,Publish result,11/11/2026 11:17,Exam cell,Data Structures
+R637,Get answer book,11/11/2026 11:19,Exam cell,Data Structures
+R606,Change marks,11/11/2026 11:21,Exam cell,Physics
+R606,Change marks,11/11/2026 11:21,Exam cell,Physics
+R548,Apply for revaluation,11/11/2026 11:23,Student,Mathematics
+R642,Publish result,11/11/2026 11:27,Exam cell,Mathematics
+R676,Pay fee,11/11/2026 11:56,Student,Mathematics
+R590,Apply for revaluation,11/11/2026 12:01,Student,Data Structures
+R593,Get answer book,11/11/2026 12:08,Exam cell,DBMS
+R506,Apply for revaluation,11/11/2026 13:10,Student,Data Structures
+R507,Apply for revaluation,11/11/2026 13:15,Student,Physics
+R551,Apply for revaluation,11/11/2026 13:24,Student,Data Structures
+R542,pay fee,not known,Student,Physics
+R541,Pay fee,11/11/2026 13:33,Student,DBMS
+R510,Pay Fee ,11/11/2026 14:49,Student,DBMS
+R575,Check again,11/11/2026 14:55,Examiner 1,Data Structures
+R515,Pay fee,11/11/2026 14:56,Student,DBMS
+R567,Publish result,11/11/2026 15:18,Exam cell,Mathematics
+R520,Apply for revaluation,11/11/2026 15:32,Student,DBMS
+R548,Pay fee,11/11/2026 16:07,Student,Mathematics
+R551,PAY FEE,11/11/2026 16:15,Student,Data Structures
+R661,Pay fee,11/11/2026 16:16,Student,Physics
+R506,Pay fee,11/11/2026 16:39,Student,Data Structures
+R664,Get answer book,11/11/2026 16:48,Exam cell,Data Structures
+R556,Apply for revaluation,12/11/2026 10:06,Student,Data Structures
+R507,PAY FEE,12/11/2026 10:14,Student,Physics
+R526,Publish result,12/11/2026 10:18,Exam cell,DBMS
+R595,Publish resullt,12/11/2026 10:19,Exam cell,Data Structures
+R520,PAY FEE,12/11/2026 10:22,Student,DBMS
+R659,Apply for revaluation,12/11/2026 10:23,Student,DBMS
+R598,Publish result,12/11/2026 10:42,Exam cell,DBMS
+R614,Apply for revaluation,12/11/2026 10:44,Student,Physics
+R590,Pay fee,12/11/2026 10:46,Student,Data Structures
+R660,Get answer book,12/11/2026 10:46,Exam cell,Data Structures
+R638,Change marks,12/11/2026 10:51,Exam cell,Data Structures
+R538,Publish resullt,12/11/2026 10:53,Exam cell,Data Structures
+R530,Publish result,12/11/2026 10:58,Exam cell,Physics
+R533,Get answer book,12/11/2026 10:58,Exam cell,Mathematics
+,Apply for revaluation,12/11/2026 10:58,Student,Physics
+R555,Apply for revaluation,12/11/2026 11:04,Student,DBMS
+R555,Apply for revaluation,12/11/2026 11:04,Student,DBMS
+R666,Get answer book,12/11/2026 11:10,Exam cell,DBMS
+R501,Check again,12/11/2026 11:10,Examiner 1,DBMS
+R501,Check again,12/11/2026 11:10,Examiner 1,DBMS
+R599,Publish result,12/11/2026 11:12,Exam cell,Data Structures
+R561,Get answer book,12/11/2026 11:12,Exam cell,Physics
+R572,Check again,12/11/2026 11:14,Examiner 1,Physics
+R615,Get answer book,12/11/2026 11:14,Exam cell,DBMS
+R615,Get answer book,12/11/2026 11:14,Exam cell,DBMS
+R622,Apply for revaluation,12/11/2026 11:14,Student,Data Structures
+R627,Apply for revaluation,12/11/2026 11:17,Student,Physics
+R540,Apply for revaluation,12/11/2026 11:20,Student,Data Structures
+R659,Pay fee,12/11/2026 11:23,Student,DBMS
+R574,Get answer book,12/11/2026 11:23,Exam cell,DBMS
+R611,Get answer book,12/11/2026 11:26,Exam cell,DBMS
+R580,Publish result,12/11/2026 11:26,Exam cell,Mathematics
+R597,Apply for revaluation,12/11/2026 11:39,Student,DBMS
+R563,Get answer book,12/11/2026 12:35,Exam cell,Physics
+R540,Pay fee,12/11/2026 13:00,Student,Data Structures
+R583,Apply for revaluation,12/11/2026 13:09,Student,Mathematics
+R614,Pay fee,12/11/2026 13:27,Student,Physics
+R502,Apply for revaluation,12/11/2026 14:08,Student,Mathematics
+R603,Apply for revaluation,12/11/2026 14:13,Student,Data Structures
+R582,Get answer book,12/11/2026 14:27,Exam cell,Mathematics
+R527,Check again,12/11/2026 14:30,Examiner 2,Data Structures
+R575,Publish result,12/11/2026 14:33,Exam cell,Data Structures
+R575,Publish result,12/11/2026 14:33,Exam cell,Data Structures
+R680,Apply for revaluation,12/11/2026 14:47,Student,Physics
+R622,pay fee,12/11/2026 14:51,Student,Data Structures
+R597,Pay fee,12/11/2026 15:17,Student,DBMS
+R597,Pay fee,12/11/2026 15:17,Student,DBMS
+R603,Pay fee,12/11/2026 15:18,Student,Data Structures
+R587,Check again,12/11/2026 15:29,Examiner 1,Mathematics
+R587,Check again,12/11/2026 15:29,Examiner 1,Mathematics
+R556,Pay fee,12/11/2026 15:58,Student,Data Structures
+R633,Get answer book,12/11/2026 16:06,Exam cell,Physics
+R637,Check again,12/11/2026 16:20,Examiner 2,Data Structures
+R504,Get answer book,12/11/2026 17:23,Exam cell,Mathematics
+R680,Pay fee,13/11/2026 10:02,Student,Physics
+R579,Apply for revaluation,13/11/2026 10:05,Student,Data Structures
+R541,Check again,13/11/2026 10:05,Examiner 1,DBMS
+R583,PAY FEE,13/11/2026 10:10,Student,Mathematics
+R537,Change marks,13/11/2026 10:11,Exam cell,DBMS
+R639,Apply for revaluation,13/11/2026 10:11,Student,DBMS
+R557,Check again,13/11/2026 10:11,Examiner 2,Mathematics
+R651,Check again,13/11/2026 10:13,Examiner 3,Data Structures
+R617,Apply for revaluation,13/11/2026 10:14,Student,Data Structures
+R523,Pay fee,13/11/2026 10:15,Student,Physics
+R634,Check again,13/11/2026 10:18,Examiner 3,Data Structures
+R522,Apply for revaluation,13/11/2026 10:21,Student,Mathematics
+R522,Apply for revaluation,13/11/2026 10:21,Student,Mathematics
+R589,Apply for revaluation,13/11/2026 10:22,Student,DBMS
+R502,Pay fee,13/11/2026 10:28,Student,Mathematics
+R539,Get answer book,13/11/2026 10:30,Exam cell,Physics
+R539,Get answer book,13/11/2026 10:30,Exam cell,Physics
+R610,Apply for revaluation,13/11/2062 10:32,Student,Physics
+R587,Change marks,13/11/2026 10:32,Exam cell,Mathematics
+R501,Change marks,13/11/2026 10:34,Exam cell,DBMS
+R640,Apply for revaluation,13/11/2026 10:39,Student,DBMS
+R607,Apply for revaluation,13/11/2026 10:39,Student,Mathematics
+R627,Pay fee,13/11/2026 10:42,Student,Physics
+R512,Check again,13/11/2026 10:44,Examiner 2,DBMS
+R616,Check again,13/11/2026 10:44,Examiner 2,Mathematics
+R600,Publish result,13/11/2026 10:47,Exam cell,DBMS
+R536,Apply for revaluation,13/11/2026 10:47,Student,Physics
+R559,Apply for revaluation,13/11/2026 10:47,Student,DBMS
+,Get answer book,13/11/2026 10:49,Exam cell,DBMS
+R555,Pay fee,13/11/2026 10:54,Student,DBMS
+R552,Check again,13/11/2026 10:55,Examiner 3,Mathematics
+R551,Get answer book,13/11/2026 10:55,Exam cell,Data Structures
+R636,Apply for revaluation,13/11/2026 11:05,Student,Data Structures
+R606,Publish result,13/11/2026 11:06,Exam cell,Physics
+R625,Get answer book,13/11/2026 11:12,Exam cell,Mathematics
+R665,Apply for revaluation,13/11/2026 11:15,Student,Mathematics
+R674,Apply for revaluation,13/11/2026 11:16,Student,Mathematics
+R506,Get answer book,13/11/2026 11:18,Exam cell,Data Structures
+R673,Check again,13/11/2026 11:27,Examiner 3,Physics
+R510,Get answer book,13/11/2026 11:29,Exam cell,DBMS
+R522,Pay fee,13/11/2026 12:07,Student,Mathematics
+R661,Get answer book,13/11/2026 12:12,Exam cell,Physics
+R640,Pay fee,13/11/2026 12:19,Student,DBMS
+R624,Apply for revaluation,13/11/2026 12:26,Student,Data Structures
+R607,Pay fee,13/11/2026 12:30,Student,Mathematics
+R572,Publish result,13/11/2026 13:24,Exam cell,Physics
+R579,Pay Fee ,13/11/2026 13:41,Student,Data Structures
+R617,Pay fee,13/11/2026 13:43,Student,Data Structures
+R628,Apply for revaluation,13/11/2026 13:47,Student,Data Structures
+R645,Get answer book,13/11/2026 13:47,Exam cell,Mathematics
+R665,Pay fee,13/11/2026 13:58,Student,Mathematics
+R639,Pay fee,13/11/2026 13:58,Student,DBMS
+R674,Pay fee,13/11/2026 14:12,Student,Mathematics
+R636,Pay fee,13/11/2026 14:16,Student,Data Structures
+R559,Pay fee,13/11/2026 14:41,Student,DBMS
+R653,Check again,13/11/2026 14:51,Examiner 3,Data Structures
+R536,Pay fee,13/11/2026 14:59,Student,Physics
+R589,Pay fee,13/11/2026 15:16,Student,DBMS
+R610,Pay fee,13/11/2026 15:38,Student,Physics
+R676,Get answer book,13/11/2026 15:40,Exam cell,Mathematics
+R628,Pay fee,13/11/2026 16:25,Student,Data Structures
+R628,Pay fee,13/11/2026 16:25,Student,Data Structures
+R571,Check again,13/11/2026 17:02,Examiner 3,Physics
+R624,Pay fee,13/11/2026 17:21,Student,Data Structures
+R616,Change marks,14/11/2026 10:02,Exam cell,Mathematics
+R637,Publish resullt,14/11/2026 10:06,Exam cell,Data Structures
+R571,Publish result,14/11/2026 10:08,Exam cell,Physics
+R501,Publish result,14/11/2026 10:08,Exam cell,DBMS
+R680,Get answer book,14/11/2026 10:10,Exam cell,Physics
+R519,Apply for revaluation,14/11/2026 10:15,Student,DBMS
+R520,Get answer book,14/11/2026 10:21,Exam cell,DBMS
+R602,Check again,14/11/2026 10:29,Examiner 2,Data Structures
+R602,Check again,14/11/2026 10:29,Examiner 2,Data Structures
+R541,Publish result,14/11/2026 10:30,Exam cell,DBMS
+R638,Publish result,14/11/2026 10:30,Exam cell,Data Structures
+,Publish result,14/11/2026 10:37,Exam cell,Mathematics
+R678,Apply for revaluation,14/11/2026 10:39,Student,Data Structures
+,Publish result,14/11/2026 10:42,Exam cell,Data Structures
+,Publish result,14/11/2026 10:42,Exam cell,Data Structures
+R647,Check again,14/11/2026 10:45,Examiner 1,Data Structures
+R611,Check again,14/11/2026 10:47,Examiner 3,DBMS
+R570,Apply for revaluation,14/11/2026 10:55,Student,DBMS
+R614,Get answer book,14/11/2026 11:01,Exam cell,Physics
+,Apply for revaluation,14/11/2026 11:06,Student,Physics
+R507,Get answer book,14/11/2026 11:16,Exam cell,Physics
+R507,Get answer book,14/11/2026 11:16,Exam cell,Physics
+R634,Publish result,14/11/2026 11:17,Exam cell,Data Structures
+R543,Apply for revaluation,14/11/2026 11:18,Student,DBMS
+R519,Pay Fee ,14/11/2026 11:34,Student,DBMS
+R607,Get answer book,14/11/2026 11:34,Exam cell,Mathematics
+R653,Publish resullt,14/11/2026 11:35,Exam cell,Data Structures
+R559,Get answer book,14/11/2026 11:43,Exam cell,DBMS
+R503,Apply for revaluation,14/11/2026 11:53,Student,DBMS
+R552,Publish result,14/11/2026 12:12,Exam cell,Mathematics
+R517,Apply for revaluation,14/11/2026 12:58,Student,Mathematics
+R512,Publish result,14/11/2026 13:09,Exam cell,DBMS
+R543,pay fee,14/11/2026 13:28,Student,DBMS
+R588,Pay fee,14/11/2026 13:45,Student,Physics
+R588,Pay fee,14/11/2026 13:45,Student,Physics
+R583,Get answer book,14/11/2026 14:16,Exam cell,Mathematics
+R570,Pay fee,14/11/2026 14:17,Student,DBMS
+,pay fee,14/11/2026 14:50,Student,Data Structures
+R503,PAY FEE,14/11/2026 14:59,Student,DBMS
+R612,Apply for revaluation,14/11/2026 15:29,Student,Physics
+R565,Check again,--,Examiner 2,Data Structures
+R562,Check again,14/11/2026 16:07,Examiner 2,DBMS
+R584,Apply for revaluation,14/11/2026 16:12,Student,Physics
+,Publish result,14/11/2026 16:21,Exam cell,Physics
+R517,Pay fee,14/11/2026 16:26,Student,Mathematics
+R667,Check again,14/11/2026 16:56,Examiner 3,DBMS
+R537,Publish result,14/11/2026 16:58,Exam cell,DBMS
+R597,Get answer book,14/11/2026 17:01,Exam cell,DBMS
+R619,Apply for revaluation,14/11/2026 17:03,Student,Mathematics
+R667,Publish result,16/11/2026 10:02,Exam cell,DBMS
+R628,Get answer book,16/11/2026 10:02,Exam cell,Data Structures
+R613,Apply for revaluation,16/11/2026 10:05,Student,Physics
+R540,Get answer book,16/11/2026 10:06,Exam cell,Data Structures
+R602,Publish result,16/11/2026 10:07,Exam cell,Data Structures
+R597,Check again,16/11/2026 10:09,Examiner 3,DBMS
+R664,Check again,16/11/2026 10:12,Examiner 1,Data Structures
+R565,Publish result,16/11/2026 10:14,Exam cell,Data Structures
+R674,Get answer book,16/11/2026 10:15,Exam cell,Mathematics
+R556,Get answer book,16/11/2026 10:18,Exam cell,Data Structures
+R619,Pay fee,16/11/2026 10:18,Student,Mathematics
+R611,Publish result,16/11/2026 10:20,Exam cell,DBMS
+R514,Apply for revaluation,16/11/2026 10:21,Student,DBMS
+R522,Get answer book,16/11/2026 10:22,Exam cell,Mathematics
+R554,Check again,16/11/2026 10:24,Examiner 1,Mathematics
+R523,Check again,16/11/2026 10:25,Examiner 3,Physics
+R548,Get answer book,16/11/2026 10:25,Exam cell,Mathematics
+R589,Get answer book,16/11/2026 10:26,Exam cell,DBMS
+R640,Get answer book,16/11/2026 10:28,Exam cell,DBMS
+R582,Check again,16/11/2026 10:29,Examiner 2,Mathematics
+R651,Publish result,16/11/2026 10:29,Exam cell,Data Structures
+R639,Get answer book,16/11/2026 10:31,Exam cell,DBMS
+R516,Apply for revaluation,16/11/2026 10:33,Student,Physics
+R622,Check again,16/11/2026 10:36,Examiner 3,Data Structures
+R630,Apply for revaluation,16/11/2026 10:37,Student,Mathematics
+R550,Apply for revaluation,16/11/2026 10:37,Student,DBMS
+R666,Check again,16/11/2026 10:41,Examiner 2,DBMS
+R592,Apply for revaluation,16/11/2026 10:43,Student,DBMS
+R531,Check again,16/11/2026 10:44,Examiner 1,DBMS
+R504,Check again,16/11/2026 10:44,Examiner 2,Mathematics
+R610,Get answer book,16/11/2026 10:48,Exam cell,Physics
+,Get answer book,16/11/2026 10:48,Exam cell,Physics
+R587,Publish resullt,16/11/2026 10:50,Exam cell,Mathematics
+R505,Apply for revaluation,not known,Student,Mathematics
+R612,Pay fee,16/11/2026 10:54,Student,Physics
+R509,Apply for revaluation,16/11/2026 10:58,Student,DBMS
+R662,Apply for revaluation,16/11/2026 10:59,Student,Mathematics
+R576,Apply for revaluation,16/11/2026 10:59,Student,Mathematics
+R576,Apply for revaluation,16/11/2026 10:59,Student,Mathematics
+R542,Check again,16/11/2026 11:02,Examiner 3,Physics
+R502,Get answer book,16/11/2026 11:06,Exam cell,Mathematics
+R515,Check again,16/11/2026 11:09,Examiner 3,DBMS
+R665,Get answer book,16/11/2026 11:09,Exam cell,Mathematics
+R561,Check again,16/11/2026 11:16,Examiner 3,Physics
+R617,Get answer book,16/11/2026 11:17,Exam cell,Data Structures
+R533,Check again,16/11/2026 11:21,Examiner 3,Mathematics
+R570,Get answer book,16/11/2026 11:23,Exam cell,DBMS
+R657,Apply for revaluation,16/11/2026 11:23,Student,Data Structures
+R517,Get answer book,16/11/2026 11:24,Exam cell,Mathematics
+R584,Pay fee,16/11/2026 11:27,Student,Physics
+R514,Pay fee,16/11/2026 11:36,Student,DBMS
+R514,Pay fee,16/11/2026 11:36,Student,DBMS
+R661,Check again,16/11/2026 11:53,Examiner 1,Physics
+R581,Apply for revaluation,16/11/2026 11:58,Student,Mathematics
+R581,Apply for revaluation,16/11/2026 11:58,Student,Mathematics
+R615,Check again,16/11/2026 12:36,Examiner 1,DBMS
+R615,Check again,16/11/2026 12:36,Examiner 1,DBMS
+R593,Check again,16/11/2026 12:38,Examiner 1,DBMS
+R576,Pay fee,16/11/2026 12:44,Student,Mathematics
+R647,Publish result,16/11/2026 13:01,Exam cell,Data Structures
+R630,Pay fee,--,Student,Mathematics
+R550,PAY FEE,16/11/2026 13:43,Student,DBMS
+R516,Pay fee,16/11/2026 13:50,Student,Physics
+R592,Pay fee,16/11/2026 14:05,Student,DBMS
+R581,pay fee,16/11/2026 14:11,Student,Mathematics
+R662,Pay fee,16/11/2026 14:22,Student,Mathematics
+R559,Check again,16/11/2026 15:13,Examiner 2,DBMS
+R505,Pay fee,16/11/2026 15:24,Student,Mathematics
+R613,Pay fee,16/11/2026 15:30,Student,Physics
+R566,Apply for revaluation,16/11/2026 15:38,Student,Data Structures
+R545,Check again,16/11/2026 16:17,Examiner 2,Mathematics
+R562,Publish result,16/11/2026 16:29,Exam cell,DBMS
+R657,Pay fee,16/11/2026 16:38,Student,Data Structures
+R521,Apply for revaluation,16/11/2026 16:56,Student,Physics
+R644,Apply for revaluation,16/11/2026 17:08,Student,Mathematics
+R566,Pay fee,17/11/2026 10:02,Student,Data Structures
+R533,Change marks,17/11/2026 10:02,Exam cell,Mathematics
+R543,Get answer book,17/11/2026 10:04,Exam cell,DBMS
+R577,Apply for revaluation,17/11/2026 10:06,Student,Data Structures
+R612,Get answer book,17/11/2026 10:09,Exam cell,Physics
+R603,Get answer book,17/11/2026 10:12,Exam cell,Data Structures
+R646,Publish result,17/11/2026 10:14,Exam cell,Mathematics
+R618,Apply for revaluation,17/11/2026 10:14,Student,Mathematics
+R593,Change marks,17/11/2026 10:25,Exam cell,DBMS
+R515,Publish result,17/11/2026 10:30,Exam cell,DBMS
+R542,Change marks,17/11/2026 10:34,Exam cell,Physics
+R645,Check again,17/11/2026 10:36,Examiner 3,Mathematics
+R520,Check again,17/11/2026 10:41,Examiner 1,DBMS
+R678,Check again,17/11/2026 10:41,Examiner 1,Data Structures
+R644,Pay Fee ,17/11/2026 10:41,Student,Mathematics
+R534,Check again,17/11/2026 10:45,Examiner 3,Mathematics
+R662,Get answer book,17/11/2026 10:50,Exam cell,Mathematics
+R664,Publish result,17/11/2026 10:55,Exam cell,Data Structures
+R664,Publish result,17/11/2026 10:55,Exam cell,Data Structures
+R659,Check again,17/11/2026 10:57,Examiner 2,DBMS
+R636,Check again,17/11/2026 11:01,Examiner 3,Data Structures
+,Check again,17/11/2026 11:03,Examiner 3,Mathematics
+R519,Get answer book,17/11/2026 11:04,Exam cell,DBMS
+R588,Get answer book,17/11/2026 11:07,Exam cell,Physics
+R631,Apply for revaluation,17/11/2026 11:11,Student,Data Structures
+R563,Check again,17/11/2026 11:17,Examiner 1,Physics
+R509,Pay fee,17/11/2026 11:18,Student,DBMS
+R521,Pay fee,17/11/2026 11:21,Student,Physics
+R561,Change marks,17/11/2026 11:26,Exam cell,Physics
+R666,Publish result,17/11/2026 11:26,Exam cell,DBMS
+R661,Publish result,17/11/2026 12:19,Exam cell,Physics
+R583,Check again,17/11/2026 13:50,Examiner 1,Mathematics
+R669,Apply for revaluation,17/11/2026 15:26,Student,Mathematics
+R523,Publish result,17/11/2026 15:38,Exam cell,Physics
+R631,Pay fee,17/11/2026 15:41,Student,Data Structures
+R618,Pay fee,17/11/2026 15:47,Student,Mathematics
+R539,Check again,17/11/2026 16:00,Examiner 1,Physics
+R545,Publish result,17/11/2026 16:05,Exam cell,Mathematics
+R504,Publish result,17/11/2026 16:33,Exam cell,Mathematics
+R569,Apply for revaluation,17/11/2026 16:52,Student,Mathematics
+R581,Get answer book,17/11/2062 17:10,Exam cell,Mathematics
+R607,Check again,17/11/2026 17:12,Examiner 2,Mathematics
+R616,Publish result,18/11/2026 10:02,Exam cell,Mathematics
+R645,Publish result,18/11/2026 10:02,Exam cell,Mathematics
+R648,Apply for revaluation,18/11/2026 10:07,Student,Data Structures
+R518,Apply for revaluation,18/11/2026 10:08,Student,Data Structures
+R559,Change marks,18/11/2026 10:13,Exam cell,DBMS
+R516,Get answer book,18/11/2026 10:17,Exam cell,Physics
+R520,Change marks,18/11/2026 10:17,Exam cell,DBMS
+R650,Apply for revaluation,18/11/2026 10:22,Student,DBMS
+R535,Apply for revaluation,18/11/2026 10:23,Student,Physics
+R594,Apply for revaluation,18/11/2026 10:25,Student,Physics
+R521,Get answer book,18/11/2026 10:32,Exam cell,Physics
+R678,Change marks,18/11/2026 10:37,Exam cell,Data Structures
+,Publish resullt,18/11/2026 10:40,Exam cell,Mathematics
+R622,Publish resullt,18/11/2026 10:42,Exam cell,Data Structures
+R665,Check again,18/11/2026 10:44,Examiner 1,Mathematics
+R665,Check again,18/11/2026 10:44,Examiner 1,Mathematics
+R590,Get answer book,18/11/2026 10:45,Exam cell,Data Structures
+R569,Pay fee,18/11/2026 10:46,Student,Mathematics
+R564,Apply for revaluation,18/11/2026 10:47,Student,Physics
+R544,Apply for revaluation,18/11/2026 10:49,Student,DBMS
+R633,Check again,18/11/2026 10:49,Examiner 3,Physics
+R633,Check again,18/11/2026 10:49,Examiner 3,Physics
+R533,Publish result,18/11/2026 10:51,Exam cell,Mathematics
+R577,Pay fee,18/11/2026 10:55,Student,Data Structures
+R597,Publish result,18/11/2026 10:57,Exam cell,DBMS
+R659,Publish result,18/11/2026 10:58,Exam cell,DBMS
+,Check again,18/11/2026 11:01,Examiner 2,DBMS
+R669,PAY FEE,18/11/2026 11:04,Student,Mathematics
+R529,Apply for revaluation,18/11/2026 11:08,Student,Mathematics
+R542,Publish result,18/11/2026 11:09,Exam cell,Physics
+R592,Get answer book,18/11/2026 11:10,Exam cell,DBMS
+R625,Check again,18/11/2026 11:16,Examiner 2,Mathematics
+R593,Publish result,18/11/2026 11:17,Exam cell,DBMS
+R658,Check again,18/11/2026 11:19,Examiner 1,Physics
+R566,Get answer book,18/11/2026 11:53,Exam cell,Data Structures
+R561,Publish result,18/11/2026 11:57,Exam cell,Physics
+R579,Check again,18/11/2026 12:02,Examiner 1,Data Structures
+R615,Change marks,18/11/2026 12:02,Exam cell,DBMS
+R518,PAY FEE,18/11/2062 12:05,Student,Data Structures
+R640,Check again,18/11/2026 13:03,Examiner 1,DBMS
+R532,Apply for revaluation,18/11/2026 13:03,Student,Mathematics
+R650,Pay fee,18/11/2026 13:08,Student,DBMS
+R535,Pay fee,18/11/2026 13:11,Student,Physics
+R594,Pay fee,18/11/2026 13:26,Student,Physics
+R529,Pay Fee ,18/11/2026 14:14,Student,Mathematics
+R564,pay fee,18/11/2026 14:17,Student,Physics
+R648,Pay fee,18/11/2026 14:52,Student,Data Structures
+R544,Pay fee,18/11/2026 15:01,Student,DBMS
+R531,Publish result,18/11/2026 15:11,Exam cell,DBMS
+R607,Publish result,18/11/2026 15:51,Exam cell,Mathematics
+R554,Publish result,18/11/2026 16:01,Exam cell,Mathematics
+R644,Get answer book,18/11/2026 16:04,Exam cell,Mathematics
+R534,Publish result,18/11/2026 16:29,Exam cell,Mathematics
+R532,PAY FEE,--,Student,Mathematics
+R589,Check again,18/11/2026 17:13,Examiner 2,DBMS
+R596,Check again,19/11/2026 10:00,Examiner 2,Mathematics
+R619,Get answer book,19/11/2026 10:01,Exam cell,Mathematics
+R613,Get answer book,19/11/2026 10:03,Exam cell,Physics
+R550,Get answer book,19/11/2026 10:04,Exam cell,DBMS
+R539,Publish result,19/11/2026 10:05,Exam cell,Physics
+R657,Get answer book,19/11/2026 10:09,Exam cell,Data Structures
+R633,Change marks,19/11/2026 10:11,Exam cell,Physics
+R560,Apply for revaluation,19/11/2026 10:12,Student,DBMS
+R511,Apply for revaluation,19/11/2026 10:12,Student,Physics
+R652,Apply for revaluation,19/11/2026 10:19,Student,Data Structures
+R583,Publish result,19/11/2026 10:21,Exam cell,Mathematics
+R517,Check again,19/11/2026 10:22,Examiner 1,Mathematics
+R636,Change marks,19/11/2026 10:24,Exam cell,Data Structures
+R624,Check again,19/11/2026 10:26,Examiner 1,Data Structures
+R677,Apply for revaluation,19/11/2026 10:26,Student,DBMS
+R658,Change marks,--,Exam cell,Physics
+R503,Change marks,19/11/2026 10:28,Exam cell,DBMS
+R509,Get answer book,19/11/2026 10:35,Exam cell,DBMS
+R582,Publish result,19/11/2026 10:42,Exam cell,Mathematics
+R627,Check again,19/11/2026 10:44,Examiner 3,Physics
+R559,Publish result,19/11/2026 10:46,Exam cell,DBMS
+R579,Change marks,19/11/2026 10:49,Exam cell,Data Structures
+R678,Publish resullt,19/11/2026 10:59,Exam cell,Data Structures
+R615,Publish result,19/11/2026 11:02,Exam cell,DBMS
+R563,Publish result,19/11/2026 11:04,Exam cell,Physics
+R505,Get answer book,19/11/2026 11:05,Exam cell,Mathematics
+R513,Apply for revaluation,19/11/2026 11:05,Student,Physics
+R528,Apply for revaluation,19/11/2026 11:10,Student,DBMS
+,Apply for revaluation,19/11/2026 11:16,Student,Physics
+R558,Apply for revaluation,19/11/2026 11:18,Student,DBMS
+R558,Apply for revaluation,19/11/2026 11:18,Student,DBMS
+R553,Apply for revaluation,19/11/2026 11:18,Student,Mathematics
+R640,Change marks,19/11/2026 11:18,Exam cell,DBMS
+R640,Change marks,19/11/2026 11:18,Exam cell,DBMS
+R566,Check again,19/11/2026 11:18,Examiner 3,Data Structures
+R625,Publish result,19/11/2026 11:19,Exam cell,Mathematics
+R672,Apply for revaluation,19/11/2026 11:27,Student,Mathematics
+R620,Apply for revaluation,19/11/2026 11:27,Student,DBMS
+R620,Apply for revaluation,19/11/2026 11:27,Student,DBMS
+R548,Check again,19/11/2026 11:34,Examiner 1,Mathematics
+R652,Pay fee,19/11/2026 12:25,Student,Data Structures
+R601,Apply for revaluation,19/11/2026 12:29,Student,Physics
+R610,Check again,19/11/2026 12:39,Examiner 1,Physics
+R677,Pay fee,19/11/2026 13:04,Student,DBMS
+R560,Pay Fee ,19/11/2026 13:06,Student,DBMS
+R620,Pay fee,19/11/2026 13:27,Student,DBMS
+R553,Pay fee,19/11/2026 13:39,Student,Mathematics
+R511,Pay fee,19/11/2026 13:39,Student,Physics
+R513,Pay fee,19/11/2026 14:10,Student,Physics
+R614,Check again,19/11/2026 14:14,Examiner 1,Physics
+,Pay fee,19/11/2026 14:31,Student,Mathematics
+R546,Apply for revaluation,19/11/2026 14:55,Student,DBMS
+R631,Check again,19/11/2026 15:05,Examiner 1,Data Structures
+R556,Check again,19/11/2026 15:16,Examiner 3,Data Structures
+R663,Pay Fee ,19/11/2026 15:29,Student,Physics
+R558,Pay fee,19/11/2026 16:15,Student,DBMS
+R502,Check again,19/11/2026 16:18,Examiner 1,Mathematics
+R626,Apply for revaluation,19/11/2026 17:11,Student,Mathematics
+R658,Publish result,20/11/2026 10:00,Exam cell,Physics
+R503,Publish result,20/11/2026 10:01,Exam cell,DBMS
+R624,Publish result,20/11/2026 10:03,Exam cell,Data Structures
+R566,Change marks,20/11/2026 10:03,Exam cell,Data Structures
+R569,Check again,20/11/2026 10:04,Examiner 1,Mathematics
+R518,Get answer book,20/11/2026 10:04,Exam cell,Data Structures
+R528,Pay fee,20/11/2026 10:04,Student,DBMS
+R610,Publish result,20/11/2026 10:05,Exam cell,Physics
+R510,Check again,20/11/2026 10:09,Examiner 2,DBMS
+R663,Check again,20/11/2026 10:11,Examiner 2,Physics
+R508,Apply for revaluation,20/11/2026 10:13,Student,Physics
+R626,Pay fee,20/11/2026 10:14,Student,Mathematics
+R548,Publish result,20/11/2026 10:16,Exam cell,Mathematics
+R564,Check again,20/11/2026 10:30,Examiner 1,Physics
+R546,Pay fee,20/11/2026 10:30,Student,DBMS
+R603,Check again,20/11/2026 10:38,Examiner 3,Data Structures
+R581,Check again,20/11/2026 10:40,Examiner 1,Mathematics
+R585,Apply for revaluation,,Student,Data Structures
+R522,Check again,20/11/2026 10:52,Examiner 2,Mathematics
+R529,Get answer book,20/11/2026 10:53,Exam cell,Mathematics
+R601,Pay fee,20/11/2026 11:01,Student,Physics
+,Publish result,20/11/2026 11:04,Exam cell,DBMS
+R536,Check again,20/11/2026 11:07,Examiner 3,Physics
+R640,Publish result,20/11/2026 11:10,Exam cell,DBMS
+R543,Check again,20/11/2026 11:12,Examiner 3,DBMS
+R513,Get answer book,20/11/2026 11:12,Exam cell,Physics
+R535,Get answer book,20/11/2026 11:14,Exam cell,Physics
+R574,Check again,20/11/2026 11:20,Examiner 3,DBMS
+R648,Get answer book,20/11/2026 11:23,Exam cell,Data Structures
+R596,Change marks,20/11/2026 11:26,Exam cell,Mathematics
+R579,Publish result,20/11/2026 11:27,Exam cell,Data Structures
+R612,Check again,20/11/2026 11:27,Examiner 1,Physics
+R665,Publish result,20/11/2026 11:52,Exam cell,Mathematics
+R631,Publish result,20/11/2026 11:58,Exam cell,Data Structures
+R627,Change marks,20/11/2026 12:22,Exam cell,Physics
+R641,Apply for revaluation,20/11/2026 12:31,Student,Data Structures
+R568,Apply for revaluation,20/11/2026 12:34,Student,Data Structures
+R568,Apply for revaluation,20/11/2026 12:34,Student,Data Structures
+R594,Get answer book,20/11/2026 12:54,Exam cell,Physics
+R508,Pay fee,20/11/2026 13:09,Student,Physics
+R507,Check again,20/11/2026 13:33,Examiner 3,Physics
+R576,Get answer book,20/11/2026 13:40,Exam cell,Mathematics
+R568,Pay fee,20/11/2026 14:37,Student,Data Structures
+R585,Pay fee,20/11/2026 14:37,Student,Data Structures
+R636,Publish result,20/11/2026 14:50,Exam cell,Data Structures
+R641,Pay Fee ,20/11/2026 15:36,Student,Data Structures
+R540,Check again,20/11/2026 16:49,Examiner 3,Data Structures
+R502,Publish result,20/11/2026 16:54,Exam cell,Mathematics
+R543,Publish resullt,20/11/2026 16:58,Exam cell,DBMS
+R592,Check again,20/11/2026 17:13,Examiner 3,DBMS
+R662,Check again,21/11/2026 10:00,Examiner 3,Mathematics
+R603,Publish result,21/11/2026 10:04,Exam cell,Data Structures
+R589,Publish resullt,21/11/2026 10:04,Exam cell,DBMS
+R601,Get answer book,21/11/2026 10:08,Exam cell,Physics
+R521,Check again,21/11/2026 10:14,Examiner 1,Physics
+R650,Check again,21/11/2026 10:17,Examiner 3,DBMS
+R568,Get answer book,21/11/2026 10:18,Exam cell,Data Structures
+R654,Check again,21/11/2026 10:21,Examiner 2,Physics
+R544,Get answer book,21/11/2026 10:22,Exam cell,DBMS
+R540,Publish result,21/11/2026 10:23,Exam cell,Data Structures
+R522,Publish result,21/11/2026 10:23,Exam cell,Mathematics
+R633,Publish result,21/11/2026 10:28,Exam cell,Physics
+R574,Change marks,21/11/2026 10:33,Exam cell,DBMS
+R519,Check again,21/11/2026 10:39,Examiner 3,DBMS
+R510,Change marks,21/11/2026 10:41,Exam cell,DBMS
+R577,Check again,21/11/2026 10:41,Examiner 3,Data Structures
+R630,Check again,21/11/2026 10:51,Examiner 3,Mathematics
+R581,Publish resullt,--,Exam cell,Mathematics
+R655,Apply for revaluation,21/11/2026 10:55,Student,Data Structures
+R507,Change marks,21/11/2026 10:56,Exam cell,Physics
+R573,Apply for revaluation,21/11/2026 11:04,Student,DBMS
+R627,Publish result,21/11/2026 11:10,Exam cell,Physics
+R517,Publish result,21/11/2026 11:18,Exam cell,Mathematics
+R536,Publish result,21/11/2026 11:20,Exam cell,Physics
+R532,Get answer book,21/11/2026 11:22,Exam cell,Mathematics
+R553,Check again,21/11/2026 11:23,Examiner 2,Mathematics
+R514,Get answer book,21/11/2026 11:26,Exam cell,DBMS
+R556,Publish result,21/11/2026 11:26,Exam cell,Data Structures
+R663,Publish result,21/11/2026 13:12,Exam cell,Physics
+R608,Apply for revaluation,21/11/2026 13:29,Student,DBMS
+R655,PAY FEE,21/11/2026 13:37,Student,Data Structures
+R672,Get answer book,21/11/2026 14:41,Exam cell,Mathematics
+R672,Get answer book,21/11/2026 14:41,Exam cell,Mathematics
+R584,Get answer book,21/11/2026 14:56,Exam cell,Physics
+R555,Check again,21/11/2026 15:58,Examiner 2,DBMS
+R632,Apply for revaluation,21/11/2026 16:05,Student,Mathematics
+R573,Pay fee,21/11/2026 16:12,Student,DBMS
+R652,Get answer book,21/11/2026 16:35,Exam cell,Data Structures
+R608,Pay fee,21/11/2026 16:42,Student,DBMS
+R675,Apply for revaluation,23/11/2026 10:01,Student,Physics
+R507,Publish result,23/11/2026 10:01,Exam cell,Physics
+R519,Publish result,23/11/2026 10:02,Exam cell,DBMS
+R566,Publish resullt,23/11/2026 10:03,Exam cell,Data Structures
+R626,Get answer book,23/11/2026 10:04,Exam cell,Mathematics
+R564,Publish result,23/11/2026 10:05,Exam cell,Physics
+R630,Publish result,23/11/2026 10:06,Exam cell,Mathematics
+R618,Get answer book,23/11/2026 10:07,Exam cell,Mathematics
+R657,Check again,23/11/2026 10:18,Examiner 1,Data Structures
+R510,Publish result,23/11/2026 10:20,Exam cell,DBMS
+R620,Check again,23/11/2026 10:24,Examiner 1,DBMS
+R570,Check again,23/11/2026 10:24,Examiner 2,DBMS
+R550,Check again,23/11/2026 10:25,Examiner 2,DBMS
+R628,Check again,23/11/2026 10:29,Examiner 2,Data Structures
+R635,Apply for revaluation,23/11/2026 10:30,Student,Mathematics
+R506,Check again,23/11/2026 10:30,Examiner 2,Data Structures
+R506,Check again,23/11/2026 10:30,Examiner 2,Data Structures
+R612,Publish result,23/11/2026 10:33,Exam cell,Physics
+R617,Check again,23/11/2026 10:35,Examiner 1,Data Structures
+R632,Pay fee,23/11/2026 10:35,Student,Mathematics
+R680,Check again,23/11/2026 10:38,Examiner 2,Physics
+R574,Publish result,23/11/2026 10:46,Exam cell,DBMS
+R621,Apply for revaluation,23/11/2026 10:49,Student,Physics
+R586,Apply for revaluation,23/11/2026 10:51,Student,Mathematics
+R573,Get answer book,23/11/2026 10:54,Exam cell,DBMS
+R535,Check again,23/11/2026 10:54,Examiner 2,Physics
+R662,Publish result,23/11/2026 10:55,Exam cell,Mathematics
+R643,Apply for revaluation,23/11/2026 10:56,Student,Mathematics
+R619,Check again,23/11/2026 10:58,Examiner 1,Mathematics
+R596,Publish result,23/11/2026 10:59,Exam cell,Mathematics
+R511,Check again,23/11/2026 11:00,Examiner 1,Physics
+R669,Check again,23/11/2026 11:00,Examiner 3,Mathematics
+R577,Publish result,23/11/2026 11:03,Exam cell,Data Structures
+R521,Publish result,23/11/2026 11:05,Exam cell,Physics
+R569,Publish result,23/11/2026 11:10,Exam cell,Mathematics
+R639,Check again,23/11/2026 11:13,Examiner 3,DBMS
+R641,Get answer book,23/11/2026 11:16,Exam cell,Data Structures
+R592,Change marks,23/11/2026 11:18,Exam cell,DBMS
+R585,Get answer book,23/11/2026 11:21,Exam cell,Data Structures
+R671,Apply for revaluation,23/11/2026 11:22,Student,DBMS
+R650,Change marks,23/11/2026 11:22,Exam cell,DBMS
+R528,Get answer book,23/11/2026 11:24,Exam cell,DBMS
+R551,Check again,23/11/2026 11:25,Examiner 1,Data Structures
+R576,Check again,23/11/2026 11:25,Examiner 2,Mathematics
+R553,Publish result,23/11/2026 11:29,Exam cell,Mathematics
+R586,Pay fee,23/11/2026 12:51,Student,Mathematics
+R671,Pay fee,23/11/2026 12:52,Student,DBMS
+R594,Check again,23/11/2026 13:15,Examiner 2,Physics
+R654,Publish result,23/11/2026 13:30,Exam cell,Physics
+R621,PAY FEE,23/11/2026 14:45,Student,Physics
+R635,pay fee,23/11/2026 14:48,Student,Mathematics
+R643,Pay Fee ,23/11/2026 15:04,Student,Mathematics
+R675,Pay Fee ,23/11/2026 15:04,Student,Physics
+R675,Pay Fee ,23/11/2026 15:04,Student,Physics
+R508,Check again,23/11/2026 15:11,Examiner 1,Physics
+R558,Get answer book,23/11/2026 16:08,Exam cell,DBMS
+R551,Change marks,23/11/2026 17:22,Exam cell,Data Structures
+R586,Get answer book,24/11/2026 10:11,Exam cell,Mathematics
+R677,Check again,24/11/2026 10:13,Examiner 3,DBMS
+R617,Publish result,24/11/2026 10:13,Exam cell,Data Structures
+R509,Check again,24/11/2026 10:16,Examiner 1,DBMS
+R555,Publish result,24/11/2026 10:22,Exam cell,DBMS
+R535,Publish result,24/11/2026 10:37,Exam cell,Physics
+R608,Get answer book,24/11/2026 10:39,Exam cell,DBMS
+R592,Publish result,24/11/2026 10:43,Exam cell,DBMS
+R546,Get answer book,24/11/2026 10:49,Exam cell,DBMS
+R669,Publish result,24/11/2026 10:55,Exam cell,Mathematics
+R594,Change marks,24/11/2026 11:10,Exam cell,Physics
+R590,Check again,--,Examiner 1,Data Structures
+R590,Check again,--,Examiner 1,Data Structures
+R644,Check again,24/11/2026 11:20,Examiner 3,Mathematics
+R672,Check again,24/11/2026 11:20,Examiner 2,Mathematics
+R614,Publish result,24/11/2026 13:13,Exam cell,Physics
+R576,Publish result,24/11/2026 13:15,Exam cell,Mathematics
+R671,Get answer book,24/11/2026 16:00,Exam cell,DBMS
+R680,Publish result,24/11/2026 16:14,Exam cell,Physics
+R509,Change marks,24/11/2026 16:21,Exam cell,DBMS
+R626,Check again,24/11/2026 17:10,Examiner 2,Mathematics
+R639,Publish result,25/11/2026 10:00,Exam cell,DBMS
+R628,Publish result,25/11/2026 10:02,Exam cell,Data Structures
+R621,Get answer book,25/11/2026 10:09,Exam cell,Physics
+R550,Publish result,25/11/2026 10:22,Exam cell,DBMS
+R551,Publish result,25/11/2026 10:28,Exam cell,Data Structures
+R560,Check again,25/11/2026 10:31,Examiner 2,DBMS
+R674,Check again,25/11/2026 10:33,Examiner 1,Mathematics
+R644,Publish result,25/11/2026 10:37,Exam cell,Mathematics
+R677,Change marks,25/11/2026 10:38,Exam cell,DBMS
+R619,Change marks,25/11/2026 10:43,Exam cell,Mathematics
+R619,Change marks,25/11/2026 10:43,Exam cell,Mathematics
+R590,Change marks,25/11/2026 10:52,Exam cell,Data Structures
+R544,Check again,25/11/2026 10:56,Examiner 3,DBMS
+R518,Check again,25/11/2026 10:59,Examiner 2,Data Structures
+R506,Publish result,25/11/2026 11:03,Exam cell,Data Structures
+R657,Publish result,25/11/2026 11:06,Exam cell,Data Structures
+R594,Publish result,25/11/2026 11:06,Exam cell,Physics
+R650,Publish result,25/11/2026 11:07,Exam cell,DBMS
+R618,Check again,25/11/2026 11:10,Examiner 3,Mathematics
+R508,Publish result,,Exam cell,Physics
+R613,Check again,25/11/2026 11:24,Examiner 1,Physics
+R620,Publish result,25/11/2026 11:25,Exam cell,DBMS
+R546,Check again,25/11/2026 12:45,Examiner 3,DBMS
+R632,Get answer book,25/11/2026 13:13,Exam cell,Mathematics
+R626,Publish result,25/11/2026 13:41,Exam cell,Mathematics
+R558,Check again,25/11/2026 17:17,Examiner 1,DBMS
+R518,Publish result,26/11/2026 10:00,Exam cell,Data Structures
+R511,Publish resullt,26/11/2026 10:07,Exam cell,Physics
+R601,Check again,26/11/2026 10:14,Examiner 1,Physics
+R546,Publish result,26/11/2026 10:16,Exam cell,DBMS
+R558,Publish result,26/11/2026 10:27,Exam cell,DBMS
+R513,Check again,26/11/2026 10:32,Examiner 1,Physics
+R509,Publish result,26/11/2026 10:35,Exam cell,DBMS
+R660,Check again,26/11/2026 10:46,Examiner 1,Data Structures
+R516,Check again,26/11/2026 10:50,Examiner 2,Physics
+R570,Publish result,26/11/2026 10:55,Exam cell,DBMS
+R672,Change marks,26/11/2026 11:01,Exam cell,Mathematics
+R585,Check again,26/11/2026 11:05,Examiner 1,Data Structures
+R677,Publish result,26/11/2026 11:07,Exam cell,DBMS
+R632,Check again,26/11/2026 11:16,Examiner 2,Mathematics
+R648,Check again,26/11/2026 11:19,Examiner 2,Data Structures
+R529,Check again,26/11/2026 11:21,Examiner 2,Mathematics
+,Check again,26/11/2026 11:47,Examiner 3,DBMS
+R619,Publish result,26/11/2026 13:08,Exam cell,Mathematics
+R590,Publish result,26/11/2026 14:35,Exam cell,Data Structures
+R544,Publish result,26/11/2026 16:49,Exam cell,DBMS
+R513,Publish result,27/11/2026 10:01,Exam cell,Physics
+R516,Publish result,27/11/2026 10:20,Exam cell,Physics
+R618,Publish result,27/11/2026 10:30,Exam cell,Mathematics
+R505,Check again,27/11/2026 10:31,Examiner 1,Mathematics
+R529,Change marks,27/11/2026 10:42,Exam cell,Mathematics
+R674,Publish result,27/11/2026 10:53,Exam cell,Mathematics
+R584,Check again,27/11/2026 11:28,Examiner 1,Physics
+R671,Publish result,27/11/2026 15:36,Exam cell,DBMS
+R660,Publish result,27/11/2026 16:47,Exam cell,Data Structures
+R675,Get answer book,27/11/2026 16:57,Exam cell,Physics
+R632,Publish result,28/11/2026 10:01,Exam cell,Mathematics
+R529,Publish result,28/11/2026 10:03,Exam cell,Mathematics
+R573,Check again,28/11/2026 10:08,Examiner 3,DBMS
+R584,Publish result,28/11/2026 10:13,Exam cell,Physics
+R514,Check again,28/11/2026 10:43,Examiner 3,DBMS
+R672,Publish result,28/11/2026 10:45,Exam cell,Mathematics
+R585,Publish result,28/11/2026 10:55,Exam cell,Data Structures
+R613,Publish result,28/11/2026 11:00,Exam cell,Physics
+R601,Change marks,28/11/2026 11:00,Exam cell,Physics
+R608,Check again,28/11/2026 11:05,Examiner 1,DBMS
+R586,Check again,28/11/2026 11:07,Examiner 2,Mathematics
+R635,Get answer book,28/11/2026 11:12,Exam cell,Mathematics
+R573,Change marks,30/11/2026 10:01,Exam cell,DBMS
+R514,Publish result,30/11/2026 10:08,Exam cell,DBMS
+R655,Get answer book,30/11/2026 10:12,Exam cell,Data Structures
+R505,Publish result,30/11/2026 10:26,Exam cell,Mathematics
+R586,Change marks,30/11/2026 10:35,Exam cell,Mathematics
+R601,Publish result,30/11/2026 10:37,Exam cell,Physics
+R652,Check again,30/11/2026 10:41,Examiner 3,Data Structures
+R641,Check again,30/11/2026 10:48,Examiner 2,Data Structures
+R608,Change marks,30/11/2026 11:09,Exam cell,DBMS
+R648,Publish result,30/11/2026 11:10,Exam cell,Data Structures
+R648,Publish result,30/11/2026 11:10,Exam cell,Data Structures
+R588,Check again,30/11/2026 11:11,Examiner 1,Physics
+R568,Check again,30/11/2026 11:12,Examiner 1,Data Structures
+R621,Check again,30/11/2026 11:19,Examiner 2,Physics
+R560,Publish result,30/11/2026 11:19,Exam cell,DBMS
+R588,Change marks,--,Exam cell,Physics
+R643,Check again,01/12/2026 10:47,Examiner 1,Mathematics
+R635,Check again,01/12/2026 10:55,Examiner 1,Mathematics
+R635,Check again,01/12/2026 10:55,Examiner 1,Mathematics
+R641,Publish result,01/12/2026 10:55,Exam cell,Data Structures
+R528,Check again,01/12/2026 11:11,Examiner 2,DBMS
+R573,Publish result,01/12/2026 16:22,Exam cell,DBMS
+R635,Publish resullt,02/12/2026 10:01,Exam cell,Mathematics
+R586,Publish result,02/12/2026 10:11,Exam cell,Mathematics
+R568,Publish result,02/12/2026 10:13,Exam cell,Data Structures
+R643,Publish result,02/12/2026 10:21,Exam cell,Mathematics
+R675,Check again,02/12/2026 10:25,Examiner 3,Physics
+R528,Change marks,02/12/2026 10:37,Exam cell,DBMS
+R652,Publish result,02/12/2026 11:12,Exam cell,Data Structures
+R621,Publish result,02/12/2026 11:15,Exam cell,Physics
+R608,Publish result,02/12/2026 15:41,Exam cell,DBMS
+R675,Publish result,03/12/2026 10:54,Exam cell,Physics
+R528,Publish result,04/12/2026 10:54,Exam cell,DBMS
+R588,Publish result,05/12/2026 10:51,Exam cell,Physics
+R655,Check again,10/12/2026 10:27,Examiner 1,Data Structures
+R655,Change marks,11/12/2026 11:24,Exam cell,Data Structures
+R532,Check again,12/12/2026 10:34,Examiner 2,Mathematics
+R655,Publish result,12/12/2026 10:39,Exam cell,Data Structures
+R532,Publish result,14/12/2026 10:31,Exam cell,Mathematics
