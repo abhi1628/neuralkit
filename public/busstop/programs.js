@@ -770,5 +770,425 @@ export const programs = [
   ],
   "screen": "***",
   "code": "; Install a handler for INT 60H and use it 3 times\n.MODEL SMALL\n.STACK 100H\n.CODE\nSTART:\n    MOV AX, CS\n    MOV DS, AX            ; the handler lives in the code segment\n    LEA DX, STAR\n    MOV AH, 25H           ; service 25H: set an interrupt address\n    MOV AL, 60H           ; for interrupt number 60H\n    INT 21H\n\n    INT 60H               ; the processor pushes the flags, CS and IP,\n    INT 60H               ; then jumps to our handler\n    INT 60H\n\n    MOV AH, 4CH\n    INT 21H\n\nSTAR PROC\n    PUSH AX               ; a handler must leave the registers as it found them\n    PUSH DX\n    MOV AH, 2\n    MOV DL, '*'\n    INT 21H\n    POP DX\n    POP AX\n    IRET                  ; not RET: the flags must come back too\nSTAR ENDP\nEND START\n"
+ },
+ {
+  "id": "x85-first",
+  "group": "8085 programs",
+  "name": "8085: your first program",
+  "cpu": "8085",
+  "note": "A gets 5, B gets 3, and A becomes 8. Press Step and watch A.",
+  "try": "Change ADD B to SUB B. What is in A now?",
+  "viva": [
+   "Why does the answer of ADD B go into A?",
+   "A is the accumulator. Every 8-bit addition of the 8085 uses A as one number and puts the answer there."
+  ],
+  "expect": "A=8",
+  "code": "; The smallest useful 8085 program: 5 + 3\n      ORG 2000H       ; the program is placed at address 2000H\n      MVI A, 05H      ; put 5 in A\n      MVI B, 03H      ; put 3 in B\n      ADD B           ; A = A + B\n      HLT             ; stop the processor\n"
+ },
+ {
+  "id": "x85-move",
+  "group": "8085 programs",
+  "name": "8085: move data between registers and memory",
+  "cpu": "8085",
+  "note": "The same two bytes travel in four different ways: LDA, LHLD, LDAX and MOV with M.",
+  "try": "Before each step, say which register holds the address.",
+  "viva": [
+   "What is the difference between LDA 2050H and LXI H, 2050H?",
+   "LDA copies the byte that is stored at 2050H into A. LXI H puts the number 2050H itself into the pair HL."
+  ],
+  "in": "SRC=0..255",
+  "out": "ONE TWO",
+  "expect": "ONE=18 TWO=18,52",
+  "code": "; Four ways to move data\n      ORG 2000H\n      LDA SRC         ; direct: the address is in the instruction\n      STA ONE         ; copy A to memory\n\n      LHLD SRC        ; L gets the first byte, H gets the second\n      SHLD TWO        ; store both with one instruction\n\n      LXI D, SRC      ; DE now holds the address of SRC\n      LDAX D          ; indirect: A gets the byte DE points to\n      XCHG            ; exchange DE and HL, so HL holds the address\n      MOV B, M        ; M means \"the byte HL points to\"\n      INX H           ; HL points to the next byte\n      MOV C, M\n      HLT\n\n      ORG 2050H       ; the data starts here\nSRC:  DB 12H, 34H\nONE:  DB 0\nTWO:  DB 0, 0\n"
+ },
+ {
+  "id": "x85-add",
+  "group": "8085 programs",
+  "name": "8085: add two numbers, with the carry",
+  "cpu": "8085",
+  "note": "The sum of two bytes can need 9 bits. The carry goes into the second byte of SUM.",
+  "try": "Add F0H and 20H. Is the second byte 1?",
+  "viva": [
+   "Which flag shows that the sum didn't fit in 8 bits?",
+   "The carry flag, CY."
+  ],
+  "in": "NUM1=0..255 NUM2=0..255",
+  "out": "SUM",
+  "expect": "SUM=44,1",
+  "code": "; SUM = NUM1 + NUM2, low byte first and then the carry\n      ORG 2000H\n      MVI C, 00H      ; C counts the carry\n      LXI H, NUM1     ; HL points to the first number\n      MOV A, M        ; A = first number\n      INX H           ; point to the second number\n      ADD M           ; A = A + second number\n      JNC SAVE        ; no carry? then go and store\n      INR C           ; there was a carry\nSAVE: STA SUM         ; low byte of the sum\n      MOV A, C\n      STA SUM+1       ; the carry\n      HLT\n\n      ORG 2050H\nNUM1: DB 200\nNUM2: DB 100\nSUM:  DB 0, 0\n"
+ },
+ {
+  "id": "x85-sub",
+  "group": "8085 programs",
+  "name": "8085: subtract, and find the difference",
+  "cpu": "8085",
+  "note": "If the second number is bigger, CY becomes 1 and the answer is a 2's complement. The program turns it into the plain difference.",
+  "try": "Make NUM1 bigger than NUM2. Which lines are skipped?",
+  "viva": [
+   "How do you get the 2's complement of A?",
+   "CMA flips every bit, and then ADI 01H or INR A adds one."
+  ],
+  "in": "NUM1=0..255 NUM2=0..255",
+  "out": "DIFF SIGN",
+  "expect": "DIFF=30 SIGN=1",
+  "code": "; DIFF = the distance between two numbers. SIGN = 1 if NUM1 is smaller\n      ORG 2000H\n      MVI C, 00H      ; C will be the sign\n      LDA NUM2\n      MOV B, A        ; B = second number\n      LDA NUM1        ; A = first number\n      SUB B           ; A = A - B. CY = 1 means a borrow\n      JNC SAVE        ; no borrow, so the answer is right\n      CMA             ; flip all the bits...\n      INR A           ; ...and add 1: this is the 2's complement\n      INR C           ; remember that the answer was negative\nSAVE: STA DIFF\n      MOV A, C\n      STA SIGN\n      HLT\n\n      ORG 2050H\nNUM1: DB 20\nNUM2: DB 50\nDIFF: DB 0\nSIGN: DB 0\n"
+ },
+ {
+  "id": "x85-add16",
+  "group": "8085 programs",
+  "name": "8085: add two 16-bit numbers",
+  "cpu": "8085",
+  "note": "DAD adds a register pair to HL in one instruction. It changes only the carry flag.",
+  "try": "Do the same with ADD for the low bytes and ADC for the high bytes.",
+  "viva": [
+   "Which flags does DAD change?",
+   "Only CY."
+  ],
+  "in": "X=0..30000 Y=0..30000",
+  "out": "SUM",
+  "expect": "SUM=5555",
+  "code": "; SUM = X + Y with 16 bits\n      ORG 2000H\n      LHLD X          ; HL = first number\n      XCHG            ; keep it in DE\n      LHLD Y          ; HL = second number\n      DAD D           ; HL = HL + DE\n      SHLD SUM        ; store L, then H\n      HLT\n\n      ORG 2050H\nX:    DW 1234\nY:    DW 4321\nSUM:  DW 0\n"
+ },
+ {
+  "id": "x85-bcd",
+  "group": "8085 programs",
+  "name": "8085: decimal addition with DAA",
+  "cpu": "8085",
+  "note": "38H and 45H stand for the decimal numbers 38 and 45. ADD gives 7DH, and DAA makes 83H from it.",
+  "try": "Take DAA out. What is the sum now?",
+  "viva": [
+   "When does DAA add 6 to the low digit?",
+   "When the low digit is bigger than 9, or when the auxiliary carry flag AC is 1."
+  ],
+  "expect": "SUM=131",
+  "out": "SUM",
+  "code": "; Add two BCD numbers: 38 + 45 = 83\n      ORG 2000H\n      LDA NUM1\n      MOV B, A\n      LDA NUM2\n      ADD B           ; a binary addition: 38H + 45H = 7DH\n      DAA             ; correct it to decimal: 83H\n      STA SUM\n      HLT\n\n      ORG 2050H\nNUM1: DB 38H\nNUM2: DB 45H\nSUM:  DB 0\n"
+ },
+ {
+  "id": "x85-mul-add",
+  "group": "8085 programs",
+  "name": "8085: multiply by adding again and again",
+  "cpu": "8085",
+  "note": "The 8085 has no multiply instruction. 12 x 5 is 12 added 5 times. HL collects the sum, so it can go up to 65535.",
+  "try": "Swap the two numbers. Are there more or fewer steps?",
+  "viva": [
+   "Why is DAD used and not ADD?",
+   "The product of two bytes can need 16 bits. DAD adds in the 16-bit pair HL."
+  ],
+  "in": "NUM1=0..255 NUM2=0..255",
+  "out": "PROD",
+  "expect": "PROD=60",
+  "code": "; PROD = NUM1 x NUM2, by repeated addition\n      ORG 2000H\n      LDA NUM1\n      MOV E, A        ; DE = the number to add\n      MVI D, 00H\n      LXI H, 0000H    ; HL = 0, the sum so far\n      LDA NUM2        ; A = how many times\n      ORA A           ; set the flags: is it 0?\n      JZ SAVE         ; anything times 0 is 0\nNEXT: DAD D           ; HL = HL + DE\n      DCR A           ; one time less\n      JNZ NEXT\nSAVE: SHLD PROD\n      HLT\n\n      ORG 2050H\nNUM1: DB 12\nNUM2: DB 5\nPROD: DW 0\n"
+ },
+ {
+  "id": "x85-mul-shift",
+  "group": "8085 programs",
+  "name": "8085: multiply by shifting and adding",
+  "cpu": "8085",
+  "note": "This is the way you multiply on paper, but in binary. It always needs 8 rounds, however big the numbers are.",
+  "try": "Compare the T-states with the program that adds again and again, for 200 x 200.",
+  "viva": [
+   "What does DAD H do?",
+   "It adds HL to itself, so every bit moves one place to the left."
+  ],
+  "in": "NUM1=0..255 NUM2=0..255",
+  "out": "PROD",
+  "expect": "PROD=40000",
+  "code": "; PROD = NUM1 x NUM2, one bit of NUM2 at a time\n      ORG 2000H\n      LDA NUM1\n      MOV E, A        ; DE = the first number\n      MVI D, 00H\n      LDA NUM2        ; A = the second number\n      LXI H, 0000H    ; HL = the product so far\n      MVI C, 08H      ; 8 bits, so 8 rounds\nNEXT: DAD H           ; shift the product to the left\n      RAL             ; the next bit of A goes into CY\n      JNC SKIP        ; it is 0: nothing to add\n      DAD D           ; it is 1: add the first number\nSKIP: DCR C\n      JNZ NEXT\n      SHLD PROD\n      HLT\n\n      ORG 2050H\nNUM1: DB 200\nNUM2: DB 200\nPROD: DW 0\n"
+ },
+ {
+  "id": "x85-div",
+  "group": "8085 programs",
+  "name": "8085: divide by subtracting",
+  "cpu": "8085",
+  "note": "Count how often NUM2 can be taken from NUM1. What is left is the remainder.",
+  "try": "Divide a small number by a bigger one. What is the quotient?",
+  "viva": [
+   "What would happen with a divisor of 0?",
+   "The loop would never end, so a real program must check for 0 first."
+  ],
+  "in": "NUM1=0..255 NUM2=1..255",
+  "out": "QUOT REM",
+  "expect": "QUOT=14 REM=2",
+  "code": "; 100 / 7 gives 14, remainder 2\n      ORG 2000H\n      LDA NUM2\n      MOV B, A        ; B = the divisor\n      MVI C, 00H      ; C = the quotient\n      LDA NUM1        ; A = the number to divide\nNEXT: CMP B           ; is A smaller than B?\n      JC DONE         ; yes: A is the remainder\n      SUB B           ; take B away once more\n      INR C           ; and count it\n      JMP NEXT\nDONE: STA REM\n      MOV A, C\n      STA QUOT\n      HLT\n\n      ORG 2050H\nNUM1: DB 100\nNUM2: DB 7\nQUOT: DB 0\nREM:  DB 0\n"
+ },
+ {
+  "id": "x85-logic",
+  "group": "8085 programs",
+  "name": "8085: AND, OR, XOR and complement",
+  "cpu": "8085",
+  "note": "ANI keeps chosen bits, ORI sets them, XRI flips them, and CMA flips all of them.",
+  "try": "Which mask keeps only bit 7?",
+  "viva": [
+   "How can you clear A with one byte of code?",
+   "XRA A. Any value XOR itself is 0. It also clears CY."
+  ],
+  "in": "NUM=0..255",
+  "out": "LOW SETB FLIP NOTN",
+  "expect": "LOW=6 SETB=246 FLIP=89 NOTN=89",
+  "code": "; Four logic operations on the same number\n      ORG 2000H\n      LDA NUM         ; NUM = 1010 0110\n      MOV B, A        ; keep a copy\n\n      ANI 0FH         ; keep the low 4 bits\n      STA LOW\n      MOV A, B\n      ORI 0F0H        ; set the high 4 bits\n      STA SETB\n      MOV A, B\n      XRI 0FFH        ; flip every bit\n      STA FLIP\n      MOV A, B\n      CMA             ; the same with one byte of code\n      STA NOTN\n      HLT\n\n      ORG 2050H\nNUM:  DB 0A6H\nLOW:  DB 0\nSETB: DB 0\nFLIP: DB 0\nNOTN: DB 0\n"
+ },
+ {
+  "id": "x85-digits",
+  "group": "8085 programs",
+  "name": "8085: split a byte into two digits",
+  "cpu": "8085",
+  "note": "RRC moves every bit one place to the right. After four of them, the high digit is in the low half.",
+  "try": "Put the two digits together again with four RLC and one ORA.",
+  "viva": [
+   "What is the difference between RRC and RAR?",
+   "RRC turns the 8 bits of A in a circle. RAR turns 9 bits, because CY is part of the circle."
+  ],
+  "in": "NUM=0..255",
+  "out": "LOW HIGH",
+  "expect": "LOW=12 HIGH=3",
+  "code": "; 3CH becomes 0CH and 03H\n      ORG 2000H\n      LDA NUM\n      MOV B, A        ; keep a copy\n      ANI 0FH         ; the low digit\n      STA LOW\n      MOV A, B\n      RRC             ; four turns to the right\n      RRC\n      RRC\n      RRC\n      ANI 0FH         ; the high digit\n      STA HIGH\n      HLT\n\n      ORG 2050H\nNUM:  DB 3CH\nLOW:  DB 0\nHIGH: DB 0\n"
+ },
+ {
+  "id": "x85-ones",
+  "group": "8085 programs",
+  "name": "8085: count the 1 bits in a byte",
+  "cpu": "8085",
+  "note": "Each RAL pushes one bit into the carry flag, where JNC can test it.",
+  "try": "Count the zeros instead.",
+  "viva": [
+   "Why is B not changed by RAL?",
+   "The rotate instructions of the 8085 work only on A."
+  ],
+  "in": "NUM=0..255",
+  "out": "ONES",
+  "expect": "ONES=5",
+  "code": "; How many bits of NUM are 1?\n      ORG 2000H\n      LDA NUM\n      MVI B, 00H      ; the count\n      MVI C, 08H      ; 8 bits to look at\nNEXT: RAL             ; bit 7 goes into CY\n      JNC SKIP        ; it was 0\n      INR B           ; it was 1, so count it\nSKIP: DCR C           ; DCR doesn't touch CY\n      JNZ NEXT\n      MOV A, B\n      STA ONES\n      HLT\n\n      ORG 2050H\nNUM:  DB 0B5H         ; 1011 0101\nONES: DB 0\n"
+ },
+ {
+  "id": "x85-larger",
+  "group": "8085 programs",
+  "name": "8085: which number is larger?",
+  "cpu": "8085",
+  "note": "CMP subtracts without keeping the answer. Only the flags change: CY = 1 means that A is smaller.",
+  "try": "Find the smaller number. You need to change one instruction.",
+  "viva": [
+   "What do CY and Z show after CMP B?",
+   "CY = 1: A is smaller than B. Z = 1: they are equal. Both 0: A is bigger."
+  ],
+  "in": "NUM1=0..255 NUM2=0..255",
+  "out": "MAX",
+  "expect": "MAX=73",
+  "code": "; MAX = the larger of two numbers\n      ORG 2000H\n      LDA NUM1\n      MOV B, A        ; B = first number\n      LDA NUM2        ; A = second number\n      CMP B           ; compare A with B\n      JNC SAVE        ; A is not smaller, so keep it\n      MOV A, B        ; B is larger\nSAVE: STA MAX\n      HLT\n\n      ORG 2050H\nNUM1: DB 45\nNUM2: DB 73\nMAX:  DB 0\n"
+ },
+ {
+  "id": "x85-sum",
+  "group": "8085 programs",
+  "name": "8085: add a list of numbers",
+  "cpu": "8085",
+  "note": "HL walks through the list, C counts, and the sum can go up to 65535.",
+  "try": "Put one more number in the list. What else must change?",
+  "viva": [
+   "Why does INX H not disturb the loop?",
+   "INX doesn't change any flag, so Z still belongs to DCR C."
+  ],
+  "in": "LIST=0..255",
+  "out": "SUM",
+  "expect": "SUM=350",
+  "code": "; SUM = the sum of five bytes\n      ORG 2000H\n      LXI H, LIST     ; HL points to the list\n      MVI C, 05H      ; five numbers\n      XRA A           ; A = 0, the low byte of the sum\n      MOV D, A        ; D = 0, the high byte\nNEXT: ADD M           ; add the next number\n      JNC SKIP\n      INR D           ; count the carry\nSKIP: INX H           ; next place in the list\n      DCR C\n      JNZ NEXT\n      STA SUM         ; low byte\n      MOV A, D\n      STA SUM+1       ; high byte\n      HLT\n\n      ORG 2050H\nLIST: DB 90, 20, 75, 120, 45\nSUM:  DW 0\n"
+ },
+ {
+  "id": "x85-largest",
+  "group": "8085 programs",
+  "name": "8085: the largest number in a list",
+  "cpu": "8085",
+  "note": "A holds the largest number so far. Every number that is larger takes its place.",
+  "try": "Find the smallest number.",
+  "viva": [
+   "Why does the loop run only 5 times for 6 numbers?",
+   "The first number is loaded before the loop, so five comparisons are left."
+  ],
+  "in": "LIST=0..255",
+  "out": "MAX",
+  "expect": "MAX=99",
+  "code": "; MAX = the largest of six bytes\n      ORG 2000H\n      LXI H, LIST\n      MVI C, 05H      ; 6 numbers need 5 comparisons\n      MOV A, M        ; the first is the largest so far\nNEXT: INX H\n      CMP M           ; compare A with the next number\n      JNC SKIP        ; A is not smaller\n      MOV A, M        ; a new largest number\nSKIP: DCR C\n      JNZ NEXT\n      STA MAX\n      HLT\n\n      ORG 2050H\nLIST: DB 12, 45, 7, 99, 23, 56\nMAX:  DB 0\n"
+ },
+ {
+  "id": "x85-block",
+  "group": "8085 programs",
+  "name": "8085: copy a block of memory",
+  "cpu": "8085",
+  "note": "HL points to the source and DE to the destination. Both move on after every byte.",
+  "try": "Copy the block in reverse order.",
+  "viva": [
+   "Why is LDAX not needed here?",
+   "The byte is read with MOV A, M through HL and written with STAX D through DE."
+  ],
+  "in": "FROM=0..255",
+  "out": "TO",
+  "expect": "TO=1,2,3,5,8,13,21,34",
+  "code": "; Copy eight bytes\n      ORG 2000H\n      LXI H, FROM     ; where to read\n      LXI D, TO       ; where to write\n      MVI C, 08H      ; how many\nNEXT: MOV A, M        ; read one byte\n      STAX D          ; write it\n      INX H\n      INX D\n      DCR C\n      JNZ NEXT\n      HLT\n\n      ORG 2050H\nFROM: DB 1, 2, 3, 5, 8, 13, 21, 34\nTO:   DS 8\n"
+ },
+ {
+  "id": "x85-sort",
+  "group": "8085 programs",
+  "name": "8085: sort a list in ascending order",
+  "cpu": "8085",
+  "note": "Bubble sort. Neighbours in the wrong order change places, and the largest number moves to the end in each round.",
+  "try": "Sort in descending order. One jump has to change.",
+  "viva": [
+   "How many rounds does bubble sort need for 6 numbers?",
+   "At most 5. After each round one more number is in its final place."
+  ],
+  "in": "LIST=0..255",
+  "out": "LIST",
+  "expect": "LIST=7,12,23,45,56,99",
+  "code": "; Bubble sort of six bytes\n      ORG 2000H\n      MVI B, 05H      ; rounds\nROUND: LXI H, LIST    ; start again at the first number\n      MOV C, B        ; comparisons in this round\nNEXT: MOV A, M        ; A = this number\n      INX H\n      CMP M           ; compare it with the next one\n      JC SKIP         ; smaller: the order is right\n      JZ SKIP         ; equal: nothing to do\n      MOV D, M        ; exchange the two\n      MOV M, A\n      DCX H\n      MOV M, D\n      INX H\nSKIP: DCR C\n      JNZ NEXT\n      DCR B\n      JNZ ROUND\n      HLT\n\n      ORG 2050H\nLIST: DB 45, 12, 99, 7, 56, 23\n"
+ },
+ {
+  "id": "x85-stack",
+  "group": "8085 programs",
+  "name": "8085: PUSH and POP",
+  "cpu": "8085",
+  "note": "Look at the Stack tab. The last pair pushed is the first one that comes back, so BC and DE change places.",
+  "try": "Change the order of the two POP lines. What happens?",
+  "viva": [
+   "Why does PUSH store two bytes?",
+   "The stack of the 8085 works with register pairs. SP goes down by 2 for each PUSH."
+  ],
+  "in": "P=0..65535 Q=0..65535",
+  "out": "P Q",
+  "expect": "P=8765 Q=4660",
+  "code": "; Exchange two 16-bit numbers with the help of the stack\n      ORG 2000H\n      LXI SP, 3000H   ; the stack grows down from 3000H\n      LHLD P\n      PUSH H          ; P goes on the stack first\n      LHLD Q\n      PUSH H          ; then Q, on top of it\n      POP H           ; Q comes back first...\n      SHLD P          ; ...and goes to P\n      POP H           ; then P\n      SHLD Q\n      HLT\n\n      ORG 2050H\nP:    DW 1234H\nQ:    DW 8765\n"
+ },
+ {
+  "id": "x85-call",
+  "group": "8085 programs",
+  "name": "8085: a subroutine with CALL and RET",
+  "cpu": "8085",
+  "note": "CALL puts the address of the next instruction on the stack. RET takes it back. The same routine runs three times.",
+  "try": "Take out PUSH B and POP B. What goes wrong?",
+  "viva": [
+   "What is the difference between CALL and JMP?",
+   "CALL saves the return address on the stack first, so RET can come back. JMP doesn't."
+  ],
+  "in": "LIST=0..15",
+  "out": "SQR",
+  "expect": "SQR=9,25,144",
+  "code": "; Squares of three numbers. SQUARE works out A x A\n      ORG 2000H\n      LXI SP, 3000H\n      LXI H, LIST\n      LXI D, SQR\n      MVI C, 03H      ; three numbers\nNEXT: MOV A, M\n      CALL SQUARE     ; A comes back as A x A\n      STAX D\n      INX H\n      INX D\n      DCR C\n      JNZ NEXT\n      HLT\n\n; in: A from 0 to 15, out: A = A x A. B and C stay as they were\nSQUARE: PUSH B        ; save the pair that is used here\n      MOV B, A        ; the number to add\n      MOV C, A        ; how many times\n      ORA A\n      JZ BACK         ; 0 x 0 = 0\n      XRA A\nMORE: ADD B\n      DCR C\n      JNZ MORE\nBACK: POP B           ; put BC back\n      RET\n\n      ORG 2060H\nLIST: DB 3, 5, 12\nSQR:  DS 3\n"
+ },
+ {
+  "id": "x85-todecimal",
+  "group": "8085 programs",
+  "name": "8085: binary to decimal digits",
+  "cpu": "8085",
+  "note": "157 is split into 1 hundred, 5 tens and 7 ones, by subtracting 100 and then 10.",
+  "try": "Add 30H to each digit. What do you get?",
+  "viva": [
+   "What is unpacked BCD?",
+   "One decimal digit in each byte. Packed BCD has two digits in a byte."
+  ],
+  "in": "NUM=0..255",
+  "out": "DIG",
+  "expect": "DIG=1,5,7",
+  "code": "; DIG = hundreds, tens and ones of NUM\n      ORG 2000H\n      LXI SP, 3000H\n      LXI H, DIG\n      LDA NUM\n      MVI B, 100\n      CALL COUNT      ; hundreds\n      MVI B, 10\n      CALL COUNT      ; tens\n      MOV M, A        ; what is left are the ones\n      HLT\n\n; how often does B fit into A? The answer goes to M, the rest stays in A\nCOUNT: MVI C, 00H\nMORE: CMP B\n      JC STORE\n      SUB B\n      INR C\n      JMP MORE\nSTORE: MOV M, C\n      INX H\n      RET\n\n      ORG 2060H\nNUM:  DB 157\nDIG:  DS 3\n"
+ },
+ {
+  "id": "x85-ascii",
+  "group": "8085 programs",
+  "name": "8085: a hex digit to its ASCII code",
+  "cpu": "8085",
+  "note": "0 to 9 need +30H. A to F need 7 more, because the letters don't follow directly after the digits.",
+  "try": "Write the way back, from ASCII to the number.",
+  "viva": [
+   "What is the ASCII code of 0 and of A?",
+   "30H and 41H."
+  ],
+  "in": "DIGIT=0..15",
+  "out": "CODE",
+  "expect": "CODE=67",
+  "code": "; 0CH becomes 43H, the code of the letter C\n      ORG 2000H\n      LDA DIGIT\n      CPI 0AH         ; smaller than 10?\n      JC NUMBER\n      ADI 07H         ; a letter: skip the 7 signs in between\nNUMBER: ADI 30H\n      STA CODE\n      HLT\n\n      ORG 2050H\nDIGIT: DB 0CH\nCODE: DB 0\n"
+ },
+ {
+  "id": "x85-delay",
+  "group": "8085 programs",
+  "name": "8085: a delay loop, and how long it takes",
+  "cpu": "8085",
+  "note": "The loop needs 14 T-states per round. The T box adds them up: at 3 MHz, 3 T-states take 1 microsecond.",
+  "try": "Work out the time for a count of 0FFH, then run it and compare.",
+  "viva": [
+   "Why does the last JNZ take only 7 T-states?",
+   "When the condition is not met, the 8085 doesn't read the third byte. So JNZ takes 7 and not 10."
+  ],
+  "in": "COUNT=1..255",
+  "out": "DONE",
+  "expect": "DONE=1",
+  "code": "; Wait a little. One round: DCR C (4) + JNZ (10) = 14 T-states\n      ORG 2000H\n      LDA COUNT       ; 13 T-states\n      MOV C, A        ; 4\nWAIT: DCR C           ; 4 in every round\n      JNZ WAIT        ; 10 when it jumps, 7 the last time\n      MVI A, 01H      ; the time is over\n      STA DONE\n      HLT\n\n      ORG 2050H\nCOUNT: DB 20\nDONE: DB 0\n"
+ },
+ {
+  "id": "x85-lamps",
+  "group": "8085 programs",
+  "name": "8085 and 8255: a running light",
+  "cpu": "8085",
+  "note": "Look at the Ports tab. Port A of the 8255 switches 8 lamps. One lamp is on, and it moves to the left.",
+  "try": "Make the light run to the right.",
+  "viva": [
+   "What does the control word 80H mean?",
+   "Bit 7 = 1 sets up the 8255, and all the other bits are 0: mode 0, and ports A, B and C are outputs."
+  ],
+  "ports": "80",
+  "code": "; One light moves over 8 lamps\nPORTA EQU 80H         ; the addresses of the 8255\nCTRL  EQU 83H\n      ORG 2000H\n      LXI SP, 3000H\n      MVI A, 80H      ; all ports are outputs, mode 0\n      OUT CTRL\n      MVI A, 01H      ; the first lamp\n      MVI D, 08H      ; 8 places\nNEXT: OUT PORTA\n      CALL DELAY      ; leave time to see it\n      RLC             ; move the 1 to the next lamp\n      DCR D\n      JNZ NEXT\n      HLT\n\nDELAY: MVI C, 05H     ; short here. A real kit needs a longer one\nWAIT: DCR C\n      JNZ WAIT\n      RET\n"
+ },
+ {
+  "id": "x85-switches",
+  "group": "8085 programs",
+  "name": "8085 and 8255: read switches, switch lamps",
+  "cpu": "8085",
+  "note": "Set the switches of port B in the Ports tab, then run. The lamps of port A show the opposite of the switches.",
+  "try": "Take CMA out, so that each lamp follows its switch.",
+  "viva": [
+   "What does the control word 82H mean?",
+   "Mode 0, port A output, port B input, port C output."
+  ],
+  "in": "PORTB=0..255",
+  "ports": "80",
+  "code": "; Lamps = the switches turned round\n      ORG 2000H\n      MVI A, 82H      ; port A output, port B input\n      OUT 83H\n      IN 81H          ; read the 8 switches\n      CMA             ; 0 becomes 1 and 1 becomes 0\n      OUT 80H         ; send them to the lamps\n      HLT\n"
+ },
+ {
+  "id": "x85-seven",
+  "group": "8085 programs",
+  "name": "8085 and 8255: count on a 7-segment display",
+  "cpu": "8085",
+  "note": "Each digit has a pattern of segments. The program takes the patterns from a table and sends them to port A.",
+  "try": "Add the patterns for A, b, C, d, E and F: 77H, 7CH, 39H, 5EH, 79H, 71H.",
+  "viva": [
+   "Why is a table used?",
+   "There is no simple rule between a digit and its segments. A table gives the pattern in one step."
+  ],
+  "ports": "80",
+  "code": "; Show 0 to 9 on a common cathode display. Bit 0 = segment a ... bit 6 = segment g\n      ORG 2000H\n      LXI SP, 3000H\n      MVI A, 80H\n      OUT 83H         ; all ports are outputs\n      LXI H, TABLE\n      MVI B, 0AH      ; ten digits\nNEXT: MOV A, M        ; the pattern of this digit\n      OUT 80H\n      CALL DELAY\n      INX H\n      DCR B\n      JNZ NEXT\n      HLT\n\nDELAY: MVI C, 05H\nWAIT: DCR C\n      JNZ WAIT\n      RET\n\n      ORG 2050H\nTABLE: DB 3FH, 06H, 5BH, 4FH, 66H, 6DH, 7DH, 07H, 7FH, 6FH\n"
+ },
+ {
+  "id": "x85-stepper",
+  "group": "8085 programs",
+  "name": "8085 and 8255: turn a stepper motor",
+  "cpu": "8085",
+  "note": "The four coils are on the lower half of port C. Two neighbours are on at a time, and each new pattern turns the motor by 1.8 degrees.",
+  "try": "Use RRC to turn the motor the other way.",
+  "viva": [
+   "How many steps does a 1.8 degree motor need for one turn?",
+   "360 / 1.8 = 200 steps."
+  ],
+  "ports": "82",
+  "code": "; Eight full steps. 33H turned left gives 66H, CCH, 99H, and then 33H again\n      ORG 2000H\n      LXI SP, 3000H\n      MVI A, 80H\n      OUT 83H         ; all ports are outputs\n      MVI A, 33H      ; coils 1 and 2 (only the low 4 bits are used)\n      OUT 82H\n      MVI D, 08H      ; eight steps\nNEXT: RLC             ; the next pair of coils\n      OUT 82H\n      CALL DELAY      ; a real motor needs a few milliseconds\n      DCR D\n      JNZ NEXT\n      HLT\n\nDELAY: MVI C, 05H\nWAIT: DCR C\n      JNZ WAIT\n      RET\n"
+ },
+ {
+  "id": "x85-interrupt",
+  "group": "8085 programs",
+  "name": "8085: count key presses with RST 7.5",
+  "cpu": "8085",
+  "note": "Run it: the processor waits at HLT. Then press RST 7.5 in the Ports tab, and press Step or Run. The lamps count in binary.",
+  "try": "Change the mask to 0CH. RST 7.5 is now blocked. Why?",
+  "viva": [
+   "Where does the 8085 go for RST 7.5?",
+   "To the fixed address 003CH. 7.5 x 8 = 60, which is 3CH."
+  ],
+  "press": "RST 7.5",
+  "code": "; Each press of RST 7.5 adds 1 to the lamps\n      ORG 003CH       ; RST 7.5 always comes here\n      JMP PRESS\n\n      ORG 2000H\nSTART: LXI SP, 3000H\n      MVI A, 80H\n      OUT 83H         ; port A is an output\n      MVI B, 00H      ; the count\n      MVI A, 0BH      ; 0000 1011: RST 7.5 is allowed, 6.5 and 5.5 are not\n      SIM\n      EI              ; allow interrupts\nWAIT: HLT             ; sleep until an interrupt comes\n      JMP WAIT\n\nPRESS: INR B          ; one more press\n      MOV A, B\n      OUT 80H         ; show it\n      EI              ; allow the next one\n      RET\n      END START\n"
  }
 ];

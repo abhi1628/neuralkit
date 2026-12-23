@@ -5,14 +5,14 @@ const count = (id) => `${N[id].labs} experiments${N[id].more ? `, ${N[id].more} 
 export const LAB_TOOLS = [
   { id: 'probetip', name: 'ProbeTip', subject: 'Circuits and electronics', desc: 'Touch any wire to see why its voltage is what it is. Multimeter, oscilloscope, real part numbers, sensors, AM and FM.', count: count('probetip') },
   { id: 'regwire', name: 'RegWire', subject: 'Verilog and digital design', desc: 'Your code becomes a board with switches and lamps. Click any value to see the line behind it.', count: count('regwire') },
-  { id: 'busstop', name: 'BusStop', subject: 'Computer organization and 8086', desc: 'Watch every value travel on the bus. Solve Booth, cache and pipeline numericals step by step.', count: count('busstop') },
+  { id: 'busstop', name: 'BusStop', subject: 'Computer organization, 8085 and 8086', desc: 'Watch every value travel on the bus. Solve Booth, cache and pipeline numericals step by step.', count: count('busstop') },
   { id: 'patchcord', name: 'PatchCord', subject: 'Computer networks', desc: 'Type Cisco IOS-style commands, set up Wi-Fi, follow every packet, and find out why a ping failed.', count: count('patchcord') },
 ];
 
 // The cards on /lab-programs. scripts/prerender.js writes the same cards as static HTML.
 export const LAB_CARDS = [
   { id: 'regwire', title: 'Verilog labs', sub: 'Digital design', learn: 'Verilog tutorial', desc: 'Gates, adders, multiplexers, flip-flops, counters, state machines, memory, a FIFO, a UART transmitter and a tiny processor, each with a testbench.' },
-  { id: 'busstop', title: '8086 assembly labs', sub: 'Computer organization', learn: 'Computer organization tutorial', desc: 'Arithmetic, bits, arrays, strings, sorting, searching, keyboard and screen, the stack, procedures and interrupts.' },
+  { id: 'busstop', title: '8086 and 8085 assembly labs', sub: 'Computer organization', learn: 'Computer organization tutorial', desc: 'Arithmetic, bits, arrays, strings, sorting, searching, keyboard and screen, the stack, procedures and interrupts. The 8085 comes with an 8255, lamps, switches and a stepper motor.' },
   { id: 'patchcord', title: 'Computer networks labs', sub: 'Cisco IOS-style commands', learn: 'Computer networks tutorial', desc: 'Switches, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists, Wi-Fi and IPv6.' },
-  { id: 'probetip', title: 'Circuit labs', sub: 'Electrical, electronics, digital, communication, control', learn: 'Circuits, signals and control tutorial', desc: 'Theorems, resonance, diodes, transistors, op-amps, logic gates, counters, AM and FM, bridges and sensors.' },
+  { id: 'probetip', title: 'Circuit labs', sub: 'Electrical, electronics, digital, communication, control', learn: 'Circuits, signals and control tutorial', desc: 'Theorems, resonance, diodes, transistors, op-amps, SCRs, switching regulators, logic gates, counters, AM and FM, bridges and sensors.' },
 ].map((x) => ({ ...x, name: LAB_TOOLS.find((t) => t.id === x.id).name, count: count(x.id), more: N[x.id].more }));

@@ -13,6 +13,7 @@ export const PROGRAM_PAGES = [
   { tool: 'busstop', dir: 'programs', slug: 'arrays-and-strings', group: 'Arrays and strings', label: '8086: arrays, sorting, strings' },
   { tool: 'busstop', dir: 'programs', slug: 'keyboard-and-display', group: 'Keyboard and screen', label: '8086: keyboard and display' },
   { tool: 'busstop', dir: 'programs', slug: 'procedures-stack-interrupts', group: 'Stack, procedures and more', label: '8086: procedures, stack, interrupts' },
+  { tool: 'busstop', dir: 'programs', slug: '8085-programs', group: '8085 programs', label: 'Microprocessors: 8085 programs' },
   { tool: 'patchcord', dir: 'configs', slug: 'basic-router-switch', group: 'First steps', label: 'Networks: basic router and switch set-up' },
   { tool: 'patchcord', dir: 'configs', slug: 'vlan-spanning-tree', group: 'Switches and VLANs', label: 'Networks: VLANs and spanning tree' },
   { tool: 'patchcord', dir: 'configs', slug: 'static-routing', group: 'Static routing', label: 'Networks: static routes' },

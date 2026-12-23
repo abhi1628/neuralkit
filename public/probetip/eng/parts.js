@@ -36,6 +36,13 @@ export const sensor = p => SENSORS[p.v] || SENSORS.Pt100; export const feels = p
 export const LVDTS = { LVDT: { un: 'mm', q: 'Displacement', lim: 10, x0: 25, l: 50e-3, r: 100, m: 25e-3 }, RVDT: { un: '°', q: 'Angle', lim: 40, x0: 100, l: 50e-3, r: 100, m: 25e-3 } }; export const lv = p => LVDTS[p.v] || LVDTS.LVDT; export const shift = p => Math.max(-lv(p).lim, Math.min(lv(p).lim, +(p.w ?? lv(p).lim / 2)));
 // eta: intrinsic stand-off ratio, rbb: resistance between the bases, k: how strongly the emitter current opens the lower part
 export const UJTS = { '2N2646': { eta: .65, rbb: 7000, rs: 40, k: 1.2, vd: .55 }, '2N4871': { eta: .75, rbb: 5500, rs: 40, k: 1.2, vd: .55 } };
+// Thyristors. igt: gate current that fires it, il: current that keeps it on, vbo: it fires without a gate current here (breakover), ron and vf: what is left across it, tq: how fast it forgets that it was on
+const thy = x => ({ is: 1e-12, n: 1.6, rg: 20, rgk: 1000, tq: 5e-6, ...x });
+export const SCRS = { BT151: thy({ igt: 2e-3, il: 7e-3, vbo: 700, ron: .03, im: 12, vm: 500, pa: 2, pm: 40 }), C106D: thy({ igt: 6e-4, il: 1.5e-3, vbo: 550, ron: .1, im: 4, vm: 400, pa: 1.5, pm: 20 }), TYN612: thy({ igt: 5e-3, il: 15e-3, vbo: 800, ron: .03, im: 12, vm: 600, pa: 2, pm: 50 }) };
+export const scrG = (m, q) => { const z = Math.max(0, Math.min(1, (q - .8) / .4)), s = z * z * (3 - 2 * z), lo = -18.4, w = Math.log(1 / m.ron) - lo, G = Math.exp(lo + w * s); return [G, G * w * 6 * z * (1 - z) / .4]; };
+// what the main current adds to the charge that keeps it on: it can't grow without limit
+export const scrF = r => r > 0 ? [r / (1 + r / 10), 1 / (1 + r / 10) ** 2] : [r, 1];
+export const scrL = (m, v) => { const z = .3 * m.vbo, k = Math.exp(m.vbo / z) - 1; return v > 0 ? [(Math.exp(Math.min(v, 2 * m.vbo) / z) - 1) / k, v < 2 * m.vbo ? Math.exp(v / z) / z / k : 0] : [0, 0]; };
 const two = (nm, u, v, x = {}) => ({ nm, u, v, two: 1, ...x });
 // box chips: pins on the left and right, from top to bottom. '/' in front of a name means active low.
 const chip = (nm, l, r, f, x = {}) => ({ nm, chip: 1, l: l.split(' '), r: r.split(' '), f, logic: 1, v: '', w: x.w || 6, ...x });
@@ -46,6 +53,7 @@ export const PARTS = {
   D: two('Diode', '', '1N4007'), SW: two('Switch', '', 'on'), AM: two('Ammeter', '', ''), VM: two('Voltmeter', '', ''),
   POT: { nm: 'Potentiometer', u: 'Ω', v: '10k', pins: [['1', 0, 0], ['2', 4, 0], ['W', 2, 2]] },
   SN: { nm: 'Sensor', u: '', v: 'Pt100', two: 1 }, LV: { nm: 'LVDT', v: 'LVDT', pins: [['P1', 0, 0], ['P2', 0, 4], ['S1', 4, 0], ['CT', 4, 2], ['S2', 4, 4]] }, UJT: { nm: 'Unijunction transistor', v: '2N2646', pins: [['E', 0, 0], ['B2', 2, -2], ['B1', 2, 2]] },
+  SCR: { nm: 'Thyristor (SCR)', v: 'BT151', pins: [['A', 0, 0], ['K', 4, 0], ['G', 3, 2]] },
   GND: { nm: 'Ground', pins: [['0', 0, 0]] }, N: { nm: 'Named point', pins: [['p', 0, 0]], v: 'out' },
   Q: { nm: 'Transistor (BJT)', v: 'BC547', pins: [['B', 0, 0], ['C', 2, -2], ['E', 2, 2]] }, M: { nm: 'MOSFET', v: 'NMOS', pins: [['G', 0, 0], ['D', 2, -2], ['S', 2, 2]] }, J: { nm: 'JFET', v: 'BFW10', pins: [['G', 0, 0], ['D', 2, -2], ['S', 2, 2]] },
   OP: { nm: 'Op-amp', v: '741', vcc: '15', pins: [['-', 0, -1], ['+', 0, 1], ['out', 5, 0]] },
