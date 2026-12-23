@@ -105,3 +105,4 @@ pre{font:400 14.5px/1.6 "Overpass Mono",monospace;background:var(--tint);padding
 .stop:focus-visible{box-shadow:none}
 #ctl button{min-width:max-content}@media(max-width:420px){#ctl{flex-wrap:wrap}}
 .syl{display:block;font-size:14.5px;color:var(--soft);margin-top:2px}.syl a{color:inherit}.hunt .syl{display:none}.teach a{white-space:nowrap}
+.tk select{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--soft);border-radius:4px;min-height:32px;padding:0 6px}
