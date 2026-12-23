@@ -18,7 +18,7 @@ const PAGES = [
   { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, CS304, EC303 to EC405 | ZeroAPI',
     desc: 'Free browser labs matched to ten RGPV subjects: electrical, digital, electronic devices, networks, signals, communication, control and analog circuits.',
     intro: 'This page matches the experiments of ten subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
-    after: `<p>Two more subjects are matched topic by topic: <a href="${SITE}/busstop/learn/syllabus.html">Computer Organization and Architecture, CD504 (C)</a> and <a href="${SITE}/patchcord/learn/syllabus.html">Computer Networks</a>.</p>`,
+    after: `<p>Four more subjects are matched topic by topic: <a href="${SITE}/busstop/learn/syllabus.html">Computer Organization and Architecture, CD504 (C)</a> and <a href="${SITE}/patchcord/learn/syllabus.html">Computer Networks, Cyber Security CS-503 (C) and Cyber Security Operations</a>.</p>`,
     who: 'Compared with the syllabus documents of the AICTE-based scheme published by RGPV, December 2026. ZeroAPI is not connected with RGPV. Check the current scheme of your branch before you plan a course.' },
   { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Labs Online (BCT, BEI): Digital Logic, Networks, 8085, 8086 | ZeroAPI',
     desc: `Free browser labs matched to the practicals of ${IOE.length} subjects in the IOE (Tribhuvan University) computer and electronics engineering syllabus.`,
@@ -95,7 +95,7 @@ export async function publishSyllabus(dist) {
 /* ───────── the line above each lab in the tools ───────── */
 const SUBJECT = {
   probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements', 'Communication': 'Communication Systems', 'Power electronics': 'Power Electronics' },
-  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: 'Computer Networks',
+  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' },
 };
 // The topic of each ProbeTip lab. Labs that are not listed show the name of their group.
 const TOPIC = Object.fromEntries(Object.entries({

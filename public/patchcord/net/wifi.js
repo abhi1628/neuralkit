@@ -15,7 +15,7 @@ export function scan(net, d, all) {
 /** { ok, hit } or the reason why this device is not connected */
 export function choose(net, d) {
   const w = d.wifi; if (!w) return { why: 'nojoin' }; const l = scan(net, d, true).filter(x => x.s.name === w.ssid); if (!l.length) { const A = [...net.devs.values()].filter(a => a.type === 'ap' && a.ssids.has(w.ssid)), on = A.find(a => a.radio.ssids.includes(w.ssid)); return on ? { why: 'radio', ap: on } : { why: 'nossid', ap: A[0] }; } const near = l.filter(x => !x.far); if (!near.length) { const o = [...net.devs.values()].find(a => a.type === 'ap' && !a.ports.get('d0').up && a.radio.ssids.includes(w.ssid) && Math.hypot(a.x - d.x, a.y - d.y) <= reach(a.radio.mw)); if (o) return { why: 'radio', ap: o }; } if (!near.length) return { why: 'far', hit: l[0], ap: l[0].ap };
-  let no = null; for (const x of near) { const why = !x.s.wpa ? '' : !x.s.psk ? 'nopsk' : !cipher(x.ap, x.s) ? 'cipher' : !w.pass ? 'needpass' : w.pass !== x.s.psk ? 'badpass' : ''; if (!why) return { ok: true, hit: x, ap: x.ap }; no ||= { why, hit: x, ap: x.ap }; } return no;
+  let no = null; for (const x of near) { const why = !x.s.wpa ? w.pass ? 'twin' : '' : !x.s.psk ? 'nopsk' : !cipher(x.ap, x.s) ? 'cipher' : !w.pass ? 'needpass' : w.pass !== x.s.psk ? 'badpass' : ''; if (!why) return { ok: true, hit: x, ap: x.ap }; no ||= { why, hit: x, ap: x.ap }; } return no;
 }
 /** Joins every wireless device again, after anything has changed */
 export function associate(net) {
@@ -42,6 +42,7 @@ export function wifiWhy(net, d, c) {
     case 'far': return ['The device is too far away', `${d.host} gets only ${c.hit.sig} dBm from ${ap.host}. About ${LOW} dBm are needed. Drag it closer to an access point.`, d.name, []];
     case 'cipher': return ['The radio has no encryption', `${q} uses WPA2, so the radio of ${ap.host} needs an encryption method${tagOf(c.hit.s) ? ` for VLAN ${c.hit.s.vlan}` : ''}.`, ap.name, [[ap.name, `${r}\nencryption ${tagOf(c.hit.s) ? `vlan ${c.hit.s.vlan} ` : ''}mode ciphers aes-ccm`]]];
     case 'nopsk': return ['The network has no password yet', `${q} on ${ap.host} asks for WPA, but no password has been set.`, ap.name, []];
+    case 'twin': return ['An open network with the same name', `${d.host} knows "${w.ssid}" as a protected network. The one it hears is open, so it could be a false one, and ${d.host} doesn't join. Does ${c.ap?.host || 'the access point'} have no WPA2, or is the real one out of reach?`, c.ap?.name || d.name, []];
     case 'needpass': return ['A password is needed', `${q} is protected, and ${d.host} joined it without a password.`, d.name, [[d.name, `wifi join ${w.ssid} <password>`]]];
     default: return ['The passwords don\'t match', `${d.host} and ${ap.host} have different passwords for ${q}. They must be exactly the same, with the same capital letters.`, d.name, [[d.name, `wifi join ${w.ssid} ${c.hit.s.psk}`]]];
   }

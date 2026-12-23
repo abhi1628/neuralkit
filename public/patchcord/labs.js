@@ -7685,5 +7685,2476 @@ export const labs = [
    "Access list in, routing, NAT, access list out. From outside to inside, NAT comes before routing."
   ],
   "group": "Complete networks"
+ },
+ {
+  "id": "sec-telnet",
+  "name": "Read a password: Telnet and SSH",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 130,
+    "y": 130
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 130,
+    "y": 400
+   },
+   {
+    "n": "H1",
+    "t": "hub",
+    "x": 420,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 760,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "H1",
+    "f0/1"
+   ],
+   [
+    "ATT",
+    "f0",
+    "H1",
+    "f0/2"
+   ],
+   [
+    "H1",
+    "f0/3",
+    "R1",
+    "g0/0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "hostname R1",
+     "ip domain-name college.local          ! needed to name the keys",
+     "crypto key generate rsa               ! SSH needs keys",
+     "ip ssh version 2",
+     "username admin secret Neem-Tree-41",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "line vty 0 4",
+     " login local",
+     " transport input ssh                  ! Telnet is refused"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.1.66 255.255.255.0 192.168.1.1",
+     "capture on"
+    ]
+   }
+  ],
+  "tests": [
+   "tcp PC1 R1 22",
+   "notcp PC1 R1 23",
+   "nosniff ATT PC1 R1 22",
+   "login PC1 R1 admin Neem-Tree-41"
+  ],
+  "given": [
+   "PC1",
+   "ATT"
+  ],
+  "note": "The attacker hangs on the same hub and reads everything. With SSH, only scrambled data arrives there.",
+  "try": "Allow Telnet with \"transport input all\". Type \"telnet 192.168.1.1\" on PC1, log in, and look at \"capture show\" on ATT.",
+  "viva": [
+   "Why is Telnet unsafe?",
+   "It sends the user name and the password as plain text. Anyone who gets the packets can read them."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-macflood",
+  "name": "MAC flooding, and port security",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 130,
+    "y": 130
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 130,
+    "y": 400
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 460,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 800,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "SRV",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "ATT",
+    "f0",
+    "S1",
+    "f0/3"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "S1",
+    "lines": [
+     "interface range f0/1 - 3",
+     " switchport mode access                       ! port security needs a fixed mode",
+     " switchport port-security                     ! allow only known devices",
+     " switchport port-security maximum 2           ! at most two addresses",
+     " switchport port-security violation shutdown  ! more than that: shut the port"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.1.80 255.255.255.0"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.1.66 255.255.255.0",
+     "capture on",
+     "attack macflood"
+    ]
+   }
+  ],
+  "tests": [
+   "nofull S1",
+   "nowatch ATT PC1 SRV",
+   "ping PC1 SRV"
+  ],
+  "given": [
+   "PC1",
+   "SRV",
+   "ATT"
+  ],
+  "note": "A switch remembers which address is behind which port. The attacker fills that table with false addresses. Port security allows two addresses on the port and then shuts it.",
+  "try": "Type \"no switchport port-security\" on f0/3, then \"attack macflood\" on ATT. Ping from PC1 to SRV and look at \"capture show\" on ATT.",
+  "viva": [
+   "What does a switch do when its MAC table is full?",
+   "It can't learn new addresses, so it sends frames for them out of every port, like a hub."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-arp",
+  "name": "ARP spoofing, and ARP inspection",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 130,
+    "y": 130
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 130,
+    "y": 400
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 460,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 800,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "ATT",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "S1",
+    "g0/1",
+    "R1",
+    "g0/0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "ip dhcp excluded-address 192.168.1.1 192.168.1.10",
+     "ip dhcp pool LAN",
+     " network 192.168.1.0 255.255.255.0",
+     " default-router 192.168.1.1",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "S1",
+    "lines": [
+     "ip dhcp snooping                  ! watch DHCP and write down who got which address",
+     "ip dhcp snooping vlan 1",
+     "ip arp inspection vlan 1          ! compare every ARP message with that list",
+     "interface g0/1",
+     " ip dhcp snooping trust           ! the real DHCP server is behind this port",
+     " ip arp inspection trust          ! the router has a fixed address, so it is not in the list"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip dhcp"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.1.66 255.255.255.0 192.168.1.1",
+     "capture on",
+     "attack arpspoof 192.168.1.11 192.168.1.1"
+    ]
+   }
+  ],
+  "tests": [
+   "dhcp PC1 192.168.1.0/24",
+   "nomitm ATT PC1 R1",
+   "ping PC1 R1"
+  ],
+  "given": [
+   "R1",
+   "PC1",
+   "ATT"
+  ],
+  "note": "The attacker tells PC1 \"I am the gateway\" and tells the gateway \"I am PC1\". The switch compares each ARP message with the list of addresses that DHCP gave out, and throws the lies away.",
+  "try": "Type \"no ip arp inspection vlan 1\" on S1. Ping from PC1 to R1 and follow the packet: it goes through ATT.",
+  "viva": [
+   "Why does ARP believe a false answer?",
+   "ARP has no check of who is speaking. A device stores any answer, even if it never asked."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-dhcp",
+  "name": "A false DHCP server, and DHCP snooping",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 130
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 370,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 640,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 890,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "ATT",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "S1",
+    "g0/1",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "ip dhcp excluded-address 192.168.1.1 192.168.1.10",
+     "ip dhcp pool LAN",
+     " network 192.168.1.0 255.255.255.0",
+     " default-router 192.168.1.1",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "S1",
+    "lines": [
+     "ip dhcp snooping              ! check DHCP messages",
+     "ip dhcp snooping vlan 1       ! in this VLAN",
+     "interface g0/1",
+     " ip dhcp snooping trust       ! only here may a DHCP server answer"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.2.80 255.255.255.0 192.168.2.1"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.1.66 255.255.255.0 192.168.1.1",
+     "capture on",
+     "attack dhcp"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip dhcp"
+    ]
+   }
+  ],
+  "tests": [
+   "gateway PC1 192.168.1.1",
+   "nomitm ATT PC1 SRV",
+   "ping PC1 SRV"
+  ],
+  "given": [
+   "R1",
+   "SRV",
+   "ATT",
+   "PC1"
+  ],
+  "note": "The attacker answers DHCP questions faster than the router and names itself as the gateway. DHCP snooping allows such answers only on the trusted port.",
+  "try": "Type \"no ip dhcp snooping\" on S1 and \"ip dhcp\" on PC1. Which gateway does PC1 have now? Ping SRV and follow the packet.",
+  "viva": [
+   "Which ports should be trusted for DHCP snooping?",
+   "Only the ports that lead to the real DHCP server. All ports for users stay untrusted."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-starve",
+  "name": "DHCP starvation",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 130,
+    "y": 110
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 130,
+    "y": 260
+   },
+   {
+    "n": "PC2",
+    "t": "pc",
+    "x": 130,
+    "y": 410
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 460,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 800,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "PC2",
+    "f0",
+    "S1",
+    "f0/3"
+   ],
+   [
+    "ATT",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "S1",
+    "g0/1",
+    "R1",
+    "g0/0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "ip dhcp excluded-address 192.168.1.1",
+     "ip dhcp pool LAN",
+     " network 192.168.1.0 255.255.255.240",
+     " default-router 192.168.1.1",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.240",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "S1",
+    "lines": [
+     "interface range f0/1 - 3",
+     " switchport mode access",
+     " switchport port-security                  ! count the addresses on each port",
+     " switchport port-security maximum 3        ! three are enough for one desk"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "attack starve"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip dhcp"
+    ]
+   }
+  ],
+  "tests": [
+   "dhcp PC1 192.168.1.0/28",
+   "dhcp PC2 192.168.1.0/28",
+   "ping PC1 R1",
+   "has S1 switchport port-security || S1 uses port security"
+  ],
+  "given": [
+   "R1",
+   "ATT",
+   "PC1"
+  ],
+  "note": "The attacker asks for an address again and again, each time as another device, until the pool is empty. The next real PC gets nothing.",
+  "try": "Take port security away from f0/2 and type \"attack starve\" on ATT. Then type \"ip dhcp\" on PC2, which has no address yet.",
+  "viva": [
+   "Why does port security help against DHCP starvation?",
+   "Every request comes with a new MAC address. The port allows only a few and then shuts down."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-dns",
+  "name": "DNS spoofing: the wrong bank",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 130
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 370,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 640,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 890,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "ATT",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "S1",
+    "g0/1",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "ip dhcp excluded-address 192.168.1.1 192.168.1.10",
+     "ip dhcp pool LAN",
+     " network 192.168.1.0 255.255.255.0",
+     " default-router 192.168.1.1",
+     " dns-server 192.168.2.80",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "S1",
+    "lines": [
+     "ip dhcp snooping",
+     "ip dhcp snooping vlan 1",
+     "ip arp inspection vlan 1          ! without false ARP answers, the attacker never sees the question",
+     "interface g0/1",
+     " ip dhcp snooping trust",
+     " ip arp inspection trust"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.2.80 255.255.255.0 192.168.2.1",
+     "record www.bank.in 192.168.2.80"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip dhcp"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.1.66 255.255.255.0 192.168.1.1",
+     "attack arpspoof 192.168.1.11 192.168.1.1",
+     "attack dnsspoof www.bank.in 192.168.1.66"
+    ]
+   }
+  ],
+  "tests": [
+   "dhcp PC1 192.168.1.0/24",
+   "resolves PC1 www.bank.in 192.168.2.80",
+   "browse PC1 www.bank.in"
+  ],
+  "given": [
+   "R1",
+   "SRV",
+   "PC1",
+   "ATT"
+  ],
+  "note": "The attacker stands between PC1 and the DNS server and answers in its name. PC1 would open the attacker's page under the right name. ARP inspection keeps the attacker out of the way.",
+  "try": "Type \"no ip arp inspection vlan 1\" on S1. Then type \"nslookup www.bank.in\" on PC1. Whose address is that?",
+  "viva": [
+   "The name in the browser is right, but the page is false. How can that be?",
+   "The name was turned into a wrong address. HTTPS helps here, because the false server has no valid certificate for that name."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-scan",
+  "name": "Port scan: which doors are open?",
+  "devs": [
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 130,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 460,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 800,
+    "y": 400
+   },
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 800,
+    "y": 120
+   }
+  ],
+  "cables": [
+   [
+    "ATT",
+    "f0",
+    "R1",
+    "g0/1"
+   ],
+   [
+    "R1",
+    "g0/0",
+    "SRV",
+    "f0"
+   ],
+   [
+    "R1",
+    "g0/2",
+    "PC1",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.2.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 203.0.113.1 255.255.255.0",
+     " ip access-group WEB in                              ! check what comes from outside",
+     " no shutdown",
+     "interface g0/2",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "ip access-list extended WEB",
+     " permit tcp any host 192.168.2.80 eq 80              ! the web page is for everyone",
+     " deny ip any any                                     ! nothing else"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.2.80 255.255.255.0 192.168.2.1",
+     "service ftp on",
+     "service telnet on",
+     "service rdp on"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 203.0.113.66 255.255.255.0 203.0.113.1"
+    ]
+   }
+  ],
+  "tests": [
+   "ports ATT SRV 80",
+   "web PC1 SRV",
+   "tcp PC1 SRV 21"
+  ],
+  "given": [
+   "SRV",
+   "PC1",
+   "ATT"
+  ],
+  "note": "The server runs web, FTP, Telnet and Remote Desktop. From outside, a scan should find only the web page.",
+  "try": "Take the access list off with \"no ip access-group WEB in\", and scan SRV again from ATT.",
+  "viva": [
+   "What is the difference between closed and filtered?",
+   "Closed: the device answers that nothing listens there. Filtered: no answer comes, or a firewall refuses, so the scanner learns nothing."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-spoof",
+  "name": "IP spoofing: a false sender",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 120
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 480,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 830,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "ATT",
+    "f0",
+    "R1",
+    "g0/1"
+   ],
+   [
+    "R1",
+    "g0/2",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " ip verify unicast source reachable-via rx     ! is this the way back to the sender? If not, throw it away",
+     " no shutdown",
+     "interface g0/2",
+     " ip address 192.168.3.1 255.255.255.0",
+     " ip access-group 10 out",
+     " no shutdown",
+     "access-list 10 permit host 192.168.1.10        ! only the admin PC"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.3.80 255.255.255.0 192.168.3.1"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.2.66 255.255.255.0 192.168.2.1"
+    ]
+   }
+  ],
+  "tests": [
+   "ping PC1 SRV",
+   "noping ATT SRV",
+   "nospoof ATT 192.168.1.10 SRV"
+  ],
+  "given": [
+   "PC1",
+   "SRV",
+   "ATT"
+  ],
+  "note": "Only the address of the admin PC may reach the server. The attacker simply writes that address on its packets. The router checks whether a source fits the side it comes from.",
+  "try": "Take \"ip verify unicast source reachable-via rx\" off g0/1, and type \"attack spoof 192.168.1.10 192.168.3.80\" on ATT.",
+  "viva": [
+   "Does an attacker see the answers to spoofed packets?",
+   "Usually not. They go to the real owner of the address. That is enough for a flood, but not for a normal connection."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-synflood",
+  "name": "SYN flood, and TCP intercept",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 120
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 480,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 830,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "ATT",
+    "f0",
+    "R1",
+    "g0/1"
+   ],
+   [
+    "R1",
+    "g0/2",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/2",
+     " ip address 192.168.3.1 255.255.255.0",
+     " no shutdown",
+     "access-list 101 permit tcp any host 192.168.3.80 eq 80    ! protect the web server",
+     "ip tcp intercept list 101                                 ! the router takes the first part of the handshake",
+     "ip tcp intercept mode intercept"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.3.80 255.255.255.0 192.168.3.1"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.2.66 255.255.255.0 192.168.2.1",
+     "attack synflood 192.168.3.80 80"
+    ]
+   }
+  ],
+  "tests": [
+   "web PC1 SRV",
+   "ping PC1 SRV"
+  ],
+  "given": [
+   "PC1",
+   "SRV",
+   "ATT"
+  ],
+  "note": "The attacker opens thousands of connections and never finishes one. The server keeps a place for each and has none left for real visitors. The router answers the SYN packets itself.",
+  "try": "Type \"no ip tcp intercept list 101\" on R1. Then open the page of SRV from PC1.",
+  "viva": [
+   "What is a half-open connection?",
+   "The server has answered the SYN with SYN-ACK and waits for the ACK. Until then it keeps memory for the connection."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-ddos",
+  "name": "A DDoS attack from three bots",
+  "devs": [
+   {
+    "n": "BOT1",
+    "t": "attacker",
+    "x": 110,
+    "y": 110
+   },
+   {
+    "n": "BOT2",
+    "t": "attacker",
+    "x": 110,
+    "y": 260
+   },
+   {
+    "n": "BOT3",
+    "t": "attacker",
+    "x": 110,
+    "y": 410
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 340,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 590,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 860,
+    "y": 260
+   },
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 590,
+    "y": 450
+   }
+  ],
+  "cables": [
+   [
+    "BOT1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "BOT2",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "BOT3",
+    "f0",
+    "S1",
+    "f0/3"
+   ],
+   [
+    "S1",
+    "g0/1",
+    "R1",
+    "g0/1"
+   ],
+   [
+    "R1",
+    "g0/0",
+    "SRV",
+    "f0"
+   ],
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/2"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.3.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 203.0.113.1 255.255.255.0",
+     " ip access-group 110 in                         ! check what comes from the internet",
+     " no shutdown",
+     "interface g0/2",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "access-list 110 deny udp any host 192.168.3.80  ! a web server needs no UDP",
+     "access-list 110 permit ip any any"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.3.80 255.255.255.0 192.168.3.1"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "BOT1",
+    "lines": [
+     "ip 203.0.113.11 255.255.255.0 203.0.113.1",
+     "attack udpflood 192.168.3.80"
+    ]
+   },
+   {
+    "d": "BOT2",
+    "lines": [
+     "ip 203.0.113.12 255.255.255.0 203.0.113.1",
+     "attack udpflood 192.168.3.80"
+    ]
+   },
+   {
+    "d": "BOT3",
+    "lines": [
+     "ip 203.0.113.13 255.255.255.0 203.0.113.1",
+     "attack udpflood 192.168.3.80"
+    ]
+   }
+  ],
+  "tests": [
+   "web PC1 SRV",
+   "ping PC1 SRV",
+   "web BOT1 SRV"
+  ],
+  "given": [
+   "SRV",
+   "PC1",
+   "BOT1",
+   "BOT2",
+   "BOT3"
+  ],
+  "note": "Each bot sends 40 Mbit/s, and the line of the server takes 100. One bot is only annoying. Three together shut the page. The access list stops UDP, which this server doesn't need.",
+  "try": "Take the access list off g0/1. Then type \"attack stop\" on one bot. Does the page open again?",
+  "viva": [
+   "Why is a DDoS attack harder to stop than a DoS attack?",
+   "It comes from many devices at once, so blocking one address doesn't help."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-syslog",
+  "name": "Collect messages with syslog",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 120
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 480,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 830,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "ATT",
+    "f0",
+    "R1",
+    "g0/1"
+   ],
+   [
+    "R1",
+    "g0/2",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " ip access-group 120 in",
+     " no shutdown",
+     "interface g0/2",
+     " ip address 192.168.3.1 255.255.255.0",
+     " no shutdown",
+     "access-list 120 permit tcp any host 192.168.3.80 eq 80",
+     "access-list 120 deny ip any any log            ! log writes a message for every match",
+     "logging host 192.168.3.80                      ! send the messages to the server",
+     "logging trap informational                     ! levels 0 to 6"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.3.80 255.255.255.0 192.168.3.1",
+     "service telnet on",
+     "service syslog on"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.2.66 255.255.255.0 192.168.2.1"
+    ]
+   }
+  ],
+  "tests": [
+   "web PC1 SRV",
+   "notcp ATT SRV 23",
+   "logged SRV denied tcp 192.168.2.66 || SRV has a message about the attempt of ATT"
+  ],
+  "given": [
+   "PC1",
+   "SRV",
+   "ATT"
+  ],
+  "note": "The access list ends with \"log\", so the router writes a message for each blocked packet and sends it to the log server. There it stays, even if someone breaks into the router.",
+  "try": "Type \"connect 192.168.3.80 23\" on ATT, then \"syslog\" on SRV and \"show logging\" on R1.",
+  "viva": [
+   "Why should the messages go to another device?",
+   "An attacker who gets into the router can delete its messages. The copy on the server is still there."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-span",
+  "name": "Watch the network with a mirror port",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 130,
+    "y": 130
+   },
+   {
+    "n": "PC2",
+    "t": "pc",
+    "x": 130,
+    "y": 400
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 460,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 800,
+    "y": 130
+   },
+   {
+    "n": "MON",
+    "t": "pc",
+    "x": 800,
+    "y": 400
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "PC2",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "SRV",
+    "f0",
+    "S1",
+    "f0/3"
+   ],
+   [
+    "MON",
+    "f0",
+    "S1",
+    "f0/24"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "S1",
+    "lines": [
+     "monitor session 1 source interface f0/3         ! copy what the server sends and gets",
+     "monitor session 1 destination interface f0/24   ! the monitoring PC is here"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0"
+    ]
+   },
+   {
+    "d": "PC2",
+    "lines": [
+     "ip 192.168.1.11 255.255.255.0"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.1.80 255.255.255.0"
+    ]
+   },
+   {
+    "d": "MON",
+    "lines": [
+     "ip 192.168.1.90 255.255.255.0",
+     "capture on"
+    ]
+   }
+  ],
+  "tests": [
+   "watch MON PC1 SRV",
+   "nowatch MON PC1 PC2",
+   "ping PC1 SRV"
+  ],
+  "given": [
+   "PC1",
+   "PC2",
+   "SRV",
+   "MON"
+  ],
+  "note": "A switch sends frames only where they belong, so a monitoring PC sees nothing. SPAN copies the traffic of one port to it.",
+  "try": "Ping from PC1 to SRV and type \"capture show\" on MON. Then ping MON itself. Why doesn't it answer?",
+  "viva": [
+   "What is SPAN used for?",
+   "It copies traffic to a port where a monitoring PC or an intrusion detection system can read it."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-netflow",
+  "name": "Who talks to whom? Traffic flows",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 120
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 480,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 830,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "ATT",
+    "f0",
+    "R1",
+    "g0/1"
+   ],
+   [
+    "R1",
+    "g0/2",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " ip flow ingress                    ! count what comes in here",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " ip flow ingress",
+     " no shutdown",
+     "interface g0/2",
+     " ip address 192.168.3.1 255.255.255.0",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.3.80 255.255.255.0 192.168.3.1"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.2.66 255.255.255.0 192.168.2.1",
+     "attack pingflood 192.168.3.80"
+    ]
+   }
+  ],
+  "tests": [
+   "web PC1 SRV",
+   "flow R1 PC1 SRV",
+   "flow R1 ATT SRV"
+  ],
+  "given": [
+   "PC1",
+   "SRV",
+   "ATT"
+  ],
+  "note": "The router counts packets by sender, receiver and service. Normal use gives small numbers. A flood stands out at once.",
+  "try": "Open the page of SRV from PC1, type \"attack pingflood 192.168.3.80\" on ATT, and then \"show ip cache flow\" on R1.",
+  "viva": [
+   "What is a baseline?",
+   "A record of normal traffic. Only when you know what is normal can you see what is strange."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-guess",
+  "name": "Guess a password, and stop the guessing",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 130,
+    "y": 120
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 130,
+    "y": 400
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 540,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "ATT",
+    "f0",
+    "R1",
+    "g0/1"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "hostname R1",
+     "ip domain-name college.local",
+     "crypto key generate rsa",
+     "username admin secret Mango-Rain-72                ! long, and on no list",
+     "login block-for 120 attempts 3 within 60           ! three wrong ones: no logins for 120 seconds",
+     "login quiet-mode access-class 10                   ! but this list may still log in",
+     "login on-failure log",
+     "access-list 10 permit host 192.168.1.10",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " no shutdown",
+     "line vty 0 4",
+     " login local",
+     " transport input ssh"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.2.66 255.255.255.0 192.168.2.1"
+    ]
+   }
+  ],
+  "tests": [
+   "noguess ATT R1",
+   "login PC1 R1 admin Mango-Rain-72",
+   "has R1 login block-for || R1 limits the number of attempts"
+  ],
+  "given": [
+   "PC1",
+   "ATT"
+  ],
+  "note": "The attacker tries a list of common passwords. After three wrong ones, the router takes no more logins for two minutes. The admin PC may still log in.",
+  "try": "Change the password to cisco123 and remove \"login block-for\". Type \"attack guess 192.168.2.1\" on ATT.",
+  "viva": [
+   "Which two things stop password guessing?",
+   "A long password that is on no list, and a limit on the number of attempts."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-radius",
+  "name": "AAA: one server knows all users",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 130,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 480,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 830,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "hostname R1",
+     "ip domain-name college.local",
+     "crypto key generate rsa",
+     "username backup secret Spare-Key-9                        ! for the day when the server is down",
+     "aaa new-model                                             ! use AAA for every login",
+     "aaa authentication login default group radius local       ! ask the server first, then the own list",
+     "aaa accounting exec default start-stop group radius       ! tell the server who logged in",
+     "radius server CAMPUS",
+     " address ipv4 192.168.3.80 auth-port 1812 acct-port 1813",
+     " key chalk-dust                                           ! the same key as on the server",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.3.1 255.255.255.0",
+     " no shutdown",
+     "line vty 0 4",
+     " transport input ssh"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.3.80 255.255.255.0 192.168.3.1",
+     "service radius on",
+     "radius client 192.168.3.1 chalk-dust",
+     "radius user asha Lotus-88",
+     "radius user ravi Tabla-56 level 15"
+    ]
+   }
+  ],
+  "tests": [
+   "login PC1 R1 asha Lotus-88",
+   "nologin PC1 R1 asha lotus",
+   "has R1 login default group radius local || R1 asks RADIUS first, then its own list"
+  ],
+  "given": [
+   "PC1",
+   "SRV"
+  ],
+  "note": "The router doesn't keep the passwords. It asks a RADIUS server. A user is added once and can log in everywhere.",
+  "try": "Turn the service off with \"service radius off\" on SRV. Who can still log in? Then look at \"radius log\".",
+  "viva": [
+   "What do the three As stand for?",
+   "Authentication: who are you? Authorization: what may you do? Accounting: what did you do?"
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-firewall",
+  "name": "A firewall with two zones",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 130,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 480,
+    "y": 260
+   },
+   {
+    "n": "WEB",
+    "t": "server",
+    "x": 830,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "WEB",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "zone security INSIDE",
+     "zone security OUTSIDE",
+     "class-map type inspect match-any NORMAL            ! which traffic?",
+     " match protocol http",
+     " match protocol https",
+     " match protocol dns",
+     " match protocol icmp",
+     "policy-map type inspect GO-OUT                     ! what happens to it?",
+     " class type inspect NORMAL",
+     "  inspect                                          ! allow it and remember the connection",
+     "zone-pair security IN-OUT source INSIDE destination OUTSIDE    ! in which direction?",
+     " service-policy type inspect GO-OUT",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " zone-member security INSIDE",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 203.0.113.1 255.255.255.0",
+     " zone-member security OUTSIDE",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "WEB",
+    "lines": [
+     "ip 203.0.113.80 255.255.255.0 203.0.113.1",
+     "service telnet on"
+    ]
+   }
+  ],
+  "tests": [
+   "web PC1 WEB",
+   "ping PC1 WEB",
+   "noping WEB PC1",
+   "notcp PC1 WEB 23"
+  ],
+  "given": [
+   "PC1",
+   "WEB"
+  ],
+  "note": "Inside may start connections to outside, and the answers come back. Outside can't start anything. The firewall remembers who asked.",
+  "try": "Type \"show policy-map type inspect zone-pair sessions\" on R1 after a ping from PC1. Then ping PC1 from WEB.",
+  "viva": [
+   "What is a stateful firewall?",
+   "It remembers open connections. An answer may pass only if it belongs to a connection that was started from the allowed side."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-dmz",
+  "name": "A DMZ for the public server",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 120
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 460,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 460,
+    "y": 460
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 800,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "ATT",
+    "f0"
+   ],
+   [
+    "R1",
+    "g0/2",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "zone security INSIDE",
+     "zone security OUTSIDE",
+     "zone security DMZ",
+     "class-map type inspect match-any WEB-ONLY",
+     " match protocol http",
+     "class-map type inspect match-any STAFF",
+     " match protocol http",
+     " match protocol icmp",
+     "policy-map type inspect TO-SERVER            ! for visitors from outside",
+     " class type inspect WEB-ONLY",
+     "  inspect",
+     "policy-map type inspect FROM-STAFF           ! for our own people",
+     " class type inspect STAFF",
+     "  inspect",
+     "zone-pair security OUT-DMZ source OUTSIDE destination DMZ",
+     " service-policy type inspect TO-SERVER",
+     "zone-pair security IN-DMZ source INSIDE destination DMZ",
+     " service-policy type inspect FROM-STAFF",
+     "zone-pair security IN-OUT source INSIDE destination OUTSIDE",
+     " service-policy type inspect FROM-STAFF",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " zone-member security INSIDE",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 203.0.113.1 255.255.255.0",
+     " zone-member security OUTSIDE",
+     " no shutdown",
+     "interface g0/2",
+     " ip address 192.168.3.1 255.255.255.0",
+     " zone-member security DMZ",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.3.80 255.255.255.0 192.168.3.1"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 203.0.113.66 255.255.255.0 203.0.113.1"
+    ]
+   }
+  ],
+  "tests": [
+   "web ATT SRV",
+   "web PC1 SRV",
+   "noping ATT SRV",
+   "noping ATT PC1",
+   "noping SRV PC1"
+  ],
+  "given": [
+   "PC1",
+   "SRV",
+   "ATT"
+  ],
+  "note": "Everyone may open the web page, so the server stands in a zone of its own. If someone breaks into it, the staff network is still behind the firewall.",
+  "try": "Add \"match protocol icmp\" to the class WEB-ONLY and ping SRV from ATT.",
+  "viva": [
+   "Why does a public server belong in a DMZ?",
+   "It can be attacked from outside. In a zone of its own, a broken server can't be used to reach the inside network."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-ips",
+  "name": "Intrusion prevention with signatures",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 120
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 480,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 830,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "ATT",
+    "f0",
+    "R1",
+    "g0/1"
+   ],
+   [
+    "R1",
+    "g0/2",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "R1",
+    "lines": [
+     "ip ips name GUARD",
+     "ip ips signature-definition",
+     " signature 2004 0                        ! the signature for a ping request",
+     "  event-action produce-alert             ! write a message",
+     "  event-action deny-packet-inline        ! and throw the packet away",
+     " signature 3050 0                        ! half-open SYN attack",
+     "  event-action produce-alert",
+     "  event-action deny-packet-inline",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/2",
+     " ip address 192.168.3.1 255.255.255.0",
+     " ip ips GUARD out                        ! check everything on its way to the server",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.3.80 255.255.255.0 192.168.3.1"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.2.66 255.255.255.0 192.168.2.1",
+     "attack synflood 192.168.3.80 80"
+    ]
+   }
+  ],
+  "tests": [
+   "noping ATT SRV",
+   "web ATT SRV",
+   "logged R1 Sig:2004 || R1 has written a message about the ping",
+   "web PC1 SRV"
+  ],
+  "given": [
+   "PC1",
+   "SRV",
+   "ATT"
+  ],
+  "note": "The router compares each packet with known patterns. Pings towards the server are thrown away, and a message is written. The web page still works.",
+  "try": "Take \"event-action deny-packet-inline\" out of signature 2004. The ping works again, but the message is still written. That is detection without prevention.",
+  "viva": [
+   "What is the difference between an IDS and an IPS?",
+   "An IDS only reports an attack. An IPS stands in the path of the traffic and can stop it."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-session",
+  "name": "Session hijacking: steal the cookie",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 130,
+    "y": 130
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 130,
+    "y": 400
+   },
+   {
+    "n": "H1",
+    "t": "hub",
+    "x": 460,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 800,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "H1",
+    "f0/1"
+   ],
+   [
+    "ATT",
+    "f0",
+    "H1",
+    "f0/2"
+   ],
+   [
+    "H1",
+    "f0/3",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.1.80 255.255.255.0",
+     "account asha Lotus-88",
+     "service https on                 ! the password and the cookie travel encrypted"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.1.66 255.255.255.0",
+     "capture on"
+    ]
+   }
+  ],
+  "tests": [
+   "signin PC1 SRV",
+   "nohijack ATT PC1 SRV"
+  ],
+  "given": [
+   "PC1",
+   "ATT"
+  ],
+  "note": "After signing in, the browser shows a cookie with every page. Whoever has the cookie is the user. HTTPS hides it, HTTP doesn't.",
+  "try": "Type \"service https off\" on SRV and \"signin 192.168.1.80 asha Lotus-88\" on PC1. Then type \"attack replay 192.168.1.80\" on ATT.",
+  "viva": [
+   "Why does the attacker not need the password?",
+   "The server checks the password only once. After that, the cookie alone proves who you are."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-proxy",
+  "name": "A proxy server",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 120,
+    "y": 130
+   },
+   {
+    "n": "PRX",
+    "t": "server",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 370,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 640,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 890,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "PRX",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "S1",
+    "g0/1",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "PRX",
+    "lines": [
+     "ip 192.168.1.8 255.255.255.0 192.168.1.1",
+     "dns 192.168.2.80",
+     "service proxy on                 ! listen on port 8080",
+     "proxy block games                ! don't open sites with this word"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip 192.168.1.10 255.255.255.0 192.168.1.1",
+     "dns 192.168.2.80",
+     "proxy 192.168.1.8 8080           ! ask the proxy for every page"
+    ]
+   },
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.2.1 255.255.255.0",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.2.80 255.255.255.0 192.168.2.1",
+     "record www.college.in 192.168.2.80",
+     "record www.games.in 192.168.2.80"
+    ]
+   }
+  ],
+  "tests": [
+   "browse PC1 www.college.in",
+   "novisitor SRV PC1",
+   "visitor SRV PRX",
+   "nobrowse PC1 www.games.in"
+  ],
+  "given": [
+   "R1",
+   "SRV"
+  ],
+  "note": "PC1 asks the proxy, and the proxy opens the page. The web server sees only the proxy. The proxy can also refuse a site, and it writes down who asked for what.",
+  "try": "Type \"visitors\" on SRV and \"proxy log\" on PRX. Which of the two shows PC1?",
+  "viva": [
+   "A crime was done through a proxy. Where can investigators find the real address?",
+   "In the log of the proxy. The web server has only the address of the proxy."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-twin",
+  "name": "Evil twin: a false Wi-Fi network",
+  "devs": [
+   {
+    "n": "Phone1",
+    "t": "phone",
+    "x": 560,
+    "y": 420
+   },
+   {
+    "n": "AP1",
+    "t": "ap",
+    "x": 330,
+    "y": 330
+   },
+   {
+    "n": "AP2",
+    "t": "ap",
+    "x": 710,
+    "y": 330
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 130,
+    "y": 160
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 890,
+    "y": 160
+   }
+  ],
+  "cables": [
+   [
+    "AP1",
+    "g0",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "AP2",
+    "g0",
+    "ATT",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "AP1",
+    "lines": [
+     "dot11 ssid CAFE",
+     " authentication open",
+     " authentication key-management wpa version 2    ! WPA2",
+     " wpa-psk ascii 0 monsoon2026",
+     " guest-mode",
+     "interface dot11radio 0",
+     " encryption mode ciphers aes-ccm",
+     " ssid CAFE",
+     " channel 1",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "AP2",
+    "lines": [
+     "dot11 ssid CAFE",
+     " authentication open",
+     " guest-mode",
+     "interface dot11radio 0",
+     " ssid CAFE",
+     " channel 11",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "R1",
+    "lines": [
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " no shutdown"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.1.1 255.255.255.0",
+     "capture on"
+    ]
+   },
+   {
+    "d": "Phone1",
+    "lines": [
+     "ip 192.168.1.20 255.255.255.0 192.168.1.1",
+     "wifi join CAFE monsoon2026"
+    ]
+   }
+  ],
+  "tests": [
+   "wifi Phone1 AP1",
+   "ping Phone1 R1",
+   "has AP1 key-management wpa version 2 || AP1 uses WPA2"
+  ],
+  "given": [
+   "AP2",
+   "R1",
+   "ATT",
+   "Phone1"
+  ],
+  "note": "AP2 belongs to the attacker. It is closer to the phone and sends the same name. The phone knows CAFE as a network with WPA2, so it doesn't take the open copy.",
+  "try": "Remove WPA2 from AP1 with \"no authentication key-management\", and type \"wifi join CAFE\" on the phone. Which access point does it choose?",
+  "viva": [
+   "How does WPA2 help against an evil twin?",
+   "The false access point doesn't know the password, so it can't finish the handshake. A phone also refuses an open network where it expects a protected one."
+  ],
+  "group": "Network security"
+ },
+ {
+  "id": "sec-depth",
+  "name": "Defence in depth: a safe college network",
+  "devs": [
+   {
+    "n": "PC1",
+    "t": "pc",
+    "x": 110,
+    "y": 120
+   },
+   {
+    "n": "ATT",
+    "t": "attacker",
+    "x": 110,
+    "y": 410
+   },
+   {
+    "n": "S1",
+    "t": "switch",
+    "x": 370,
+    "y": 260
+   },
+   {
+    "n": "R1",
+    "t": "router",
+    "x": 640,
+    "y": 260
+   },
+   {
+    "n": "SRV",
+    "t": "server",
+    "x": 900,
+    "y": 260
+   }
+  ],
+  "cables": [
+   [
+    "PC1",
+    "f0",
+    "S1",
+    "f0/1"
+   ],
+   [
+    "ATT",
+    "f0",
+    "S1",
+    "f0/2"
+   ],
+   [
+    "S1",
+    "g0/1",
+    "R1",
+    "g0/0"
+   ],
+   [
+    "R1",
+    "g0/1",
+    "SRV",
+    "f0"
+   ]
+  ],
+  "blocks": [
+   {
+    "d": "S1",
+    "lines": [
+     "ip dhcp snooping",
+     "ip dhcp snooping vlan 1",
+     "ip arp inspection vlan 1                       ! against ARP spoofing",
+     "interface range f0/1 - 2",
+     " switchport mode access",
+     " switchport port-security                      ! against MAC flooding",
+     " switchport port-security maximum 2",
+     "interface g0/1",
+     " ip dhcp snooping trust                        ! against false DHCP servers",
+     " ip arp inspection trust"
+    ]
+   },
+   {
+    "d": "R1",
+    "lines": [
+     "hostname R1",
+     "ip domain-name college.local",
+     "crypto key generate rsa                        ! SSH, not Telnet",
+     "username admin secret Mango-Rain-72",
+     "login block-for 120 attempts 3 within 60       ! against guessing",
+     "ip dhcp excluded-address 192.168.1.1 192.168.1.10",
+     "ip dhcp pool LAN",
+     " network 192.168.1.0 255.255.255.0",
+     " default-router 192.168.1.1",
+     "interface g0/0",
+     " ip address 192.168.1.1 255.255.255.0",
+     " ip access-group STAFF in",
+     " ip verify unicast source reachable-via rx     ! against false senders",
+     " no shutdown",
+     "interface g0/1",
+     " ip address 192.168.3.1 255.255.255.0",
+     " no shutdown",
+     "ip access-list extended STAFF",
+     " permit udp any any eq 67                      ! DHCP",
+     " permit icmp any any",
+     " permit tcp any host 192.168.3.80 eq 80        ! the web page",
+     " permit tcp any host 192.168.1.1 eq 22         ! SSH to the router",
+     " deny ip any any log                           ! the rest is stopped and reported",
+     "logging host 192.168.3.80",
+     "line vty 0 4",
+     " login local",
+     " transport input ssh"
+    ]
+   },
+   {
+    "d": "SRV",
+    "lines": [
+     "ip 192.168.3.80 255.255.255.0 192.168.3.1",
+     "service telnet on",
+     "service syslog on"
+    ]
+   },
+   {
+    "d": "PC1",
+    "lines": [
+     "ip dhcp"
+    ]
+   },
+   {
+    "d": "ATT",
+    "lines": [
+     "ip 192.168.1.66 255.255.255.0 192.168.1.1",
+     "capture on",
+     "attack arpspoof 192.168.1.11 192.168.1.1",
+     "attack macflood"
+    ]
+   }
+  ],
+  "tests": [
+   "dhcp PC1 192.168.1.0/24",
+   "web PC1 SRV",
+   "login PC1 R1 admin Mango-Rain-72",
+   "nomitm ATT PC1 SRV",
+   "nospoof ATT 192.168.3.80 SRV",
+   "notcp PC1 SRV 23",
+   "logged SRV denied tcp || SRV has the messages of R1",
+   "nofull S1"
+  ],
+  "given": [
+   "SRV",
+   "PC1",
+   "ATT"
+  ],
+  "note": "No single protection is enough. The switch checks ports, DHCP and ARP. The router checks sources, logins and what may reach the server, and it reports to a log server.",
+  "try": "Plant a fault, or take one protection away and find out which attack works now.",
+  "viva": [
+   "What does defence in depth mean?",
+   "Several layers of protection. If one fails or is badly set up, the next one still stops the attack."
+  ],
+  "group": "Network security"
  }
 ];

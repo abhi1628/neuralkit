@@ -325,9 +325,9 @@ export const IOE = [
       ['Static routing', Y, [N('static', 'Two routers'), N('static-three', 'Three routers'), N('floating', 'A backup route')], ''],
       ['Dynamic routing', Y, [N('rip', 'RIP'), N('ospf', 'OSPF'), N('eigrp', 'EIGRP')], ''],
       ['VLANs and inter-VLAN routing', Y, [N('vlan', 'VLANs'), N('stick', 'Router on a stick'), N('l3-switch', 'Layer 3 switch')], ''],
-      ['Packet analysis', H, [N('two-pcs', 'Follow a packet step by step')], 'Not Wireshark, and not real traffic'],
+      ['Packet analysis', H, [N('two-pcs', 'Follow a packet step by step'), N('sec-span', 'Capture on a mirror port')], 'Not Wireshark, and not real traffic'],
       ['Web and DNS servers', Y, [N('dns-web', 'A name and a web page')], ''],
       ['Client-server models', H, [N('dns-web', 'A browser asks a server')], 'Using a server, not programming one'],
-      ['Proxy server', X, [], 'Not included'],
+      ['Proxy server', Y, [N('sec-proxy', 'A proxy that blocks sites and keeps a log')], ''],
     ] },
 ];

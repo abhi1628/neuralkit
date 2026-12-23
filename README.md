@@ -20,7 +20,7 @@ Computer Science in Jabalpur, India. It brings together the things a computer sc
 junior developer needs in one place:
 
 - **AI tools** for studying, research, coding and job applications, which work in the browser with no account.
-- **Four virtual labs** for Verilog, 8086 and 8085 assembly, computer networks and electronics, which run entirely in the browser.
+- **Four virtual labs** for Verilog, 8086 and 8085 assembly, computer networks, cyber security and electronics, which run entirely in the browser.
 - **Lab programs** with code and real output for C, C++, Java and Python.
 - **Long-form articles** on interview preparation, AI engineering, systems and career topics.
 - **Structured tutorials**: multi-part courses with full text, code and exercises.
@@ -66,7 +66,7 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 |---|---|---|
 | [RegWire](https://zeroapi.in/regwire/) | Verilog editor and simulator. Click any signal to see why it has its value. Generates testbenches | 60 experiments, 8 bug hunts, 12 chapters |
 | [BusStop](https://zeroapi.in/busstop/) | 8086 and 8085 assembly and computer organization. Watch every value travel on the bus | 80 experiments (27 for the 8085, with an 8255), 17 calculators with steps, 18 chapters |
-| [PatchCord](https://zeroapi.in/patchcord/) | Computer networks with Cisco IOS-style commands. Follow each packet and see why a ping failed | 64 experiments (Wi-Fi too), 25 calculators with steps, 20 chapters |
+| [PatchCord](https://zeroapi.in/patchcord/) | Computer networks and network security with Cisco IOS-style commands. Follow each packet and see why a ping failed | 86 experiments (22 on security, all inside the simulation), 35 calculators with steps, 27 chapters |
 | [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 213 experiments, 56 calculators with steps (signals, control, machines, communication), 31 chapters. Real parts by number with their datasheet limits, and sensors |
 
 BusStop, PatchCord and ProbeTip also print a lab record. PatchCord's simulator was compared with
@@ -77,7 +77,7 @@ PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademark
 ### 3. Lab programs ([/lab-programs](https://zeroapi.in/lab-programs))
 
 48 programs with aim, code, sample input and real output: C (13), C++ (12), Java (11) and Python (12).
-19 more pages list the complete code of the Verilog, 8086 and 8085 programs and the network configurations, topic by topic.
+20 more pages list the complete code of the Verilog, 8086 and 8085 programs and the network configurations, topic by topic.
 
 **72 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (25),
 [computer organization](https://zeroapi.in/busstop/solve/) (17), and [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (37).
