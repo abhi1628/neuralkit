@@ -15,7 +15,23 @@ export const OPS = { 741: { a: 2e5, gbw: 1e6, sr: .5e6, ro: 75, ri: 2e6, head: 1
 const reg = (s, v, x = {}) => ({ s, v, d: 1.8, ro: .015, lr: 1.5e-4 * Math.max(1, v / 5), im: 2.2, iq: 5e-3, ir: 1, vm: 35, pa: 1.5, pm: 15, ...x });
 export const REGS = { 7805: reg(1, 5), 7806: reg(1, 6), 7808: reg(1, 8), 7809: reg(1, 9), 7812: reg(1, 12), 7815: reg(1, 15), LM317: reg(1, 1.25, { ro: .005, lr: 1.2e-4, iq: 50e-6, ir: 1.5, adj: 1, vm: 40 }), 7905: reg(-1, 5, { d: 1.5 }), 7912: reg(-1, 12, { d: 1.5 }), 7915: reg(-1, 15, { d: 1.5 }) };
 // n: turns ratio, r and l: both windings together seen from the left, rc: iron loss, lm: magnetising coil, va: power it is built for
-export const TRAFOS = { '230/115 1kVA': { n: 2, r: 1.6, l: 4.8e-3, rc: 2645, lm: 2.09, va: 1000, v1: 230 }, '230/24 100VA': { n: 9.583, r: 26, l: .05, rc: 10.6e3, lm: 24, va: 100, v1: 230 }, '230/12 24VA': { n: 19.17, r: 265, l: .21, rc: 21.2e3, lm: 61, va: 24, v1: 230 } };
+export const TRAFOS = { '230/115 1kVA': { n: 2, r: 1.6, l: 4.8e-3, rc: 2645, lm: 2.09, va: 1000, v1: 230 }, '230/24 100VA': { n: 9.583, r: 26, l: .05, rc: 10.6e3, lm: 24, va: 100, v1: 230 }, '230/12 24VA': { n: 19.17, r: 265, l: .21, rc: 21.2e3, lm: 61, va: 24, v1: 230 }, '230/115 small core': { n: 2, r: 6, l: 15e-3, rc: 4000, lm: 6, va: 300, v1: 230, sat: .15 }, 'audio 1k/8': { n: 11.18, r: 80, l: 8e-3, rc: 30e3, lm: 4, va: .5, v1: 20 } };
+// Sensors. q, un: what they feel and its unit, lo to hi: the range, def: at rest. k says how they act: a resistor, a small voltage, a junction with light on it, or a transistor with light on its base.
+export const SENSORS = {
+  Pt100: { k: 'R', nm: 'Pt100 (RTD)', q: 'Temperature', un: '°C', lo: -50, hi: 200, def: 25, f: t => 100 * (1 + 3.9083e-3 * t - 5.775e-7 * t * t), say: 'Platinum. Its resistance grows almost evenly, by about 0.39 Ω for each degree.' },
+  'NTC 10k': { k: 'R', nm: 'Thermistor NTC 10k', q: 'Temperature', un: '°C', lo: -20, hi: 120, def: 25, f: t => 1e4 * Math.exp(3950 * (1 / (t + 273.15) - 1 / 298.15)), say: 'NTC: the hotter it is, the lower its resistance. It changes a lot, but not in a straight line.' },
+  'Strain gauge': { k: 'R', nm: 'Strain gauge 120 Ω', q: 'Strain', un: 'µm/m', lo: -2000, hi: 2000, def: 1000, f: e => 120 * (1 + 2.1e-6 * e), say: 'A thin foil that is glued to a beam. Its resistance grows by 2.1 times the strain (the gauge factor).' },
+  LDR: { k: 'R', nm: 'LDR (photo conductive)', q: 'Light', un: 'lux', lo: 1, hi: 1000, def: 100, f: x => 1e4 * (Math.max(x, .1) / 10) ** -.7, say: 'Light sets charge carriers free, so its resistance falls.' },
+  'Thermocouple K': { k: 'V', nm: 'Thermocouple type K', q: 'Temperature', un: '°C', lo: 0, hi: 1000, def: 100, f: t => 41e-6 * t, say: 'Two metals give about 41 µV for each degree between the hot and the cold end. The cold end is at 0 °C here.' },
+  Photodiode: { k: 'D', nm: 'Photodiode', q: 'Light', un: 'lux', lo: 0, hi: 2000, def: 500, f: x => 70e-9 * x, m: { is: 2e-9, n: 1.05, bv: 60, ibv: 1e-6 }, say: 'Light makes a current that flows backwards through the diode, about 70 nA for each lux.' },
+  'Solar cell': { k: 'D', nm: 'Solar cell (photo voltaic)', q: 'Sunlight', un: 'W/m²', lo: 0, hi: 1000, def: 1000, f: x => 35e-6 * x, m: { is: 1e-10, n: 1.2, bv: 1e6, ibv: 0 }, say: 'A large photodiode without a supply. In full sun it gives about 35 mA and at most 0.6 V.' },
+  Phototransistor: { k: 'Q', nm: 'Phototransistor', q: 'Light', un: 'lux', lo: 0, hi: 2000, def: 500, f: x => 10e-9 * x, m: { s: 1, is: 1e-14, bf: 300, br: 5, va: 80 }, say: 'Light takes the place of the base current, and the transistor amplifies it 300 times.' },
+};
+export const sensor = p => SENSORS[p.v] || SENSORS.Pt100; export const feels = p => Math.min(sensor(p).hi, Math.max(sensor(p).lo, +(p.w ?? sensor(p).def)));
+// x0: the shift at which one secondary would lose its whole voltage
+export const LVDTS = { LVDT: { un: 'mm', q: 'Displacement', lim: 10, x0: 25, l: 50e-3, r: 100, m: 25e-3 }, RVDT: { un: '°', q: 'Angle', lim: 40, x0: 100, l: 50e-3, r: 100, m: 25e-3 } }; export const lv = p => LVDTS[p.v] || LVDTS.LVDT; export const shift = p => Math.max(-lv(p).lim, Math.min(lv(p).lim, +(p.w ?? lv(p).lim / 2)));
+// eta: intrinsic stand-off ratio, rbb: resistance between the bases, k: how strongly the emitter current opens the lower part
+export const UJTS = { '2N2646': { eta: .65, rbb: 7000, rs: 40, k: 1.2, vd: .55 }, '2N4871': { eta: .75, rbb: 5500, rs: 40, k: 1.2, vd: .55 } };
 const two = (nm, u, v, x = {}) => ({ nm, u, v, two: 1, ...x });
 // box chips: pins on the left and right, from top to bottom. '/' in front of a name means active low.
 const chip = (nm, l, r, f, x = {}) => ({ nm, chip: 1, l: l.split(' '), r: r.split(' '), f, logic: 1, v: '', w: x.w || 6, ...x });
@@ -25,6 +41,7 @@ export const PARTS = {
   R: two('Resistor', 'Ω', '1k'), C: two('Capacitor', 'F', '1u'), L: two('Inductor', 'H', '10m'), V: two('Voltage source', 'V', '10'), I: two('Current source', 'A', '10m'),
   D: two('Diode', '', '1N4007'), SW: two('Switch', '', 'on'), AM: two('Ammeter', '', ''), VM: two('Voltmeter', '', ''),
   POT: { nm: 'Potentiometer', u: 'Ω', v: '10k', pins: [['1', 0, 0], ['2', 4, 0], ['W', 2, 2]] },
+  SN: { nm: 'Sensor', u: '', v: 'Pt100', two: 1 }, LV: { nm: 'LVDT', v: 'LVDT', pins: [['P1', 0, 0], ['P2', 0, 4], ['S1', 4, 0], ['CT', 4, 2], ['S2', 4, 4]] }, UJT: { nm: 'Unijunction transistor', v: '2N2646', pins: [['E', 0, 0], ['B2', 2, -2], ['B1', 2, 2]] },
   GND: { nm: 'Ground', pins: [['0', 0, 0]] }, N: { nm: 'Named point', pins: [['p', 0, 0]], v: 'out' },
   Q: { nm: 'Transistor (BJT)', v: 'BC547', pins: [['B', 0, 0], ['C', 2, -2], ['E', 2, 2]] }, M: { nm: 'MOSFET', v: 'NMOS', pins: [['G', 0, 0], ['D', 2, -2], ['S', 2, 2]] }, J: { nm: 'JFET', v: 'BFW10', pins: [['G', 0, 0], ['D', 2, -2], ['S', 2, 2]] },
   OP: { nm: 'Op-amp', v: '741', vcc: '15', pins: [['-', 0, -1], ['+', 0, 1], ['out', 5, 0]] },

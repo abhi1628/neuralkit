@@ -2,7 +2,8 @@
 import { useNavigate } from 'react-router-dom';
 
 const MAP = [
-  { title: 'Tools',    desc: 'Research summarizer, code explainer, MCQ generator, resume analyzer and builder, LabLens, regex and citation helpers.', target: 'tools' },
+  { title: 'Labs',     desc: 'Circuits, Verilog, 8086 and computer networks, matched to the syllabus.', target: 'labs' },
+  { title: 'AI tools', desc: 'Research summarizer, code explainer, MCQ generator, resume analyzer and builder, LabLens, regex and citation helpers.', target: 'tools' },
   { title: 'Learn',    desc: 'Guides, tutorial series and roadmaps for engineering students.', route: '/learn' },
   { title: 'Practice', desc: 'Run Python, C, C++, Java and JavaScript in the browser, with test cases and AI help.', target: 'playground' },
 ];
@@ -14,15 +15,16 @@ export default function HeroSection({ visitorStats }) {
 
   return (
     <section className="hero-section">
-      <h1 className="hero-title">Free AI tools for engineering students.</h1>
+      <h1 className="hero-title">Free virtual labs and AI tools for engineering students.</h1>
 
       <p className="hero-sub">
-        Summarise papers, explain code, generate MCQs, check your resume and run programs in the browser.
+        Build circuits, write Verilog and 8086 code, configure networks, summarise papers and run programs in the browser.
         No signup, no API key. Built and maintained by Prof. Abhishek Singh, CSE faculty at BGIEM, Jabalpur.
       </p>
 
       <div className="hero-cta">
-        <button className="btn btn-primary" onClick={() => scrollTo('tools')}>Open the tools</button>
+        <button className="btn btn-primary" onClick={() => scrollTo('labs')}>Open the labs</button>
+        <button className="btn btn-secondary" onClick={() => scrollTo('tools')}>AI tools</button>
         <button className="btn btn-secondary" onClick={() => navigate('/learn')}>Read the guides</button>
       </div>
 

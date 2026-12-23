@@ -67,7 +67,7 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | [RegWire](https://zeroapi.in/regwire/) | Verilog editor and simulator. Click any signal to see why it has its value. Generates testbenches | 60 programs, 8 bug hunts, 12 chapters |
 | [BusStop](https://zeroapi.in/busstop/) | 8086 assembly and computer organization. Watch every value travel on the bus | 53 programs, 17 step-by-step numericals, 17 chapters |
 | [PatchCord](https://zeroapi.in/patchcord/) | Computer networks with Cisco IOS-style commands. Follow each packet and see why a ping failed | 56 labs, 25 numericals, 19 chapters |
-| [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 127 labs, 30 signals, control and logic practicals, 26 chapters. Real parts by number, such as BC547, 7805 and LM324, with their datasheet limits |
+| [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 165 labs, 37 practicals (signals, control, machines, digital communication), 29 chapters. Real parts by number with their datasheet limits, and sensors |
 
 BusStop, PatchCord and ProbeTip also print a lab record. PatchCord's simulator was compared with
 real Linux network stacks, and ProbeTip's with ngspice.
@@ -80,7 +80,7 @@ PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademark
 18 more pages list the complete code of the Verilog and 8086 programs and the network configurations, topic by topic.
 
 **72 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (25),
-[computer organization](https://zeroapi.in/busstop/solve/) (17), and [signals, control and K-map](https://zeroapi.in/probetip/solve/) (30).
+[computer organization](https://zeroapi.in/busstop/solve/) (17), and [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (37).
 
 ### 4. Articles ([/learn](https://zeroapi.in/learn))
 
@@ -237,6 +237,8 @@ The build then skips that article automatically.
 three places.
 
 **A new tool page:** add an entry to `src/data/toolPages.js` (slug, name, description, steps, FAQs).
+
+**A syllabus:** which lab belongs to which experiment is listed in `scripts/syllabusData.js`. The build writes `/rgpv-labs/` and `/ioe-labs/` from it and stops if a lab doesn't exist. After a change also run `node scripts/syllabus.js`. The texts of the pages for teachers are in `scripts/teacherPages.js`.
 
 **A virtual lab:** `public/regwire`, `public/busstop`, `public/patchcord` and `public/probetip` are generated copies.
 Change the lab's own source, then export it again.

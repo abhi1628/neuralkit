@@ -139,3 +139,4 @@ article :not(pre)>code{background:var(--tint);padding:1px 5px;border-radius:3px;
 .leave{display:none}.by-keys :focus-within>.leave{display:block;margin:0;padding:3px 12px;font-size:14px;color:var(--soft)}.by-keys .leave kbd{font:inherit;font-weight:600;color:var(--ink)}@media print{.skip,.leave{display:none!important}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #14212c}}:root[data-theme=dark] :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #14212c}
 .tl{display:flex}.nd{outline:none}.nd:focus-visible{box-shadow:none}.nd:focus-visible .s,.nd:focus-visible .io{stroke:var(--blue);stroke-width:4;fill:var(--hl)}.nd:focus-visible .iot{fill:var(--ink)}#cv:focus-visible{outline-offset:-3px;outline-color:var(--blue)}
+.syl{display:block;font-size:14.5px;color:var(--soft);margin-top:2px}.syl a{color:inherit}.hunt .syl{display:none}.teach a{white-space:nowrap}

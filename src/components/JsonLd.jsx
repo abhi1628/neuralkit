@@ -182,11 +182,6 @@ export function SoftwareApplicationJsonLd({ tool }) {
       "price": "0",
       "priceCurrency": "INR"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "1000"
-    },
     "author": {
       "@type": "Organization",
       "name": "ZeroAPI",

@@ -15,6 +15,7 @@ const FOOTER_LINKS = [
   { href: '/busstop/', label: '8086 Lab' },
   { href: '/patchcord/', label: 'Networks Lab' },
   { href: '/probetip/', label: 'Circuits Lab' },
+  { href: '/rgpv-labs/', label: 'RGPV Labs' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
   { to: '/privacy', label: 'Privacy Policy' },

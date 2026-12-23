@@ -85,8 +85,8 @@ function Hub() {
         </a>
         <a href="/probetip/#programs" style={{ textDecoration: 'none', color: 'inherit', border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px', display: 'block' }}>
           <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>Circuit labs</div>
-          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Electrical, electronics, digital, control · 127 labs</div>
-          <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Theorems, resonance, diodes, transistors, op-amps, logic gates, multiplexers and counters, plus 30 practicals for signals and control systems. Opens in ProbeTip.</div>
+          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Electrical, electronics, digital, control · 165 labs</div>
+          <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Theorems, resonance, diodes, transistors, op-amps, logic gates, counters, bridges and sensors, plus 37 practicals for signals, control, machines and digital communication. Opens in ProbeTip.</div>
         </a>
       </div>
       <p style={{ fontSize: '0.9rem', color: c.muted, lineHeight: 1.9, marginTop: 24 }}>
@@ -95,12 +95,14 @@ function Hub() {
         ))}
       </p>
       <p style={{ fontSize: '0.9rem', color: c.muted, lineHeight: 1.9 }}>
-        Calculators with steps: {[['patchcord', 'Computer networks (25)'], ['busstop', 'Computer organization (17)'], ['probetip', 'Signals, control and K-map (30)']].map(([id, label], i) => (
+        Calculators with steps: {[['patchcord', 'Computer networks (25)'], ['busstop', 'Computer organization (17)'], ['probetip', 'Signals, control, machines and K-map (37)']].map(([id, label], i) => (
           <span key={id}>{i ? ', ' : ''}<a href={`/${id}/solve/`} style={{ color: c.ac }}>{label}</a></span>
         ))}
       </p>
       <p style={{ fontSize: '0.9rem', color: c.muted, lineHeight: 1.9 }}>
-        For colleges in Nepal: <a href="/ioe-labs/" style={{ color: c.ac }}>labs matched to the IOE syllabus</a>
+        Labs by syllabus: <a href="/rgpv-labs/" style={{ color: c.ac }}>RGPV, Bhopal</a>, <a href="/ioe-labs/" style={{ color: c.ac }}>IOE, Nepal</a>. For teachers: {[['probetip', 'circuits'], ['regwire', 'Verilog'], ['busstop', '8086'], ['patchcord', 'networks']].map(([id, label], i) => (
+          <span key={id}>{i ? ', ' : ''}<a href={`/${id}/for-teachers/`} style={{ color: c.ac }}>{label}</a></span>
+        ))}
       </p>
       <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: c.fg, margin: '30px 0 6px' }}>Complete code, topic by topic</h2>
       <ul style={{ fontSize: '0.9rem', lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>

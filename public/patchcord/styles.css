@@ -93,3 +93,4 @@ figure .fd{fill:var(--tint);stroke:var(--ink);stroke-width:2}figure .k0{fill:var
 .leave{display:none}.by-keys :focus-within>.leave{display:block;margin:0;padding:3px 12px;font-size:14px;color:var(--soft)}.by-keys .leave kbd{font:inherit;font-weight:600;color:var(--ink)}@media print{.skip,.leave{display:none!important}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #15181c}}:root[data-theme=dark] :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #15181c}
 .dev:focus-visible,.cable:focus-visible{box-shadow:none}.cable:focus-visible .c{stroke:var(--ink);stroke-width:10}#term .leave{color:var(--conm);padding:0 14px 6px}#term .leave kbd{color:#fff}
+.syl{display:block;font-size:14.5px;color:var(--soft);margin-top:2px}.syl a{color:inherit}.hunt .syl{display:none}.teach a{white-space:nowrap}
