@@ -41,15 +41,25 @@ class P { // reads one line of tokens
 }
 
 export function assemble(src) {
-  const lines = src.replace(/\r/g, '').split('\n'), A = { syms: new Map(), pass: 0, here: 0, segv: { data: 0x710, code: 0x720, stack: 0x800 }, sizes: new Map() }; let prev = '', out;
+  const lines = src.replace(/\r/g, '').split('\n'), A = { syms: new Map(), pass: 0, here: 0, segv: { data: 0x710, code: 0x720, stack: 0x800 }, sizes: new Map(), auto: frame(src).code }; let prev = '', out;
   for (A.pass = 0; A.pass < 12; A.pass++) { out = onePass(A, lines); const k = [...A.syms].map(([n, s]) => n + s.v).join(); if (A.pass > 1 && k === prev) break; prev = k; } return out;
+}
+/** What an 8086 assembler such as MASM expects around the instructions, and what this program leaves out.
+ *  code: the line before which .CODE belongs. Programs with ORG 100H or with SEGMENT are written in another way, so nothing is missing there. */
+export function frame(src) {
+  const L = src.replace(/\r/g, '').split('\n').map(l => l.replace(/'[^']*'|"[^"]*"/g, "''").replace(/;.*$/, '').trim().toUpperCase()), has = re => L.some(l => re.test(l)), end = L.findIndex(l => /^END\b/.test(l)); const ins = l => /^[A-Z_@?$][\w@?$]*\s*:/.test(l) || MNEM.has(l.split(/[\s,]/)[0]) || /^[A-Z_@?$][\w@?$]*\s+PROC\b/.test(l), first = L.findIndex(ins), o = { miss: [], code: -1, first, end };
+  if (first < 0 || has(/^ORG\s+0*100H\b/) || has(/\bSEGMENT\b/)) return o; if (!has(/^\.MODEL\b/)) o.miss.push('.MODEL SMALL'); if (!has(/^\.STACK\b/)) o.miss.push('.STACK 100H'); if (!has(/^\.CODE\b/)) { o.miss.push('.CODE'); o.code = first; } if (end < 0) o.miss.push('END'); return o;
+}
+/** Puts the missing lines back where they belong */
+export function mend(src) {
+  const f = frame(src), l = src.replace(/\r/g, '').split('\n'); if (!f.miss.length) return src; const lab = l.map(x => /^\s*([A-Za-z_]\w*)\s*:/.exec(x)?.[1]).find(Boolean); if (f.miss.includes('END')) { while (l.length && !l.at(-1).trim()) l.pop(); l.push(lab ? `END ${lab}` : 'END', ''); } if (f.code >= 0) l.splice(f.code, 0, '.CODE'); let top = l.findIndex(x => x.trim() && !x.trim().startsWith(';')); const m = l.findIndex(x => /^\s*\.MODEL\b/i.test(x)); if (f.miss.includes('.MODEL SMALL')) l.splice(top, 0, '.MODEL SMALL'); else top = m; if (f.miss.includes('.STACK 100H')) l.splice(top + 1, 0, '.STACK 100H'); return l.join('\n');
 }
 function onePass(A, lines) {
   const segs = { code: [], data: [], stack: [] }, map = [], recs = []; let seg = 'code', org0 = 0, entry = null, procs = [], ended = false, model = false, named = {}, stack = 0x100, open = null, sawCode = false, last = null; const seen = new Set(); const pos = { code: 0, data: 0, stack: 0 };
   const err = (m, ln, hint) => { throw new AsmError(m, ln, hint); }; const emit = (b, ln, kind) => { if (kind === 'i') { recs.push({ off: pos[seg], line: ln, n: b.length, bytes: b }); sawCode = true; } else map.push({ seg, off: pos[seg], line: ln, n: b.length }); for (const x of b) segs[seg][pos[seg]++] = x & 255; if (pos[seg] > 0xffff) err('This is too big for one 64 KB segment', ln); };
   const def = (raw, o, ln) => { const n = raw.toUpperCase(); if (RES.has(n)) err(`"${raw}" is a reserved word, so it can't be used as a name`, ln, 'Pick another name.'); if (seen.has(n)) err(`"${raw}" is defined twice`, ln, `It is already on line ${A.syms.get(n).line}.`); seen.add(n); A.syms.set(n, { ...o, raw, line: ln }); };
   for (let L = 0; L < lines.length && !ended; L++) {
-    const ln = L + 1; let tk = lex(lines[L], ln); if (!tk.length) continue; let p = new P(A, tk, ln); A.here = pos[seg];
+    const ln = L + 1; if (L === A.auto && seg === 'data') seg = 'code'; let tk = lex(lines[L], ln); if (!tk.length) continue; let p = new P(A, tk, ln); A.here = pos[seg];
     if (tk[0].t === 'i' && tk[1]?.v === ':' && !SEG.includes(tk[0].v)) { def(tk[0].raw, { k: 'code', v: pos[seg], seg }, ln); tk = tk.slice(2); if (!tk.length) continue; p = new P(A, tk, ln); }
     const a = tk[0], b = tk[1]; if (a.t !== 'i') err(`A line can't start with "${a.v}"`, ln); 
     // ---- directives
@@ -66,8 +76,8 @@ function onePass(A, lines) {
   function data(p, i, size, ln) { p.i = i; const item = () => { const c = p.c; if (!c) err('A value is missing after the comma', ln); if (c.t === 'i' && c.v === '?') { p.i++; return Array(size).fill(0); } if (c.t === 's' && (size === 1 || c.v.length > 2)) { p.i++; if (size !== 1) err('Text longer than 2 letters needs DB, not DW', ln); return [...c.v].map(x => x.charCodeAt(0) & 255); } const e = p.sum(); if (p.is('DUP')) { p.i++; p.need('('); const inner = []; do inner.push(...item()); while (p.eat(',')); p.need(')'); if (e.v < 0 || e.v * inner.length > 65535) err('That is too many copies', ln); const r = []; for (let k = 0; k < e.v; k++) r.push(...inner); return r; } const v = e.v, lim = 2 ** (8 * size); if (v >= lim || v < -lim / 2) err(`${v} doesn't fit in ${size === 1 ? 'a byte (0 to 255)' : 'a word (0 to 65535)'}`, ln, size === 1 ? 'Use DW for bigger numbers.' : 'Use DD for bigger numbers.'); return Array.from({ length: size }, (_, k) => Math.floor(v / 2 ** (8 * k)) & 255); }; const all = []; if (!p.c) err('A value is missing', ln, 'For example: NUM DB 5'); do all.push(...item()); while (p.eat(',')); p.end(); emit(all, ln, 'd'); }
   if (!recs.length) throw new AsmError('There are no instructions yet', 1, 'Start with .CODE and write an instruction, such as MOV AL, 5');
   // place the segments one after another in memory
-  const com = org0 === 0x100 && !model; let dseg, cseg, sseg, sp; if (com || !model) { cseg = dseg = sseg = 0x700; sp = 0xfffe; if (pos.data) { dseg = 0x700 + 0x1000; } } else { dseg = 0x710; cseg = dseg + Math.max(1, Math.ceil(pos.data / 16)); sseg = cseg + Math.max(1, Math.ceil(pos.code / 16)); sp = Math.max(stack, pos.stack || 0) || 0x100; } A.segv = { data: dseg, code: cseg, stack: sseg };
-  return { segs, cseg, dseg, sseg, sp, entry: entry ?? org0, recs, data: map, syms: A.syms, model, com: com || !model, codeEnd: pos.code, dataLen: pos.data, stackSize: stack };
+  const com = org0 === 0x100 && !model; let dseg, cseg, sseg, sp; if (com) { cseg = dseg = sseg = 0x700; sp = 0xfffe; if (pos.data) { dseg = 0x700 + 0x1000; } } else { dseg = 0x710; cseg = dseg + Math.max(1, Math.ceil(pos.data / 16)); sseg = cseg + Math.max(1, Math.ceil(pos.code / 16)); sp = Math.max(stack, pos.stack || 0) || 0x100; } A.segv = { data: dseg, code: cseg, stack: sseg };
+  return { segs, cseg, dseg, sseg, sp, entry: entry ?? org0, recs, data: map, syms: A.syms, model, com, codeEnd: pos.code, dataLen: pos.data, stackSize: stack };
 }
 function enc(A, m, o, ln, here, L) {
   const err = (t, hint) => { throw new AsmError(t, ln, hint); }, need = n => { if (o.length !== n) err(n === 0 ? `${m} takes no operands` : `${m} needs ${n} operand${n > 1 ? 's' : ''}, but it has ${o.length}`, { MOV: 'For example: MOV AL, 5', ADD: 'For example: ADD AL, BL' }[m] || ''); }, w16 = v => [v & 255, v >> 8 & 255];
