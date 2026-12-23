@@ -238,7 +238,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|learn/|breakit/|tools/|tutorials/|roadmaps/|lab-programs/|regwire/|busstop/|patchcord/|probetip/|ioe-labs/).*)",
+      "source": "/((?!api/|assets/|images/|learn/|breakit/|tools/|tutorials/|roadmaps/|lab-programs/|regwire/|busstop/|patchcord/|probetip/|casetrail/|ioe-labs/).*)",
       "destination": "/app.html"
     }
   ],

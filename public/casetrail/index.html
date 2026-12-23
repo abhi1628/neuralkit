@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol!=="file:"&&/\/casetrail$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<title>CaseTrail: Free Online Process Mining Tool to Learn and Practise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Open a CSV and see your process as a map in the browser. Find delays, repeats and skipped steps, ask questions in plain words, and learn process mining.">
+<link rel="canonical" href="https://zeroapi.in/casetrail/">
+<meta property="og:title" content="CaseTrail: process mining you can learn in the browser">
+<meta property="og:description" content="Open a CSV, see the process as a metro map, and find out where time is lost. Free, without login.">
+<meta name="theme-color" content="#a3005a">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="map" data-view="map">
+<header>
+  <a class="skip" href="#main">Skip to the main part</a>
+  <a class="brand" href="#map">CaseTrail</a>
+  <nav class="top" aria-label="Main"><a href="#map" data-p="map">Map</a><a href="#practice" data-p="practice">Practice</a><a href="#machines" data-p="machines">By hand</a><a href="#learn" data-p="learn">Learn</a><a id="labs" href="https://zeroapi.in/lab-programs">All Labs</a><a href="#about" data-p="about">About</a></nav>
+  <span class="grow"></span>
+  <a id="home" class="quiet" href="/" hidden>ZeroAPI</a>
+  <button id="share" class="quiet" type="button">Share</button>
+  <button id="open" class="go" type="button">Open a file</button>
+</header>
+<div id="bar" role="region" aria-label="Log and filters"></div>
+<main id="main">
+  <h1 class="sr">CaseTrail: process mining</h1>
+  <section id="mapsec" aria-label="Process map">
+    <div id="tools" role="group" aria-label="Map settings"></div>
+    <div id="map"></div>
+    <div id="clock" hidden></div>
+    <div id="key"></div>
+  </section>
+  <section id="side" aria-label="Analysis">
+    <div class="bar" role="tablist" aria-label="Analysis"></div>
+    <div id="pane"></div>
+  </section>
+</main>
+<nav id="nav" aria-label="Views"></nav>
+<div id="open-page" class="page" role="main"></div>
+<div id="practice" class="page" role="main"></div>
+<div id="machines" class="page" role="main"></div>
+<div id="learn" class="page" role="main"></div>
+<div id="about" class="page" role="main"></div>
+<div id="recordp" class="page" role="main"></div>
+<div id="toast" role="status"></div>
+<input id="file" type="file" accept=".csv,.tsv,.txt,.xes,.xml,text/csv" hidden>
+<script type="module" src="app.js"></script>
+<script type="module" src="guide.js"></script>
+<script type="module" src="a11y.js"></script>
+</body>
+</html>

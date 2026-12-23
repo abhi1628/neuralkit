@@ -60,7 +60,7 @@ function html(p) {
 <h1>${e(p.h1)}</h1>
 <p>${e(p.intro)}</p>
 <div class="sum"><table><thead><tr><th>Subject</th><th>Code</th><th>Tool</th><th class="n">Ready</th><th class="n">Partly</th><th class="n">Not covered</th></tr></thead><tbody>${rows}<tr><td><b>Total</b></td><td></td><td></td>${total.map((x) => `<td class="n">${x}</td>`).join('')}</tr></tbody></table></div>${p.after}
-<div class="box"><p><b>What the labs add</b></p><p>They explain why a voltage, signal or ping has its result. They can also hide one fault for students to find. BusStop, PatchCord and ProbeTip print a lab record. The labs support practical work, but they don't replace real instruments.</p><p>For teachers: <a href="${SITE}/probetip/for-teachers/">ProbeTip</a>, <a href="${SITE}/regwire/for-teachers/">RegWire</a>, <a href="${SITE}/busstop/for-teachers/">BusStop</a>, <a href="${SITE}/patchcord/for-teachers/">PatchCord</a></p></div>
+<div class="box"><p><b>What the labs add</b></p><p>They explain why a voltage, signal or ping has its result. They can also hide one fault for students to find. BusStop, PatchCord and ProbeTip print a lab record. The labs support practical work, but they don't replace real instruments.</p><p>For teachers: <a href="${SITE}/probetip/for-teachers/">ProbeTip</a>, <a href="${SITE}/regwire/for-teachers/">RegWire</a>, <a href="${SITE}/busstop/for-teachers/">BusStop</a>, <a href="${SITE}/patchcord/for-teachers/">PatchCord</a>, <a href="${SITE}/casetrail/for-teachers/">CaseTrail</a></p></div>
 ${body}
 <h2>Something missing?</h2><p>Tell me which practical matters most to your class, and I will try to add it: <a href="${SITE}/contact">zeroapi.in/contact</a>.</p>
 <footer>Made by Abhishek Singh, Assistant Professor of Computer Science, Jabalpur, India. ${e(p.who)}<br><a href="${SITE}/">ZeroAPI</a> &nbsp; <a href="${SITE}/lab-programs">All Labs</a> &nbsp; <a href="${SITE}/${p.dir === 'rgpv-labs' ? 'ioe-labs/">IOE (Nepal)' : 'rgpv-labs/">RGPV'}</a> &nbsp; <a href="${SITE}/about">About</a> &nbsp; <a href="${SITE}/privacy">Privacy Policy</a></footer>
@@ -68,7 +68,7 @@ ${body}
 }
 
 /* ───────── checking ───────── */
-const DATA = { regwire: 'programs.js', busstop: 'programs.js', patchcord: 'labs.js', probetip: 'labs.js' };
+const DATA = { regwire: 'programs.js', busstop: 'programs.js', patchcord: 'labs.js', probetip: 'labs.js', casetrail: 'labs.js' };
 async function known(root) {
   const o = {};
   for (const [t, f] of Object.entries(DATA)) {
@@ -83,7 +83,7 @@ function check(k) {
 }
 
 /** How many experiments and calculators each tool has. The website shows these numbers. */
-const counts = (k) => Object.fromEntries(Object.entries(k).map(([t, x]) => [t, { labs: x.labs.filter((l) => l.group !== 'Find the bug').length, puzzles: x.labs.filter((l) => l.group === 'Find the bug').length, more: x.pages.size }]));
+const counts = (k) => Object.fromEntries(Object.entries(k).map(([t, x]) => [t, { labs: x.labs.filter((l) => !/^Find the/.test(l.group)).length, puzzles: x.labs.filter((l) => /^Find the/.test(l.group)).length, more: x.pages.size }]));
 
 /** Writes both pages into dist. @returns their addresses for the sitemap */
 export async function publishSyllabus(dist) {
@@ -95,7 +95,7 @@ export async function publishSyllabus(dist) {
 /* ───────── the line above each lab in the tools ───────── */
 const SUBJECT = {
   probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements', 'Communication': 'Communication Systems', 'Power electronics': 'Power Electronics' },
-  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' },
+  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' }, casetrail: 'Process mining',
 };
 // The topic of each ProbeTip lab. Labs that are not listed show the name of their group.
 const TOPIC = Object.fromEntries(Object.entries({
@@ -123,7 +123,7 @@ const A = (h, href, t) => h('a', { href, target: '_blank', rel: 'noopener' }, t)
 /** "Electronic Devices: diodes. RGPV EC304 experiment 1" */
 export const syllabusLine = (h, id) => { const x = T[id]; if (!x) return ''; return h('span', { class: 'syl' }, x[0] + '. ', ...x[1].flatMap(([c, n, s], i) => [i ? ', ' : 'RGPV ', A(h, S + '#' + s, \`\${c.replace('EC302 and ', '')} experiment \${n.join(', ')}\`)])); };
 /** For the page with all labs */
-export const teachLine = h => h('p', { class: 'teach' }, 'Teaching a class? ', h('a', { href: 'for-teachers/' }, 'Page for teachers'), ', and labs by syllabus: ', A(h, S, 'RGPV'), ', ', A(h, 'https://zeroapi.in/ioe-labs/', 'IOE Nepal'), '.');
+export const teachLine = h => h('p', { class: 'teach' }, 'Teaching a class? ', h('a', { href: 'for-teachers/' }, 'Page for teachers')${t === 'casetrail' ? '' : ", ', and labs by syllabus: ', A(h, S, 'RGPV'), ', ', A(h, 'https://zeroapi.in/ioe-labs/', 'IOE Nepal')"}, '.');
 `);
     console.log(`${t}: ${Object.keys(o).length} labs, ${Object.values(o).filter((x) => x[1].length).length} in the RGPV list`);
   }
