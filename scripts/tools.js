@@ -20,7 +20,7 @@ const CLIENT = 'ca-pub-5748273843361979';
 const TOOLS = [
   { id: 'regwire', name: 'RegWire', subject: 'Verilog tutorial', data: 'programs.js', list: 'Verilog tutorial and commented programs', what: 'Verilog programs', button: 'Lab' },
   { id: 'busstop', name: 'BusStop', subject: 'Computer organization, 8085 and 8086', data: 'programs.js', extra: 'lessons.js', list: 'Computer organization tutorial, 8086 and 8085 programs', what: 'assembly programs', extraName: 'Calculators with steps', hash: 'machine-' },
-  { id: 'patchcord', name: 'PatchCord', subject: 'Computer networks tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Computer networks tutorial and labs', what: 'networking labs', extraName: 'Calculators with steps', hash: 'machine-' },
+  { id: 'patchcord', name: 'PatchCord', subject: 'Computer networks and cyber security tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Computer networks and cyber security: tutorial and labs', what: 'networking labs', extraName: 'Calculators with steps', hash: 'machine-' },
   { id: 'probetip', name: 'ProbeTip', subject: 'Electronics tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Circuits, signals and control: tutorial and labs', what: 'circuit labs', extraName: 'Calculators with steps', hash: 'prac-' },
 ];
 
@@ -91,7 +91,7 @@ function finish(html, t, { url, title, desc, article, jsonld, mid }) {
 const KEYWORDS = {
   regwire: /\b(module|endmodule|input|output|inout|wire|reg|integer|parameter|localparam|assign|always|initial|begin|end|if|else|case|casez|endcase|default|posedge|negedge|for|repeat|forever|generate|endgenerate|genvar|function|endfunction|task|endtask)\b/g,
   busstop: /(?<![\w@])(\.MODEL|\.STACK|\.DATA|\.CODE|MOV|ADD|ADC|SUB|SBB|MUL|IMUL|DIV|IDIV|INC|DEC|NEG|CMP|AND|OR|XOR|NOT|TEST|SHL|SHR|SAL|SAR|ROL|ROR|RCL|RCR|PUSH|POP|CALL|RET|IRET|INT|LEA|XCHG|LOOP|JMP|J[A-Z]{1,3}|CBW|CWD|DAA|REP|MOVSB|CLD|PROC|ENDP|END|DB|DW|DD|DUP)\b/g,
-  patchcord: /^( *)(interface|router|ip|no|vlan|switchport|access-list|network|hostname|enable|line|spanning-tree|encapsulation|ipv6)\b/g,
+  patchcord: /^( *)(interface|router|ip|no|vlan|switchport|access-list|network|hostname|enable|line|spanning-tree|encapsulation|ipv6|zone|class-map|policy-map|class|match|inspect|monitor|logging|aaa|radius|login|signature|event-action|username|crypto|transport)\b/g,
 };
 const COMMENT = { regwire: '//', busstop: ';', patchcord: '!' };
 const code = (t, src) => `<pre>${src.replace(/\s+$/, '').split('\n').map((l) => { const i = l.indexOf(COMMENT[t]); const a = esc(i < 0 ? l : l.slice(0, i)).replace(KEYWORDS[t], (m, x, y) => (typeof y === 'string' ? `${x}<b>${y}</b>` : `<b>${m}</b>`)); return a + (i < 0 ? '' : `<i>${esc(l.slice(i))}</i>`); }).join('\n')}</pre>`;
