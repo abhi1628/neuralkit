@@ -98,3 +98,5 @@ figure .fd{fill:var(--tint);stroke:var(--ink);stroke-width:2}figure .k0{fill:var
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #15181c}}:root[data-theme=dark] :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #15181c}
 .dev:focus-visible,.cable:focus-visible{box-shadow:none}.cable:focus-visible .c{stroke:var(--ink);stroke-width:10}#term .leave{color:var(--conm);padding:0 14px 6px}#term .leave kbd{color:#fff}
 .syl{display:block;font-size:14.5px;color:var(--soft);margin-top:2px}.syl a{color:inherit}.hunt .syl{display:none}.teach a{white-space:nowrap}
+
+#card .fm{flex:1 1 100%;margin:4px 0 2px;gap:8px 12px}#card .fm .in{width:calc(15ch + 16px);max-width:100%;padding-left:7px;padding-right:5px;font-size:15px}
