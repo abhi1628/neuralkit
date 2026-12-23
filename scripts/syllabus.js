@@ -20,9 +20,9 @@ const PAGES = [
     intro: 'This page matches the experiments of ten subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
     after: `<p>Two more subjects are matched topic by topic: <a href="${SITE}/busstop/learn/syllabus.html">Computer Organization and Architecture, CD504 (C)</a> and <a href="${SITE}/patchcord/learn/syllabus.html">Computer Networks</a>.</p>`,
     who: 'Compared with the syllabus documents of the AICTE-based scheme published by RGPV, December 2026. ZeroAPI is not connected with RGPV. Check the current scheme of your branch before you plan a course.' },
-  { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Practicals in the Browser: Digital Logic, Networks, 8086 | ZeroAPI',
-    desc: 'Free browser labs matched to the practicals of six subjects in the IOE (Tribhuvan University) computer and electronics engineering syllabus.',
-    intro: 'This page matches the practicals in six subjects of the Institute of Engineering (Tribhuvan University) syllabus with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
+  { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Labs Online (BCT, BEI): Digital Logic, Networks, Control, 8086 | ZeroAPI',
+    desc: `Free browser labs matched to the practicals of ${IOE.length} subjects in the IOE (Tribhuvan University) computer and electronics engineering syllabus.`,
+    intro: `This page matches the practicals in ${IOE.length} subjects of the Institute of Engineering (Tribhuvan University) syllabus with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.`,
     after: '', who: 'Lab tests and project presentations are left out of the count, except in Computer Networks. Compared with the syllabus documents published by Tribhuvan University, December 2026. ZeroAPI is not connected with Tribhuvan University or the Institute of Engineering.' },
 ];
 /** One line of the list can stand for several practicals: "(practicals 2 to 6)". */
