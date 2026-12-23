@@ -1,7 +1,18 @@
+import { LAB_COUNTS as N } from './labCounts.js';
+
+const count = (id) => `${N[id].labs} experiments${N[id].more ? `, ${N[id].more} calculators` : ''}${N[id].puzzles ? `, ${N[id].puzzles} puzzles` : ''}`;
 // The four virtual labs in public/. Used on the home page, the lab hub and in scripts/prerender.js.
 export const LAB_TOOLS = [
-  { id: 'probetip', name: 'ProbeTip', subject: 'Circuits and electronics', desc: 'Touch any wire to see why its voltage is what it is. Multimeter, oscilloscope, real part numbers, sensors, AM and FM.', count: '187 labs, 53 practicals' },
-  { id: 'regwire', name: 'RegWire', subject: 'Verilog and digital design', desc: 'Your code becomes a board with switches and lamps. Click any value to see the line behind it.', count: '60 programs, 8 puzzles' },
-  { id: 'busstop', name: 'BusStop', subject: 'Computer organization and 8086', desc: 'Watch every value travel on the bus. Solve Booth, cache and pipeline numericals step by step.', count: '53 programs, 17 numericals' },
-  { id: 'patchcord', name: 'PatchCord', subject: 'Computer networks', desc: 'Type Cisco IOS-style commands, set up Wi-Fi, follow every packet, and find out why a ping failed.', count: '64 labs, 25 numericals' },
+  { id: 'probetip', name: 'ProbeTip', subject: 'Circuits and electronics', desc: 'Touch any wire to see why its voltage is what it is. Multimeter, oscilloscope, real part numbers, sensors, AM and FM.', count: count('probetip') },
+  { id: 'regwire', name: 'RegWire', subject: 'Verilog and digital design', desc: 'Your code becomes a board with switches and lamps. Click any value to see the line behind it.', count: count('regwire') },
+  { id: 'busstop', name: 'BusStop', subject: 'Computer organization and 8086', desc: 'Watch every value travel on the bus. Solve Booth, cache and pipeline numericals step by step.', count: count('busstop') },
+  { id: 'patchcord', name: 'PatchCord', subject: 'Computer networks', desc: 'Type Cisco IOS-style commands, set up Wi-Fi, follow every packet, and find out why a ping failed.', count: count('patchcord') },
 ];
+
+// The cards on /lab-programs. scripts/prerender.js writes the same cards as static HTML.
+export const LAB_CARDS = [
+  { id: 'regwire', title: 'Verilog labs', sub: 'Digital design', learn: 'Verilog tutorial', desc: 'Gates, adders, multiplexers, flip-flops, counters, state machines, memory, a FIFO, a UART transmitter and a tiny processor, each with a testbench.' },
+  { id: 'busstop', title: '8086 assembly labs', sub: 'Computer organization', learn: 'Computer organization tutorial', desc: 'Arithmetic, bits, arrays, strings, sorting, searching, keyboard and screen, the stack, procedures and interrupts.' },
+  { id: 'patchcord', title: 'Computer networks labs', sub: 'Cisco IOS-style commands', learn: 'Computer networks tutorial', desc: 'Switches, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists, Wi-Fi and IPv6.' },
+  { id: 'probetip', title: 'Circuit labs', sub: 'Electrical, electronics, digital, communication, control', learn: 'Circuits, signals and control tutorial', desc: 'Theorems, resonance, diodes, transistors, op-amps, logic gates, counters, AM and FM, bridges and sensors.' },
+].map((x) => ({ ...x, name: LAB_TOOLS.find((t) => t.id === x.id).name, count: count(x.id), more: N[x.id].more }));

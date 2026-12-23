@@ -64,10 +64,10 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 
 | Lab | What it does | Inside |
 |---|---|---|
-| [RegWire](https://zeroapi.in/regwire/) | Verilog editor and simulator. Click any signal to see why it has its value. Generates testbenches | 60 programs, 8 bug hunts, 12 chapters |
-| [BusStop](https://zeroapi.in/busstop/) | 8086 assembly and computer organization. Watch every value travel on the bus | 53 programs, 17 step-by-step numericals, 17 chapters |
-| [PatchCord](https://zeroapi.in/patchcord/) | Computer networks with Cisco IOS-style commands. Follow each packet and see why a ping failed | 56 labs, 25 numericals, 19 chapters |
-| [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 165 labs, 37 practicals (signals, control, machines, digital communication), 29 chapters. Real parts by number with their datasheet limits, and sensors |
+| [RegWire](https://zeroapi.in/regwire/) | Verilog editor and simulator. Click any signal to see why it has its value. Generates testbenches | 60 experiments, 8 bug hunts, 12 chapters |
+| [BusStop](https://zeroapi.in/busstop/) | 8086 assembly and computer organization. Watch every value travel on the bus | 53 experiments, 17 calculators with steps, 17 chapters |
+| [PatchCord](https://zeroapi.in/patchcord/) | Computer networks with Cisco IOS-style commands. Follow each packet and see why a ping failed | 64 experiments (Wi-Fi too), 25 calculators with steps, 20 chapters |
+| [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 187 experiments, 53 calculators with steps (signals, control, machines, communication), 30 chapters. Real parts by number with their datasheet limits, and sensors |
 
 BusStop, PatchCord and ProbeTip also print a lab record. PatchCord's simulator was compared with
 real Linux network stacks, and ProbeTip's with ngspice.
