@@ -21,6 +21,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import LabsSection from './components/LabsSection';
 import TriviaSection from './components/TriviaSection';
 import ToolCard from './components/ToolCard';
 import ToolPanel from './components/ToolPanel';
@@ -96,35 +97,6 @@ function AIToolsSection({ activeTool, setActiveTool }) {
         </div>
         <Suspense fallback={<PanelLoading />}>{renderPanel()}</Suspense>
       </div>
-
-      {/* RegWire lives in public/regwire as its own page, so this is a plain link */}
-      <a href="/regwire/" className="panel" onClick={() => trackEvent('tool_selected', { tool_name: 'RegWire' })}
-        style={{ display: 'block', marginTop: '24px', padding: '24px 32px', textDecoration: 'none' }}>
-        <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>RegWire: Verilog lab</div>
-        <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.6 }}>
-          Write Verilog, flip switches on a board, and click any value to see why it is what it is. With a tutorial and 60 commented programs.
-        </div>
-      </a>
-      {/* BusStop is the same kind of page, in public/busstop */}
-      <a href="/busstop/" className="panel" onClick={() => trackEvent('tool_selected', { tool_name: 'BusStop' })}
-        style={{ display: 'block', marginTop: '16px', padding: '24px 32px', textDecoration: 'none' }}>
-        <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>BusStop: computer organization and 8086 lab</div>
-        <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.6 }}>
-          Write 8086 assembly, watch every value travel on the bus, and solve Booth, cache and pipeline numericals step by step. With a tutorial and 53 commented programs.
-        </div>
-      </a>
-      {/* PatchCord too, in public/patchcord */}
-      <a href="/patchcord/" className="panel" onClick={() => trackEvent('tool_selected', { tool_name: 'PatchCord' })}
-        style={{ display: 'block', marginTop: '16px', padding: '24px 32px', textDecoration: 'none' }}>
-        <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>PatchCord: computer networks lab</div>
-        <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.6 }}>Build a network, type Cisco IOS-style commands, and follow every packet. It tells you why a ping failed. 56 labs.</div>
-      </a>
-      {/* ProbeTip too, in public/probetip */}
-      <a href="/probetip/" className="panel" onClick={() => trackEvent('tool_selected', { tool_name: 'ProbeTip' })}
-        style={{ display: 'block', marginTop: '16px', padding: '24px 32px', textDecoration: 'none' }}>
-        <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>ProbeTip: circuits, signals and control lab</div>
-        <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.6 }}>Draw a circuit, touch it with the probes, and ask why the voltage is what it is. 127 labs with real part numbers, from Ohm’s law to control systems.</div>
-      </a>
     </section>
   );
 }
@@ -229,6 +201,7 @@ function AppInner() {
 
       <Navbar setActiveSection={setActiveSection} />
       <HeroSection visitorStats={visitorStats} />
+      <LabsSection />
       <TriviaSection />
 
       {activeSection === 'ai'  && <AIToolsSection  activeTool={activeTool} setActiveTool={setActiveTool} />}

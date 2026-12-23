@@ -21,6 +21,8 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { LAB_TOOLS } from '../src/data/labTools.js';
+import { publishSyllabus } from './syllabus.js';
 import { publishTools } from './tools.js';
 import { PROGRAM_PAGES } from '../src/data/programPages.js';
 
@@ -534,12 +536,12 @@ write('/lab-programs', page({
   description: 'Free lab programs for C, C++ (OOP), Java and Python with aim, code, sample input and real output. Open any program in the online playground and run it.',
   body: `<main class="pr"><h1>Lab programs with output</h1>
 <p class="lede">Programs from typical university lab syllabuses for C, C++ (OOP), Java and Python, each with its aim, full code, sample input and the output it really prints.</p>
-<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}<li><a href="/regwire/">Verilog lab programs (60)</a>Gates, adders, flip-flops, counters, state machines and memory, each with a testbench.</li><li><a href="/busstop/">8086 assembly lab programs (53)</a>Arithmetic, arrays, strings, sorting, stack, procedures and interrupts for the computer organization lab.</li><li><a href="/patchcord/">Computer networks labs (56)</a>VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists and IPv6 with Cisco IOS-style commands.</li><li><a href="/probetip/">Circuit labs (101)</a>Network theorems, resonance, diodes, transistors, op-amps, filters, logic gates, multiplexers, counters and control systems, with a multimeter and an oscilloscope.</li></ul><p>Tutorials: <a href="/regwire/learn/">Verilog</a>, <a href="/busstop/learn/">Computer organization and 8086</a>, <a href="/patchcord/learn/">Computer networks</a>, <a href="/probetip/learn/">Circuits, signals and control</a></p><p>Calculators with steps: <a href="/patchcord/solve/">Computer networks (25)</a>, <a href="/busstop/solve/">Computer organization (17)</a>, <a href="/probetip/solve/">Signals, control and K-map (30)</a></p><p>For colleges in Nepal: <a href="/ioe-labs/">labs matched to the IOE syllabus</a></p><h2>Complete code, topic by topic</h2><ul class="list">${PROGRAM_PAGES.map((p) => `<li><a href="/${p.tool}/${p.dir}/${p.slug}.html">${esc(p.label)}</a></li>`).join('')}</ul></main>`,
+<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}<li><a href="/regwire/">Verilog lab programs (60)</a>Gates, adders, flip-flops, counters, state machines and memory, each with a testbench.</li><li><a href="/busstop/">8086 assembly lab programs (53)</a>Arithmetic, arrays, strings, sorting, stack, procedures and interrupts for the computer organization lab.</li><li><a href="/patchcord/">Computer networks labs (56)</a>VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists and IPv6 with Cisco IOS-style commands.</li><li><a href="/probetip/">Circuit labs (165)</a>Network theorems, resonance, diodes, transistors, op-amps, filters, logic gates, counters, control systems, bridges and sensors, with a multimeter and an oscilloscope.</li></ul><p>Tutorials: <a href="/regwire/learn/">Verilog</a>, <a href="/busstop/learn/">Computer organization and 8086</a>, <a href="/patchcord/learn/">Computer networks</a>, <a href="/probetip/learn/">Circuits, signals and control</a></p><p>Calculators with steps: <a href="/patchcord/solve/">Computer networks (25)</a>, <a href="/busstop/solve/">Computer organization (17)</a>, <a href="/probetip/solve/">Signals, control, machines and K-map (37)</a></p><p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a>. For teachers: <a href="/probetip/for-teachers/">circuits</a>, <a href="/regwire/for-teachers/">Verilog</a>, <a href="/busstop/for-teachers/">8086</a>, <a href="/patchcord/for-teachers/">networks</a></p><h2>Complete code, topic by topic</h2><ul class="list">${PROGRAM_PAGES.map((p) => `<li><a href="/${p.tool}/${p.dir}/${p.slug}.html">${esc(p.label)}</a></li>`).join('')}</ul></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
 // RegWire, BusStop, PatchCord and ProbeTip: see scripts/tools.js.
 extraUrls.push(...await publishTools(DIST, SITE));
-extraUrls.push({ loc: `${SITE}/ioe-labs/`, lastmod: null, priority: '0.7' }); // public/ioe-labs: labs matched to the IOE (Nepal) syllabus
+extraUrls.push(...await publishSyllabus(DIST)); // /rgpv-labs/ and /ioe-labs/: labs matched to a syllabus
 console.log(`✓ /lab-programs + ${LABS.length} languages`);
 
 /* ───────── /roadmaps ───────── */
@@ -617,13 +619,16 @@ console.log(`✓ /roadmaps + ${RM.length} roadmaps`);
 fs.writeFileSync(path.join(DIST, 'app.html'), template.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, follow" />'));
 const latest = BLOG_POSTS.filter((p) => p?.slug).slice().sort((x, y) => (isoDate(y.date) || '').localeCompare(isoDate(x.date) || '')).slice(0, 8);
 const homeHtml = page({
-  urlPath: '/', title: 'ZeroAPI: Free AI Tools, Tutorials & Coding Practice for Students',
-  description: 'Free AI tools for students and developers: research and PDF summarizer, code explainer, MCQ generator, resume analyzer, regex and citation generators, plus tutorials and debugging challenges. No signup.',
+  urlPath: '/', title: 'ZeroAPI: Free Virtual Labs, AI Tools & Tutorials for Students',
+  description: 'Free virtual labs for circuits, Verilog, 8086 and networks, plus AI tools, tutorials and coding practice for engineering students. No signup, no installation.',
   body: `<main class="pr">
-<h1>Free AI tools and tutorials for engineering students and developers</h1>
+<h1>Free virtual labs and AI tools for engineering students</h1>
 <p class="lede">No signup, no API key, no paywall. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>
-<h2 id="tools">Free tools</h2>
-<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li><li><a href="/regwire/">RegWire: Verilog lab</a>Write Verilog, flip switches on a board, and click any value to see why. With a tutorial and 60 commented programs.</li><li><a href="/busstop/">BusStop: computer organization and 8086 lab</a>Write 8086 assembly, watch every value travel on the bus, and solve Booth, cache and pipeline numericals step by step.</li><li><a href="/patchcord/">PatchCord: computer networks lab</a>Build a network, type Cisco IOS-style commands and follow every packet. With a tutorial, 56 labs and 25 numericals.</li><li><a href="/probetip/">ProbeTip: circuits, signals and control lab</a>Draw a circuit, touch it with the probes, and ask why the voltage is what it is. With 101 labs and 30 practicals.</li></ul>
+<h2 id="labs">Virtual labs</h2>
+<ul class="list">${LAB_TOOLS.map((t) => `<li><a href="/${t.id}/">${esc(t.name)}: ${esc(t.subject)}</a>${esc(t.desc)} ${esc(t.count)}.</li>`).join('')}</ul>
+<p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a>. Teaching a class? <a href="/probetip/for-teachers/">Pages for teachers</a></p>
+<h2 id="tools">Free AI tools</h2>
+<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li></ul>
 <h2>Learn</h2>
 <ul class="list"><li><a href="/tutorials">Tutorials</a>Python from zero, OOP in C++, ML exam prep and ML maths.</li><li><a href="/breakit">BreakIt</a>Find and fix real-world bugs in short challenges.</li><li><a href="/roadmaps">Career roadmaps</a>Step-by-step paths for data, ML, DevOps and software roles.</li></ul>
 <h2>Latest articles</h2>

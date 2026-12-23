@@ -89,7 +89,17 @@ const appStyles = `
   .hero-sub { font-size: 1.05rem; line-height: 1.65; color: var(--text-secondary); max-width: 60ch; margin-bottom: 28px; }
   .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
   .hero-meta { margin-top: 16px; font-size: 0.8rem; color: var(--text-muted); }
-  .hero-map { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; border-top: 1px solid var(--border-medium); }
+  .hero-map { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; border-top: 1px solid var(--border-medium); }
+  .labs-section { max-width: 1040px; margin: 0 auto; padding: 56px 32px 24px; }
+  .labs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 26px; }
+  .lab-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid var(--border-medium); border-radius: 10px; overflow: hidden; background: var(--bg-secondary); transition: border-color 0.15s ease; }
+  .lab-card:hover { border-color: var(--accent); }
+  .lab-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--border-medium); }
+  .lab-card-body { display: grid; gap: 5px; padding: 15px 18px 17px; font-size: 0.93rem; line-height: 1.5; color: var(--text-secondary); }
+  .lab-card-body strong { font-size: 1.12rem; color: var(--text-primary); }
+  .lab-card-body small { font-size: 0.85rem; color: var(--text-muted); }
+  .labs-more { margin-top: 20px; font-size: 0.93rem; line-height: 1.7; color: var(--text-secondary); }
+  .labs-more a { color: var(--accent); text-decoration: underline; }
   .hero-map-item { display: flex; flex-direction: column; justify-content: flex-start; text-align: left; background: none; border: none; padding: 20px 0 0; cursor: pointer; color: inherit; }
   .hero-map-title { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 1rem; color: var(--text-primary); }
   .hero-map-title span { color: var(--accent); transition: transform 0.2s ease; }
@@ -182,6 +192,8 @@ const appStyles = `
     .site-nav { padding: 12px 16px; }
     .hero-section { padding: 104px 16px 40px; }
     .hero-map { grid-template-columns: 1fr; gap: 0; margin-top: 40px; }
+    .labs-section { padding: 40px 20px 12px; }
+    .labs-grid { grid-template-columns: 1fr; gap: 16px; }
     .tools-section { padding: 56px 16px 72px !important; }
     .tool-row { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
     .tool-panel { padding: 20px !important; }

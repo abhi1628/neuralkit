@@ -13,6 +13,7 @@ import { pathToFileURL } from 'url';
 import { PROGRAM_PAGES } from '../src/data/programPages.js';
 import { TEXT } from './programText.js';
 import { publishSolvers, solverUrl } from './solvers.js';
+import { TEACHERS, FORM_JS } from './teacherPages.js';
 
 const CLIENT = 'ca-pub-5748273843361979';
 const TOOLS = [
@@ -154,6 +155,18 @@ ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name
 
     /* one page per solver */
     urls.push(...await publishSolvers({ t, dir, base, site: SITE, load, list: extra, lessons, shell, finish, person }));
+
+    /* the page for teachers */
+    {
+      const p = TEACHERS[t.id], url = `${base}for-teachers/`, extraN = extra.length, fill = (x) => x.replaceAll('{labs}', labs.length).replaceAll('{more}', extraN).replaceAll('{chapters}', lessons.length);
+      const part = (h, body) => `<h2>${esc(h)}</h2>${body}`, ul = (l) => `<ul>${l.map((x) => `<li>${fill(x)}</li>`).join('')}</ul>`;
+      const article = `<article><h1>${esc(p.h1)}</h1><p>${fill(p.intro)}</p><p><a class="runit" href="../#guide">Open ${t.name} and take the first steps</a></p>${part('What it does for a class', ul(p.gives))}${part('A first class in 20 minutes', `<ol>${p.lesson.map((x) => `<li>${fill(x)}</li>`).join('')}</ol>`)}${part('Your syllabus', `<p>${p.syllabus}</p>`)}${part('What it can\'t do', ul(p.limits))}${part('Practical questions', p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${fill(a)}</p>`).join(''))}${part('Used it in class? Tell me how it went', `<p>Say what worked and what is missing. It helps me decide what to build next.</p><form id="tf" class="tf" data-tool="${t.id}"><fieldset><legend>How useful was it?</legend>${[5, 4, 3, 2, 1].map((n) => `<label><input type="radio" name="rating" value="${n}" required> ${['', 'Not useful', 'A little', 'Fair', 'Good', 'Very good'][n]}</label>`).join('')}</fieldset><label>What you did, and what happened<textarea name="message" rows="4" maxlength="380" required></textarea></label><label>Your name (optional)<input name="name" maxlength="50" autocomplete="name"></label><label>College or school (optional)<input name="college" maxlength="60" autocomplete="organization"></label><label class="ck"><input type="checkbox" name="show"> You may show my name and college with these words</label><input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="runit" type="submit">Send</button><p id="tfs" role="status"></p></form><div id="said"></div>`)}</article>`;
+      const css = '<style>.tf{display:grid;gap:12px;max-width:560px}.tf label{display:grid;gap:4px;font-weight:600}.tf fieldset{border:1px solid var(--rule);border-radius:6px;display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 14px 12px}.tf fieldset label,.tf .ck{display:flex;gap:7px;align-items:center;font-weight:400;min-height:32px}.tf input:not([type=radio],[type=checkbox]),.tf textarea{font:inherit;padding:8px 10px;border:1.5px solid var(--soft);border-radius:6px;width:100%;background:var(--paper);color:inherit}.tf button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:600}.tf .hp{position:absolute;left:-9999px;width:1px!important}#said blockquote{margin:14px 0;padding:4px 16px;border-left:5px solid var(--rule)}</style>';
+      fs.mkdirSync(path.join(dir, 'for-teachers'), { recursive: true });
+      fs.writeFileSync(path.join(dir, 'for-teachers', 'form.js'), FORM_JS);
+      fs.writeFileSync(path.join(dir, 'for-teachers', 'index.html'), finish(shell.replace(/<nav class="toc[\s\S]*?<\/nav>/, '').replace('class="read2"', 'class="read2" style="display:block;max-width:860px"').replace(' aria-current="page"', '').replace('</head>', () => `${css}</head>`).replace('</body>', '<script type="module" src="form.js"></script></body>'), t, { url, title: `${p.title} | ${t.name}`, desc: fill(p.desc), article, mid: false, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: p.title, description: fill(p.desc), url, inLanguage: 'en', audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' }, author: person }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ZeroAPI', `${SITE}/`], [t.name, base], ['For teachers', url]].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) }] }).replace('<a href="./">All chapters and labs</a>', '<a href="../learn/">All chapters and labs</a>'));
+      urls.push({ loc: url, lastmod: null, priority: '0.9' });
+    }
 
     /* the list of everything */
     const groups = [...new Set(labs.map((x) => x.group))], li = (href, n, d) => `<li><a href="${esc(href)}">${esc(n)}</a>${d ? `: ${esc(d)}` : ''}</li>`;

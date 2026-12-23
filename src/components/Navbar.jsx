@@ -65,6 +65,7 @@ export default function Navbar({ setActiveSection }) {
   };
 
   const navLinks = [
+    { label: 'Labs',       action: () => { scrollTo('labs'); trackSectionView('labs'); } },
     { label: 'AI Tools',   action: () => { setActiveSection?.('ai');  scrollTo('tools');    trackSectionView('ai-tools'); } },
     { label: 'Dev Tools',  action: () => { setActiveSection?.('dev'); scrollTo('devtools'); trackSectionView('dev-tools'); } },
     { label: 'Learn',      action: () => { navigate('/learn');     trackSectionView('blog-list'); } },
@@ -72,7 +73,7 @@ export default function Navbar({ setActiveSection }) {
     { label: 'Roadmaps',   action: () => { navigate('/roadmaps');  trackSectionView('roadmaps'); } },
     { label: 'BreakIt',    action: () => { navigate('/breakit');   trackSectionView('breakit-dashboard'); } },
     { label: 'Playground', action: () => { scrollTo('playground'); trackSectionView('playground'); } },
-    { label: 'Lab Programs', action: () => { navigate('/lab-programs'); trackSectionView('lab-programs'); } },
+    { label: 'Programs', action: () => { navigate('/lab-programs'); trackSectionView('lab-programs'); } },
     { label: 'About',      action: () => { scrollTo('about');      trackSectionView('about'); } },
   ];
 

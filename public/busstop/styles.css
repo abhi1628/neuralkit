@@ -104,3 +104,4 @@ pre{font:400 14.5px/1.6 "Overpass Mono",monospace;background:var(--tint);padding
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #17191d}}:root[data-theme=dark] :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #17191d}
 .stop:focus-visible{box-shadow:none}
 #ctl button{min-width:max-content}@media(max-width:420px){#ctl{flex-wrap:wrap}}
+.syl{display:block;font-size:14.5px;color:var(--soft);margin-top:2px}.syl a{color:inherit}.hunt .syl{display:none}.teach a{white-space:nowrap}
