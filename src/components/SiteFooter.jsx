@@ -10,7 +10,7 @@ const FOOTER_LINKS = [
   { to: '/breakit', label: 'BreakIt' },
   { to: '/roadmaps', label: 'Roadmaps' },
   { to: '/playground', label: 'Code Playground' },
-  { to: '/lab-programs', label: 'Lab Programs' },
+  { to: '/lab-programs', label: 'All Labs' },
   { href: '/regwire/', label: 'Verilog Lab' },
   { href: '/busstop/', label: '8086 Lab' },
   { href: '/patchcord/', label: 'Networks Lab' },

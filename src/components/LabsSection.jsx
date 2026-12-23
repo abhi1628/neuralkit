@@ -23,7 +23,7 @@ export default function LabsSection() {
         ))}
       </div>
       <p className="labs-more">
-        Labs by syllabus: <a href="/rgpv-labs/">RGPV</a>, <a href="/ioe-labs/">IOE Nepal</a>. Teaching a class? <a href="/probetip/for-teachers/">Pages for teachers</a>. Programs in C, C++, Java and Python: <Link to="/lab-programs">Lab Programs</Link>.
+        Labs by syllabus: <a href="/rgpv-labs/">RGPV</a>, <a href="/ioe-labs/">IOE Nepal</a>. Teaching a class? <a href="/probetip/for-teachers/">Pages for teachers</a>. Programs in C, C++, Java and Python: <Link to="/lab-programs">All Labs</Link>.
       </p>
     </section>
   );

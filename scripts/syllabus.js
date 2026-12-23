@@ -6,6 +6,7 @@ import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { RGPV, IOE } from './syllabusData.js';
 import { SOLVERS } from './solverText.js';
+import { LAB_COUNTS } from '../src/data/labCounts.js';
 
 const SITE = 'https://zeroapi.in';
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -62,7 +63,7 @@ function html(p) {
 <div class="box"><p><b>What the labs add</b></p><p>They explain why a voltage, signal or ping has its result. They can also hide one fault for students to find. BusStop, PatchCord and ProbeTip print a lab record. The labs support practical work, but they don't replace real instruments.</p><p>For teachers: <a href="${SITE}/probetip/for-teachers/">ProbeTip</a>, <a href="${SITE}/regwire/for-teachers/">RegWire</a>, <a href="${SITE}/busstop/for-teachers/">BusStop</a>, <a href="${SITE}/patchcord/for-teachers/">PatchCord</a></p></div>
 ${body}
 <h2>Something missing?</h2><p>Tell me which practical matters most to your class, and I will try to add it: <a href="${SITE}/contact">zeroapi.in/contact</a>.</p>
-<footer>Made by Abhishek Singh, Assistant Professor of Computer Science, Jabalpur, India. ${e(p.who)}<br><a href="${SITE}/">ZeroAPI</a> &nbsp; <a href="${SITE}/lab-programs">Lab Programs</a> &nbsp; <a href="${SITE}/${p.dir === 'rgpv-labs' ? 'ioe-labs/">IOE (Nepal)' : 'rgpv-labs/">RGPV'}</a> &nbsp; <a href="${SITE}/about">About</a> &nbsp; <a href="${SITE}/privacy">Privacy Policy</a></footer>
+<footer>Made by Abhishek Singh, Assistant Professor of Computer Science, Jabalpur, India. ${e(p.who)}<br><a href="${SITE}/">ZeroAPI</a> &nbsp; <a href="${SITE}/lab-programs">All Labs</a> &nbsp; <a href="${SITE}/${p.dir === 'rgpv-labs' ? 'ioe-labs/">IOE (Nepal)' : 'rgpv-labs/">RGPV'}</a> &nbsp; <a href="${SITE}/about">About</a> &nbsp; <a href="${SITE}/privacy">Privacy Policy</a></footer>
 </main></body></html>` };
 }
 
@@ -81,9 +82,13 @@ function check(k) {
   for (const s of RGPV) for (const u of s.units || []) for (const [c] of u[2]) if (!k.probetip.lessons.some((x) => x.id === c)) throw new Error(`syllabus ${s.code}: no chapter ${c}`);
 }
 
+/** How many experiments and calculators each tool has. The website shows these numbers. */
+const counts = (k) => Object.fromEntries(Object.entries(k).map(([t, x]) => [t, { labs: x.labs.filter((l) => l.group !== 'Find the bug').length, puzzles: x.labs.filter((l) => l.group === 'Find the bug').length, more: x.pages.size }]));
+
 /** Writes both pages into dist. @returns their addresses for the sitemap */
 export async function publishSyllabus(dist) {
-  check(await known(dist));
+  const k = await known(dist); check(k);
+  for (const [t, n] of Object.entries(counts(k))) if (JSON.stringify(n) !== JSON.stringify(LAB_COUNTS[t])) throw new Error(`src/data/labCounts.js is out of date for ${t}. Run: node scripts/syllabus.js`);
   return PAGES.map((p) => { const { html: h, total } = html(p); fs.mkdirSync(path.join(dist, p.dir), { recursive: true }); fs.writeFileSync(path.join(dist, p.dir, 'index.html'), h); console.log(`✓ /${p.dir}/: ${total.join(' ready, ').replace(/ ready, (\d+) ready, /, ' ready, $1 partly, ')} not covered`); return { loc: `${SITE}/${p.dir}/`, lastmod: null, priority: '0.8' }; });
 }
 
@@ -101,6 +106,7 @@ const TOPIC = Object.fromEntries(Object.entries({
   'Gates and Boolean algebra': 'gates universal noruniversal demorgan', 'Combinational circuits': 'halfadder fulladder halfsub fullsub addsub multiplier parity graycode muxgates mux8 demux decoder decadder encoder sevenseg comparator4', 'Flip-flops': 'srlatch dff jkff tff masterslave jkconvert', 'Counters and registers': 'ripple synccounter decade mod6 shift johnson ring', 'A/D and D/A converters': 'r2r flashadc', 'Logic families': 'cmos ttl families',
 }).flatMap(([t, l]) => l.split(' ').map((i) => [i, t])));
 async function tags(root) {
+  fs.writeFileSync(path.resolve(root, '../src/data/labCounts.js'), `// Written by scripts/syllabus.js. Do not edit by hand.\nexport const LAB_COUNTS = ${JSON.stringify(counts(await known(root)))};\n`);
   const k = await known(root); check(k);
   if (Object.keys(TOPIC).some((i) => !k.probetip.labs.some((x) => x.id === i))) throw new Error('a topic names a lab that does not exist');
   for (const [t, { labs }] of Object.entries(k)) {

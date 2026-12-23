@@ -73,7 +73,7 @@ export default function Navbar({ setActiveSection }) {
     { label: 'Roadmaps',   action: () => { navigate('/roadmaps');  trackSectionView('roadmaps'); } },
     { label: 'BreakIt',    action: () => { navigate('/breakit');   trackSectionView('breakit-dashboard'); } },
     { label: 'Playground', action: () => { scrollTo('playground'); trackSectionView('playground'); } },
-    { label: 'Programs', action: () => { navigate('/lab-programs'); trackSectionView('lab-programs'); } },
+    { label: 'All Labs', action: () => { navigate('/lab-programs'); trackSectionView('lab-programs'); } },
     { label: 'About',      action: () => { scrollTo('about');      trackSectionView('about'); } },
   ];
 

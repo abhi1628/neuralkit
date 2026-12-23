@@ -2,6 +2,7 @@
 // Every program, its sample input and its real output come from src/data/labPrograms.js.
 // scripts/prerender.js writes the same content as static HTML.
 import { PROGRAM_PAGES } from '../data/programPages';
+import { LAB_CARDS } from '../data/labTools';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
@@ -12,7 +13,7 @@ import PageFeedback from '../components/PageFeedback';
 
 const LAB_META = {
   hub: {
-    title: 'Lab Programs with Output: C, C++, Java and Python | ZeroAPI',
+    title: 'Labs and Lab Programs with Output: C, C++, Java, Python | ZeroAPI',
     description: 'Free lab programs for C, C++ (OOP), Java and Python with aim, code, sample input and real output. Open any program in the online playground and run it.',
   },
   lang: (L) => ({
@@ -36,6 +37,7 @@ function useColors() {
   };
 }
 
+const shortLabel = (p) => p.label.replace(/^[^:]*: /, '').replace(/^./, (x) => x.toUpperCase());
 const mono = "'IBM Plex Mono',monospace";
 
 function Shell({ c, children }) {
@@ -52,8 +54,8 @@ function Hub() {
   return (
     <Shell c={c}>
       <BackButton />
-      <div style={{ fontFamily: mono, fontSize: '0.7rem', color: c.ac, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>Practicals</div>
-      <h1 style={{ fontSize: 'clamp(1.8rem,5vw,2.6rem)', fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 14px' }}>Lab programs with output</h1>
+      <div style={{ fontFamily: mono, fontSize: '0.7rem', color: c.ac, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>All labs</div>
+      <h1 style={{ fontSize: 'clamp(1.8rem,5vw,2.6rem)', fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 14px' }}>Labs and lab programs with output</h1>
       <p style={{ color: c.text, lineHeight: 1.75, margin: '0 0 8px', maxWidth: 680 }}>
         Programs from typical university lab syllabuses for C, C++ (OOP), Java and Python. Each one has its aim, the full code, the sample input and the output it really prints.
       </p>
@@ -68,46 +70,33 @@ function Hub() {
             <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>{L.programs.map((p) => p.title).join(' · ')}</div>
           </Link>
         ))}
-        <a href="/regwire/#programs" style={{ textDecoration: 'none', color: 'inherit', border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px', display: 'block' }}>
-          <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>Verilog lab programs</div>
-          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Digital design · 60 programs</div>
-          <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Gates, adders, multiplexers, flip-flops, counters, state machines, memory, a FIFO, a UART transmitter and a tiny processor, each with a testbench. Opens in RegWire.</div>
-        </a>
-        <a href="/busstop/#programs" style={{ textDecoration: 'none', color: 'inherit', border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px', display: 'block' }}>
-          <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>8086 assembly lab programs</div>
-          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Computer organization · 53 programs</div>
-          <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Arithmetic, bits, arrays, strings, sorting, searching, keyboard and screen, the stack, procedures and interrupts, plus 17 step-by-step numericals. Opens in BusStop.</div>
-        </a>
-        <a href="/patchcord/#programs" style={{ textDecoration: 'none', color: 'inherit', border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px', display: 'block' }}>
-          <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>Computer networks labs</div>
-          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Cisco IOS-style commands · 56 labs</div>
-          <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Switches, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists and IPv6, plus 25 step-by-step numericals. Opens in PatchCord.</div>
-        </a>
-        <a href="/probetip/#programs" style={{ textDecoration: 'none', color: 'inherit', border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px', display: 'block' }}>
-          <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>Circuit labs</div>
-          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Electrical, electronics, digital, control · 165 labs</div>
-          <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Theorems, resonance, diodes, transistors, op-amps, logic gates, counters, bridges and sensors, plus 37 practicals for signals, control, machines and digital communication. Opens in ProbeTip.</div>
-        </a>
+        {LAB_CARDS.map((L) => {
+          const code = PROGRAM_PAGES.filter((p) => p.tool === L.id);
+          return (
+            <div key={L.id} style={{ border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px' }}>
+              <a href={`/${L.id}/#programs`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+                <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>{L.title}</div>
+                <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>{L.sub} · {L.count}</div>
+                <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>{L.desc} Opens in {L.name}.</div>
+              </a>
+              <div style={{ fontSize: '0.86rem', lineHeight: 1.9, marginTop: 10 }}>
+                <a href={`/${L.id}/learn/`} style={{ color: c.ac }}>{L.learn}</a>{L.more ? <>, <a href={`/${L.id}/solve/`} style={{ color: c.ac }}>{L.more} calculators with steps</a></> : null}, <a href={`/${L.id}/for-teachers/`} style={{ color: c.ac }}>for teachers</a>
+              </div>
+              {code.length > 0 && (
+                <details style={{ fontSize: '0.86rem', lineHeight: 1.9, color: c.text }}>
+                  <summary style={{ cursor: 'pointer' }}>Read the code without running it</summary>
+                  <ul style={{ paddingLeft: 20, margin: 0 }}>
+                    {code.map((p) => <li key={p.slug}><a href={`/${p.tool}/${p.dir}/${p.slug}.html`} style={{ color: c.ac }}>{shortLabel(p)}</a></li>)}
+                  </ul>
+                </details>
+              )}
+            </div>
+          );
+        })}
       </div>
       <p style={{ fontSize: '0.9rem', color: c.muted, lineHeight: 1.9, marginTop: 24 }}>
-        Tutorials: {[['regwire', 'Verilog'], ['busstop', 'Computer organization and 8086'], ['patchcord', 'Computer networks'], ['probetip', 'Circuits, signals and control']].map(([id, label], i) => (
-          <span key={id}>{i ? ', ' : ''}<a href={`/${id}/learn/`} style={{ color: c.ac }}>{label}</a></span>
-        ))}
+        Labs by syllabus: <a href="/rgpv-labs/" style={{ color: c.ac }}>RGPV, Bhopal</a>, <a href="/ioe-labs/" style={{ color: c.ac }}>IOE, Nepal</a>.
       </p>
-      <p style={{ fontSize: '0.9rem', color: c.muted, lineHeight: 1.9 }}>
-        Calculators with steps: {[['patchcord', 'Computer networks (25)'], ['busstop', 'Computer organization (17)'], ['probetip', 'Signals, control, machines and K-map (37)']].map(([id, label], i) => (
-          <span key={id}>{i ? ', ' : ''}<a href={`/${id}/solve/`} style={{ color: c.ac }}>{label}</a></span>
-        ))}
-      </p>
-      <p style={{ fontSize: '0.9rem', color: c.muted, lineHeight: 1.9 }}>
-        Labs by syllabus: <a href="/rgpv-labs/" style={{ color: c.ac }}>RGPV, Bhopal</a>, <a href="/ioe-labs/" style={{ color: c.ac }}>IOE, Nepal</a>. For teachers: {[['probetip', 'circuits'], ['regwire', 'Verilog'], ['busstop', '8086'], ['patchcord', 'networks']].map(([id, label], i) => (
-          <span key={id}>{i ? ', ' : ''}<a href={`/${id}/for-teachers/`} style={{ color: c.ac }}>{label}</a></span>
-        ))}
-      </p>
-      <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: c.fg, margin: '30px 0 6px' }}>Complete code, topic by topic</h2>
-      <ul style={{ fontSize: '0.9rem', lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
-        {PROGRAM_PAGES.map((p) => <li key={p.slug}><a href={`/${p.tool}/${p.dir}/${p.slug}.html`} style={{ color: c.ac }}>{p.label}</a></li>)}
-      </ul>
     </Shell>
   );
 }
@@ -126,7 +115,7 @@ function LanguagePage({ L }) {
   useEffect(() => { document.title = LAB_META.lang(L).title; }, [L]);
   return (
     <Shell c={c}>
-      <BackButton to="/lab-programs">← All Lab Programs</BackButton>
+      <BackButton to="/lab-programs">← All Labs</BackButton>
       <h1 style={{ fontSize: 'clamp(1.7rem,5vw,2.4rem)', fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 12px' }}>{L.label} lab programs with output</h1>
       <p style={{ color: c.text, lineHeight: 1.75, margin: '0 0 22px' }}>
         {L.programs.length} programs for the {L.course}. The output under each program is what it printed when we ran it with the sample input shown. Prompts appear without your typed input because the input is read from the Input tab, not typed live.

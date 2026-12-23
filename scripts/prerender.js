@@ -21,7 +21,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { LAB_TOOLS } from '../src/data/labTools.js';
+import { LAB_TOOLS, LAB_CARDS } from '../src/data/labTools.js';
 import { publishSyllabus } from './syllabus.js';
 import { publishTools } from './tools.js';
 import { PROGRAM_PAGES } from '../src/data/programPages.js';
@@ -93,7 +93,7 @@ function page({ urlPath, title, description, type = 'website', body, jsonLd, noi
 // Same links as src/components/SiteFooter.jsx, so crawlers see About/Contact/Privacy on every page.
 const FOOTER = `<footer class="pr pr-foot"><nav>${[
   ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'],
-  ['/playground', 'Code Playground'], ['/lab-programs', 'Lab Programs'], ['/regwire/', 'Verilog Lab'], ['/busstop/', '8086 Lab'], ['/patchcord/', 'Networks Lab'], ['/probetip/', 'Circuits Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
+  ['/playground', 'Code Playground'], ['/lab-programs', 'All Labs'], ['/regwire/', 'Verilog Lab'], ['/busstop/', '8086 Lab'], ['/patchcord/', 'Networks Lab'], ['/probetip/', 'Circuits Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
 ].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
 /* ───────── reader feedback, written into the static pages ─────────
@@ -524,7 +524,7 @@ ${p.stdin ? `<p><strong>Sample input</strong></p><pre><code>${esc(p.stdin)}</cod
     jsonLd: [{
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Lab Programs', item: `${SITE}/lab-programs` },
+        { '@type': 'ListItem', position: 2, name: 'All Labs', item: `${SITE}/lab-programs` },
         { '@type': 'ListItem', position: 3, name: `${L.label} lab programs`, item: `${SITE}${urlPath}` },
       ],
     }],
@@ -532,11 +532,11 @@ ${p.stdin ? `<p><strong>Sample input</strong></p><pre><code>${esc(p.stdin)}</cod
   extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: null, priority: '0.8' });
 }
 write('/lab-programs', page({
-  urlPath: '/lab-programs', title: 'Lab Programs with Output: C, C++, Java and Python | ZeroAPI',
+  urlPath: '/lab-programs', title: 'Labs and Lab Programs with Output: C, C++, Java, Python | ZeroAPI',
   description: 'Free lab programs for C, C++ (OOP), Java and Python with aim, code, sample input and real output. Open any program in the online playground and run it.',
-  body: `<main class="pr"><h1>Lab programs with output</h1>
+  body: `<main class="pr"><h1>Labs and lab programs with output</h1>
 <p class="lede">Programs from typical university lab syllabuses for C, C++ (OOP), Java and Python, each with its aim, full code, sample input and the output it really prints.</p>
-<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}<li><a href="/regwire/">Verilog lab programs (60)</a>Gates, adders, flip-flops, counters, state machines and memory, each with a testbench.</li><li><a href="/busstop/">8086 assembly lab programs (53)</a>Arithmetic, arrays, strings, sorting, stack, procedures and interrupts for the computer organization lab.</li><li><a href="/patchcord/">Computer networks labs (56)</a>VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists and IPv6 with Cisco IOS-style commands.</li><li><a href="/probetip/">Circuit labs (165)</a>Network theorems, resonance, diodes, transistors, op-amps, filters, logic gates, counters, control systems, bridges and sensors, with a multimeter and an oscilloscope.</li></ul><p>Tutorials: <a href="/regwire/learn/">Verilog</a>, <a href="/busstop/learn/">Computer organization and 8086</a>, <a href="/patchcord/learn/">Computer networks</a>, <a href="/probetip/learn/">Circuits, signals and control</a></p><p>Calculators with steps: <a href="/patchcord/solve/">Computer networks (25)</a>, <a href="/busstop/solve/">Computer organization (17)</a>, <a href="/probetip/solve/">Signals, control, machines and K-map (37)</a></p><p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a>. For teachers: <a href="/probetip/for-teachers/">circuits</a>, <a href="/regwire/for-teachers/">Verilog</a>, <a href="/busstop/for-teachers/">8086</a>, <a href="/patchcord/for-teachers/">networks</a></p><h2>Complete code, topic by topic</h2><ul class="list">${PROGRAM_PAGES.map((p) => `<li><a href="/${p.tool}/${p.dir}/${p.slug}.html">${esc(p.label)}</a></li>`).join('')}</ul></main>`,
+<ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}${LAB_CARDS.map((L) => { const code = PROGRAM_PAGES.filter((p) => p.tool === L.id); return `<li><a href="/${L.id}/">${esc(L.title)} (${L.count})</a>${esc(L.desc)} <a href="/${L.id}/learn/">${esc(L.learn)}</a>${L.more ? `, <a href="/${L.id}/solve/">${L.more} calculators with steps</a>` : ''}, <a href="/${L.id}/for-teachers/">for teachers</a>${code.length ? `. Read the code: ${code.map((p) => `<a href="/${p.tool}/${p.dir}/${p.slug}.html">${esc(p.label.replace(/^[^:]*: /, ''))}</a>`).join(', ')}` : ''}</li>`; }).join('')}</ul><p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a></p></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
 // RegWire, BusStop, PatchCord and ProbeTip: see scripts/tools.js.

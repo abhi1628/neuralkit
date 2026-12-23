@@ -19,5 +19,6 @@ export const PROGRAM_PAGES = [
   { tool: 'patchcord', dir: 'configs', slug: 'rip-ospf-eigrp', group: 'Routing protocols', label: 'Networks: RIP, OSPF, EIGRP' },
   { tool: 'patchcord', dir: 'configs', slug: 'dhcp-dns-nat', group: 'Addresses, names and NAT', label: 'Networks: DHCP, DNS, NAT' },
   { tool: 'patchcord', dir: 'configs', slug: 'access-lists', group: 'Access lists', label: 'Networks: access lists' },
+  { tool: 'patchcord', dir: 'configs', slug: 'wifi-access-point', group: 'Wi-Fi', label: 'Networks: Wi-Fi, WPA2 and guest networks' },
   { tool: 'patchcord', dir: 'configs', slug: 'ipv6-and-complete-networks', group: ['IPv6', 'Complete networks'], label: 'Networks: IPv6 and complete networks' },
 ];
