@@ -123,7 +123,7 @@ function AIToolsSection({ activeTool, setActiveTool }) {
       <a href="/probetip/" className="panel" onClick={() => trackEvent('tool_selected', { tool_name: 'ProbeTip' })}
         style={{ display: 'block', marginTop: '16px', padding: '24px 32px', textDecoration: 'none' }}>
         <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>ProbeTip: circuits, signals and control lab</div>
-        <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.6 }}>Draw a circuit, touch it with the probes, and ask why the voltage is what it is. 101 labs, from Ohm’s law to control systems.</div>
+        <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: 1.6 }}>Draw a circuit, touch it with the probes, and ask why the voltage is what it is. 127 labs with real part numbers, from Ohm’s law to control systems.</div>
       </a>
     </section>
   );

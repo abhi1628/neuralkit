@@ -85,7 +85,7 @@ function Hub() {
         </a>
         <a href="/probetip/#programs" style={{ textDecoration: 'none', color: 'inherit', border: `1px solid ${c.border}`, background: c.card, borderRadius: 14, padding: '18px 20px', display: 'block' }}>
           <div style={{ fontSize: '1.15rem', fontWeight: 800, color: c.fg }}>Circuit labs</div>
-          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Electrical, electronics, digital, control · 101 labs</div>
+          <div style={{ fontFamily: mono, fontSize: '0.72rem', color: c.ac, margin: '4px 0 10px' }}>Electrical, electronics, digital, control · 127 labs</div>
           <div style={{ fontSize: '0.86rem', color: c.muted, lineHeight: 1.6 }}>Theorems, resonance, diodes, transistors, op-amps, logic gates, multiplexers and counters, plus 30 practicals for signals and control systems. Opens in ProbeTip.</div>
         </a>
       </div>

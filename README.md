@@ -67,7 +67,7 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | [RegWire](https://zeroapi.in/regwire/) | Verilog editor and simulator. Click any signal to see why it has its value. Generates testbenches | 60 programs, 8 bug hunts, 12 chapters |
 | [BusStop](https://zeroapi.in/busstop/) | 8086 assembly and computer organization. Watch every value travel on the bus | 53 programs, 17 step-by-step numericals, 17 chapters |
 | [PatchCord](https://zeroapi.in/patchcord/) | Computer networks with Cisco IOS-style commands. Follow each packet and see why a ping failed | 56 labs, 25 numericals, 19 chapters |
-| [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 101 labs, 30 signals, control and logic practicals, 23 chapters |
+| [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 127 labs, 30 signals, control and logic practicals, 26 chapters. Real parts by number, such as BC547, 7805 and LM324, with their datasheet limits |
 
 BusStop, PatchCord and ProbeTip also print a lab record. PatchCord's simulator was compared with
 real Linux network stacks, and ProbeTip's with ngspice.
