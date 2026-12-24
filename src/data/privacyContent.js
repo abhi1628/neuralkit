@@ -3,7 +3,7 @@
 // so the page people see and the HTML search engines read are always the same.
 // Keep it TRUE: update it whenever you add a service that receives visitor data.
 
-export const UPDATED = "December 22, 2026";
+export const UPDATED = "December 24, 2026";
 export const CONTACT = "abhi16.2007@gmail.com";
 
 export const SUMMARY = [
@@ -32,6 +32,7 @@ export const SECTIONS = [
     body: [
       "Our own site stores a few settings in your browser (for example light or dark theme, and code you typed in the Playground) so they are there next time. These never leave your device.",
       "The lab tools RegWire, BusStop, PatchCord, ProbeTip, CaseTrail and RowCall run entirely in your browser. What you build there is saved only in your browser. Files that you open in CaseTrail or RowCall are read in your browser and are never uploaded. CaseTrail stores them only if you press Save. RowCall keeps your databases in your browser until you delete them under My databases. Nothing leaves your device. If you use Share, your work is placed inside the link itself, so anyone you give the link to can open it.",
+      "Error Doctor reads your error message and your program in your browser. Only the name of a known error, or the type of an unknown one, is counted. If you run a C, C++ or Java example under Repair it yourself, that code goes to the same runner as the Code Playground.",
       "Google Analytics uses cookies to count visits and see which pages are used, from which countries, on which devices. We use these numbers only in aggregate to improve the site.",
       "Our visitor counter does not use cookies and does not store your IP address. It keeps a daily-changing, one-way code so a refresh isn't counted twice.",
     ],

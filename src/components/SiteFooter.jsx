@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { to: '/tutorials', label: 'Tutorials' },
   { to: '/breakit', label: 'BreakIt' },
   { to: '/roadmaps', label: 'Roadmaps' },
+  { to: '/errors', label: 'Error Doctor' },
   { to: '/playground', label: 'Code Playground' },
   { to: '/lab-programs', label: 'All Labs' },
   { href: '/regwire/', label: 'Verilog Lab' },

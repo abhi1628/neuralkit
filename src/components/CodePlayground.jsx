@@ -453,6 +453,13 @@ export default function CodePlayground() {
   /* ── derived output view ── */
   const outText = result ? (result.text.length > MAX_OUT ? `${result.text.slice(0, MAX_OUT)}\n… output truncated` : result.text) : '';
   const hint = result && !result.ok ? quickHint(lang.value, result.text) : '';
+  // Error Doctor: the page of this error, if there is one. Its rules are loaded only after a failed run.
+  const [found, setFound] = useState(null), known = found && found.result === result ? found.entry : null;
+  useEffect(() => {
+    if (!result || result.ok || result.kind === 'timeout') return undefined; let on = true;
+    import('../lib/errorDoctor').then(({ diagnose }) => { const k = diagnose(result.text, { lang: lang.value }).items[0]; if (on && k) setFound({ result, entry: k.entry }); }).catch(() => {});
+    return () => { on = false; };
+  }, [result, lang.value]);
   const statusLabel = !result ? '' : result.ok ? '✓ Success' : result.kind === 'compile_error' ? '✗ Compile error' : result.kind === 'timeout' ? '✗ Timed out' : '✗ Runtime error';
   const examples = EXAMPLE_LIB[lang.value] || [];
   const lineCount = code.split('\n').length;
@@ -630,6 +637,7 @@ export default function CodePlayground() {
                   </div>
                 )}
                 {hint && <div style={{ background: `${tk.warn}14`, border: `1px solid ${tk.warn}44`, borderRadius: 10, padding: '10px 12px', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.text, lineHeight: 1.6 }}><b style={{ color: tk.warn }}>Quick hint · </b>{hint}</div>}
+                {known && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.88rem', color: tk.text, lineHeight: 1.6 }}><Link to="/errors" state={{ text: result.text, code, lang: lang.value }} style={{ color: tk.d ? '#34d399' : '#047857', fontWeight: 600 }}>Why does this happen? {known.title}</Link></div>}
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   {!result.ok && <Btn tk={tk} kind="primary" onClick={runFix} disabled={fixing}>{fixing ? 'Finding the fix…' : 'Explain error & fix it'}</Btn>}
                   <Btn tk={tk} kind="accent" onClick={runExplain} disabled={explaining}>{explaining ? 'Explaining…' : 'Explain my code'}</Btn>

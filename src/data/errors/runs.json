@@ -1,0 +1,1425 @@
+{
+ "python-list-index-out-of-range": {
+  "bad": "1 85\n2 64\nTraceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(i, marks[i])\n             ~~~~~^^^\nIndexError: list index out of range",
+  "good": "1 71\n2 85\n3 64",
+  "caps": {
+   "kind": "list"
+  },
+  "line": 3
+ },
+ "python-keyerror": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(marks['asha'])\n          ~~~~~^^^^^^^^\nKeyError: 'asha'",
+  "good": "71\nnot found",
+  "caps": {
+   "key": "'asha'"
+  },
+  "line": 2
+ },
+ "python-nameerror-name-is-not-defined": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(Total)\n          ^^^^^\nNameError: name 'Total' is not defined. Did you mean: 'total'?",
+  "good": "120",
+  "caps": {
+   "name": "Total"
+  },
+  "line": 4
+ },
+ "python-unboundlocalerror": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 6, in <module>\n    add()\n    ~~~^^\n  File \"main.py\", line 4, in add\n    count += 1\n    ^^^^^\nUnboundLocalError: cannot access local variable 'count' where it is not associated with a value",
+  "good": "1",
+  "caps": {
+   "name": "count"
+  },
+  "line": 4
+ },
+ "python-can-only-concatenate-str": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(\"Age: \" + age)\n          ~~~~~~~~^~~~~\nTypeError: can only concatenate str (not \"int\") to str",
+  "good": "Age: 20\nAge: 20",
+  "caps": {
+   "a": "str",
+   "b": "int"
+  },
+  "line": 2
+ },
+ "python-unsupported-operand-types": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(a + b)\n          ~~^~~\nTypeError: unsupported operand type(s) for +: 'int' and 'str'",
+  "good": "9",
+  "caps": {
+   "op": "+",
+   "a": "int",
+   "b": "str"
+  },
+  "line": 3
+ },
+ "python-object-is-not-callable": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(sum([1, 2]))\n          ~~~^^^^^^^^\nTypeError: 'int' object is not callable",
+  "good": "12\n3",
+  "caps": {
+   "type": "int"
+  },
+  "line": 4
+ },
+ "python-object-is-not-subscriptable": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(marks[0])\n          ~~~~~^^^\nTypeError: 'NoneType' object is not subscriptable",
+  "good": "64\n1",
+  "caps": {
+   "type": "NoneType"
+  },
+  "line": 3
+ },
+ "python-missing-required-positional-argument": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(area(5))\n          ~~~~^^^\nTypeError: area() missing 1 required positional argument: 'width'",
+  "good": "20",
+  "caps": {
+   "fn": "area",
+   "n": "1",
+   "args": "'width'"
+  },
+  "line": 4
+ },
+ "python-takes-positional-arguments-but-were-given": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 5, in <module>\n    Counter().show()\n    ~~~~~~~~~~~~~~^^\nTypeError: Counter.show() takes 0 positional arguments but 1 was given",
+  "good": "Hello",
+  "caps": {
+   "fn": "Counter.show",
+   "want": "0",
+   "got": "1"
+  },
+  "line": 5
+ },
+ "python-object-is-not-iterable": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    for i in n:\n             ^\nTypeError: 'int' object is not iterable",
+  "good": "0\n1\n2\n3",
+  "caps": {
+   "type": "int"
+  },
+  "line": 2
+ },
+ "python-string-indices-must-be-integers": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(part['name'])\n          ~~~~^^^^^^^^\nTypeError: string indices must be integers, not 'str'",
+  "good": "Asha\nname Asha\ncity Jabalpur",
+  "caps": {},
+  "line": 3
+ },
+ "python-float-cannot-be-interpreted-as-an-integer": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    for i in range(n / 2):\n             ~~~~~^^^^^^^\nTypeError: 'float' object cannot be interpreted as an integer",
+  "good": "0\n1\n2\n3\n4",
+  "caps": {
+   "type": "float"
+  },
+  "line": 2
+ },
+ "python-unhashable-type-list": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    seats[[1, 2]] = \"Asha\"\n    ~~~~~^^^^^^^^\nTypeError: cannot use 'list' as a dict key (unhashable type: 'list')",
+  "good": "{(1, 2): 'Asha'}",
+  "caps": {
+   "type": "list"
+  },
+  "line": 2
+ },
+ "python-invalid-literal-for-int": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    a = int(input())\nValueError: invalid literal for int() with base 10: '12 30'",
+  "good": "24 60",
+  "caps": {
+   "base": "10",
+   "text": "'12 30'"
+  },
+  "line": 1
+ },
+ "python-too-many-values-to-unpack": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    for name, m in marks:\n        ^^^^^^^\nValueError: too many values to unpack (expected 2)",
+  "good": "Asha 71\nRavi 85",
+  "caps": {
+   "want": "2"
+  },
+  "line": 2
+ },
+ "python-nonetype-object-has-no-attribute": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    names.append(\"Meena\")\n    ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'append'",
+  "good": "['Ravi', 'Asha', 'Meena']",
+  "caps": {
+   "attr": "append"
+  },
+  "line": 3
+ },
+ "python-object-has-no-attribute": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(names.upper())\n          ^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'upper'",
+  "good": "['ASHA', 'RAVI']",
+  "caps": {
+   "type": "list",
+   "attr": "upper"
+  },
+  "line": 2
+ },
+ "python-zerodivisionerror": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(sum(marks) / len(marks))\n          ~~~~~~~~~~~^~~~~~~~~~~~\nZeroDivisionError: division by zero",
+  "good": "No marks yet",
+  "caps": {},
+  "line": 2
+ },
+ "python-recursionerror": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(fact(5))\n          ~~~~^^^\n  File \"main.py\", line 2, in fact\n    return n * fact(n - 1)\n               ~~~~^^^^^^^\n  File \"main.py\", line 2, in fact\n    return n * fact(n - 1)\n               ~~~~^^^^^^^\n  File \"main.py\", line 2, in fact\n    return n * fact(n - 1)\n               ~~~~^^^^^^^\n  [Previous line repeated 994 more times]\nRecursionError: maximum recursion depth exceeded",
+  "good": "120",
+  "caps": {},
+  "line": 2
+ },
+ "python-modulenotfounderror": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    import maths\nModuleNotFoundError: No module named 'maths'",
+  "good": "4.0",
+  "caps": {
+   "mod": "maths"
+  },
+  "line": 1
+ },
+ "python-cannot-import-name": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    from math import squareroot\nImportError: cannot import name 'squareroot' from 'math' (unknown location)",
+  "good": "4.0",
+  "caps": {
+   "name": "squareroot",
+   "mod": "math"
+  },
+  "line": 1
+ },
+ "python-eoferror-when-reading-a-line": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    b = input()\nEOFError: EOF when reading a line",
+  "good": "15",
+  "caps": {},
+  "line": 2
+ },
+ "python-filenotfounderror": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    with open(\"marks.txt\") as f:\n         ~~~~^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'marks.txt'",
+  "good": "Asha 71",
+  "caps": {
+   "file": "'marks.txt'"
+  },
+  "line": 1
+ },
+ "python-unicodedecodeerror": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(data.decode(\"utf-8\"))\n          ~~~~~~~~~~~^^^^^^^^^\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 3: unexpected end of data",
+  "good": "Café",
+  "caps": {
+   "codec": "utf-8",
+   "byte": "0xe9"
+  },
+  "line": 2
+ },
+ "python-dictionary-changed-size-during-iteration": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    for name in marks:\n                ^^^^^\nRuntimeError: dictionary changed size during iteration",
+  "good": "{'Asha': 71, 'Meena': 64}",
+  "caps": {
+   "what": "dictionary"
+  },
+  "line": 2
+ },
+ "python-operands-could-not-be-broadcast": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(a + b)\n          ~~^~~\nValueError: operands could not be broadcast together with shapes (3,) (2,)",
+  "good": "[11 22 33]",
+  "caps": {
+   "shapes": "(3,) (2,)"
+  },
+  "line": 4
+ },
+ "python-truth-value-of-an-array-is-ambiguous": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    if marks < 33:\n       ^^^^^^^^^^\nValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+  "good": "Somebody failed\n[64]",
+  "caps": {},
+  "line": 3
+ },
+ "python-was-never-closed": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 1\n    a = int(\"5\"\n           ^\nSyntaxError: '(' was never closed",
+  "good": "5",
+  "caps": {
+   "b": "("
+  },
+  "line": 1
+ },
+ "python-expected-colon": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2\n    if n % 2 == 0\n                 ^\nSyntaxError: expected ':'",
+  "good": "odd",
+  "caps": {},
+  "line": 2
+ },
+ "python-unterminated-string-literal": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 1\n    print('It's raining')\n                       ^\nSyntaxError: unterminated string literal (detected at line 1)",
+  "good": "It's raining",
+  "caps": {
+   "kind": "string"
+  },
+  "line": 1
+ },
+ "python-forgot-a-comma": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2\n    print(\"Hello\" name)\n          ^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?",
+  "good": "Hello Asha",
+  "caps": {},
+  "line": 2
+ },
+ "python-maybe-you-meant-equal": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2\n    if n = 5:\n       ^^^^^\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?",
+  "good": "five",
+  "caps": {},
+  "line": 2
+ },
+ "python-missing-parentheses-in-call-to-print": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 1\n    print \"Hello\"\n    ^^^^^^^^^^^^^\nSyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?",
+  "good": "Hello",
+  "caps": {
+   "fn": "print"
+  },
+  "line": 1
+ },
+ "python-invalid-syntax": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 3\n    if a > 3 && b > 3:\n              ^\nSyntaxError: invalid syntax",
+  "good": "both",
+  "caps": {
+   "text": "invalid syntax"
+  },
+  "line": 3
+ },
+ "python-return-outside-function": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 3\nSyntaxError: 'return' outside function",
+  "good": "16",
+  "caps": {
+   "word": "return",
+   "where": "function"
+  },
+  "line": 3
+ },
+ "python-expected-an-indented-block": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2\n    print(i)\n    ^^^^^\nIndentationError: expected an indented block after 'for' statement on line 1",
+  "good": "0\n1\n2",
+  "caps": {
+   "what": "'for' statement on line 1"
+  },
+  "line": 2
+ },
+ "python-unexpected-indent": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 2\n    b = 6\nIndentationError: unexpected indent",
+  "good": "11",
+  "caps": {},
+  "line": 2
+ },
+ "python-unindent-does-not-match": {
+  "bad": "Traceback (most recent call last):\n  File \"main.py\", line 4\n    print(\"done\")\n                 ^\nIndentationError: unindent does not match any outer indentation level",
+  "good": "positive\ndone",
+  "caps": {},
+  "line": 4
+ },
+ "c-expected-semicolon": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:5: error: expected ‘,’ or ‘;’ before ‘printf’\n    4 |     printf(\"%d\\n\", a);\n      |     ^~~~~~",
+  "good": "5",
+  "caps": {
+   "near": "'printf'"
+  },
+  "line": 4
+ },
+ "c-undeclared": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:9: error: ‘sum’ undeclared (first use in this function)\n    4 |         sum = sum + i;\n      |         ^~~\nmain.c:4:9: note: each undeclared identifier is reported only once for each function it appears in",
+  "good": "6",
+  "caps": {
+   "name": "sum"
+  },
+  "line": 4
+ },
+ "c-implicit-declaration-of-function": {
+  "bad": "main.c: In function ‘main’:\nmain.c:3:20: error: implicit declaration of function ‘square’ [-Wimplicit-function-declaration]\n    3 |     printf(\"%d\\n\", square(5));\n      |                    ^~~~~~",
+  "good": "25",
+  "caps": {
+   "name": "square"
+  },
+  "line": 3
+ },
+ "c-undefined-reference": {
+  "bad": "/usr/bin/ld: main.o: in function `main':\nmain.c:(.text+0xe): undefined reference to `cube'\ncollect2: error: ld returned 1 exit status",
+  "good": "27",
+  "caps": {
+   "name": "cube"
+  },
+  "line": 0
+ },
+ "c-segmentation-fault": {
+  "bad": "Segmentation fault (core dumped)",
+  "good": "5",
+  "caps": {},
+  "line": 0
+ },
+ "c-expected-declaration-or-statement-at-end-of-input": {
+  "bad": "main.c: In function ‘main’:\nmain.c:6:1: error: expected declaration or statement at end of input\n    6 | }\n      | ^",
+  "good": "0\n1\n2",
+  "caps": {},
+  "line": 6
+ },
+ "c-expected-identifier-before": {
+  "bad": "main.c:3:1: error: expected identifier or ‘(’ before ‘{’ token\n    3 | {\n      | ^",
+  "good": "Hello",
+  "caps": {
+   "near": "'{' token"
+  },
+  "line": 3
+ },
+ "c-expected-expression": {
+  "bad": "main.c: In function ‘main’:\nmain.c:2:14: error: expected ‘)’ before ‘;’ token\n    2 | #define MAX 5;\n      |              ^\nmain.c:4:22: note: in expansion of macro ‘MAX’\n    4 |     int twice = 2 * (MAX);\n      |                      ^~~\nmain.c:4:21: note: to match this ‘(’\n    4 |     int twice = 2 * (MAX);\n      |                     ^",
+  "good": "10",
+  "caps": {
+   "near": "';' token"
+  },
+  "line": 2
+ },
+ "c-conflicting-types": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:16: warning: format ‘%f’ expects argument of type ‘double’, but argument 2 has type ‘int’ [-Wformat=]\n    4 |     printf(\"%.1f\\n\", half(5));\n      |             ~~~^     ~~~~~~~\n      |                |     |\n      |                |     int\n      |                double\n      |             %.1d\nmain.c: At top level:\nmain.c:7:7: error: conflicting types for ‘half’; have ‘float(int)’\n    7 | float half(int n) { return n / 2.0; }\n      |       ^~~~\nmain.c:2:5: note: previous declaration of ‘half’ with type ‘int(int)’\n    2 | int half(int n);\n      |     ^~~~",
+  "good": "2.5",
+  "caps": {
+   "name": "half"
+  },
+  "line": 7
+ },
+ "c-too-few-arguments-to-function": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:20: error: too few arguments to function ‘add’; expected 2, have 1\n    4 |     printf(\"%d\\n\", add(5));\n      |                    ^~~\nmain.c:2:5: note: declared here\n    2 | int add(int a, int b) { return a + b; }\n      |     ^~~",
+  "good": "8",
+  "caps": {
+   "how": "few",
+   "name": "add"
+  },
+  "line": 4
+ },
+ "c-pointer-from-integer-without-a-cast": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:14: error: initialization of ‘int *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]\n    4 |     int *p = n;\n      |              ^",
+  "good": "5",
+  "caps": {
+   "what": "initialization",
+   "to": "pointer",
+   "from": "integer"
+  },
+  "line": 4
+ },
+ "c-format-expects-argument-of-type": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:14: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘double’ [-Wformat=]\n    4 |     printf(\"%d\\n\", avg);\n      |             ~^     ~~~\n      |              |     |\n      |              int   double\n      |             %f\n2083158952",
+  "good": "7.5",
+  "caps": {
+   "fmt": "%d",
+   "want": "int",
+   "got": "double"
+  },
+  "line": 4
+ },
+ "c-lvalue-required": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:11: error: lvalue required as left operand of assignment\n    4 |     a + b = sum;\n      |           ^",
+  "good": "5",
+  "caps": {
+   "where": "left operand of assignment"
+  },
+  "line": 4
+ },
+ "c-assignment-to-expression-with-array-type": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:10: error: assignment to expression with array type\n    4 |     name = \"Asha\";\n      |          ^",
+  "good": "Asha",
+  "caps": {},
+  "line": 4
+ },
+ "c-stray-in-program": {
+  "bad": "main.c: In function ‘main’:\nmain.c:3:12: error: stray ‘\\342’ in program\n    3 |     printf(<U+201C>Hello<U+201D>);\n      |            ^~~~~~~~\nmain.c:3:18: error: stray ‘\\342’ in program\n    3 |     printf(<U+201C>Hello<U+201D>);\n      |                         ^~~~~~~~\nmain.c:3:13: error: ‘Hello’ undeclared (first use in this function); did you mean ‘ftello’?\n    3 |     printf(“Hello”);\n      |             ^~~~~\n      |             ftello\nmain.c:3:13: note: each undeclared identifier is reported only once for each function it appears in",
+  "good": "Hello",
+  "caps": {
+   "ch": "\\342"
+  },
+  "line": 3
+ },
+ "c-no-such-file-or-directory": {
+  "bad": "main.c:1:10: fatal error: studio.h: No such file or directory\n    1 | #include <studio.h>\n      |          ^~~~~~~~~~\ncompilation terminated.",
+  "good": "Hello",
+  "caps": {
+   "file": "studio.h"
+  },
+  "line": 1
+ },
+ "c-redefinition": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:9: error: redefinition of ‘n’\n    4 |     int n = 7;\n      |         ^\nmain.c:3:9: note: previous definition of ‘n’ with type ‘int’\n    3 |     int n = 5;\n      |         ^",
+  "good": "7",
+  "caps": {
+   "name": "n"
+  },
+  "line": 4
+ },
+ "c-subscripted-value-is-neither-array-nor-pointer": {
+  "bad": "main.c: In function ‘total’:\nmain.c:4:39: error: subscripted value is neither array nor pointer nor vector\n    4 |     for (int i = 0; i < n; i++) s += a[i];\n      |                                       ^",
+  "good": "18",
+  "caps": {},
+  "line": 4
+ },
+ "c-invalid-operands-to-binary": {
+  "bad": "main.c: In function ‘main’:\nmain.c:4:22: error: invalid operands to binary % (have ‘double’ and ‘int’)\n    4 |     printf(\"%f\\n\", a % 2);\n      |                      ^",
+  "good": "1",
+  "caps": {
+   "op": "%",
+   "a": "double",
+   "b": "int"
+  },
+  "line": 4
+ },
+ "c-has-no-member-named": {
+  "bad": "main.c: In function ‘main’:\nmain.c:5:22: error: ‘struct Student’ has no member named ‘mark’; did you mean ‘marks’?\n    5 |     printf(\"%d\\n\", s.mark);\n      |                      ^~~~\n      |                      marks",
+  "good": "71",
+  "caps": {
+   "type": "struct Student",
+   "name": "mark"
+  },
+  "line": 5
+ },
+ "c-break-statement-not-within-loop": {
+  "bad": "main.c: In function ‘main’:\nmain.c:6:9: error: break statement not within loop or switch\n    6 |         break;\n      |         ^~~~~",
+  "good": "Hello",
+  "caps": {
+   "word": "break"
+  },
+  "line": 6
+ },
+ "c-floating-point-exception": {
+  "bad": "Floating point exception (core dumped)",
+  "good": "1 2 5 10",
+  "caps": {},
+  "line": 0
+ },
+ "c-stack-smashing-detected": {
+  "bad": "*** stack smashing detected ***: terminated\nAborted (core dumped)",
+  "good": "Venkataraghavan-Subramaniam",
+  "caps": {},
+  "line": 0
+ },
+ "c-double-free": {
+  "bad": "free(): double free detected in tcache 2\nAborted (core dumped)",
+  "good": "7",
+  "caps": {},
+  "line": 0
+ },
+ "cpp-was-not-declared-in-this-scope": {
+  "bad": "main.cpp: In function ‘int main()’:\nmain.cpp:3:5: error: ‘cout’ was not declared in this scope; did you mean ‘std::cout’?\n    3 |     cout << \"Hello\" << endl;\n      |     ^~~~\n      |     std::cout\nIn file included from main.cpp:1:\n/usr/include/c++/15/iostream:65:18: note: ‘std::cout’ declared here\n   65 |   extern ostream cout;          ///< Linked to standard output\n      |                  ^~~~\nmain.cpp:3:24: error: ‘endl’ was not declared in this scope; did you mean ‘std::endl’?\n    3 |     cout << \"Hello\" << endl;\n      |                        ^~~~\n      |                        std::endl\nIn file included from /usr/include/c++/15/iostream:43:\n/usr/include/c++/15/ostream:66:5: note: ‘std::endl’ declared here\n   66 |     endl(basic_ostream<_CharT, _Traits>& __os)\n      |     ^~~~",
+  "good": "Hello",
+  "caps": {
+   "name": "cout"
+  },
+  "line": 3
+ },
+ "cpp-does-not-name-a-type": {
+  "bad": "main.cpp:3:1: error: ‘total’ does not name a type\n    3 | total = 5;\n      | ^~~~~",
+  "good": "5",
+  "caps": {
+   "name": "total"
+  },
+  "line": 3
+ },
+ "cpp-no-match-for-operator": {
+  "bad": "main.cpp: In function ‘int main()’:\nmain.cpp:6:10: error: no match for ‘operator<<’ (operand types are ‘std::ostream’ {aka ‘std::basic_ostream<char>’} and ‘Point’)\n    6 |     cout << p << endl;\n      |     ~~~~ ^~ ~\n      |     |       |\n      |     |       Point\n      |     std::ostream {aka std::basic_ostream<char>}\nmain.cpp:6:10: note: there are 33 candidates\n    6 |     cout << p << endl;\n      |     ~~~~~^~~~\nIn file included from /usr/include/c++/15/ostream:42,\n                 from /usr/include/c++/15/iostream:43,\n                 from main.cpp:1:\n/usr/include/c++/15/bits/ostream.h:116:7: note: candidate 1: ‘std::basic_ostream<_CharT, _Traits>::__ostream_type& std::basic_ostream<_CharT, _Traits>::operator<<(__ostream_type& (*)(__ostream_type&)) [with _CharT = char; _Traits = std::char_traits<char>; __ostream_type = std::basic_ostream<char>]’\n  116 |       operator<<(__ostream_type& (*__pf)(__ostream_type&))\n      |       ^~~~~~~~\n/usr/include/c++/15/bits/ostream.h:116:36: note: no known conversion for argument 1 from ‘Point’ to ‘std::basic_ostream<char>::__ostream_type& (*)(std::basic_ostream<char>::__ostream_type&)’ {aka ‘std::basic_ostream<char>& (*)(std::basic_ostream<char>&)’}\n  116 |       operator<<(__ostream_type& (*__pf)(__ostream_type&))\n      |                  ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~\n/usr/include/c++/15/bits/ostream.h:125:7: note: candidate 2: ‘std::basic_ostream<_CharT, _Traits>::__ostream_type& std::basic_ostream<_CharT, _Traits>::operator<<(__ios_type& (*)(__ios_type&)) [with _CharT = char; _Traits = std::char_traits<char>; __ostream_type = std::basic_ostream<char>; __ios_type = std::basic_ios<char>]’\n  125 |       operator<<(__ios_type& (*__pf)(__ios_type&))\n      |       ^~~~~~~~\n…",
+  "good": "(3, 4)",
+  "caps": {
+   "op": "operator<<",
+   "a": "std::ostream"
+  },
+  "line": 6
+ },
+ "cpp-no-matching-function-for-call": {
+  "bad": "main.cpp: In function ‘int main()’:\nmain.cpp:9:13: error: no matching function for call to ‘Student::Student()’\n    9 |     Student s;\n      |             ^\nmain.cpp:9:13: note: there are 3 candidates\nmain.cpp:5:5: note: candidate 1: ‘Student::Student(int)’\n    5 |     Student(int r) : roll(r) {}\n      |     ^~~~~~~\nmain.cpp:5:5: note: candidate expects 1 argument, 0 provided\nmain.cpp:2:7: note: candidate 2: ‘constexpr Student::Student(const Student&)’\n    2 | class Student {\n      |       ^~~~~~~\nmain.cpp:2:7: note: candidate expects 1 argument, 0 provided\nmain.cpp:2:7: note: candidate 3: ‘constexpr Student::Student(Student&&)’\nmain.cpp:2:7: note: candidate expects 1 argument, 0 provided",
+  "good": "0\n7",
+  "caps": {
+   "fn": "Student::Student()"
+  },
+  "line": 9
+ },
+ "cpp-is-private-within-this-context": {
+  "bad": "main.cpp: In function ‘int main()’:\nmain.cpp:7:20: error: ‘int Student::roll’ is private within this context\n    7 |     std::cout << s.roll << \"\\n\";\n      |                    ^~~~\nmain.cpp:3:9: note: declared private here\n    3 |     int roll = 7;\n      |         ^~~~",
+  "good": "7",
+  "caps": {
+   "name": "int Student::roll",
+   "how": "private"
+  },
+  "line": 7
+ },
+ "cpp-undefined-reference-to-vtable": {
+  "bad": "/usr/bin/ld: main.o:(.data.rel.ro._ZTI6Square[_ZTI6Square]+0x10): undefined reference to `typeinfo for Shape'\ncollect2: error: ld returned 1 exit status",
+  "good": "9",
+  "caps": {
+   "cls": "Shape"
+  },
+  "line": 0
+ },
+ "cpp-cannot-declare-variable-of-abstract-type": {
+  "bad": "main.cpp: In function ‘int main()’:\nmain.cpp:11:12: error: cannot declare variable ‘s’ to be of abstract type ‘Square’\n   11 |     Square s;\n      |            ^\nmain.cpp:6:7: note:   because the following virtual functions are pure within ‘Square’:\n    6 | class Square : public Shape {\n      |       ^~~~~~\nmain.cpp:4:20: note:     ‘virtual double Shape::area() const’\n    4 |     virtual double area() const = 0;\n      |                    ^~~~",
+  "good": "9",
+  "caps": {
+   "v": "s",
+   "cls": "Square"
+  },
+  "line": 11
+ },
+ "cpp-expected-semicolon-after-class": {
+  "bad": "main.cpp:5:2: error: expected ‘;’ after class definition\n    5 | }\n      |  ^\n      |  ;",
+  "good": "3",
+  "caps": {
+   "what": "class"
+  },
+  "line": 5
+ },
+ "cpp-invalid-conversion": {
+  "bad": "main.cpp: In function ‘int main()’:\nmain.cpp:3:18: error: invalid conversion from ‘const char*’ to ‘char’ [-fpermissive]\n    3 |     char grade = \"A\";\n      |                  ^~~\n      |                  |\n      |                  const char*",
+  "good": "A",
+  "caps": {
+   "a": "const char*",
+   "b": "char"
+  },
+  "line": 3
+ },
+ "cpp-passing-as-this-argument-discards-qualifiers": {
+  "bad": "main.cpp: In function ‘void show(const Student&)’:\nmain.cpp:7:27: error: passing ‘const Student’ as ‘this’ argument discards qualifiers [-fpermissive]\n    7 |     std::cout << s.getRoll() << \"\\n\";\n      |                  ~~~~~~~~~^~\nmain.cpp:4:9: note:   in call to ‘int Student::getRoll()’\n    4 |     int getRoll() { return 7; }\n      |         ^~~~~~~",
+  "good": "7",
+  "caps": {
+   "cls": "const Student"
+  },
+  "line": 7
+ },
+ "cpp-request-for-member-is-of-non-class-type": {
+  "bad": "main.cpp: In function ‘int main()’:\nmain.cpp:6:14: warning: empty parentheses were disambiguated as a function declaration [-Wvexing-parse]\n    6 |     Student s();\n      |              ^~\nmain.cpp:6:14: note: remove parentheses to default-initialize a variable\n    6 |     Student s();\n      |              ^~\n      |              --\nmain.cpp:6:14: note: or replace parentheses with braces to aggregate-initialize a variable\nmain.cpp:7:7: error: request for member ‘show’ in ‘s’, which is of non-class type ‘Student()’\n    7 |     s.show();\n      |       ^~~~",
+  "good": "Asha",
+  "caps": {
+   "name": "show",
+   "v": "s",
+   "type": "Student()"
+  },
+  "line": 7
+ },
+ "cpp-std-out-of-range": {
+  "bad": "terminate called after throwing an instance of 'std::out_of_range'\n  what():  vector::_M_range_check: __n (which is 3) >= this->size() (which is 3)\nAborted (core dumped)",
+  "good": "7\n7",
+  "caps": {},
+  "line": 0
+ },
+ "cpp-terminate-called-after-throwing": {
+  "bad": "terminate called after throwing an instance of 'std::invalid_argument'\n  what():  stoi\nAborted (core dumped)",
+  "good": "twelve is not a number",
+  "caps": {
+   "type": "std::invalid_argument"
+  },
+  "line": 0
+ },
+ "cpp-call-of-overloaded-is-ambiguous": {
+  "bad": "main.cpp: In function ‘int main()’:\nmain.cpp:5:9: error: call of overloaded ‘show(double)’ is ambiguous\n    5 |     show(2.5);\n      |     ~~~~^~~~~\nmain.cpp:5:9: note: there are 2 candidates\nmain.cpp:2:6: note: candidate 1: ‘void show(int)’\n    2 | void show(int n) { std::cout << \"int \" << n << \"\\n\"; }\n      |      ^~~~\nmain.cpp:3:6: note: candidate 2: ‘void show(float)’\n    3 | void show(float n) { std::cout << \"float \" << n << \"\\n\"; }\n      |      ^~~~",
+  "good": "double 2.5",
+  "caps": {
+   "fn": "show(double)"
+  },
+  "line": 5
+ },
+ "java-cannot-find-symbol": {
+  "bad": "Main.java:7: error: cannot find symbol\n        System.out.println(sum);\n                           ^\n  symbol:   variable sum\n  location: class Main\n1 error",
+  "good": "6",
+  "caps": {
+   "kind": "variable",
+   "name": "sum"
+  },
+  "line": 7
+ },
+ "java-semicolon-expected": {
+  "bad": "Main.java:3: error: ';' expected\n        int a = 5\n                 ^\n1 error",
+  "good": "5",
+  "caps": {
+   "ch": ";"
+  },
+  "line": 3
+ },
+ "java-class-interface-enum-or-record-expected": {
+  "bad": "Main.java:6: error: class, interface, annotation type, enum, record, method or field expected\n}\n^\n1 error",
+  "good": "Hello",
+  "caps": {},
+  "line": 6
+ },
+ "java-reached-end-of-file-while-parsing": {
+  "bad": "Main.java:6: error: reached end of file while parsing\n}\n ^\n1 error",
+  "good": "0\n1\n2",
+  "caps": {},
+  "line": 6
+ },
+ "java-possible-lossy-conversion": {
+  "bad": "Main.java:3: error: incompatible types: possible lossy conversion from double to int\n        int area = 3.14 * 5 * 5;\n                            ^\n1 error",
+  "good": "78.5\n78",
+  "caps": {
+   "a": "double",
+   "b": "int"
+  },
+  "line": 3
+ },
+ "java-incompatible-types": {
+  "bad": "Main.java:4: error: incompatible types: String cannot be converted to int\n        int n = text;\n                ^\n1 error",
+  "good": "43",
+  "caps": {
+   "a": "String",
+   "b": "int"
+  },
+  "line": 4
+ },
+ "java-missing-return-statement": {
+  "bad": "Main.java:4: error: missing return statement\n    }\n    ^\n1 error",
+  "good": "pass",
+  "caps": {},
+  "line": 4
+ },
+ "java-variable-might-not-have-been-initialized": {
+  "bad": "Main.java:4: error: variable sum might not have been initialized\n        for (int i = 1; i <= 3; i++) sum = sum + i;\n                                           ^\nMain.java:5: error: variable sum might not have been initialized\n        System.out.println(sum);\n                           ^\n2 errors",
+  "good": "6",
+  "caps": {
+   "name": "sum"
+  },
+  "line": 4
+ },
+ "java-class-is-public-should-be-declared-in-a-file-named": {
+  "bad": "Main.java:1: error: class Hello is public, should be declared in a file named Hello.java\npublic class Hello {\n       ^\n1 error",
+  "good": "Hello",
+  "caps": {
+   "cls": "Hello",
+   "file": "Hello.java"
+  },
+  "line": 1
+ },
+ "java-non-static-cannot-be-referenced-from-a-static-context": {
+  "bad": "Main.java:6: error: non-static method show() cannot be referenced from a static context\n        show();\n        ^\n1 error",
+  "good": "Hello",
+  "caps": {
+   "kind": "method",
+   "name": "show()"
+  },
+  "line": 6
+ },
+ "java-unreported-exception-must-be-caught": {
+  "bad": "Main.java:4: error: unreported exception InterruptedException; must be caught or declared to be thrown\n        Thread.sleep(10);\n                    ^\n1 error",
+  "good": "Wait\nDone",
+  "caps": {
+   "ex": "InterruptedException"
+  },
+  "line": 4
+ },
+ "java-unreachable-statement": {
+  "bad": "Main.java:4: error: unreachable statement\n        System.out.println(\"Done\");\n        ^\n1 error",
+  "good": "Working\n16",
+  "caps": {},
+  "line": 4
+ },
+ "java-variable-is-already-defined": {
+  "bad": "Main.java:4: error: variable n is already defined in method main(String[])\n        int n = 7;\n            ^\n1 error",
+  "good": "7",
+  "caps": {
+   "kind": "variable",
+   "name": "n",
+   "where": "method main(String[])"
+  },
+  "line": 4
+ },
+ "java-bad-operand-types-for-binary-operator": {
+  "bad": "Main.java:4: error: bad operand types for binary operator '<'\n        if (1 < a < 5) System.out.println(\"between\");\n                  ^\n  first type:  boolean\n  second type: int\n1 error",
+  "good": "between",
+  "caps": {
+   "op": "<",
+   "a": "boolean",
+   "b": "int"
+  },
+  "line": 4
+ },
+ "java-is-not-abstract-and-does-not-override": {
+  "bad": "Main.java:4: error: Square is not abstract and does not override abstract method area() in Shape\nclass Square implements Shape {\n^\nMain.java:9: error: cannot find symbol\n        System.out.println(new Square().area());\n                                       ^\n  symbol:   method area()\n  location: class Square\n2 errors",
+  "good": "9.0",
+  "caps": {
+   "cls": "Square",
+   "m": "area()",
+   "from": "Shape"
+  },
+  "line": 4
+ },
+ "java-attempting-to-assign-weaker-access-privileges": {
+  "bad": "Main.java:5: error: area() in Square cannot implement area() in Shape\n    double area() { return 9; }\n           ^\n  attempting to assign weaker access privileges; was public\n1 error",
+  "good": "9.0",
+  "caps": {
+   "m": "area()",
+   "cls": "Square",
+   "m2": "area()",
+   "from": "Shape"
+  },
+  "line": 5
+ },
+ "java-constructor-cannot-be-applied-to-given-types": {
+  "bad": "Main.java:7: error: constructor Student in class Student cannot be applied to given types;\n        Student s = new Student();\n                    ^\n  required: int\n  found:    no arguments\n  reason: actual and formal argument lists differ in length\n1 error",
+  "good": "7",
+  "caps": {
+   "kind": "constructor",
+   "name": "Student",
+   "cls": "Student",
+   "want": "int",
+   "got": "no arguments"
+  },
+  "line": 7
+ },
+ "java-has-private-access": {
+  "bad": "Main.java:7: error: roll has private access in Student\n        System.out.println(s.roll);\n                            ^\n1 error",
+  "good": "7",
+  "caps": {
+   "name": "roll",
+   "cls": "Student"
+  },
+  "line": 7
+ },
+ "java-cannot-assign-a-value-to-final-variable": {
+  "bad": "Main.java:4: error: cannot assign a value to final variable max\n        max = 60;\n        ^\n1 error",
+  "good": "60",
+  "caps": {
+   "name": "max"
+  },
+  "line": 4
+ },
+ "java-unclosed-string-literal": {
+  "bad": "Main.java:3: error: unclosed string literal\n        System.out.println(\"Hello);\n                           ^\n1 error",
+  "good": "Hello",
+  "caps": {
+   "what": "string"
+  },
+  "line": 3
+ },
+ "java-not-a-statement": {
+  "bad": "Main.java:4: error: not a statement\n        a + 1;\n          ^\n1 error",
+  "good": "4",
+  "caps": {},
+  "line": 4
+ },
+ "java-else-without-if": {
+  "bad": "Main.java:6: error: 'else' without 'if'\n        else\n        ^\n1 error",
+  "good": "pass",
+  "caps": {
+   "w": "else",
+   "w2": "if"
+  },
+  "line": 6
+ },
+ "java-identifier-expected": {
+  "bad": "Main.java:2: error: <identifier> expected\n    System.out.println(\"Start\");\n                      ^\nMain.java:2: error: illegal start of type\n    System.out.println(\"Start\");\n                       ^\n2 errors",
+  "good": "Start\nHello",
+  "caps": {},
+  "line": 2
+ },
+ "java-nullpointerexception": {
+  "bad": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"String.length()\" because \"<local1>[1]\" is null\n\tat Main.main(Main.java:5)",
+  "good": "No name yet",
+  "caps": {
+   "act": "invoke \"String.length()\"",
+   "name": "<local1>[1]"
+  },
+  "line": 5
+ },
+ "java-arrayindexoutofboundsexception": {
+  "bad": "71\n85\n64\nException in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3\n\tat Main.main(Main.java:5)",
+  "good": "71\n85\n64",
+  "caps": {
+   "at": "3",
+   "size": "3"
+  },
+  "line": 5
+ },
+ "java-stringindexoutofboundsexception": {
+  "bad": "Exception in thread \"main\" java.lang.StringIndexOutOfBoundsException: Index 4 out of bounds for length 4\n\tat java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)\n\tat java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)\n\tat java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)\n\tat java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)\n\tat java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)\n\tat java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)\n\tat java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)\n\tat java.base/java.lang.String.checkIndex(String.java:4904)\n\tat java.base/java.lang.StringLatin1.charAt(StringLatin1.java:45)\n\tat java.base/java.lang.String.charAt(String.java:1624)\n\tat Main.main(Main.java:5)",
+  "good": "ahsA",
+  "caps": {
+   "msg": "Index 4 out of bounds for length 4"
+  },
+  "line": 5
+ },
+ "java-numberformatexception": {
+  "bad": "Exception in thread \"main\" java.lang.NumberFormatException: For input string: \"42 \"\n\tat java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)\n\tat java.base/java.lang.Integer.parseInt(Integer.java:565)\n\tat java.base/java.lang.Integer.parseInt(Integer.java:662)\n\tat Main.main(Main.java:4)",
+  "good": "43",
+  "caps": {
+   "text": "\"42 \""
+  },
+  "line": 4
+ },
+ "java-inputmismatchexception": {
+  "bad": "Exception in thread \"main\" java.util.InputMismatchException\n\tat java.base/java.util.Scanner.throwFor(Scanner.java:977)\n\tat java.base/java.util.Scanner.next(Scanner.java:1632)\n\tat java.base/java.util.Scanner.nextInt(Scanner.java:2297)\n\tat java.base/java.util.Scanner.nextInt(Scanner.java:2251)\n\tat Main.main(Main.java:5)",
+  "good": "Asha 20",
+  "caps": {},
+  "line": 5
+ },
+ "java-nosuchelementexception": {
+  "bad": "Exception in thread \"main\" java.util.NoSuchElementException\n\tat java.base/java.util.Scanner.throwFor(Scanner.java:975)\n\tat java.base/java.util.Scanner.next(Scanner.java:1632)\n\tat java.base/java.util.Scanner.nextInt(Scanner.java:2297)\n\tat java.base/java.util.Scanner.nextInt(Scanner.java:2251)\n\tat Main.main(Main.java:6)",
+  "good": "7",
+  "caps": {},
+  "line": 6
+ },
+ "java-classcastexception": {
+  "bad": "Exception in thread \"main\" java.lang.ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')\n\tat Main.main(Main.java:4)",
+  "good": "Not a text: 42",
+  "caps": {
+   "a": "java.lang.Integer",
+   "b": "java.lang.String"
+  },
+  "line": 4
+ },
+ "java-arithmeticexception-by-zero": {
+  "bad": "Exception in thread \"main\" java.lang.ArithmeticException: / by zero\n\tat Main.main(Main.java:4)",
+  "good": "Nothing to divide",
+  "caps": {
+   "msg": "/ by zero"
+  },
+  "line": 4
+ },
+ "java-stackoverflowerror": {
+  "bad": "Exception in thread \"main\" java.lang.StackOverflowError\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n\tat Main.fact(Main.java:3)\n…",
+  "good": "120",
+  "caps": {},
+  "line": 3
+ },
+ "java-concurrentmodificationexception": {
+  "bad": "Exception in thread \"main\" java.util.ConcurrentModificationException\n\tat java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1096)\n\tat java.base/java.util.ArrayList$Itr.next(ArrayList.java:1050)\n\tat Main.main(Main.java:5)",
+  "good": "[71, 64]",
+  "caps": {},
+  "line": 5
+ },
+ "java-could-not-find-or-load-main-class": {
+  "bad": "Error: Could not find or load main class Hello.class\nCaused by: java.lang.ClassNotFoundException: Hello.class",
+  "line": 0,
+  "caps": {
+   "cls": "Hello.class"
+  }
+ },
+ "js-is-not-defined": {
+  "bad": "main.js:5\nconsole.log(sum);\n            ^\n\nReferenceError: sum is not defined\n    at Object.<anonymous> (main.js:5:13)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "6",
+  "caps": {
+   "name": "sum"
+  },
+  "line": 5
+ },
+ "js-cannot-read-properties-of-undefined": {
+  "bad": "main.js:2\nconsole.log(student.mark.maths);\n                         ^\n\nTypeError: Cannot read properties of undefined (reading 'maths')\n    at Object.<anonymous> (main.js:2:26)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "71\nno address",
+  "caps": {
+   "what": "undefined",
+   "prop": "maths"
+  },
+  "line": 2
+ },
+ "js-is-not-a-function": {
+  "bad": "main.js:2\nmarks.forEach(m => console.log(m));\n      ^\n\nTypeError: marks.forEach is not a function\n    at Object.<anonymous> (main.js:2:7)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "71\n85",
+  "caps": {
+   "name": "marks.forEach"
+  },
+  "line": 2
+ },
+ "js-is-not-iterable": {
+  "bad": "main.js:2\nfor (const [name, m] of marks) console.log(name, m);\n                        ^\n\nTypeError: marks is not iterable\n    at Object.<anonymous> (main.js:2:25)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "asha 71\nravi 85",
+  "caps": {
+   "name": "marks"
+  },
+  "line": 2
+ },
+ "js-assignment-to-constant-variable": {
+  "bad": "main.js:2\nfor (const n of [3, 4, 5]) total += n;\n                                 ^\n\nTypeError: Assignment to constant variable.\n    at Object.<anonymous> (main.js:2:34)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "12",
+  "caps": {},
+  "line": 2
+ },
+ "js-cannot-access-before-initialization": {
+  "bad": "main.js:1\nconsole.log(area(3, 4));\n            ^\n\nReferenceError: Cannot access 'area' before initialization\n    at Object.<anonymous> (main.js:1:13)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "12",
+  "caps": {
+   "name": "area"
+  },
+  "line": 1
+ },
+ "js-has-already-been-declared": {
+  "bad": "main.js:2\nlet n = 7;\n    ^\n\nSyntaxError: Identifier 'n' has already been declared\n    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\n    at Module._compile (node:internal/modules/cjs/loader:1755:20)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "7",
+  "caps": {
+   "name": "n"
+  },
+  "line": 2
+ },
+ "js-unexpected-token": {
+  "bad": "main.js:2\nif (m >= 33 {\n            ^\n\nSyntaxError: Unexpected token '{'\n    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\n    at Module._compile (node:internal/modules/cjs/loader:1755:20)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "pass",
+  "caps": {
+   "tok": "token '{'"
+  },
+  "line": 2
+ },
+ "js-unexpected-end-of-input": {
+  "bad": "main.js:6\n\n\n\nSyntaxError: Unexpected end of input\n    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\n    at Module._compile (node:internal/modules/cjs/loader:1755:20)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "Hello Asha",
+  "caps": {},
+  "line": 6
+ },
+ "js-missing-parenthesis-after-argument-list": {
+  "bad": "main.js:2\nconsole.log('Hello ' name);\n            ^^^^^^^^\n\nSyntaxError: missing ) after argument list\n    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\n    at Module._compile (node:internal/modules/cjs/loader:1755:20)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "Hello Asha\nHello Asha",
+  "caps": {},
+  "line": 2
+ },
+ "js-json-parse-unexpected-token": {
+  "bad": "<anonymous_script>:1\n{'name': 'Asha'}\n ^\n\nSyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n    at JSON.parse (<anonymous>)\n    at Object.<anonymous> (main.js:2:18)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "Asha",
+  "caps": {},
+  "line": 2
+ },
+ "js-maximum-call-stack-size-exceeded": {
+  "bad": "main.js:2\n  return n * fact(n - 1);\n  ^\n\nRangeError: Maximum call stack size exceeded\n    at fact (main.js:2:3)\n    at fact (main.js:2:14)\n    at fact (main.js:2:14)\n    at fact (main.js:2:14)\n    at fact (main.js:2:14)\n    at fact (main.js:2:14)\n    at fact (main.js:2:14)\n    at fact (main.js:2:14)\n    at fact (main.js:2:14)\n    at fact (main.js:2:14)\n\nNode.js v22.24.0",
+  "good": "120",
+  "caps": {},
+  "line": 2
+ },
+ "js-await-is-only-valid-in-async-functions": {
+  "bad": "main.js:3\n  await wait(10);\n  ^^^^^\n\nSyntaxError: await is only valid in async functions and the top level bodies of modules\n    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\n    at Module._compile (node:internal/modules/cjs/loader:1755:20)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "Done",
+  "caps": {},
+  "line": 3
+ },
+ "js-invalid-array-length": {
+  "bad": "main.js:2\nconst half = new Array(n / 2).fill(0);\n             ^\n\nRangeError: Invalid array length\n    at Object.<anonymous> (main.js:2:14)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0",
+  "good": "3",
+  "caps": {},
+  "line": 2
+ },
+ "ts-type-is-not-assignable-to-type": {
+  "bad": "TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.\nconst n: number = text;\n      ^\n    at main.ts:2:7\n\nerror: Type checking failed.",
+  "good": "43",
+  "caps": {
+   "a": "string",
+   "b": "number"
+  },
+  "line": 2
+ },
+ "ts-property-does-not-exist-on-type": {
+  "bad": "TS2551 [ERROR]: Property 'mark' does not exist on type 'Student'. Did you mean 'marks'?\nconsole.log(s.mark);\n              ~~~~\n    at main.ts:3:15\n\n    'marks' is declared here.\n    interface Student { name: string; marks: number }\n                                      ~~~~~\n        at main.ts:1:35\n\nerror: Type checking failed.",
+  "good": "71",
+  "caps": {
+   "name": "mark",
+   "type": "Student"
+  },
+  "line": 3
+ },
+ "ts-object-is-possibly-undefined": {
+  "bad": "TS18048 [ERROR]: 'found' is possibly 'undefined'.\nconsole.log(found.length);\n            ~~~~~\n    at main.ts:3:13\n\nerror: Type checking failed.",
+  "good": "0",
+  "caps": {
+   "name": "found",
+   "what": "undefined"
+  },
+  "line": 3
+ },
+ "ts-parameter-implicitly-has-an-any-type": {
+  "bad": "TS7006 [ERROR]: Parameter 'n' implicitly has an 'any' type.\nfunction square(n) {\n                ^\n    at main.ts:1:17\n\nerror: Type checking failed.",
+  "good": "25",
+  "caps": {
+   "name": "n"
+  },
+  "line": 1
+ },
+ "sql-syntax-error": {
+  "db": {
+   "mysql": "ERROR 1064 (42000) at line 1: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM student' at line 2",
+   "pg": "ERROR:  syntax error at or near \"FROM\"\nLINE 2: FROM student;\n        ^",
+   "sqlite": "Error: near \"FROM\": syntax error"
+  },
+  "caps": {},
+  "line": 2,
+  "good": "+-------+-------+\n| name  | marks |\n+-------+-------+\n| Asha  |    71 |\n| Ravi  |    85 |\n| Meena |    64 |\n+-------+-------+",
+  "bad": "ERROR 1064 (42000) at line 1: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM student' at line 2"
+ },
+ "sql-unknown-column": {
+  "db": {
+   "mysql": "ERROR 1054 (42S22) at line 1: Unknown column 'mark' in 'field list'",
+   "pg": "ERROR:  column \"mark\" does not exist\nLINE 1: SELECT name, mark\n                     ^\nHINT:  Perhaps you meant to reference the column \"student.marks\".",
+   "sqlite": "Error: no such column: mark"
+  },
+  "caps": {
+   "name": "mark",
+   "where": "field list"
+  },
+  "good": "+-------+-------+\n| name  | marks |\n+-------+-------+\n| Asha  |    71 |\n| Ravi  |    85 |\n| Meena |    64 |\n+-------+-------+",
+  "line": 1,
+  "bad": "ERROR 1054 (42S22) at line 1: Unknown column 'mark' in 'field list'"
+ },
+ "sql-table-does-not-exist": {
+  "db": {
+   "mysql": "ERROR 1146 (42S02) at line 1: Table 'college.students' doesn't exist",
+   "pg": "ERROR:  relation \"students\" does not exist\nLINE 2: FROM students;\n             ^",
+   "sqlite": "Error: no such table: students"
+  },
+  "caps": {
+   "name": "college.students"
+  },
+  "good": "+-------+\n| name  |\n+-------+\n| Asha  |\n| Ravi  |\n| Meena |\n+-------+",
+  "line": 2,
+  "bad": "ERROR 1146 (42S02) at line 1: Table 'college.students' doesn't exist"
+ },
+ "sql-duplicate-entry-for-key-primary": {
+  "db": {
+   "mysql": "ERROR 1062 (23000) at line 1: Duplicate entry '1' for key 'student.PRIMARY'",
+   "pg": "ERROR:  duplicate key value violates unique constraint \"student_pkey\"\nDETAIL:  Key (roll)=(1) already exists.",
+   "sqlite": "Error: UNIQUE constraint failed: student.roll"
+  },
+  "caps": {
+   "v": "1",
+   "key": "student.PRIMARY"
+  },
+  "good": "+-------+\n| name  |\n+-------+\n| Imran |\n+-------+",
+  "bad": "ERROR 1062 (23000) at line 1: Duplicate entry '1' for key 'student.PRIMARY'"
+ },
+ "sql-foreign-key-constraint-fails-parent-missing": {
+  "db": {
+   "mysql": "ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`college`.`student`, CONSTRAINT `student_ibfk_1` FOREIGN KEY (`dept_id`) REFERENCES `dept` (`id`))",
+   "pg": "ERROR:  insert or update on table \"student\" violates foreign key constraint \"student_dept_id_fkey\"\nDETAIL:  Key (dept_id)=(9) is not present in table \"dept\".",
+   "sqlite": "Error: FOREIGN KEY constraint failed"
+  },
+  "caps": {},
+  "good": "+-------+\n| name  |\n+-------+\n| Imran |\n+-------+",
+  "bad": "ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`college`.`student`, CONSTRAINT `student_ibfk_1` FOREIGN KEY (`dept_id`) REFERENCES `dept` (`id`))"
+ },
+ "sql-cannot-delete-or-update-a-parent-row": {
+  "db": {
+   "mysql": "ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`college`.`student`, CONSTRAINT `student_ibfk_1` FOREIGN KEY (`dept_id`) REFERENCES `dept` (`id`))",
+   "pg": "ERROR:  update or delete on table \"dept\" violates foreign key constraint \"student_dept_id_fkey\" on table \"student\"\nDETAIL:  Key (id)=(1) is still referenced from table \"student\".",
+   "sqlite": "Error: FOREIGN KEY constraint failed"
+  },
+  "caps": {},
+  "good": "+------+\n| name |\n+------+\n| ECE  |\n+------+",
+  "bad": "ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`college`.`student`, CONSTRAINT `student_ibfk_1` FOREIGN KEY (`dept_id`) REFERENCES `dept` (`id`))"
+ },
+ "sql-not-in-group-by": {
+  "db": {
+   "mysql": "ERROR 1055 (42000) at line 1: Expression #2 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'college.student.name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by",
+   "pg": "ERROR:  column \"student.name\" must appear in the GROUP BY clause or be used in an aggregate function\nLINE 1: SELECT dept_id, name, MAX(marks)\n                        ^"
+  },
+  "caps": {},
+  "good": "+---------+------+\n| dept_id | best |\n+---------+------+\n|       1 |   71 |\n|       2 |   85 |\n+---------+------+",
+  "line": 1,
+  "bad": "ERROR 1055 (42000) at line 1: Expression #2 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'college.student.name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by"
+ },
+ "sql-invalid-use-of-group-function": {
+  "db": {
+   "mysql": "ERROR 1111 (HY000) at line 1: Invalid use of group function",
+   "pg": "ERROR:  aggregate functions are not allowed in WHERE\nLINE 3: WHERE COUNT(*) > 1\n              ^",
+   "sqlite": "Error: misuse of aggregate: COUNT()"
+  },
+  "caps": {},
+  "good": "+---------+\n| dept_id |\n+---------+\n|       1 |\n+---------+",
+  "line": 3,
+  "bad": "ERROR 1111 (HY000) at line 1: Invalid use of group function"
+ },
+ "sql-column-is-ambiguous": {
+  "db": {
+   "mysql": "ERROR 1052 (23000) at line 1: Column 'name' in field list is ambiguous",
+   "pg": "ERROR:  column reference \"name\" is ambiguous\nLINE 1: SELECT name\n               ^",
+   "sqlite": "Error: ambiguous column name: name"
+  },
+  "caps": {
+   "name": "name",
+   "where": "field list"
+  },
+  "good": "+-------+------+\n| name  | dept |\n+-------+------+\n| Asha  | CSE  |\n| Ravi  | ECE  |\n| Meena | CSE  |\n+-------+------+",
+  "line": 1,
+  "bad": "ERROR 1052 (23000) at line 1: Column 'name' in field list is ambiguous"
+ },
+ "sql-subquery-returns-more-than-1-row": {
+  "db": {
+   "mysql": "ERROR 1242 (21000) at line 1: Subquery returns more than 1 row",
+   "pg": "ERROR:  more than one row returned by a subquery used as an expression"
+  },
+  "caps": {},
+  "good": "+-------+\n| name  |\n+-------+\n| Asha  |\n| Ravi  |\n| Meena |\n+-------+",
+  "bad": "ERROR 1242 (21000) at line 1: Subquery returns more than 1 row"
+ },
+ "sql-column-count-doesnt-match-value-count": {
+  "db": {
+   "mysql": "ERROR 1136 (21S01) at line 1: Column count doesn't match value count at row 1",
+   "pg": "ERROR:  INSERT has more target columns than expressions\nLINE 1: INSERT INTO student (roll, name, marks) VALUES (4, 'Imran');\n                                         ^",
+   "sqlite": "Error: 2 values for 3 columns"
+  },
+  "caps": {},
+  "good": "+-------+\n| name  |\n+-------+\n| Imran |\n+-------+",
+  "line": 1,
+  "bad": "ERROR 1136 (21S01) at line 1: Column count doesn't match value count at row 1"
+ },
+ "sql-column-cannot-be-null": {
+  "db": {
+   "mysql": "ERROR 1048 (23000) at line 1: Column 'name' cannot be null",
+   "pg": "ERROR:  null value in column \"name\" of relation \"student\" violates not-null constraint\nDETAIL:  Failing row contains (4, null, 90, 2).",
+   "sqlite": "Error: NOT NULL constraint failed: student.name"
+  },
+  "caps": {
+   "name": "name"
+  },
+  "good": "+-------+\n| name  |\n+-------+\n| Imran |\n+-------+",
+  "bad": "ERROR 1048 (23000) at line 1: Column 'name' cannot be null"
+ },
+ "sql-data-too-long-for-column": {
+  "db": {
+   "mysql": "ERROR 1406 (22001) at line 1: Data too long for column 'name' at row 1",
+   "pg": "ERROR:  value too long for type character varying(20)"
+  },
+  "caps": {
+   "name": "name"
+  },
+  "good": "+--------+\n| name   |\n+--------+\n| Venkat |\n+--------+",
+  "bad": "ERROR 1406 (22001) at line 1: Data too long for column 'name' at row 1"
+ },
+ "sql-invalid-number-or-date": {
+  "db": {
+   "mysql": "ERROR 1366 (HY000) at line 1: Incorrect integer value: 'ninety' for column 'marks' at row 1",
+   "pg": "ERROR:  invalid input syntax for type integer: \"ninety\"\nLINE 1: INSERT INTO student VALUES (4, 'Imran', 'ninety', 2);\n                                                ^"
+  },
+  "caps": {
+   "type": "integer",
+   "v": "ninety",
+   "name": "marks"
+  },
+  "good": "+-------+\n| marks |\n+-------+\n|    90 |\n+-------+",
+  "line": 1,
+  "bad": "ERROR 1366 (HY000) at line 1: Incorrect integer value: 'ninety' for column 'marks' at row 1"
+ },
+ "postgresql-operator-does-not-exist": {
+  "db": {
+   "pg": "ERROR:  operator does not exist: integer = character varying\nLINE 2: FROM student s JOIN dept d ON s.dept_id = d.name;\n                                                ^\nHINT:  No operator matches the given name and argument types. You might need to add explicit type casts."
+  },
+  "good": "+-------+\n| name  |\n+-------+\n| Asha  |\n| Ravi  |\n| Meena |\n+-------+",
+  "caps": {
+   "a": "integer",
+   "op": "=",
+   "b": "character varying"
+  },
+  "line": 2,
+  "bad": "ERROR:  operator does not exist: integer = character varying\nLINE 2: FROM student s JOIN dept d ON s.dept_id = d.name;\n                                                ^\nHINT:  No operator matches the given name and argument types. You might need to add explicit type casts."
+ },
+ "postgresql-current-transaction-is-aborted": {
+  "db": {
+   "pg": "ERROR:  column \"mark\" does not exist\nLINE 1: SELECT mark FROM student;\n               ^\nHINT:  Perhaps you meant to reference the column \"student.marks\".\nERROR:  current transaction is aborted, commands ignored until end of transaction block"
+  },
+  "caps": {},
+  "good": " marks \n-------\n    71\n(1 row)\n\n name \n------\n Asha\n(1 row)",
+  "bad": "ERROR:  column \"mark\" does not exist\nLINE 1: SELECT mark FROM student;\n               ^\nHINT:  Perhaps you meant to reference the column \"student.marks\".\nERROR:  current transaction is aborted, commands ignored until end of transaction block"
+ },
+ "mysql-access-denied-for-user": {
+  "bad": "ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)",
+  "line": 0,
+  "caps": {}
+ },
+ "mysql-cant-connect-to-local-mysql-server": {
+  "bad": "ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)",
+  "line": 0,
+  "caps": {}
+ },
+ "plsql-ora-01403-no-data-found": {
+  "bad": "ORA-01403: no data found",
+  "good": "No such student",
+  "caps": {},
+  "line": 0
+ },
+ "plsql-ora-01422-exact-fetch-returns-more-than-requested-number-of-rows": {
+  "bad": "ORA-01422: exact fetch returns more than requested number of rows",
+  "good": "Asha\nMeena",
+  "caps": {},
+  "line": 0
+ },
+ "plsql-ora-06502-numeric-or-value-error": {
+  "bad": "ORA-06502: PL/SQL: numeric or value error: character string buffer too small",
+  "good": "Asha",
+  "caps": {
+   "what": "character string buffer too small"
+  },
+  "line": 0
+ },
+ "plsql-ora-01476-divisor-is-equal-to-zero": {
+  "bad": "ORA-01476: divisor is equal to zero",
+  "good": "nothing to divide",
+  "caps": {},
+  "line": 0
+ },
+ "plsql-pls-00201-identifier-must-be-declared": {
+  "bad": "ORA-06550: line 4, column 25:\nPLS-00201: identifier 'V_TOTL' must be declared",
+  "good": "220",
+  "caps": {
+   "name": "V_TOTL"
+  },
+  "line": 4
+ },
+ "plsql-pls-00103-encountered-the-symbol": {
+  "bad": "ORA-06550: line 5, column 1:\nPLS-00103: Encountered the symbol \"END\" when expecting one of the following:\n\n   := . ( % ;",
+  "good": "5",
+  "caps": {
+   "near": "END"
+  },
+  "line": 5
+ },
+ "plsql-ora-04091-table-is-mutating": {
+  "bad": "ORA-04091: table COLLEGE.STUDENT is mutating, trigger/function may not see it",
+  "good": "72",
+  "caps": {
+   "t": "COLLEGE.STUDENT"
+  },
+  "line": 0
+ },
+ "verilog-is-not-a-valid-l-value": {
+  "bad": "main.v:2: error: y is not a valid l-value in tb.u.\nmain.v:1:      : y is declared here as wire.\n1 error(s) during elaboration.",
+  "good": "1",
+  "caps": {
+   "name": "y",
+   "where": "tb.u."
+  },
+  "line": 2
+ },
+ "verilog-unable-to-bind-wire-reg-memory": {
+  "bad": "main.v:4: error: Unable to bind wire/reg/memory `c' in `tb'\nmain.v:4: error: Unable to elaborate r-value: (a)&(c)\n2 error(s) during elaboration.",
+  "good": "1",
+  "caps": {
+   "name": "c",
+   "mod": "tb"
+  },
+  "line": 4
+ },
+ "verilog-syntax-error-i-give-up": {
+  "bad": "main.v:4: syntax error\nmain.v:4: error: Invalid module item.",
+  "good": "1",
+  "caps": {},
+  "line": 4
+ },
+ "verilog-unknown-module-type": {
+  "bad": "main.v:7: error: Unknown module type: halfadder\n2 error(s) during elaboration.\n*** These modules were missing:\n        halfadder referenced 1 times.\n***",
+  "good": "10",
+  "caps": {
+   "name": "halfadder"
+  },
+  "line": 7
+ },
+ "verilog-port-is-not-a-port-of": {
+  "bad": "main.v:7: error: port ``in'' is not a port of u.\nmain.v:7: warning: Instantiating module inv with dangling input port 1 (a) floating.\n1 error(s) during elaboration.",
+  "good": "1",
+  "caps": {
+   "name": "in",
+   "u": "u"
+  },
+  "line": 7
+ },
+ "verilog-port-expects-bits-got": {
+  "bad": "main.v:7: warning: Port 2 (y) of inv4 expects 4 bits, got 1.\nmain.v:7:        : Padding 3 high bits of the port.\n\n0",
+  "good": "1010",
+  "caps": {
+   "n": "2",
+   "name": "y",
+   "mod": "inv4",
+   "want": "4",
+   "got": "1"
+  },
+  "line": 7
+ },
+ "verilog-has-already-been-declared": {
+  "bad": "main.v:3: error: 'a' has already been declared in this scope.\nmain.v:2:      : It was declared here as a variable.",
+  "good": "1",
+  "caps": {
+   "name": "a"
+  },
+  "line": 3
+ },
+ "verilog-output-is-x": {
+  "bad": "xx\nmain.v:9: $finish called at 22 (1s)",
+  "good": "01\nmain.v:10: $finish called at 22 (1s)"
+ },
+ "8086-a2022-instruction-operands-must-be-the-same-size": {
+  "bad": "prog.asm(9) : error A2022: instruction operands must be the same size",
+  "lab": "Line 9: AX is 16 bits, but NUM is declared as bytes. Use an 8-bit register such as AL, or write WORD PTR before the name.",
+  "line": 9,
+  "caps": {}
+ },
+ "8086-a2070-invalid-instruction-operands": {
+  "bad": "prog.asm(10) : error A2070: invalid instruction operands",
+  "lab": "Line 10: MOV can't go from memory straight to memory. Copy it into a register first, for example MOV AL, X and then MOV Y, AL.",
+  "line": 10,
+  "caps": {}
+ },
+ "8086-a2006-undefined-symbol": {
+  "bad": "prog.asm(5) : error A2006: undefined symbol : FFH",
+  "lab": "Line 5: \"FFH\" is not defined. A hex number must start with a digit: write 0FFH.",
+  "line": 5,
+  "caps": {
+   "name": "FFH"
+  }
+ },
+ "8086-a2008-syntax-error": {
+  "bad": "prog.asm(5) : error A2008: syntax error",
+  "lab": "Line 5: \"MOVE\" is not an 8086 instruction. Did you mean MOV?",
+  "line": 5,
+  "caps": {}
+ },
+ "8086-a2075-jump-destination-too-far": {
+  "bad": "prog.asm(52) : error A2075: jump destination too far : by 9 byte(s)",
+  "lab": "Line 52: The label is too far away for LOOP, which can only jump about 127 bytes. Use the opposite condition to skip over a JMP.",
+  "line": 52,
+  "caps": {}
+ },
+ "8086-a2005-symbol-redefinition": {
+  "bad": "prog.asm(10) : error A2005: symbol redefinition : NEXT",
+  "lab": "Line 10: \"NEXT\" is defined twice. It is already on line 6.",
+  "line": 10,
+  "caps": {
+   "name": "NEXT"
+  }
+ },
+ "cisco-invalid-input-detected-at-marker": {
+  "bad": "R1>enable\nR1#ip address 192.168.1.1 255.255.255.0\n   ^\n% Invalid input detected at '^' marker.",
+  "good": "R1>enable\nR1#configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)#interface g0/0\nR1(config-if)#ip address 192.168.1.1 255.255.255.0\nR1(config-if)#no shutdown",
+  "caps": {}
+ },
+ "cisco-incomplete-command": {
+  "bad": "R1>enable\nR1#configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)#interface g0/0\nR1(config-if)#ip address 192.168.1.1\n% Incomplete command.",
+  "good": "R1>enable\nR1#configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)#interface g0/0\nR1(config-if)#ip address 192.168.1.1 255.255.255.0",
+  "caps": {}
+ },
+ "cisco-ambiguous-command": {
+  "bad": "R1>enable\nR1#co t\n% Ambiguous command:  \"co t\"",
+  "good": "R1>enable\nR1#conf t\nEnter configuration commands, one per line.  End with CNTL/Z.",
+  "caps": {
+   "cmd": "co t"
+  }
+ },
+ "cisco-unknown-command-translating-domain-server": {
+  "bad": "Router#shwo\nTranslating \"shwo\"...domain server (255.255.255.255)\n% Unknown command or computer name, or unable to find computer address",
+  "line": 0,
+  "caps": {
+   "w": "shwo"
+  }
+ },
+ "cisco-overlaps-with": {
+  "bad": "R1>enable\nR1#configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)#interface g0/0\nR1(config-if)#ip address 192.168.1.1 255.255.255.0\nR1(config-if)#no shutdown\nR1(config-if)#interface g0/1\nR1(config-if)#ip address 192.168.1.2 255.255.255.0\n% 192.168.1.0 overlaps with GigabitEthernet0/0",
+  "good": "R1>enable\nR1#configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)#interface g0/0\nR1(config-if)#ip address 192.168.1.1 255.255.255.0\nR1(config-if)#no shutdown\nR1(config-if)#interface g0/1\nR1(config-if)#ip address 192.168.2.1 255.255.255.0\nR1(config-if)#no shutdown",
+  "caps": {
+   "net": "192.168.1.0",
+   "ifc": "GigabitEthernet0/0"
+  }
+ },
+ "cisco-bad-mask": {
+  "bad": "R1>enable\nR1#configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)#interface g0/0\nR1(config-if)#ip address 192.168.1.0 255.255.255.0\n% Bad mask /24 for address 192.168.1.0",
+  "good": "R1>enable\nR1#configure terminal\nEnter configuration commands, one per line.  End with CNTL/Z.\nR1(config)#interface g0/0\nR1(config-if)#ip address 192.168.1.1 255.255.255.0",
+  "caps": {
+   "mask": "/24",
+   "ip": "192.168.1.0"
+  }
+ },
+ "cisco-line-protocol-is-down": {
+  "bad": "GigabitEthernet0/0 is administratively down, line protocol is down",
+  "line": 0,
+  "caps": {
+   "ifc": "GigabitEthernet0/0",
+   "a": "administratively down",
+   "b": "down"
+  }
+ },
+ "cisco-native-vlan-mismatch": {
+  "bad": "%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (1), with S2 GigabitEthernet0/1 (99).",
+  "line": 0,
+  "caps": {
+   "ifc": "GigabitEthernet0/1",
+   "v1": "1",
+   "dev": "S2",
+   "ifc2": "GigabitEthernet0/1",
+   "v2": "99"
+  }
+ }
+}

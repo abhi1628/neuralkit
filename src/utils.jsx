@@ -202,17 +202,3 @@ export function formatOutput(text, theme) {
     );
   });
 }
-
-// ── Confetti ──────────────────────────────────────────────────
-import confetti from 'canvas-confetti';
-
-export function fireConfetti() {
-  const colors   = ['#34d399', '#34d399', '#ffffff', '#00aaff'];
-  const defaults = { spread: 360, ticks: 100, gravity: 0.8, decay: 0.94, startVelocity: 20, colors };
-  const end      = Date.now() + 1500;
-  const frame    = () => {
-    confetti({ ...defaults, particleCount: 4, origin: { x: Math.random() * 0.3 + 0.35, y: Math.random() * 0.3 + 0.3 } });
-    if (Date.now() < end) requestAnimationFrame(frame);
-  };
-  frame();
-}

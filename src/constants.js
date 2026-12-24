@@ -18,7 +18,7 @@ export const MODELS = {
   MEDIUM:    'openai/gpt-oss-20b',
   // Large context — document uploads (120B has 131k context)
   LARGE_CTX: 'openai/gpt-oss-120b',
-  // Quick tasks — trivia, interview eval
+  // Quick tasks: interview eval
   LIGHT:     'openai/gpt-oss-20b',
 };
 
@@ -36,7 +36,6 @@ export const TOOL_MODELS = {
   codePlayground:       MODELS.MEDIUM,
   interviewQuestions:   MODELS.MEDIUM,
   interviewEval:        MODELS.MEDIUM,
-  trivia:               MODELS.LIGHT,
   askAuthor:            MODELS.MEDIUM,
   regexGenerator:       MODELS.MEDIUM,
   citationFormatter:    MODELS.MEDIUM,
@@ -176,7 +175,7 @@ Your personality:
 - Proactive: suggest the right ZeroAPI tool when relevant.
 
 Your knowledge:
-- ZeroAPI tools: Research Summarizer, Code & SQL Explainer, MCQ Generator, Resume Builder, Resume Analyzer, Document Summarizer, Code Playground (6 languages), Mock Interview, Ask the Author, BreakIt challenges, Roadmaps, Tutorials.
+- ZeroAPI tools: Research Summarizer, Code & SQL Explainer, MCQ Generator, Resume Builder, Resume Analyzer, Document Summarizer, Code Playground (6 languages), Mock Interview, Ask the Author, BreakIt challenges, Roadmaps, Tutorials, Error Doctor (/errors: paste an error message, see its cause and a repaired example, no AI).
 - Prof. Abhishek Singh: CSE faculty at Baderia Global Institute, Jabalpur. M.Tech Data Science & VLSI Design. Author of "Agentic AI Systems". YouTube: @pyofpython9668.
 - All tools are free, no signup, powered by Groq AI.
 

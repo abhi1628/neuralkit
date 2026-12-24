@@ -39,7 +39,7 @@ if (!fs.existsSync(dataFile)) {
   console.error('❌ dist-ssr/prerender-data.js not found. Run `npm run build` (it builds it first).');
   process.exit(1);
 }
-const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES } = await import(pathToFileURL(dataFile).href);
+const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES, ERRORS, ERROR_LANGS, ERROR_RUNS, ERROR_TABLES, checkedWith, errorTitle, errorMeaning, errorReasons } = await import(pathToFileURL(dataFile).href);
 if (!Array.isArray(BLOG_POSTS) || BLOG_POSTS.length === 0) {
   console.error('❌ BLOG_POSTS is empty — refusing to publish a site with no articles.');
   process.exit(1);
@@ -92,7 +92,7 @@ function page({ urlPath, title, description, type = 'website', body, jsonLd, noi
 
 // Same links as src/components/SiteFooter.jsx, so crawlers see About/Contact/Privacy on every page.
 const FOOTER = `<footer class="pr pr-foot"><nav>${[
-  ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'],
+  ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'], ['/errors', 'Error Doctor'],
   ['/playground', 'Code Playground'], ['/lab-programs', 'All Labs'], ['/regwire/', 'Verilog Lab'], ['/busstop/', '8086 Lab'], ['/patchcord/', 'Networks Lab'], ['/probetip/', 'Circuits Lab'], ['/casetrail/', 'Process Mining Lab'], ['/rowcall/', 'SQL and DBMS Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
 ].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
@@ -544,6 +544,49 @@ extraUrls.push(...await publishTools(DIST, SITE));
 extraUrls.push(...await publishSyllabus(DIST)); // /rgpv-labs/ and /ioe-labs/: labs matched to a syllabus
 console.log(`✓ /lab-programs + ${LABS.length} languages`);
 
+/* ───────── /errors: Error Doctor (same content as src/pages/ErrorDoctor.jsx) ───────── */
+{
+  const name = Object.fromEntries(ERROR_LANGS), rich = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>'), pre = (label, t) => (t ? `<p><strong>${esc(label)}</strong></p><pre><code>${esc(t)}</code></pre>` : '');
+  for (const e of ERRORS) {
+    const r = ERROR_RUNS[e.slug] || {}, urlPath = `/errors/${e.slug}`, L = ERRORS.filter((x) => x.lang === e.lang), i = L.indexOf(e), near = [...L.slice(i + 1), ...L.slice(0, i)].slice(0, 6);
+    const description = clip(`${e.short} See the usual causes of this ${name[e.lang]} error, a broken example and the repaired one.`);
+    write(urlPath, page({
+      urlPath, title: `${errorTitle(e)} | ZeroAPI`, description, type: 'article',
+      body: `<main class="pr"><article>
+<p class="meta"><a href="/errors">Error Doctor</a> / ${esc(name[e.lang])}</p>
+<h1>${esc(e.title)}</h1>
+<p class="lede">${rich(e.short)}</p>
+<h2>What it means</h2><p>${rich(errorMeaning(e, r.caps))}</p>
+<h2>Usual causes</h2><ol>${errorReasons(e, r.caps).map((w) => `<li>${rich(w)}</li>`).join('')}</ol>
+${e.tip ? `<aside><p>${rich(e.tip)}</p></aside>` : ''}
+<h2>${e.noRun ? 'How it looks, and what to type' : 'A broken example, and the repair'}</h2>
+${e.lang === 'sql' && !e.noRun ? pre('The two tables used here', ERROR_TABLES) : ''}
+${pre('Broken', e.badText || e.bad)}${pre('Input', e.stdin ? e.stdinBad ?? e.stdin : '')}
+${r.db ? [['mysql', 'MySQL'], ['pg', 'PostgreSQL'], ['sqlite', 'SQLite']].map(([k, n]) => pre(`${n} says`, r.db[k])).join('') : pre(e.symptom && !e.noRun ? 'Output' : 'Message', r.bad)}${e.lang === 'sql' ? pre('Oracle says', e.ora) : ''}${pre('BusStop says', r.lab)}
+${pre('Repaired', e.goodText || e.good)}${pre('Input', e.stdin)}${pre('Output', r.good)}
+<p class="meta">${esc(checkedWith(e))}</p>
+<h2>More ${esc(name[e.lang])} errors</h2><ul>${near.map((x) => `<li><a href="/errors/${esc(x.slug)}">${esc(x.title)}</a></li>`).join('')}</ul>
+<p>Do you have another message? <a href="/errors">Paste it into Error Doctor</a>.</p>
+</article></main>`,
+      jsonLd: [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: clip(e.title, 110), description, author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` }, publisher: { '@type': 'Organization', name: 'ZeroAPI', logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, mainEntityOfPage: `${SITE}${urlPath}`, image: OG_IMAGE, isAccessibleForFree: true },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', `${SITE}/`], ['Error Doctor', `${SITE}/errors`], [e.title, `${SITE}${urlPath}`]].map(([n, item], k) => ({ '@type': 'ListItem', position: k + 1, name: n, item })) }],
+    }));
+    extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: null, priority: '0.7' });
+  }
+  write('/errors', page({
+    urlPath: '/errors', title: 'Error Doctor: What Your Error Message Means and How to Fix It | ZeroAPI',
+    description: `Paste an error from Python, C, C++, Java, JavaScript, SQL, Verilog, 8086 or Cisco IOS. See the cause, the line and a repaired example. ${ERRORS.length} errors, no AI, no signup.`,
+    body: `<main class="pr"><h1>Error Doctor</h1>
+<p class="lede">Paste the message from your compiler, terminal or database. You see what it means, the usual causes, and a broken example with its repaired version.</p>
+<p>It works with rules and not with AI, so it can’t invent an answer. Your text stays in your browser.</p>
+<p><em>The box to paste your message loads here when JavaScript is on.</em></p>
+${ERROR_LANGS.map(([k, n]) => `<h2 id="${k}">${esc(n)}</h2><ul class="list">${ERRORS.filter((e) => e.lang === k).map((e) => `<li><a href="/errors/${esc(e.slug)}">${esc(e.title)}</a>${rich(e.short)}</li>`).join('')}</ul>`).join('\n')}</main>`,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Error Doctor', url: `${SITE}/errors`, applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` } },
+  }));
+  extraUrls.push({ loc: `${SITE}/errors`, lastmod: null, priority: '0.9' });
+  console.log(`✓ /errors + ${ERRORS.length} errors`);
+}
+
 /* ───────── /roadmaps ───────── */
 const RM = Array.isArray(ROADMAPS) ? ROADMAPS : [];
 const ROADMAP_TOOL_LINKS = {
@@ -628,7 +671,7 @@ const homeHtml = page({
 <ul class="list">${LAB_TOOLS.map((t) => `<li><a href="/${t.id}/">${esc(t.name)}: ${esc(t.subject)}</a>${esc(t.desc)} ${esc(t.count)}.</li>`).join('')}</ul>
 <p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a>. Teaching a class? <a href="/probetip/for-teachers/">Pages for teachers</a></p>
 <h2 id="tools">Free AI tools</h2>
-<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li></ul>
+<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/errors">Error Doctor</a>Paste an error message and see its meaning, its causes and a repaired example.</li><li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li></ul>
 <h2>Learn</h2>
 <ul class="list"><li><a href="/tutorials">Tutorials</a>Python from zero, OOP in C++, ML exam prep and ML maths.</li><li><a href="/breakit">BreakIt</a>Find and fix real-world bugs in short challenges.</li><li><a href="/roadmaps">Career roadmaps</a>Step-by-step paths for data, ML, DevOps and software roles.</li></ul>
 <h2>Latest articles</h2>
@@ -654,7 +697,7 @@ const kept = [...existing.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0])
     const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
     if (!loc) return false;
     if (loc.startsWith(`${SITE}/learn`) || (BREAKIT && loc.startsWith(`${SITE}/breakit`))) return false;
-    return !['/tools', '/tutorials', '/roadmaps', '/playground', '/lab-programs'].some((p) => loc === `${SITE}${p}` || loc.startsWith(`${SITE}${p}/`));
+    return !['/tools', '/tutorials', '/roadmaps', '/playground', '/lab-programs', '/errors'].some((p) => loc === `${SITE}${p}` || loc.startsWith(`${SITE}${p}/`));
   });
 const today = new Date().toISOString().slice(0, 10);
 const newest = learnUrls.map((u) => u.lastmod).filter(Boolean).sort().pop() || today;

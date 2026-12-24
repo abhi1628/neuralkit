@@ -15,4 +15,8 @@ export { CHALLENGE_CATEGORIES as BREAKIT } from './data/breakitChallenges.js';
 export { TOOL_PAGES } from './data/toolPages.js';
 export { TUTORIAL_SERIES } from './data/tutorialIndex.js';
 export { ROADMAPS } from './data/roadmaps/index.js';
+export { ERRORS, LANGS as ERROR_LANGS, SETUP as ERROR_TABLES } from './data/errors/index.js';
+export { default as ERROR_RUNS } from './data/errors/runs.json';
+export { checkedWith, TITLE as errorTitle } from './data/errors/facts.js';
+export { meaning as errorMeaning, reasons as errorReasons } from './lib/errorDoctor.js';
 export { LAB_LANGUAGES } from './data/labPrograms.js';

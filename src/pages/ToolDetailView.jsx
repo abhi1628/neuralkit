@@ -158,6 +158,7 @@ export default function ToolDetailView() {
           <h2 style={S.h2}>More free tools</h2>
           <div style={S.related}>
             {others.map((t) => <Link key={t.slug} to={`/tools/${t.slug}`} style={S.chip}>{t.name}</Link>)}
+            <Link to="/errors" style={S.chip}>Error Doctor</Link>
             <Link to="/playground" style={S.chip}>Code Playground</Link>
           </div>
         </article>

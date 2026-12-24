@@ -1,0 +1,30 @@
+// Error Doctor: 8086 assembly, with the error numbers of Microsoft MASM. See python.js for the fields.
+// The programs are assembled by BusStop, which has its own words for the same mistakes.
+const prog = (code, data = '') => `.MODEL SMALL\n.STACK 100H\n${data ? `.DATA\n${data}\n` : ''}.CODE\nMAIN PROC\n${data ? '    MOV AX, @DATA\n    MOV DS, AX\n' : ''}${code}\n    MOV AH, 4CH\n    INT 21H\nMAIN ENDP\nEND MAIN`;
+export default [
+  { slug: '8086-a2022-instruction-operands-must-be-the-same-size', title: 'error A2022: instruction operands must be the same size', short: 'One side has 8 bits, the other has 16.',
+    re: [/A2022\b/i, /instruction operands must be the same size/i, /operand sizes do not match/i, /operand types must match/i], sample: 'prog.asm(9) : error A2022: instruction operands must be the same size', say: 'An instruction can\'t move a byte into a word or a word into a byte.',
+    why: ['`AL`, `AH`, `BL`, `CL` and so on have 8 bits. `AX`, `BX`, `SI` and so on have 16.', 'A variable made with `DB` has 8 bits, with `DW` 16 bits.', 'To load a byte into a word register: `MOV AL, NUM` and `MOV AH, 0`.', 'If you really want one byte of a word: `MOV AL, BYTE PTR NUM`.'],
+    bad: prog('    MOV AX, NUM\n    ADD AX, 3', 'NUM DB 5'), good: prog('    MOV AL, NUM\n    MOV AH, 0\n    ADD AX, 3', 'NUM DB 5') },
+  { slug: '8086-a2070-invalid-instruction-operands', title: 'error A2070: invalid instruction operands', short: 'The 8086 has no such combination of operands.',
+    re: [/A2070\b/i, /invalid instruction operands/i, /improper operand type/i], sample: 'prog.asm(9) : error A2070: invalid instruction operands', say: 'The instruction exists, but not with these two operands.',
+    why: ['Memory to memory is not possible. Go through a register.', 'A segment register can\'t get a plain number. Load it into `AX` first.', '`CS` and `IP` can\'t be changed with `MOV`.', 'Shifting by more than 1 needs `CL` on the 8086: `MOV CL, 4` and `SHL AX, CL`.'],
+    bad: prog('    MOV B, A', 'A DB 5\nB DB 0'), good: prog('    MOV AL, A\n    MOV B, AL', 'A DB 5\nB DB 0') },
+  { slug: '8086-a2006-undefined-symbol', title: 'error A2006: undefined symbol', short: 'A name is used that was never defined.',
+    re: [/undefined symbol(?: ?: ?(?<name>\w+))?/i, /A2006\b/i, /symbol not defined/i], sample: 'prog.asm(7) : error A2006: undefined symbol : FFH', say: 'The assembler finds no variable or label with this name.',
+    why: ['A spelling mistake in a label or a variable.', 'A hexadecimal number starts with a letter. `MOV AL, FFH` must be `MOV AL, 0FFH`. Otherwise it is read as a name.', 'The `H` is missing after a hexadecimal number with letters.', 'The variable stands after `END`.'],
+    bad: prog('    MOV AL, FFH\n    MOV BL, 1'), good: prog('    MOV AL, 0FFH\n    MOV BL, 1') },
+  { slug: '8086-a2008-syntax-error', title: 'error A2008: syntax error', short: 'The assembler can\'t read this line.', general: true,
+    re: [/error A2008\b/i, /error A2206\b/i, /error A2\d{3}\b/i], sample: 'prog.asm(6) : error A2008: syntax error', say: 'If a word stands after "syntax error", the mistake is there or just before it.',
+    why: ['The instruction is misspelled or doesn\'t exist on the 8086, such as `MOVE` or `INCR`.', 'The comma between the operands is missing.', 'A comment starts with `//` or `#`. In assembly it is `;`.', 'A name is a reserved word, such as `ADD`, `LOOP` or `BYTE`.'],
+    bad: prog('    MOVE AL, 5\n    ADD AL, 3'), good: prog('    MOV AL, 5\n    ADD AL, 3') },
+  { slug: '8086-a2075-jump-destination-too-far', title: 'error A2075: jump destination too far', short: 'A conditional jump reaches only about 127 bytes.',
+    re: [/A2075\b/i, /jump destination too far/i, /relative jump out of range/i], sample: 'prog.asm(12) : error A2075: jump destination too far : by 9 byte(s)', say: 'On the 8086, `JZ`, `JNZ`, `LOOP` and the others can jump from -128 to +127 bytes. The label is further away.',
+    why: ['Turn the condition round and use `JMP`, which reaches further: `JNZ NEXT`, `JMP FAR_LABEL`, `NEXT:`.', 'Move the code between the jump and the label into a procedure.', 'With `LOOP`: use `DEC CX` and then the same trick with `JZ` and `JMP`.'],
+    bad: prog('    MOV CX, 2\nAGAIN:\n' + '    MOV AX, 1234H\n'.repeat(45) + '    LOOP AGAIN'), good: prog('    MOV CX, 2\nAGAIN:\n' + '    MOV AX, 1234H\n'.repeat(45) + '    DEC CX\n    JZ DONE\n    JMP AGAIN\nDONE:'),
+    tip: 'MASM 6 and newer make conditional jumps such as `JZ` longer by themselves. `LOOP` still has this limit.' },
+  { slug: '8086-a2005-symbol-redefinition', title: 'error A2005: symbol redefinition', short: 'The same label or variable is defined twice.',
+    re: [/symbol redefinition(?: ?: ?(?<name>\w+))?/i, /A2005\b/i, /symbol already (?:defined|different kind)/i], sample: 'prog.asm(9) : error A2005: symbol redefinition : NEXT', say: 'Each label may stand only once in the program.',
+    why: ['You copied a block together with its label. Number them: `NEXT1`, `NEXT2`.', 'A label and a variable have the same name. Capital letters make no difference.', 'A macro contains a label. Write `LOCAL NEXT` as the first line of the macro.'],
+    bad: prog('    MOV AL, 5\nNEXT:\n    DEC AL\n    JNZ NEXT\n    MOV BL, 3\nNEXT:\n    DEC BL\n    JNZ NEXT'), good: prog('    MOV AL, 5\nNEXT1:\n    DEC AL\n    JNZ NEXT1\n    MOV BL, 3\nNEXT2:\n    DEC BL\n    JNZ NEXT2') },
+];
