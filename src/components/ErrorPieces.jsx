@@ -53,7 +53,7 @@ export function RepairIt({ entry, want }) {
       <div className="ed-res" aria-live="polite">
         {res?.fail && <p className="ed-wrong">{res.fail}</p>}
         {res && !res.fail && <>
-          <p className={res.right ? 'ed-good' : res.ok ? '' : 'ed-wrong'}>{res.right ? 'Repaired. It runs and prints the right result.' : res.ok ? 'It runs now, but it doesn’t print the same as our repaired program. That can be fine if you changed the text.' : res.same ? `The same error is still there${res.line ? `, on line ${res.line}` : ''}.` : res.other ? <>Now it is a different error: <Link to={`/errors/${res.other.slug}`}>{res.other.title}</Link></> : 'It still stops with an error.'}</p>
+          <p className={res.right ? 'ed-good' : res.ok ? '' : 'ed-wrong'}>{res.right ? 'Repaired. It runs and prints the right result.' : res.ok ? 'It runs, but it doesn’t print the same as our repaired program. That is fine only if you changed the text on purpose.' : res.same ? `The same error is still there${res.line ? `, on line ${res.line}` : ''}.` : res.other ? <>Now it is a different error: <Link to={`/errors/${res.other.slug}`}>{res.other.title}</Link></> : 'It still stops with an error.'}</p>
           <Output label="Output" text={res.text || '(nothing)'} kind={res.ok ? 'good' : 'bad'} />
           {res.ok && !res.right && <Output label="Our repaired program prints" text={want} />}
         </>}

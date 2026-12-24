@@ -1,5 +1,5 @@
 // src/lib/runSmall.js: runs the short programs of Error Doctor.
-// Python and JavaScript run in the visitor's browser. C, C++, Java and TypeScript use the same runner as the Code Playground.
+// Python and JavaScript run in the visitor's browser. C, C++ and Java use the same runner as the Code Playground. TypeScript is left out, as that runner may not check types.
 import { LANG_MAP } from '../constants';
 import { runPython, BrowserPythonUnavailable } from './browserPython';
 
@@ -24,7 +24,7 @@ async function runServer(lang, code, input) {
     return { ok: r.ok, out: r.stdout, text: r.text };
   } catch (e) { if (e?.name === 'AbortError') throw new Error('The program took too long.', { cause: e }); throw e; } finally { clearTimeout(t); }
 }
-export const CAN_RUN = new Set(['python', 'javascript', 'typescript', 'c', 'cpp', 'java']);
+export const CAN_RUN = new Set(['python', 'javascript', 'c', 'cpp', 'java']);
 /** → { ok, out, text } */
 export async function runSmall(lang, code, input = '', onStatus, { local = false } = {}) {
   if (lang === 'javascript') return runJs(code);
