@@ -52,23 +52,34 @@ export function AnalyticsDashboardSnippet() {
   const isDark = theme === 'dark';
   const ac = isDark ? '#34d399' : '#047857';
 
+  // The key is typed by the owner and kept only for this browser tab. It must never be written in this file:
+  // everything here is sent to every visitor.
+  const [key, setKey] = useState(() => { try { return sessionStorage.getItem('zeroapi-stats') || ''; } catch { return ''; } });
+  const [draft, setDraft] = useState('');
+  const [problem, setProblem] = useState('');
+
   useEffect(() => {
-    fetch('/api/analytics-stats', {
-      headers: { 'X-Admin-Secret': 'zeroapi#2026_anika_avnika_x7' }
-    })
-      .then(res => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then(data => { 
-        setMetrics(data); 
-        setLoading(false); 
-      })
-      .catch(() => {
-        setMetrics({ views: {}, runs: {}, dailyTrends: [], liveUsers: 0, toolBreakdown: {}, error: 'Access denied or server error' });
-        setLoading(false);
-      });
-  }, []);
+    if (!key) return undefined;
+    let live = true;
+    fetch('/api/analytics-stats', { headers: { 'X-Admin-Secret': key } })
+      .then((res) => { if (!res.ok) throw new Error(res.status === 401 ? 'That key is not right.' : 'The numbers could not be loaded.'); return res.json(); })
+      .then((data) => { if (!live) return; try { sessionStorage.setItem('zeroapi-stats', key); } catch { /* private mode */ } setMetrics(data); setProblem(''); setLoading(false); })
+      .catch((e) => { if (!live) return; try { sessionStorage.removeItem('zeroapi-stats'); } catch { /* private mode */ } setProblem(e.message); setKey(''); setLoading(false); });
+    return () => { live = false; };
+  }, [key]);
+
+  if (!key) {
+    return (
+      <form onSubmit={(e) => { e.preventDefault(); if (draft) { setProblem(''); setLoading(true); setKey(draft); setDraft(''); } }} style={{ display: 'grid', gap: '12px', maxWidth: '360px' }}>
+        <h3 style={{ margin: 0, color: 'var(--text-primary)' }}>Site statistics</h3>
+        <label style={{ display: 'grid', gap: '6px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Owner key
+          <input type="password" autoComplete="off" value={draft} onChange={(e) => setDraft(e.target.value)} className="tool-textarea" style={{ minHeight: 0, fontSize: '16px' }} />
+        </label>
+        {problem && <div className="error-box" role="alert">{problem}</div>}
+        <button type="submit" className="run-btn">Show</button>
+      </form>
+    );
+  }
 
   if (loading) {
     return (

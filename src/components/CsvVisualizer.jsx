@@ -12,7 +12,7 @@ import { TOOL_MODELS } from '../constants';
 import { trackEvent, loadScript } from '../utils';
 import { aiCall, downloadBlob, copyTo } from '../resumeCore';
 import {
-  parseTable, inferColumns, suggestChart, buildSeries, niceTicks, formatNumber, formatFull, profileText, CHART_TYPES, PALETTE,
+  parseTable, inferColumns, suggestChart, buildSeries, niceTicks, formatNumber, formatFull, minOf, maxOf, profileText, CHART_TYPES, PALETTE,
 } from '../lib/csvCore';
 
 const SAMPLE = `Month,Revenue,Expenses,Profit
@@ -135,7 +135,7 @@ function Chart({ svgRef, tk, spec, width }) {
   const allVals = series.flatMap((s) => s.data).filter((v) => v !== null && v !== undefined);
   if (!n || !allVals.length) return <div style={{ padding: 40, textAlign: 'center', color: tk.mute, fontFamily: tk.sans }}>Nothing to draw yet — pick a numeric column for Y.</div>;
 
-  let lo = Math.min(...allVals), hi = Math.max(...allVals);
+  let lo = minOf(allVals), hi = maxOf(allVals);
   if (stacked) {
     const pos = labels.map((_, i) => series.reduce((a, s) => a + Math.max(0, s.data[i] || 0), 0));
     const neg = labels.map((_, i) => series.reduce((a, s) => a + Math.min(0, s.data[i] || 0), 0));
@@ -165,7 +165,7 @@ function Chart({ svgRef, tk, spec, width }) {
   // scatter x scale
   let sx = null;
   if (isScatter) {
-    const xmin = Math.min(...xs), xmax = Math.max(...xs);
+    const xmin = minOf(xs), xmax = maxOf(xs);
     const xt = niceTicks(xmin, xmax, 6);
     sx = { ...xt, f: (v) => M.left + ((v - xt.min) / (xt.max - xt.min || 1)) * pw };
   }
