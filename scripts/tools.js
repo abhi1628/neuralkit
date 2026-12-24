@@ -110,12 +110,12 @@ function programPage(t, page, pages, labs, extra) {
   if (!items.length) throw new Error(`${t.id}: no programs in "${page.group}"`);
   const [title, intro] = TEXT[page.slug].map((x) => x.replace('{n}', items.length));
   const part = (p, i) => {
-    const q = Array.isArray(p.viva[0]) ? p.viva : [p.viva];
-    const body = t.id === 'rowcall' ? `${p.start ? `<p>The query with the mistake:</p>${code(t.id, p.start)}<p>Repaired:</p>` : ''}${code(t.id, p.answer)}${result(p.out)}`
+    const asked = t.id === 'rowcall' && p.id.startsWith('iv-'), q = asked ? p.iv.follow : Array.isArray(p.viva[0]) ? p.viva : [p.viva];
+    const body = t.id === 'rowcall' ? `${p.start ? `<p>The query with the mistake:</p>${code(t.id, p.start)}<p>Repaired:</p>` : ''}${code(t.id, p.answer)}${result(p.out)}${p.iv ? `${p.iv.ways.map((w) => `<p>Another way:</p>${code(t.id, w)}`).join('')}${p.iv.trap && !p.start ? `<h3>The usual mistake</h3>${code(t.id, p.iv.trap)}<p>${esc(p.iv.why)}</p>` : ''}` : ''}`
       : t.id === 'regwire' ? `${code(t.id, p.design)}${p.testbench ? `<h3>Testbench</h3>${code(t.id, p.testbench)}` : ''}`
       : t.id === 'busstop' ? `${code(t.id, p.code)}${p.expect ? `<p><strong>Result:</strong> <code>${esc(p.expect)}</code></p>` : ''}`
         : `${p.blocks.map((b) => `<h3>${esc(b.d)}</h3>${code(t.id, b.lines.join('\n'))}`).join('')}${checks(p.tests).length ? `<p><strong>Check:</strong> ${esc([...new Set(checks(p.tests))].join('. '))}.</p>` : ''}`;
-    return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p>${esc(p.note)}</p><p><a href="../#run-${esc(p.id)}">Run it in ${t.name}</a></p>${body}<p><strong>Try:</strong> ${esc(p.try)}</p>${q.map(([a, b]) => `<p><strong>${esc(a)}</strong> ${esc(b)}</p>`).join('')}`;
+    return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p>${esc(p.note)}</p><p><a href="../#run-${esc(p.id)}">Run it in ${t.name}</a></p>${body}${asked ? '<h3>What they ask next</h3>' : `<p><strong>Try:</strong> ${esc(p.try)}</p>`}${q.map(([a, b]) => `<p><strong>${esc(a)}</strong> ${esc(b)}</p>`).join('')}`;
   };
   const article = `<article><h1>${esc(title)}</h1><p>${esc(intro)}</p>${extra}<p><strong>On this page:</strong> ${items.map((p) => `<a href="#${esc(p.id)}">${esc(p.name)}</a>`).join(', ')}.</p>${items.map(part).join('')}<h2>More</h2><ul>${pages.filter((x) => x !== page).map((x) => `<li><a href="${x.slug}.html">${esc(x.label)}</a></li>`).join('')}<li><a href="../learn/">${esc(t.list)}</a></li></ul></article>`;
   return { title, desc: `${items.slice(0, 5).map((p) => p.name).join(', ')} and more. ${t.id === 'rowcall' ? 'Each with its query, the real result and a viva answer. Run it' : 'Complete commented code, results and viva answers. Run each one'} free in the browser.`, article };

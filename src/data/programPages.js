@@ -33,5 +33,7 @@ export const PROGRAM_PAGES = [
   { tool: 'rowcall', dir: 'queries', slug: 'postgresql-queries', group: ['PostgreSQL', 'JSON and arrays'], label: 'SQL: PostgreSQL and JSON' },
   { tool: 'rowcall', dir: 'queries', slug: 'sql-for-machine-learning', group: ['SQL for machine learning', 'Vectors and AI search'], label: 'SQL: machine learning and pgvector' },
   { tool: 'rowcall', dir: 'queries', slug: 'transactions-triggers', group: 'Transactions and triggers', label: 'SQL: transactions and triggers' },
+  { tool: 'rowcall', dir: 'queries', slug: 'sql-interview-questions', group: ['Interview: Salaries and ranks', 'Interview: Repeats and cleaning', 'Interview: Joins and missing partners', 'Interview: Totals and tables turned round'], label: 'SQL: interview questions' },
+  { tool: 'rowcall', dir: 'queries', slug: 'gaps-and-islands', group: ['Interview: Days in a row', 'Interview: Time and growth'], label: 'SQL: gaps, streaks and dates' },
   { tool: 'rowcall', dir: 'queries', slug: 'find-the-mistake', group: 'Find the mistake', label: 'SQL: queries with a mistake' },
 ];

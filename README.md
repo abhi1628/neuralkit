@@ -69,7 +69,7 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | [PatchCord](https://zeroapi.in/patchcord/) | Computer networks and network security with Cisco IOS-style commands. Follow each packet and see why a ping failed | 86 experiments (22 on security, all inside the simulation), 35 calculators with steps, 27 chapters |
 | [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 213 experiments, 56 calculators with steps (signals, control, machines, communication), 31 chapters. Real parts by number with their datasheet limits, and sensors |
 | [CaseTrail](https://zeroapi.in/casetrail/) | Process mining. Open a CSV, XES or OCEL file and see the process as a map, find delays and skipped steps, ask questions in plain words, check cases against a BPMN diagram, build a dashboard | 37 exercises with checked answers, 6 hunts, 12 algorithms by hand, 22 chapters, one real log. Checked against PM4Py |
-| [RowCall](https://zeroapi.in/rowcall/) | SQL and database systems. Run SQL, PL/SQL or real PostgreSQL and see why a row is missing, get the smallest table on which a wrong query fails, find the dependencies in your own table and split it into normal forms | 123 exercises with checked answers, 10 queries to repair, 22 calculators with steps, 38 chapters. Runs SQLite and PostgreSQL (PGlite, with pgvector) in the browser, and keeps the user's own databases there |
+| [RowCall](https://zeroapi.in/rowcall/) | SQL and database systems. Run SQL, PL/SQL or real PostgreSQL and see why a row is missing, get the smallest table on which a wrong query fails, find the dependencies in your own table climb with it from 1NF to 6NF, and practise interview questions | 153 exercises with checked answers (30 of them interview questions), 10 queries to repair, 24 calculators with steps, 39 chapters. Runs SQLite and PostgreSQL (PGlite, with pgvector) in the browser, and keeps the user's own databases there |
 
 BusStop, PatchCord, ProbeTip and RowCall also print a lab record. PatchCord's simulator was compared with
 real Linux network stacks, and ProbeTip's with ngspice.
@@ -81,10 +81,10 @@ PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademark
 ### 3. Lab programs ([/lab-programs](https://zeroapi.in/lab-programs))
 
 48 programs with aim, code, sample input and real output: C (13), C++ (12), Java (11) and Python (12).
-31 more pages list the complete code of the Verilog, 8086 and 8085 programs the network configurations and the SQL queries with their results, topic by topic.
+33 more pages list the complete code of the Verilog, 8086 and 8085 programs the network configurations and the SQL queries with their results, topic by topic.
 
-**142 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
-[computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), and [databases](https://zeroapi.in/rowcall/solve/) (22).
+**144 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
+[computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), and [databases](https://zeroapi.in/rowcall/solve/) (24).
 
 ### 4. Articles ([/learn](https://zeroapi.in/learn))
 

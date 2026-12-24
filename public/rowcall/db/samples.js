@@ -49,6 +49,12 @@ export const DBS = [
   "sql": "CREATE TABLE room (\n  room_no VARCHAR(5) PRIMARY KEY,\n  seats   INTEGER,\n  is_lab  CHAR(1) DEFAULT 'N' CHECK (is_lab IN ('Y', 'N'))\n);\nCREATE TABLE staff (\n  staff_id INTEGER PRIMARY KEY,\n  name     VARCHAR(30) NOT NULL\n);\nCREATE TABLE class (\n  class_id VARCHAR(6) PRIMARY KEY,\n  students INTEGER\n);\nCREATE TABLE subject (\n  sub_code VARCHAR(8) PRIMARY KEY,\n  title    VARCHAR(30) NOT NULL,\n  hours    INTEGER\n);\nCREATE TABLE period (\n  day      VARCHAR(3),\n  hour     INTEGER CHECK (hour BETWEEN 1 AND 7),\n  class_id VARCHAR(6) REFERENCES class(class_id),\n  sub_code VARCHAR(8) NOT NULL REFERENCES subject(sub_code),\n  staff_id INTEGER NOT NULL REFERENCES staff(staff_id),\n  room_no  VARCHAR(5) NOT NULL REFERENCES room(room_no),\n  PRIMARY KEY (day, hour, class_id),\n  UNIQUE (day, hour, staff_id),\n  UNIQUE (day, hour, room_no)\n);\nINSERT INTO room VALUES ('A1',60,'N'), ('A2',40,'N'), ('L1',30,'Y'), ('B7',90,'N');\nINSERT INTO staff VALUES (1,'Meera Iyer'), (2,'Arjun Rao'), (3,'Farah Khan'), (4,'Sunil Patel');\nINSERT INTO class VALUES ('CS3',55), ('CS5',38), ('DS5',30);\nINSERT INTO subject VALUES ('DB','Database Systems',4), ('OS','Operating Systems',4), ('DBL','Database Lab',2), ('MA','Mathematics',3);\nINSERT INTO period VALUES ('Mon',1,'CS3','MA',4,'A1'), ('Mon',1,'CS5','DB',1,'A2'), ('Mon',2,'CS5','OS',2,'A2'), ('Mon',2,'DS5','DB',1,'A1'), ('Mon',3,'CS5','DBL',3,'L1'), ('Tue',1,'CS3','OS',2,'A2'), ('Tue',1,'DS5','DBL',3,'L1'), ('Tue',2,'CS5','DB',1,'B7'), ('Tue',3,'DS5','MA',4,'A1');"
  },
  {
+  "id": "interview",
+  "name": "Interview",
+  "note": "Small tables for the famous interview questions: logins, purchases, bookings, games, seats.",
+  "sql": "CREATE TABLE person (\n  id    INTEGER PRIMARY KEY,\n  email VARCHAR(40) NOT NULL\n);\nCREATE TABLE app_user (\n  user_id INTEGER PRIMARY KEY,\n  plan    VARCHAR(5) CHECK (plan IN ('free', 'paid', 'team')),\n  banned  CHAR(1) DEFAULT 'N' CHECK (banned IN ('Y', 'N'))\n);\nCREATE TABLE staff (\n  id     INTEGER PRIMARY KEY,\n  name   VARCHAR(12) NOT NULL,\n  salary INTEGER NOT NULL,\n  boss   INTEGER REFERENCES staff(id)\n);\nCREATE TABLE login (\n  user_id INTEGER REFERENCES app_user(user_id),\n  day     DATE,\n  PRIMARY KEY (user_id, day)\n);\nCREATE TABLE buy (\n  buy_id  INTEGER PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES app_user(user_id),\n  day     DATE NOT NULL,\n  amount  INTEGER NOT NULL\n);\nCREATE TABLE ride (\n  ride_id INTEGER PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES app_user(user_id),\n  day     DATE NOT NULL,\n  status  VARCHAR(10) NOT NULL CHECK (status IN ('done', 'cancelled'))\n);\nCREATE TABLE click (\n  user_id INTEGER NOT NULL REFERENCES app_user(user_id),\n  at      TIMESTAMP NOT NULL,\n  PRIMARY KEY (user_id, at)\n);\nCREATE TABLE follows (\n  a INTEGER,\n  b INTEGER,\n  PRIMARY KEY (a, b)\n);\nCREATE TABLE ticket_no (\n  no INTEGER PRIMARY KEY\n);\nCREATE TABLE reading (\n  id  INTEGER PRIMARY KEY,\n  num INTEGER NOT NULL\n);\nCREATE TABLE seat (\n  seat_no INTEGER PRIMARY KEY,\n  free    CHAR(1) NOT NULL CHECK (free IN ('Y', 'N'))\n);\nCREATE TABLE temp (\n  day    DATE PRIMARY KEY,\n  degree INTEGER NOT NULL\n);\nCREATE TABLE sale (\n  product VARCHAR(10),\n  quarter INTEGER CHECK (quarter BETWEEN 1 AND 4),\n  amount  INTEGER NOT NULL,\n  PRIMARY KEY (product, quarter)\n);\nCREATE TABLE game (\n  game_id INTEGER PRIMARY KEY,\n  team_a  VARCHAR(10) NOT NULL,\n  team_b  VARCHAR(10) NOT NULL,\n  goals_a INTEGER NOT NULL,\n  goals_b INTEGER NOT NULL\n);\nCREATE TABLE vote (\n  vote_id   INTEGER PRIMARY KEY,\n  candidate VARCHAR(10) NOT NULL\n);\nCREATE TABLE booking (\n  id     INTEGER PRIMARY KEY,\n  room   VARCHAR(4) NOT NULL,\n  starts VARCHAR(5) NOT NULL,\n  ends   VARCHAR(5) NOT NULL,\n  CHECK (starts < ends)\n);\nINSERT INTO person VALUES (1,'asha@mail.in'), (2,'ravi@mail.in'), (3,'Asha@mail.in'), (4,'sana@mail.in'), (5,'ravi@mail.in'), (6,'om@mail.in');\nINSERT INTO app_user VALUES (1,'free','N'), (2,'paid','N'), (3,'free','Y'), (4,'team','N'), (5,'paid','N');\nINSERT INTO staff VALUES (1,'Nila',90000,NULL), (2,'Hari',60000,1), (3,'Tanu',64000,2), (4,'Vikas',52000,2), (5,'Zoya',95000,1), (6,'Pawan',60000,2);\nINSERT INTO login VALUES (1,'2025-03-01'), (1,'2025-03-02'), (1,'2025-03-03'), (1,'2025-03-06'), (1,'2025-03-07'), (2,'2025-03-01'), (2,'2025-03-04'), (2,'2025-03-05'), (4,'2025-03-02'), (5,'2025-03-03'), (5,'2025-03-04');\nINSERT INTO buy VALUES (1,1,'2025-01-04',300), (2,1,'2025-02-10',150), (3,1,'2025-02-14',450), (4,2,'2025-01-20',500), (5,2,'2025-03-05',250), (6,4,'2025-02-02',700), (7,4,'2025-03-09',100), (8,4,'2025-03-09',900), (9,5,'2025-03-20',400);\nINSERT INTO ride VALUES (1,1,'2025-03-01','done'), (2,2,'2025-03-01','cancelled'), (3,3,'2025-03-01','cancelled'), (4,4,'2025-03-01','done'), (5,1,'2025-03-02','cancelled'), (6,5,'2025-03-02','cancelled'), (7,2,'2025-03-02','done'), (8,3,'2025-03-03','cancelled'), (9,4,'2025-03-03','done');\nINSERT INTO click VALUES (1,'2025-03-01 09:00:00'), (1,'2025-03-01 09:12:00'), (1,'2025-03-01 09:42:00'), (1,'2025-03-01 11:00:00'), (2,'2025-03-01 10:00:00'), (2,'2025-03-01 10:31:00'), (4,'2025-03-01 18:20:00'), (4,'2025-03-01 18:25:00');\nINSERT INTO follows VALUES (1,2), (2,1), (1,3), (3,4), (4,3), (5,1), (2,5);\nINSERT INTO ticket_no VALUES (3), (4), (5), (7), (10), (11);\nINSERT INTO reading VALUES (1,8), (2,8), (3,8), (4,5), (5,6), (6,5), (7,5), (8,6), (9,6);\nINSERT INTO seat VALUES (1,'Y'), (2,'N'), (3,'Y'), (4,'Y'), (5,'Y'), (6,'N'), (7,'Y'), (8,'N'), (9,'Y'), (10,'Y');\nINSERT INTO temp VALUES ('2025-05-01',36), ('2025-05-02',38), ('2025-05-03',37), ('2025-05-05',40), ('2025-05-06',41), ('2025-05-07',39);\nINSERT INTO sale VALUES ('Pen',1,40), ('Pen',2,55), ('Pen',4,60), ('Bag',1,20), ('Bag',3,35), ('Lamp',2,15);\nINSERT INTO game VALUES (1,'Reds','Blues',2,1), (2,'Reds','Greens',3,0), (3,'Blues','Greens',1,1), (4,'Greens','Reds',2,2), (5,'Golds','Blues',0,1);\nINSERT INTO vote VALUES (1,'Mira'), (2,'Tarun'), (3,'Mira'), (4,'Tarun'), (5,'Leela'), (6,'Mira');\nINSERT INTO booking VALUES (1,'A1','09:00','10:30'), (2,'A1','10:30','12:00'), (3,'A1','11:00','11:30'), (4,'B2','09:30','10:00'), (5,'B2','10:00','11:15'), (6,'B2','09:00','09:45');"
+ },
+ {
   "id": "ml",
   "pg": true,
   "name": "Machine learning",
@@ -80,5 +86,106 @@ export const SHEETS = [
   "name": "Tutor problem (BCNF)",
   "note": "Each tutor teaches one subject, and a student has one tutor for each subject. In 3NF, but not in BCNF.",
   "text": "student,subject,tutor\nAsha,Maths,Rao\nAsha,Physics,Khan\nRavi,Maths,Rao\nRavi,Physics,Sen\nMeena,Maths,Das\nMeena,Physics,Khan\nImran,Maths,Das\nImran,Physics,Sen"
+ }
+];
+export const LADDERS = [
+ {
+  "id": "register",
+  "name": "College register",
+  "note": "One table that really needs nearly every rung.",
+  "fds": "roll -> name, dept; dept -> hod; roll, course -> tutor; tutor -> course",
+  "M": [
+   {
+    "x": [
+     "roll"
+    ],
+    "y": [
+     "hobby"
+    ],
+    "say": "The hobbies of a student have nothing to do with the tutors."
+   }
+  ],
+  "rules": [
+   "A roll number has one name and one department.",
+   "A department has one head (hod).",
+   "A student has one tutor for each course, and a tutor teaches one course.",
+   "Hobbies have nothing to do with tutors."
+  ],
+  "text": "roll,name,dept,hod,course,tutor,hobby\n1,Asha,CSE,Dr. Iyer,Maths,Rao,\"chess, music\"\n1,Asha,CSE,Dr. Iyer,Physics,Khan,\"chess, music\"\n2,Ravi,CSE,Dr. Iyer,Maths,Rao,cricket\n2,Ravi,CSE,Dr. Iyer,Physics,Sen,cricket\n3,Meena,ECE,Dr. Bose,Maths,Das,\"music, painting\"\n3,Meena,ECE,Dr. Bose,Physics,Khan,\"music, painting\"\n4,Imran,ECE,Dr. Bose,Maths,Das,chess"
+ },
+ {
+  "id": "books",
+  "name": "Teachers and books (4NF)",
+  "note": "The classic question for 4NF: every teacher of a course uses all its books.",
+  "fds": "",
+  "M": [
+   {
+    "x": [
+     "course"
+    ],
+    "y": [
+     "teacher"
+    ],
+    "say": "The books of a course are fixed, whoever teaches it."
+   }
+  ],
+  "rules": [
+   "A course has several teachers.",
+   "A course has several books, the same for every teacher."
+  ],
+  "text": "course,teacher,book\nDBMS,Iyer,Tables and Keys\nDBMS,Iyer,The Patient Query\nDBMS,Rao,Tables and Keys\nDBMS,Rao,The Patient Query\nC,Rao,C for the First Year\nC,Das,C for the First Year\nNetworks,Khan,Wires and Waves\nNetworks,Khan,Packets at Work"
+ },
+ {
+  "id": "dealers",
+  "name": "Shops, brands, items (5NF)",
+  "note": "The classic question for 5NF: it can be split only into three tables, never into two.",
+  "fds": "",
+  "J": [
+   [
+    [
+     "shop",
+     "brand"
+    ],
+    [
+     "brand",
+     "item"
+    ],
+    [
+     "shop",
+     "item"
+    ]
+   ]
+  ],
+  "rules": [
+   "If a shop sells a brand, and the brand makes an item, and the shop sells this kind of item, then the shop sells this item of this brand."
+  ],
+  "text": "shop,brand,item\nAnand,Nova,phone\nAnand,Nova,laptop\nAnand,Kite,phone\nBharti,Nova,phone\nCity,Kite,phone\nCity,Kite,printer"
+ },
+ {
+  "id": "history",
+  "name": "Salary history (6NF)",
+  "note": "Facts that change at different times. This is what 6NF was made for.",
+  "fds": "emp, from -> to, salary, city, dept",
+  "period": [
+   "from",
+   "to"
+  ],
+  "rules": [
+   "Each row is true from one day until another. An empty end means: until now.",
+   "Salary, city and department change on different days."
+  ],
+  "text": "emp,from,to,salary,city,dept\nLata,2022-01-01,2023-04-01,30000,Jabalpur,Sales\nLata,2023-04-01,2023-09-01,34000,Jabalpur,Sales\nLata,2023-09-01,2024-04-01,34000,Bhopal,Sales\nLata,2024-04-01,,38000,Bhopal,Sales\nOmkar,2022-06-01,2023-06-01,28000,Indore,Accounts\nOmkar,2023-06-01,2024-01-01,28000,Indore,Research\nOmkar,2024-01-01,,33000,Indore,Research"
+ },
+ {
+  "id": "marks",
+  "name": "Marks register (3NF)",
+  "note": "The usual exam question. It is finished early.",
+  "fds": "roll -> student; course -> title, teacher; teacher -> room; roll, course -> marks",
+  "rules": [
+   "A course has one title and one teacher.",
+   "A teacher has one room.",
+   "A student has one mark in each course."
+  ],
+  "text": "roll,student,course,title,teacher,room,marks\n1,Asha,CS301,Database Systems,Dr. Iyer,A12,88\n1,Asha,CS201,Data Structures,Prof. Rao,A14,91\n2,Ravi,CS301,Database Systems,Dr. Iyer,A12,64\n2,Ravi,CS201,Data Structures,Prof. Rao,A14,39\n3,Meena,EC101,Digital Electronics,Dr. Khan,B02,74\n3,Meena,CS301,Database Systems,Dr. Iyer,A12,64\n4,Imran,CS301,Database Systems,Dr. Iyer,A12,72\n4,Imran,CS101,Programming in C,Prof. Rao,A14,58\n5,Kiran,CS101,Programming in C,Prof. Rao,A14,35\n6,Asha,DS201,Statistics,Dr. Joshi,C07,81"
  }
 ];
