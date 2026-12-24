@@ -30,6 +30,8 @@ export const PROGRAM_PAGES = [
   { tool: 'rowcall', dir: 'queries', slug: 'dbms-lab-queries', group: ['Classic lab questions', 'Change the data'], label: 'SQL: classic DBMS lab queries' },
   { tool: 'rowcall', dir: 'queries', slug: 'plsql-programs', group: 'PL/SQL', label: 'SQL: PL/SQL blocks, cursors, procedures' },
   { tool: 'rowcall', dir: 'queries', slug: 'oracle-queries', group: 'Oracle queries', label: 'SQL: Oracle queries' },
+  { tool: 'rowcall', dir: 'queries', slug: 'postgresql-queries', group: ['PostgreSQL', 'JSON and arrays'], label: 'SQL: PostgreSQL and JSON' },
+  { tool: 'rowcall', dir: 'queries', slug: 'sql-for-machine-learning', group: ['SQL for machine learning', 'Vectors and AI search'], label: 'SQL: machine learning and pgvector' },
   { tool: 'rowcall', dir: 'queries', slug: 'transactions-triggers', group: 'Transactions and triggers', label: 'SQL: transactions and triggers' },
   { tool: 'rowcall', dir: 'queries', slug: 'find-the-mistake', group: 'Find the mistake', label: 'SQL: queries with a mistake' },
 ];

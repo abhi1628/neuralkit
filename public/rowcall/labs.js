@@ -1,4 +1,4 @@
-// Made by build.mjs from content/tasks.mjs. Edit that file, then run: node build.mjs
+// Made by build.mjs from content/tasks.mjs and content/pgtasks.mjs. Edit that file, then run: node build.mjs
 export const labs = [
  {
   "id": "all",
@@ -3719,5 +3719,1383 @@ export const labs = [
    "n": 4
   },
   "answer": "SELECT issue_id\nFROM issue\nWHERE returned > due OR (returned IS NULL AND due < '2025-03-01');"
+ },
+ {
+  "id": "pgcast",
+  "group": "PostgreSQL",
+  "db": "college",
+  "pg": true,
+  "name": "Types and casts",
+  "note": "Show name and born of each student, and the year of birth as a whole number, as y. Use EXTRACT and the cast ::integer.",
+  "answer": "SELECT name, born, EXTRACT(year FROM born)::integer AS y\nFROM student;",
+  "try": "Try SELECT '12' + 1 and SELECT 'a'::integer. Which one fails, and why?",
+  "viva": [
+   "What does ::integer do?",
+   "It is the short form of CAST(x AS integer). PostgreSQL checks types strictly, so a text is not silently turned into a number."
+  ],
+  "out": {
+   "cols": [
+    "name",
+    "born",
+    "y"
+   ],
+   "rows": [
+    [
+     "Asha Verma",
+     "2005-03-14",
+     2005
+    ],
+    [
+     "Ravi Kumar",
+     "2004-11-02",
+     2004
+    ],
+    [
+     "Meena Shah",
+     "2005-07-21",
+     2005
+    ],
+    [
+     "Imran Ali",
+     "2005-01-09",
+     2005
+    ],
+    [
+     "Kiran Bose",
+     "2004-08-30",
+     2004
+    ],
+    [
+     "Pooja Singh",
+     "2006-02-17",
+     2006
+    ],
+    [
+     "Rahul Jain",
+     "2005-05-05",
+     2005
+    ],
+    [
+     "Sana Mirza",
+     "2005-09-12",
+     2005
+    ]
+   ],
+   "n": 14
+  }
+ },
+ {
+  "id": "ilike",
+  "group": "PostgreSQL",
+  "db": "college",
+  "pg": true,
+  "name": "ILIKE and patterns",
+  "note": "Show the names of all students that contain 'sh', in capital or small letters.",
+  "answer": "SELECT name\nFROM student\nWHERE name ILIKE '%sh%';",
+  "try": "Write it with the operator ~* and a regular expression.",
+  "viva": [
+   "What is the difference between LIKE and ILIKE?",
+   "LIKE looks at capital and small letters, ILIKE does not. ILIKE belongs to PostgreSQL only."
+  ],
+  "alt": [
+   "INSERT INTO student (roll, name) VALUES (901, 'SHYAM'), (902, 'Ishan'), (903, 'S. Hari')"
+  ],
+  "out": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Asha Verma"
+    ],
+    [
+     "Meena Shah"
+    ],
+    [
+     "Nisha Rao"
+    ],
+    [
+     "Yash Gupta"
+    ]
+   ],
+   "n": 4
+  }
+ },
+ {
+  "id": "filter",
+  "group": "PostgreSQL",
+  "db": "company",
+  "pg": true,
+  "name": "Several totals with FILTER",
+  "note": "Show for each deptno the number of all employees as n and of those who earn 40000 or more as well_paid. Use FILTER.",
+  "answer": "SELECT deptno, count(*) AS n,\n       count(*) FILTER (WHERE sal >= 40000) AS well_paid\nFROM emp\nGROUP BY deptno;",
+  "try": "Write it with sum(CASE …) so that it also runs in Oracle.",
+  "viva": [
+   "What does FILTER do?",
+   "It gives one aggregate its own condition. The other columns still count all rows of the group."
+  ],
+  "alt": [
+   "UPDATE emp SET sal = 40000 WHERE empno = 1012",
+   "UPDATE emp SET deptno = NULL WHERE empno IN (1003, 1004)"
+  ],
+  "out": {
+   "cols": [
+    "deptno",
+    "n",
+    "well_paid"
+   ],
+   "rows": [
+    [
+     20,
+     5,
+     3
+    ],
+    [
+     30,
+     5,
+     1
+    ],
+    [
+     null,
+     1,
+     0
+    ],
+    [
+     10,
+     3,
+     2
+    ]
+   ],
+   "n": 4
+  }
+ },
+ {
+  "id": "distincton",
+  "group": "PostgreSQL",
+  "db": "company",
+  "pg": true,
+  "name": "The first row of each group",
+  "note": "Show for each department its best paid employee: deptno, ename, sal. With equal salaries take the smaller empno. Use DISTINCT ON.",
+  "answer": "SELECT DISTINCT ON (deptno) deptno, ename, sal\nFROM emp\nORDER BY deptno, sal DESC, empno;",
+  "try": "Write it with row_number() and compare the length.",
+  "viva": [
+   "What does DISTINCT ON (x) keep?",
+   "The first row for each value of x. ORDER BY decides which one is the first."
+  ],
+  "alt": [
+   "UPDATE emp SET sal = 90000 WHERE empno IN (1011, 1012, 1005)"
+  ],
+  "out": {
+   "cols": [
+    "deptno",
+    "ename",
+    "sal"
+   ],
+   "rows": [
+    [
+     10,
+     "Lata",
+     95000
+    ],
+    [
+     20,
+     "Joseph",
+     62000
+    ],
+    [
+     30,
+     "Kabir",
+     58000
+    ],
+    [
+     null,
+     "Omkar",
+     15000
+    ]
+   ],
+   "n": 4
+  }
+ },
+ {
+  "id": "stringagg",
+  "group": "PostgreSQL",
+  "db": "company",
+  "pg": true,
+  "name": "Names in one line",
+  "note": "Show dname and all names of its employees in one text, sorted by name and separated by a comma and a blank, as people. Leave out departments without employees.",
+  "answer": "SELECT d.dname, string_agg(e.ename, ', ' ORDER BY e.ename) AS people\nFROM dept d\nJOIN emp e ON e.deptno = d.deptno\nGROUP BY d.dname;",
+  "try": "Use array_agg and look at the difference.",
+  "viva": [
+   "What is the name of this function elsewhere?",
+   "LISTAGG in Oracle and GROUP_CONCAT in MySQL."
+  ],
+  "alt": [
+   "UPDATE emp SET deptno = 10 WHERE deptno = 20"
+  ],
+  "out": {
+   "cols": [
+    "dname",
+    "people"
+   ],
+   "rows": [
+    [
+     "Accounts",
+     "Lata, Meenal, Rekha"
+    ],
+    [
+     "Research",
+     "Anil, Jaya, Joseph, Lalit, Suresh"
+    ],
+    [
+     "Sales",
+     "Bina, Gopal, Kabir, Kamal, Mohini"
+    ]
+   ],
+   "n": 3
+  }
+ },
+ {
+  "id": "lateral",
+  "group": "PostgreSQL",
+  "db": "company",
+  "pg": true,
+  "name": "Two best of each department with LATERAL",
+  "note": "Show dname, ename and sal of the two best paid employees of each department. With equal salaries take the smaller empno. Use a LATERAL subquery with LIMIT 2.",
+  "answer": "SELECT d.dname, x.ename, x.sal\nFROM dept d\nCROSS JOIN LATERAL (SELECT ename, sal FROM emp e WHERE e.deptno = d.deptno ORDER BY sal DESC, empno LIMIT 2) x;",
+  "try": "Keep departments without employees with LEFT JOIN LATERAL … ON true.",
+  "viva": [
+   "What does LATERAL allow?",
+   "A subquery in FROM may use columns of the tables before it. It runs once for each of their rows."
+  ],
+  "alt": [
+   "UPDATE emp SET sal = 50000"
+  ],
+  "out": {
+   "cols": [
+    "dname",
+    "ename",
+    "sal"
+   ],
+   "rows": [
+    [
+     "Accounts",
+     "Lata",
+     95000
+    ],
+    [
+     "Accounts",
+     "Meenal",
+     55000
+    ],
+    [
+     "Research",
+     "Joseph",
+     62000
+    ],
+    [
+     "Research",
+     "Anil",
+     48000
+    ],
+    [
+     "Sales",
+     "Kabir",
+     58000
+    ],
+    [
+     "Sales",
+     "Kamal",
+     30000
+    ]
+   ],
+   "n": 6
+  }
+ },
+ {
+  "id": "genseries",
+  "group": "PostgreSQL",
+  "db": "ml",
+  "pg": true,
+  "name": "A calendar without gaps",
+  "note": "Show every day from 1 to 5 March 2025 as day, and the number of events on it as n, also 0. The day counts in the time zone Asia/Kolkata. Use generate_series.",
+  "answer": "SELECT d::date AS day, count(e.id) AS n\nFROM generate_series(date '2025-03-01', date '2025-03-05', interval '1 day') d\nLEFT JOIN event e ON (e.at AT TIME ZONE 'Asia/Kolkata')::date = d::date\nGROUP BY d\nORDER BY d;",
+  "try": "Show the hours of one day in the same way.",
+  "viva": [
+   "Why is a series needed here?",
+   "GROUP BY makes groups only for days that occur. A day without events would be missing."
+  ],
+  "ordered": true,
+  "alt": [
+   "DELETE FROM event WHERE id IN (5, 6, 7)",
+   "INSERT INTO event VALUES (50, 1, '2025-03-01 23:30+00', '{}')"
+  ],
+  "out": {
+   "cols": [
+    "day",
+    "n"
+   ],
+   "rows": [
+    [
+     "2025-03-01",
+     3
+    ],
+    [
+     "2025-03-02",
+     2
+    ],
+    [
+     "2025-03-03",
+     2
+    ],
+    [
+     "2025-03-04",
+     1
+    ],
+    [
+     "2025-03-05",
+     2
+    ]
+   ],
+   "n": 5
+  }
+ },
+ {
+  "id": "upsert",
+  "group": "PostgreSQL",
+  "db": "college",
+  "pg": true,
+  "name": "Insert or update",
+  "note": "Course CS101 gets the mark 77 for roll 1, whether the row exists or not. Write one statement that works in both cases: INSERT … ON CONFLICT … DO UPDATE.",
+  "answer": "INSERT INTO enrol (roll, code, marks)\nVALUES (1, 'CS101', 77)\nON CONFLICT (roll, code) DO UPDATE SET marks = EXCLUDED.marks;",
+  "try": "Use DO NOTHING instead. When is that useful?",
+  "viva": [
+   "What is EXCLUDED?",
+   "The row that could not be inserted because its key was already there."
+  ],
+  "check": [
+   [
+    "SELECT * FROM enrol",
+    "the table enrol"
+   ]
+  ]
+ },
+ {
+  "id": "returning",
+  "group": "PostgreSQL",
+  "db": "company",
+  "pg": true,
+  "name": "See what was changed",
+  "note": "Raise the salaries of department 20 by 10 percent and show empno and the new sal of the changed rows with the same statement.",
+  "answer": "UPDATE emp SET sal = sal * 1.1\nWHERE deptno = 20\nRETURNING empno, sal;",
+  "try": "Delete two rows and return them.",
+  "viva": [
+   "What is RETURNING good for?",
+   "It gives back the changed rows without a second query, for example a new number from a sequence."
+  ],
+  "check": [
+   [
+    "SELECT empno, sal FROM emp",
+    "the salaries"
+   ]
+  ]
+ },
+ {
+  "id": "matview",
+  "group": "PostgreSQL",
+  "db": "college",
+  "pg": true,
+  "name": "A materialized view",
+  "note": "Create the materialized view best(code, top) with the highest mark of each course that has marks. It stores the result.",
+  "answer": "CREATE MATERIALIZED VIEW best AS SELECT code, max(marks) AS top\nFROM enrol\nWHERE marks IS NOT NULL\nGROUP BY code;",
+  "try": "Change a mark. When does the view know about it?",
+  "viva": [
+   "What is the difference between a view and a materialized view?",
+   "A view stores only the query, a materialized view also the result. It is quick, but old until REFRESH MATERIALIZED VIEW."
+  ],
+  "check": [
+   [
+    "SELECT code, top FROM best",
+    "the view best"
+   ],
+   [
+    "UPDATE enrol SET marks = 100",
+    "a change of all marks"
+   ],
+   [
+    "SELECT code, top FROM best",
+    "best before REFRESH, it must still hold the old values"
+   ],
+   [
+    "REFRESH MATERIALIZED VIEW best",
+    "REFRESH"
+   ],
+   [
+    "SELECT code, top FROM best",
+    "best after REFRESH"
+   ]
+  ]
+ },
+ {
+  "id": "grant",
+  "group": "PostgreSQL",
+  "db": "college",
+  "pg": true,
+  "name": "Users and rights",
+  "note": "Create the role clerk. It may read the table student and change only the column city. It may do nothing else.",
+  "answer": "CREATE ROLE clerk;\nGRANT SELECT, UPDATE (city) ON student TO clerk;",
+  "try": "Try it: SET ROLE clerk; then change a name. RESET ROLE brings you back.",
+  "viva": [
+   "What is the difference between GRANT and REVOKE?",
+   "GRANT gives a right, REVOKE takes it away. At the start a new role has no rights on your tables."
+  ],
+  "check": [
+   [
+    "SET ROLE clerk; SELECT count(*) FROM student",
+    "reading as clerk"
+   ],
+   [
+    "SET ROLE clerk; UPDATE student SET city = 'Pune' WHERE roll = 1",
+    "changing a city as clerk"
+   ],
+   [
+    "SET ROLE clerk; UPDATE student SET name = 'X' WHERE roll = 1",
+    "changing a name as clerk"
+   ],
+   [
+    "SET ROLE clerk; DELETE FROM student",
+    "deleting as clerk"
+   ],
+   [
+    "SET ROLE clerk; SELECT * FROM teacher",
+    "reading teachers as clerk"
+   ]
+  ]
+ },
+ {
+  "id": "rls",
+  "group": "PostgreSQL",
+  "db": "company",
+  "pg": true,
+  "name": "Rights on single rows",
+  "note": "The role boss10 may read emp, but only the rows of department 10. Create the role, give it SELECT, enable row level security on emp and create a policy.",
+  "answer": "CREATE ROLE boss10;\nGRANT SELECT ON emp TO boss10;\nALTER TABLE emp ENABLE ROW LEVEL SECURITY;\nCREATE POLICY only10 ON emp FOR SELECT TO boss10 USING (deptno = 10);",
+  "try": "What does boss10 see if you forget the policy?",
+  "viva": [
+   "What is row level security?",
+   "The table itself decides for each role which rows are visible. The condition is added to every query."
+  ],
+  "check": [
+   [
+    "SET ROLE boss10; SELECT empno FROM emp",
+    "what boss10 sees"
+   ],
+   [
+    "SET ROLE boss10; DELETE FROM emp",
+    "deleting as boss10"
+   ],
+   [
+    "SELECT count(*) FROM emp",
+    "what the owner sees"
+   ]
+  ]
+ },
+ {
+  "id": "plpgsql",
+  "group": "PostgreSQL",
+  "db": "company",
+  "pg": true,
+  "name": "A function in PL/pgSQL",
+  "note": "Create the function raise_sal(p_no integer, p_pct numeric) returning numeric. It raises the salary by the percentage and returns the new one. For an unknown number it raises an exception.",
+  "answer": "CREATE FUNCTION raise_sal(p_no integer, p_pct numeric) RETURNS numeric\nLANGUAGE plpgsql AS $$\nDECLARE\n  v_sal numeric;\nBEGIN\n  UPDATE emp SET sal = sal * (1 + p_pct / 100)\n  WHERE empno = p_no\n  RETURNING sal INTO v_sal;\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'No employee %', p_no;\n  END IF;\n  RETURN v_sal;\nEND;\n$$;",
+  "try": "Add RAISE NOTICE with the old and the new salary.",
+  "viva": [
+   "What do the signs $$ mean?",
+   "They are quotes for a long text. So single quotes inside the function need no doubling."
+  ],
+  "check": [
+   [
+    "SELECT raise_sal(1012, 10)",
+    "raise_sal(1012, 10)"
+   ],
+   [
+    "SELECT raise_sal(5, 10)",
+    "raise_sal(5, 10), a number that does not exist"
+   ],
+   [
+    "SELECT empno, sal FROM emp",
+    "the salaries"
+   ]
+  ]
+ },
+ {
+  "id": "pgtrigger",
+  "group": "PostgreSQL",
+  "db": "company",
+  "pg": true,
+  "name": "A trigger with a function",
+  "note": "In PostgreSQL a trigger calls a function. Make the name of every new or changed employee begin and stay in capital letters: ename = upper(ename).",
+  "answer": "CREATE FUNCTION big_name() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  NEW.ename := upper(NEW.ename);\n  RETURN NEW;\nEND;\n$$;\nCREATE TRIGGER emp_name\nBEFORE INSERT OR UPDATE ON emp\nFOR EACH ROW EXECUTE FUNCTION big_name();",
+  "try": "What happens if the function returns NULL?",
+  "viva": [
+   "What does a BEFORE trigger function return?",
+   "The row that is written, usually NEW. If it returns NULL, the row is skipped."
+  ],
+  "check": [
+   [
+    "INSERT INTO emp (empno, ename) VALUES (2001, 'kiran')",
+    "a new row"
+   ],
+   [
+    "UPDATE emp SET ename = ename WHERE empno = 1001",
+    "a change"
+   ],
+   [
+    "SELECT empno, ename FROM emp",
+    "the names"
+   ]
+  ]
+ },
+ {
+  "id": "fulltext",
+  "group": "PostgreSQL",
+  "db": "college",
+  "pg": true,
+  "name": "Search in text",
+  "note": "Find the courses whose title contains the word program in any form, such as programming. Show code and title. Use to_tsvector and to_tsquery with 'english'.",
+  "answer": "SELECT code, title\nFROM course\nWHERE to_tsvector('english', title) @@ to_tsquery('english', 'program');",
+  "try": "Search for 'data & structure'.",
+  "viva": [
+   "What does to_tsvector do?",
+   "It cuts a text into words and reduces them to their stem, so programming and programs both become program."
+  ],
+  "alt": [
+   "INSERT INTO course (code, title) VALUES ('X1', 'Programs for children'), ('X2', 'A program'), ('X3', 'Progress in science')"
+  ],
+  "out": {
+   "cols": [
+    "code",
+    "title"
+   ],
+   "rows": [
+    [
+     "CS101",
+     "Programming in C"
+    ]
+   ],
+   "n": 1
+  }
+ },
+ {
+  "id": "jsonget",
+  "group": "JSON and arrays",
+  "db": "ml",
+  "pg": true,
+  "name": "Read from JSON",
+  "note": "Show id, the type and the amount as a number, for all events of type buy. The column data holds JSON.",
+  "answer": "SELECT id, data ->> 'type' AS type, (data ->> 'amount')::numeric AS amount\nFROM event\nWHERE data ->> 'type' = 'buy';",
+  "try": "What is the difference between -> and ->> ?",
+  "viva": [
+   "What is jsonb?",
+   "JSON in a prepared binary form. It is quick to search and can have an index."
+  ],
+  "alt": [
+   "INSERT INTO event VALUES (60, 1, now(), '{\"type\": \"buy\"}'), (61, 2, now(), '{\"amount\": 5}')"
+  ],
+  "out": {
+   "cols": [
+    "id",
+    "type",
+    "amount"
+   ],
+   "rows": [
+    [
+     2,
+     "buy",
+     450
+    ],
+    [
+     4,
+     "buy",
+     1200
+    ],
+    [
+     7,
+     "buy",
+     80
+    ],
+    [
+     8,
+     "buy",
+     300
+    ]
+   ],
+   "n": 4
+  }
+ },
+ {
+  "id": "jsonhas",
+  "group": "JSON and arrays",
+  "db": "ml",
+  "pg": true,
+  "name": "JSON that contains something",
+  "note": "Which customers have bought on a phone? Show each cust_id once. Use the operator @>.",
+  "answer": "SELECT DISTINCT cust_id\nFROM event\nWHERE data @> '{\"type\": \"buy\", \"device\": \"phone\"}';",
+  "try": "Create a GIN index on data. For which operator is it made?",
+  "viva": [
+   "What does a @> b mean?",
+   "a contains b: every key and value of b is also in a."
+  ],
+  "alt": [
+   "INSERT INTO event VALUES (60, 9, now(), '{\"device\": \"phone\", \"type\": \"buy\"}'), (61, 8, now(), '{\"type\": \"buy\", \"device\": \"tablet\"}')"
+  ],
+  "out": {
+   "cols": [
+    "cust_id"
+   ],
+   "rows": [
+    [
+     3
+    ],
+    [
+     12
+    ]
+   ],
+   "n": 2
+  }
+ },
+ {
+  "id": "unnest",
+  "group": "JSON and arrays",
+  "db": "ml",
+  "pg": true,
+  "name": "From a list to rows",
+  "note": "How often was each item bought? The key items holds a list. Show item and n.",
+  "answer": "SELECT item, count(*) AS n\nFROM event\nCROSS JOIN LATERAL jsonb_array_elements_text(data -> 'items') AS item\nGROUP BY item;",
+  "try": "Show the item together with the name of the customer.",
+  "viva": [
+   "What does jsonb_array_elements_text do?",
+   "It makes one row from each element of a list."
+  ],
+  "alt": [
+   "INSERT INTO event VALUES (60, 9, now(), '{\"items\": [\"pen\", \"pen\"]}')"
+  ],
+  "out": {
+   "cols": [
+    "item",
+    "n"
+   ],
+   "rows": [
+    [
+     "pen",
+     2
+    ],
+    [
+     "bag",
+     1
+    ],
+    [
+     "paper",
+     1
+    ],
+    [
+     "ink",
+     2
+    ]
+   ],
+   "n": 4
+  }
+ },
+ {
+  "id": "jsonmake",
+  "group": "JSON and arrays",
+  "db": "ml",
+  "pg": true,
+  "name": "Make JSON",
+  "note": "Make one JSON object for each plan with the keys plan and people. people is the number of customers. Call the column j.",
+  "answer": "SELECT jsonb_build_object('plan', plan, 'people', count(*)) AS j\nFROM customer\nGROUP BY plan;",
+  "try": "Collect everything into one list with jsonb_agg.",
+  "viva": [
+   "When should you use columns and not JSON?",
+   "When every row has the same facts. Columns have types, rules and foreign keys."
+  ],
+  "alt": [
+   "DELETE FROM customer WHERE cust_id = 0; UPDATE customer SET plan = 'max' WHERE cust_id < 8"
+  ],
+  "out": {
+   "cols": [
+    "j"
+   ],
+   "rows": [
+    [
+     "{\"plan\": \"basic\", \"people\": 7}"
+    ],
+    [
+     "{\"plan\": \"max\", \"people\": 6}"
+    ],
+    [
+     "{\"plan\": \"plus\", \"people\": 7}"
+    ]
+   ],
+   "n": 3
+  }
+ },
+ {
+  "id": "median",
+  "group": "SQL for machine learning",
+  "db": "ml",
+  "pg": true,
+  "name": "Fill gaps with the median",
+  "note": "Some customers have no bill. Show cust_id and bill, and in place of NULL the median of all known bills. Round nothing.",
+  "answer": "SELECT cust_id, coalesce(bill::float8, (SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY bill) FROM customer)) AS bill\nFROM customer;",
+  "try": "Use the median of the same plan instead.",
+  "viva": [
+   "Why the median and not the average?",
+   "One very large value pulls the average up, but hardly moves the median."
+  ],
+  "alt": [
+   "UPDATE customer SET bill = 9000 WHERE cust_id IN (1, 2)",
+   "UPDATE customer SET bill = NULL WHERE cust_id > 5"
+  ],
+  "out": {
+   "cols": [
+    "cust_id",
+    "bill"
+   ],
+   "rows": [
+    [
+     1,
+     199
+    ],
+    [
+     2,
+     479
+    ],
+    [
+     3,
+     429
+    ],
+    [
+     4,
+     299
+    ],
+    [
+     5,
+     459
+    ],
+    [
+     6,
+     859
+    ],
+    [
+     7,
+     299
+    ],
+    [
+     8,
+     409
+    ]
+   ],
+   "n": 20
+  }
+ },
+ {
+  "id": "zscore",
+  "group": "SQL for machine learning",
+  "db": "ml",
+  "pg": true,
+  "name": "Standardize a feature",
+  "note": "Show cust_id and z, the standardized months: (months - average) / standard deviation. Use window functions and stddev_samp.",
+  "answer": "SELECT cust_id, (months - avg(months) OVER ()) / stddev_samp(months) OVER () AS z\nFROM customer;",
+  "try": "Scale to 0 up to 1 with min and max.",
+  "viva": [
+   "Why are features standardized?",
+   "Otherwise a feature with large numbers, such as the bill, counts more than one with small numbers, such as calls."
+  ],
+  "alt": [
+   "UPDATE customer SET months = months * 3 WHERE cust_id < 6"
+  ],
+  "out": {
+   "cols": [
+    "cust_id",
+    "z"
+   ],
+   "rows": [
+    [
+     1,
+     "-0.73393446152530062993"
+    ],
+    [
+     2,
+     1.8014754964711925
+    ],
+    [
+     3,
+     -1.0675410349458918
+    ],
+    [
+     4,
+     "-0.20016394405235471725"
+    ],
+    [
+     5,
+     1.7347541817870742
+    ],
+    [
+     6,
+     "-1.0008197202617736"
+    ],
+    [
+     7,
+     "-0.60049183215706415176"
+    ],
+    [
+     8,
+     "0.13344262936823647817"
+    ]
+   ],
+   "n": 20
+  }
+ },
+ {
+  "id": "onehot",
+  "group": "SQL for machine learning",
+  "db": "ml",
+  "pg": true,
+  "name": "One-hot encoding",
+  "note": "A model needs numbers. Show cust_id and three columns is_basic, is_plus and is_max with 1 or 0.",
+  "answer": "SELECT cust_id, (plan = 'basic')::int AS is_basic, (plan = 'plus')::int AS is_plus, (plan = 'max')::int AS is_max\nFROM customer;",
+  "try": "Which of the three columns could be left out without losing anything?",
+  "viva": [
+   "What is one-hot encoding?",
+   "One column for each category, with 1 in exactly one of them."
+  ],
+  "alt": [
+   "UPDATE customer SET plan = 'max' WHERE cust_id < 9"
+  ],
+  "out": {
+   "cols": [
+    "cust_id",
+    "is_basic",
+    "is_plus",
+    "is_max"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     1,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     1
+    ],
+    [
+     4,
+     1,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     1,
+     0
+    ],
+    [
+     6,
+     0,
+     0,
+     1
+    ],
+    [
+     7,
+     1,
+     0,
+     0
+    ],
+    [
+     8,
+     0,
+     1,
+     0
+    ]
+   ],
+   "n": 20
+  }
+ },
+ {
+  "id": "split",
+  "group": "SQL for machine learning",
+  "db": "ml",
+  "pg": true,
+  "name": "Train and test, stratified",
+  "note": "Split the customers: inside each value of has_left, number the rows by cust_id. Every fifth row (5, 10, …) is 'test', the others are 'train'. Show cust_id and part.",
+  "answer": "SELECT cust_id, CASE WHEN row_number() OVER (PARTITION BY has_left ORDER BY cust_id) % 5 = 0 THEN 'test' ELSE 'train' END AS part\nFROM customer;",
+  "try": "Order by md5(cust_id::text) for a mixed but repeatable split.",
+  "viva": [
+   "What does stratified mean?",
+   "Both parts have about the same share of each class."
+  ],
+  "alt": [
+   "UPDATE customer SET has_left = NOT has_left WHERE cust_id < 9"
+  ],
+  "out": {
+   "cols": [
+    "cust_id",
+    "part"
+   ],
+   "rows": [
+    [
+     2,
+     "train"
+    ],
+    [
+     4,
+     "train"
+    ],
+    [
+     5,
+     "train"
+    ],
+    [
+     8,
+     "train"
+    ],
+    [
+     10,
+     "test"
+    ],
+    [
+     11,
+     "train"
+    ],
+    [
+     12,
+     "train"
+    ],
+    [
+     14,
+     "train"
+    ]
+   ],
+   "n": 20
+  }
+ },
+ {
+  "id": "confusion",
+  "group": "SQL for machine learning",
+  "db": "ml",
+  "pg": true,
+  "name": "The confusion matrix",
+  "note": "The model says \"leaves\" if score >= 0.5. Count tp, fp, fn and tn in one row.",
+  "answer": "SELECT count(*) FILTER (WHERE actual AND score >= 0.5) AS tp,\n       count(*) FILTER (WHERE NOT actual AND score >= 0.5) AS fp,\n       count(*) FILTER (WHERE actual AND score < 0.5) AS fn,\n       count(*) FILTER (WHERE NOT actual AND score < 0.5) AS tn\nFROM prediction;",
+  "try": "Try the limit 0.3. Which numbers grow?",
+  "viva": [
+   "What is a false positive?",
+   "The model says yes, and the truth is no."
+  ],
+  "alt": [
+   "UPDATE prediction SET score = 0.5 WHERE cust_id < 6",
+   "UPDATE prediction SET actual = NOT actual WHERE cust_id > 10"
+  ],
+  "out": {
+   "cols": [
+    "tp",
+    "fp",
+    "fn",
+    "tn"
+   ],
+   "rows": [
+    [
+     4,
+     1,
+     4,
+     11
+    ]
+   ],
+   "n": 1
+  }
+ },
+ {
+  "id": "precision",
+  "group": "SQL for machine learning",
+  "db": "ml",
+  "pg": true,
+  "name": "Precision and recall",
+  "note": "With the limit 0.5, show precision = tp / (tp + fp) and recall = tp / (tp + fn), both as numbers between 0 and 1. If nobody is predicted, precision is NULL.",
+  "answer": "WITH c AS (SELECT count(*) FILTER (WHERE actual AND score >= 0.5)::float8 AS tp,\n       count(*) FILTER (WHERE score >= 0.5) AS yes,\n       count(*) FILTER (WHERE actual) AS pos FROM prediction) SELECT tp / nullif(yes, 0) AS precision, tp / nullif(pos, 0) AS recall\nFROM c;",
+  "try": "Add the F1 value.",
+  "viva": [
+   "When is recall more important than precision?",
+   "When missing a case is expensive, for example an illness or a fraud."
+  ],
+  "alt": [
+   "UPDATE prediction SET score = 0.1",
+   "UPDATE prediction SET score = 0.9 WHERE cust_id < 12"
+  ],
+  "out": {
+   "cols": [
+    "precision",
+    "recall"
+   ],
+   "rows": [
+    [
+     0.8,
+     0.5
+    ]
+   ],
+   "n": 1
+  }
+ },
+ {
+  "id": "auc",
+  "group": "SQL for machine learning",
+  "db": "ml",
+  "pg": true,
+  "name": "AUC by counting pairs",
+  "note": "Take every pair of one customer who left and one who stayed. The AUC is the share of pairs in which the one who left has the higher score. Equal scores count half. Show it as auc.",
+  "answer": "SELECT avg(CASE WHEN p.score > n.score THEN 1.0 WHEN p.score = n.score THEN 0.5 ELSE 0 END) AS auc\nFROM prediction p\nJOIN prediction n ON p.actual AND NOT n.actual;",
+  "try": "What is the AUC of a model that guesses?",
+  "viva": [
+   "What does an AUC of 0.5 mean?",
+   "The model orders the cases no better than a coin."
+  ],
+  "alt": [
+   "UPDATE prediction SET score = 0.4 WHERE cust_id < 12",
+   "UPDATE prediction SET score = 1 - score"
+  ],
+  "out": {
+   "cols": [
+    "auc"
+   ],
+   "rows": [
+    [
+     "0.94791666666666666667"
+    ]
+   ],
+   "n": 1
+  }
+ },
+ {
+  "id": "regression",
+  "group": "SQL for machine learning",
+  "db": "ml",
+  "pg": true,
+  "name": "A straight line",
+  "note": "Fit bill = slope * months + intercept over all customers with a bill. Show slope, intercept and r2.",
+  "answer": "SELECT regr_slope(bill, months) AS slope, regr_intercept(bill, months) AS intercept, regr_r2(bill, months) AS r2\nFROM customer;",
+  "try": "Calculate the prediction for 24 months.",
+  "viva": [
+   "What does r2 tell?",
+   "Which share of the variation is explained by the line. 1 is perfect, 0 is nothing."
+  ],
+  "alt": [
+   "UPDATE customer SET bill = 100 + 7 * months"
+  ],
+  "out": {
+   "cols": [
+    "slope",
+    "intercept",
+    "r2"
+   ],
+   "rows": [
+    [
+     1.7076014301259137,
+     467.02891341520285,
+     0.009186092903982942
+    ]
+   ],
+   "n": 1
+  }
+ },
+ {
+  "id": "lagfeature",
+  "group": "SQL for machine learning",
+  "db": "ml",
+  "pg": true,
+  "name": "Yesterday as a feature",
+  "note": "For a forecast, show day, sold, the sales of the day before as yesterday, and the average of the three days before (without today) as avg3.",
+  "answer": "SELECT day, sold, lag(sold) OVER (ORDER BY day) AS yesterday, avg(sold) OVER (ORDER BY day ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS avg3\nFROM daily;",
+  "try": "Why would it be a mistake to include today in the average?",
+  "viva": [
+   "What is data leakage?",
+   "The model gets information in training that it won't have when it is used, such as the value to be predicted."
+  ],
+  "alt": [
+   "UPDATE daily SET sold = sold * 2 WHERE sold > 20"
+  ],
+  "out": {
+   "cols": [
+    "day",
+    "sold",
+    "yesterday",
+    "avg3"
+   ],
+   "rows": [
+    [
+     "2025-03-01",
+     12,
+     null,
+     null
+    ],
+    [
+     "2025-03-02",
+     15,
+     12,
+     "12.0000000000000000"
+    ],
+    [
+     "2025-03-03",
+     11,
+     15,
+     "13.5000000000000000"
+    ],
+    [
+     "2025-03-04",
+     18,
+     11,
+     "12.6666666666666667"
+    ],
+    [
+     "2025-03-05",
+     22,
+     18,
+     "14.6666666666666667"
+    ],
+    [
+     "2025-03-06",
+     30,
+     22,
+     "17.0000000000000000"
+    ],
+    [
+     "2025-03-07",
+     28,
+     30,
+     "23.3333333333333333"
+    ],
+    [
+     "2025-03-08",
+     14,
+     28,
+     "26.6666666666666667"
+    ]
+   ],
+   "n": 14
+  }
+ },
+ {
+  "id": "nearest",
+  "group": "Vectors and AI search",
+  "db": "ml",
+  "pg": true,
+  "name": "The nearest neighbours",
+  "note": "Each article has an embedding of four numbers. Somebody searches for something with the vector [0.9, 0.4, 0, 0]. Show id and title of the 3 nearest articles by cosine distance, the nearest first.",
+  "answer": "SELECT id, title\nFROM article\nORDER BY emb <=> '[0.9,0.4,0,0]'\nLIMIT 3;",
+  "try": "Use <-> (straight distance). Does the order change?",
+  "viva": [
+   "What is an embedding?",
+   "A list of numbers that a model makes from a text or picture. Things with a similar meaning get similar numbers."
+  ],
+  "ordered": true,
+  "alt": [
+   "UPDATE article SET emb = '[0.9,0.4,0,0]' WHERE id = 7",
+   "DELETE FROM article WHERE id IN (1, 3)"
+  ],
+  "out": {
+   "cols": [
+    "id",
+    "title"
+   ],
+   "rows": [
+    [
+     1,
+     "Training for your first 10 km run"
+    ],
+    [
+     3,
+     "What runners eat before a race"
+    ],
+    [
+     2,
+     "How a leg spinner grips the ball"
+    ]
+   ],
+   "n": 3
+  }
+ },
+ {
+  "id": "similar",
+  "group": "Vectors and AI search",
+  "db": "ml",
+  "pg": true,
+  "name": "Articles like this one",
+  "note": "Show title and the cosine similarity (1 minus the distance) as similar, for the 3 articles most similar to article 3. Leave out article 3 itself.",
+  "answer": "SELECT a.title, 1 - (a.emb <=> q.emb) AS similar\nFROM article a, article q\nWHERE q.id = 3 AND a.id <> 3\nORDER BY a.emb <=> q.emb\nLIMIT 3;",
+  "try": "Do it for every article with LATERAL.",
+  "viva": [
+   "What does a cosine similarity of 1 mean?",
+   "Both vectors point in the same direction. Their length does not matter."
+  ],
+  "ordered": true,
+  "alt": [
+   "DELETE FROM article WHERE id = 1"
+  ],
+  "out": {
+   "cols": [
+    "title",
+    "similar"
+   ],
+   "rows": [
+    [
+     "Training for your first 10 km run",
+     0.8502779518344059
+    ],
+    [
+     "How a leg spinner grips the ball",
+     0.7466803778047926
+    ],
+    [
+     "A quick poha for busy mornings",
+     0.7194648495132212
+    ]
+   ],
+   "n": 3
+  }
+ },
+ {
+  "id": "hybrid",
+  "group": "Vectors and AI search",
+  "db": "ml",
+  "pg": true,
+  "name": "Search with a condition",
+  "note": "Find the 2 articles nearest to [0.1, 0.8, 0, 0.5] that have at most 600 words. Show title and words, the nearest first.",
+  "answer": "SELECT title, words\nFROM article\nWHERE words <= 600\nORDER BY emb <=> '[0.1,0.8,0,0.5]'\nLIMIT 2;",
+  "try": "Why is this harder for a separate vector database?",
+  "viva": [
+   "Why keep vectors in PostgreSQL?",
+   "Vectors, ordinary columns, joins, rights and transactions are in one place."
+  ],
+  "ordered": true,
+  "alt": [
+   "UPDATE article SET words = 900 WHERE id = 12"
+  ],
+  "out": {
+   "cols": [
+    "title",
+    "words"
+   ],
+   "rows": [
+    [
+     "Street food walks in Indore",
+     520
+    ],
+    [
+     "A quick poha for busy mornings",
+     300
+    ]
+   ],
+   "n": 2
+  }
+ },
+ {
+  "id": "centroid",
+  "group": "Vectors and AI search",
+  "db": "ml",
+  "pg": true,
+  "name": "The middle of a topic",
+  "note": "Show for each topic the average of its embeddings as middle.",
+  "answer": "SELECT topic, avg(emb) AS middle\nFROM article\nGROUP BY topic;",
+  "try": "Which article lies farthest from the middle of its topic?",
+  "viva": [
+   "What is a centroid?",
+   "The average of all points of a group. K-means moves such centres until nothing changes."
+  ],
+  "alt": [
+   "UPDATE article SET topic = 'food' WHERE id = 12"
+  ],
+  "out": {
+   "cols": [
+    "topic",
+    "middle"
+   ],
+   "rows": [
+    [
+     "computers",
+     "[0.20333333,0.023333333,0.91,0.056666665]"
+    ],
+    [
+     "travel",
+     "[0.086666666,0.33666667,0.05,0.8566667]"
+    ],
+    [
+     "food",
+     "[0.03333333,0.9266667,0.06333333,0.16666666]"
+    ],
+    [
+     "sport",
+     "[0.8666667,0.2866667,0.053333335,0.08333333]"
+    ]
+   ],
+   "n": 4
+  }
+ },
+ {
+  "id": "knn",
+  "group": "Vectors and AI search",
+  "db": "ml",
+  "pg": true,
+  "name": "Classify with 3 neighbours",
+  "note": "Which topic fits a new text with the vector [0.5, 0.1, 0.8, 0]? Take its 3 nearest neighbours by cosine distance and show the topic that occurs most often among them.",
+  "answer": "SELECT topic\nFROM (SELECT topic FROM article ORDER BY emb <=> '[0.5,0.1,0.8,0]' LIMIT 3) x\nGROUP BY topic\nORDER BY count(*) DESC, topic\nLIMIT 1;",
+  "try": "What could go wrong with k = 2?",
+  "viva": [
+   "How does k-NN learn?",
+   "It doesn't. It keeps all examples and looks at the nearest ones when it is asked."
+  ],
+  "alt": [
+   "UPDATE article SET emb = '[0.5,0.1,0.8,0]', topic = 'sport' WHERE id IN (10, 11)",
+   "UPDATE article SET topic = 'sport' WHERE id = 9"
+  ],
+  "out": {
+   "cols": [
+    "topic"
+   ],
+   "rows": [
+    [
+     "computers"
+    ]
+   ],
+   "n": 1
+  }
+ },
+ {
+  "id": "hnsw",
+  "group": "Vectors and AI search",
+  "db": "ml",
+  "pg": true,
+  "name": "An index for vectors",
+  "note": "Create the index article_emb on article for the cosine distance, with the method hnsw.",
+  "answer": "CREATE INDEX article_emb ON article USING hnsw (emb vector_cosine_ops);",
+  "try": "With 12 rows PostgreSQL ignores it. Why is that right?",
+  "viva": [
+   "What is the price of an HNSW index?",
+   "It finds nearly always, but not always, the exact neighbours. In return it looks at a small part of the rows."
+  ],
+  "check": [
+   [
+    "SELECT a.amname, pg_get_indexdef(i.oid) LIKE '%vector_cosine_ops%' AS cosine FROM pg_class i JOIN pg_am a ON a.oid = i.relam WHERE i.relname = 'article_emb'",
+    "the index article_emb"
+   ]
+  ]
  }
 ];

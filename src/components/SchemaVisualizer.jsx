@@ -254,7 +254,7 @@ export default function SchemaVisualizer() {
     const win = window.open('', '_blank');
     try {
       const create = sql.replace(/^\s*--.*$/gm, '').split(/;\s*(?:\n|$)/).filter((q) => /^\s*CREATE\s+TABLE/i.test(q)).map((q) => `${q.trim()};`).join('\n');
-      const zip = new Blob([JSON.stringify({ t: create, n: 'My schema' })]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      const zip = new Blob([JSON.stringify({ t: create, n: 'My schema', e: /\b(big|small)?serial\b|\bpublic\.|\bnow\(\)|::|\bjsonb?\b|\btimestamptz\b|with time zone|\buuid\b/i.test(create) ? 'pg' : 'lite' })]).stream().pipeThrough(new CompressionStream('deflate-raw'));
       const bytes = new Uint8Array(await new Response(zip).arrayBuffer());
       const code = btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       trackEvent('tool_selected', { tool_name: 'RowCall from schema' });

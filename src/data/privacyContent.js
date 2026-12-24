@@ -31,7 +31,7 @@ export const SECTIONS = [
     title: "3. Cookies and similar storage",
     body: [
       "Our own site stores a few settings in your browser (for example light or dark theme, and code you typed in the Playground) so they are there next time. These never leave your device.",
-      "The lab tools RegWire, BusStop, PatchCord, ProbeTip, CaseTrail and RowCall run entirely in your browser. What you build there is saved only in your browser. Files that you open in CaseTrail or RowCall are read in your browser and are never uploaded. They are stored only if you press Save, and then only in your browser or in a file on your device. If you use Share, your work is placed inside the link itself, so anyone you give the link to can open it.",
+      "The lab tools RegWire, BusStop, PatchCord, ProbeTip, CaseTrail and RowCall run entirely in your browser. What you build there is saved only in your browser. Files that you open in CaseTrail or RowCall are read in your browser and are never uploaded. CaseTrail stores them only if you press Save. RowCall keeps your databases in your browser until you delete them under My databases. Nothing leaves your device. If you use Share, your work is placed inside the link itself, so anyone you give the link to can open it.",
       "Google Analytics uses cookies to count visits and see which pages are used, from which countries, on which devices. We use these numbers only in aggregate to improve the site.",
       "Our visitor counter does not use cookies and does not store your IP address. It keeps a daily-changing, one-way code so a refresh isn't counted twice.",
     ],
