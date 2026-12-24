@@ -176,7 +176,7 @@ export const RGPV = [
       ['II', 'DDL, DML, complex queries, joins, indexing', [['select', 'SELECT'], ['joins', 'Joins'], ['groups', 'Groups'], ['subqueries', 'Subqueries'], ['changing-data', 'DDL and DML']]],
       ['II', 'Relational algebra with division and outer union', [['algebra', 'Relational algebra']]],
       ['II', 'Tuple and domain relational calculus', [['calculus', 'Relational calculus']]],
-      ['III', 'Functional and multivalued dependencies, normal forms', [['dependencies', 'Dependencies and keys'], ['normal-forms', 'Normal forms']]],
+      ['III', 'Functional and multivalued dependencies, normal forms', [['dependencies', 'Dependencies and keys'], ['normal-forms', 'Normal forms'], ['higher-forms', '4NF, 5NF and 6NF']]],
       ['III', 'Decomposition, lossless join, preservation, null values and dangling tuples', [['decomposition', 'Splitting without loss']]],
       ['III', 'Query optimization: steps, algorithms, heuristics, cost', [['query-processing', 'Query processing']]],
       ['IV', 'Transactions, conflict and view serializability, recoverability', [['transactions', 'Transactions'], ['serializability', 'Serializability']]],

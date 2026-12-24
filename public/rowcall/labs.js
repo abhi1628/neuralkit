@@ -1307,6 +1307,21 @@ export const labs = [
    "Why does COUNT(*) give 1 for an empty department?",
    "The LEFT JOIN makes one row with NULLs for it, and COUNT(*) counts that row."
   ],
+  "iv": {
+   "n": 32,
+   "part": "Totals and tables turned round",
+   "level": 1,
+   "trap": "SELECT d.name, count(*)\nFROM department d\nLEFT JOIN student s ON s.dept_id = d.dept_id\nGROUP BY d.dept_id;",
+   "why": "For an empty department LEFT JOIN makes one row with NULL, and count(*) counts this row.",
+   "ways": [],
+   "follow": [
+    [
+     "What do count(*), count(x) and count(DISTINCT x) count?",
+     "Rows, rows where x is not NULL, and different values of x."
+    ]
+   ],
+   "now": true
+  },
   "out": {
    "cols": [
     "name",
@@ -1464,6 +1479,19 @@ export const labs = [
    "Why do sums become too large after a join?",
    "An order with 2 items and 2 payments gives 4 rows, so every amount is counted twice."
   ],
+  "iv": {
+   "n": 33,
+   "part": "Totals and tables turned round",
+   "level": 2,
+   "why": "",
+   "ways": [],
+   "follow": [
+    [
+     "How do you notice such a mistake?",
+     "Compare the total with a simple sum over one table. If it is larger, rows were doubled by a join."
+    ]
+   ]
+  },
   "out": {
    "cols": [
     "order_id",
@@ -1600,6 +1628,21 @@ export const labs = [
    "What is a correlated subquery?",
    "It uses a value from the outer row, so in principle it runs again for every row."
   ],
+  "iv": {
+   "n": 4,
+   "part": "Salaries and ranks",
+   "level": 2,
+   "trap": "SELECT ename, deptno, max(sal) AS sal\nFROM emp\nWHERE deptno IS NOT NULL\nGROUP BY deptno;",
+   "why": "ename is not in GROUP BY. Most databases refuse this. SQLite shows one name, even if two people earn the maximum.",
+   "ways": [],
+   "follow": [
+    [
+     "How does it look with a window function?",
+     "max(sal) OVER (PARTITION BY deptno) next to each row, then compare outside."
+    ]
+   ],
+   "now": false
+  },
   "out": {
    "cols": [
     "ename",
@@ -1677,6 +1720,23 @@ export const labs = [
    "Why is NOT EXISTS safer than NOT IN?",
    "One NULL in the list makes NOT IN unknown for every row. NOT EXISTS only asks whether a row was found."
   ],
+  "iv": {
+   "n": 22,
+   "part": "Joins and missing partners",
+   "level": 2,
+   "trap": "SELECT ename\nFROM emp\nWHERE empno NOT IN (SELECT mgr\n  FROM emp);",
+   "why": "One NULL in the list is enough: the comparison is never true, and the result is empty.",
+   "ways": [
+    "SELECT ename\nFROM emp e\nWHERE NOT EXISTS (SELECT 1\n  FROM emp x\n  WHERE x.mgr = e.empno);"
+   ],
+   "follow": [
+    [
+     "Does IN have the same trap?",
+     "No. One true comparison is enough for IN. An unknown one next to it does no harm."
+    ]
+   ],
+   "now": true
+  },
   "out": {
    "cols": [
     "ename"
@@ -1758,6 +1818,23 @@ export const labs = [
    "Which operator of relational algebra answers \"for all\"?",
    "Division. SQL has no word for it, so it is written with a double NOT EXISTS or by counting."
   ],
+  "iv": {
+   "n": 27,
+   "part": "Joins and missing partners",
+   "level": 3,
+   "trap": "SELECT s.name\nFROM student s\nJOIN enrol e ON e.roll = s.roll\nJOIN course c ON c.code = e.code\nWHERE c.dept_id = 1\nGROUP BY s.roll\nHAVING count(*) = 3;",
+   "why": "The number 3 is right today. If the department gets a fourth course, the query is wrong, and nobody notices.",
+   "ways": [
+    "SELECT s.name\nFROM student s\nWHERE (SELECT count(*)\n  FROM enrol e\n  JOIN course c ON c.code = e.code\n  WHERE e.roll = s.roll AND c.dept_id = 1) = (SELECT count(*)\n  FROM course\n  WHERE dept_id = 1);"
+   ],
+   "follow": [
+    [
+     "What is the operation called in relational algebra?",
+     "Division."
+    ]
+   ],
+   "now": false
+  },
   "out": {
    "cols": [
     "name"
@@ -1791,6 +1868,23 @@ export const labs = [
    "How do you find the n-th highest value without LIMIT?",
    "Count how many different values are higher: it is the value with exactly n - 1 above it."
   ],
+  "iv": {
+   "n": 2,
+   "part": "Salaries and ranks",
+   "level": 1,
+   "trap": "SELECT sal\nFROM emp\nORDER BY sal DESC\nLIMIT 1 OFFSET 2;",
+   "why": "Without DISTINCT, equal salaries take several places.",
+   "ways": [
+    "SELECT DISTINCT sal\nFROM (SELECT sal, dense_rank() OVER (ORDER BY sal DESC) AS r\n  FROM emp\n  WHERE sal IS NOT NULL)\nWHERE r = 3;"
+   ],
+   "follow": [
+    [
+     "What is the difference between rank and dense_rank here?",
+     "After two equal values rank leaves out a number, so there may be no row with rank 3."
+    ]
+   ],
+   "now": false
+  },
   "out": {
    "cols": [
     "sal"
@@ -1845,6 +1939,19 @@ export const labs = [
    "What stops a recursive query?",
    "It ends when a round finds no new rows."
   ],
+  "iv": {
+   "n": 41,
+   "part": "Trees",
+   "level": 3,
+   "why": "",
+   "ways": [],
+   "follow": [
+    [
+     "What stops the recursion?",
+     "A round that finds no new row. If the data has a circle, it never stops, so count the levels or remember the way."
+    ]
+   ]
+  },
   "out": {
    "cols": [
     "ename"
@@ -1992,6 +2099,21 @@ export const labs = [
    "What is the difference between RANK and DENSE_RANK?",
    "After two first places RANK goes on with 3, DENSE_RANK with 2."
   ],
+  "iv": {
+   "n": 9,
+   "part": "Salaries and ranks",
+   "level": 1,
+   "trap": "SELECT ename, sal, row_number() OVER (ORDER BY sal DESC)\nFROM emp;",
+   "why": "Two people with the same salary get different places.",
+   "ways": [],
+   "follow": [
+    [
+     "Name the three functions and the result for 9, 7, 7, 5.",
+     "row_number: 1, 2, 3, 4. rank: 1, 2, 2, 4. dense_rank: 1, 2, 2, 3."
+    ]
+   ],
+   "now": true
+  },
   "out": {
    "cols": [
     "ename",
@@ -2118,6 +2240,21 @@ export const labs = [
    "Which rows does a window with ORDER BY contain?",
    "All rows from the first up to the present one, together with rows that are equal in the order."
   ],
+  "iv": {
+   "n": 34,
+   "part": "Totals and tables turned round",
+   "level": 2,
+   "trap": "SELECT made_on, amount, sum(amount) OVER ()\nFROM entry\nWHERE acc_no = 13;",
+   "why": "Without ORDER BY in the window each row shows the total of all rows.",
+   "ways": [],
+   "follow": [
+    [
+     "What happens with two entries on one day if you sort only by the day?",
+     "Both get the same total, because the default window includes all rows of the same day. Add entry_id."
+    ]
+   ],
+   "now": true
+  },
   "out": {
    "cols": [
     "made_on",
@@ -2403,6 +2540,23 @@ export const labs = [
     "the table list"
    ]
   ],
+  "iv": {
+   "n": 11,
+   "part": "Repeats and cleaning",
+   "level": 2,
+   "why": "",
+   "ways": [],
+   "follow": [
+    [
+     "How do you find out first what would be deleted?",
+     "Write a SELECT with the same WHERE and look at the rows."
+    ],
+    [
+     "And if the table has no key at all?",
+     "Oracle and SQLite have rowid, PostgreSQL has ctid. Or copy the different rows into a new table."
+    ]
+   ]
+  },
   "answer": "DELETE\nFROM list\nWHERE rowid NOT IN (SELECT min(rowid) FROM list GROUP BY name, city);"
  },
  {
@@ -3103,6 +3257,19 @@ export const labs = [
     "the view tree"
    ]
   ],
+  "iv": {
+   "n": 42,
+   "part": "Trees",
+   "level": 2,
+   "why": "",
+   "ways": [],
+   "follow": [
+    [
+     "How does it look without CONNECT BY?",
+     "WITH RECURSIVE: first the row without a manager with level 1, then everybody whose manager is already found, with level + 1."
+    ]
+   ]
+  },
   "answer": "CREATE VIEW tree AS SELECT LEVEL AS lv, ename\nFROM emp START WITH mgr IS NULL CONNECT BY PRIOR empno = mgr;"
  },
  {
@@ -3319,6 +3486,21 @@ export const labs = [
    "Into ON. In WHERE it also removes the rows that the LEFT JOIN has just kept."
   ],
   "start": "SELECT s.name, e.marks\nFROM student s LEFT JOIN enrol e ON e.roll = s.roll\nWHERE e.code = 'CS301';",
+  "iv": {
+   "n": 23,
+   "part": "Joins and missing partners",
+   "level": 1,
+   "trap": "SELECT s.name, e.marks\nFROM student s LEFT JOIN enrol e ON e.roll = s.roll\nWHERE e.code = 'CS301';",
+   "why": "",
+   "ways": [],
+   "follow": [
+    [
+     "How do ON and WHERE differ in a LEFT JOIN?",
+     "ON decides who is a partner. WHERE runs afterwards and can drop the rows that LEFT JOIN has kept."
+    ]
+   ],
+   "now": true
+  },
   "out": {
    "cols": [
     "name",
@@ -3719,6 +3901,1504 @@ export const labs = [
    "n": 4
   },
   "answer": "SELECT issue_id\nFROM issue\nWHERE returned > due OR (returned IS NULL AND due < '2025-03-01');"
+ },
+ {
+  "id": "iv-second",
+  "group": "Interview: Salaries and ranks",
+  "db": "company",
+  "name": "The second highest salary",
+  "note": "Show the second highest of the different salaries as sal. If there is none, show NULL and not an empty result.",
+  "try": "How do you change it to the n-th highest?",
+  "viva": [
+   "How do you change it to the n-th highest?",
+   "With dense_rank() = n, or with OFFSET n - 1 on the different salaries."
+  ],
+  "iv": {
+   "n": 1,
+   "part": "Salaries and ranks",
+   "level": 1,
+   "trap": "SELECT sal\nFROM emp\nORDER BY sal DESC\nLIMIT 1 OFFSET 1;",
+   "why": "If two people share the highest salary, the second row is the highest salary again. And with a single salary the result is empty, not NULL.",
+   "ways": [
+    "SELECT (SELECT DISTINCT sal\n  FROM emp\n  ORDER BY sal DESC\n  LIMIT 1 OFFSET 1) AS sal;",
+    "SELECT max(sal) AS sal\nFROM (SELECT sal, dense_rank() OVER (ORDER BY sal DESC) AS r\n  FROM emp\n  WHERE sal IS NOT NULL)\nWHERE r = 2;"
+   ],
+   "follow": [
+    [
+     "How do you change it to the n-th highest?",
+     "With dense_rank() = n, or with OFFSET n - 1 on the different salaries."
+    ],
+    [
+     "Why does max() give NULL and not an empty result?",
+     "An aggregate without GROUP BY always gives exactly one row."
+    ]
+   ],
+   "now": false
+  },
+  "out": {
+   "cols": [
+    "sal"
+   ],
+   "rows": [
+    [
+     62000
+    ]
+   ],
+   "n": 1
+  },
+  "answer": "SELECT max(sal) AS sal\nFROM emp\nWHERE sal < (SELECT max(sal)\n  FROM emp);"
+ },
+ {
+  "id": "iv-top3",
+  "group": "Interview: Salaries and ranks",
+  "db": "company",
+  "name": "Top three salaries of each department",
+  "note": "Show deptno, ename and sal of everybody whose salary is one of the three highest different salaries of the department. Leave out employees without a department.",
+  "try": "When would you use row_number after all?",
+  "viva": [
+   "When would you use row_number after all?",
+   "When exactly three rows are wanted, for example three winners. Then a second sort column must decide."
+  ],
+  "iv": {
+   "n": 3,
+   "part": "Salaries and ranks",
+   "level": 2,
+   "trap": "SELECT deptno, ename, sal\nFROM (SELECT deptno, ename, sal, row_number() OVER (PARTITION BY deptno ORDER BY sal DESC) AS r\n  FROM emp\n  WHERE deptno IS NOT NULL)\nWHERE r <= 3;",
+   "why": "row_number gives equal salaries different numbers. Somebody with the same salary as the third is dropped, and which one is a matter of chance.",
+   "ways": [
+    "SELECT e.deptno, e.ename, e.sal\nFROM emp e\nWHERE e.deptno IS NOT NULL AND (SELECT count(DISTINCT x.sal)\n  FROM emp x\n  WHERE x.deptno = e.deptno AND x.sal > e.sal) < 3;"
+   ],
+   "follow": [
+    [
+     "When would you use row_number after all?",
+     "When exactly three rows are wanted, for example three winners. Then a second sort column must decide."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "deptno",
+    "ename",
+    "sal"
+   ],
+   "rows": [
+    [
+     10,
+     "Lata",
+     95000
+    ],
+    [
+     10,
+     "Meenal",
+     55000
+    ],
+    [
+     10,
+     "Rekha",
+     23000
+    ],
+    [
+     20,
+     "Joseph",
+     62000
+    ],
+    [
+     20,
+     "Anil",
+     48000
+    ],
+    [
+     20,
+     "Lalit",
+     48000
+    ],
+    [
+     20,
+     "Jaya",
+     22000
+    ],
+    [
+     30,
+     "Kabir",
+     58000
+    ]
+   ],
+   "n": 11
+  },
+  "answer": "SELECT deptno, ename, sal\nFROM (SELECT deptno, ename, sal, dense_rank() OVER (PARTITION BY deptno ORDER BY sal DESC) AS r\n  FROM emp\n  WHERE deptno IS NOT NULL)\nWHERE r <= 3;"
+ },
+ {
+  "id": "iv-boss",
+  "group": "Interview: Salaries and ranks",
+  "db": "interview",
+  "name": "Earns more than the manager",
+  "note": "The table staff holds id, name, salary and boss. Show the name of everybody who earns more than the own manager.",
+  "try": "What happens to somebody without a boss?",
+  "viva": [
+   "What happens to somebody without a boss?",
+   "boss is NULL, so there is no partner and the row is dropped. That is right here."
+  ],
+  "iv": {
+   "n": 5,
+   "part": "Salaries and ranks",
+   "level": 1,
+   "trap": "SELECT e.name\nFROM staff e\nJOIN staff m ON e.id = m.boss\nWHERE e.salary > m.salary;",
+   "why": "The join goes the wrong way round: here e is the manager. Read the condition aloud: the id of m is the boss of e.",
+   "ways": [
+    "SELECT name\nFROM staff e\nWHERE salary > (SELECT salary\n  FROM staff m\n  WHERE m.id = e.boss);"
+   ],
+   "follow": [
+    [
+     "What happens to somebody without a boss?",
+     "boss is NULL, so there is no partner and the row is dropped. That is right here."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Tanu"
+    ],
+    [
+     "Zoya"
+    ]
+   ],
+   "n": 2
+  },
+  "answer": "SELECT e.name\nFROM staff e\nJOIN staff m ON m.id = e.boss\nWHERE e.salary > m.salary;"
+ },
+ {
+  "id": "iv-own",
+  "group": "Interview: Salaries and ranks",
+  "db": "company",
+  "name": "Above the average of the own department",
+  "note": "Show ename, deptno and sal of everybody who earns more than the average of the own department.",
+  "try": "Which version is quicker on a large table?",
+  "viva": [
+   "Which version is quicker on a large table?",
+   "Usually the window function. It goes through the table once. The correlated subquery may run for every row, unless the optimizer turns it into a join."
+  ],
+  "iv": {
+   "n": 6,
+   "part": "Salaries and ranks",
+   "level": 2,
+   "trap": "SELECT ename, deptno, sal\nFROM emp\nWHERE deptno IS NOT NULL AND sal > (SELECT avg(sal)\n  FROM emp);",
+   "why": "This compares with the average of the whole company. The inner query must know the department of the outer row.",
+   "ways": [
+    "SELECT ename, deptno, sal\nFROM emp e\nWHERE sal > (SELECT avg(sal)\n  FROM emp x\n  WHERE x.deptno = e.deptno);"
+   ],
+   "follow": [
+    [
+     "Which version is quicker on a large table?",
+     "Usually the window function. It goes through the table once. The correlated subquery may run for every row, unless the optimizer turns it into a join."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "ename",
+    "deptno",
+    "sal"
+   ],
+   "rows": [
+    [
+     "Lata",
+     10,
+     95000
+    ],
+    [
+     "Joseph",
+     20,
+     62000
+    ],
+    [
+     "Anil",
+     20,
+     48000
+    ],
+    [
+     "Lalit",
+     20,
+     48000
+    ],
+    [
+     "Kabir",
+     30,
+     58000
+    ]
+   ],
+   "n": 5
+  },
+  "answer": "SELECT ename, deptno, sal\nFROM (SELECT ename, deptno, sal, avg(sal) OVER (PARTITION BY deptno) AS m\n  FROM emp\n  WHERE deptno IS NOT NULL)\nWHERE sal > m;"
+ },
+ {
+  "id": "iv-median",
+  "group": "Interview: Salaries and ranks",
+  "db": "company",
+  "name": "The median salary",
+  "note": "Show the median of all salaries as median. With an even number of people it is the average of the two in the middle.",
+  "try": "Does your database have a function for it?",
+  "viva": [
+   "Does your database have a function for it?",
+   "PostgreSQL and Oracle have percentile_cont(0.5) WITHIN GROUP (ORDER BY sal)."
+  ],
+  "iv": {
+   "n": 7,
+   "part": "Salaries and ranks",
+   "level": 3,
+   "trap": "SELECT avg(sal) AS median\nFROM (SELECT DISTINCT sal, dense_rank() OVER (ORDER BY sal) AS r, (SELECT count(DISTINCT sal)\n    FROM emp) AS n\n  FROM emp\n  WHERE sal IS NOT NULL)\nWHERE r IN ((n + 1) / 2, (n + 2) / 2);",
+   "why": "With DISTINCT, a salary that ten people have counts only once. The median is about people, not about different values.",
+   "ways": [],
+   "follow": [
+    [
+     "Does your database have a function for it?",
+     "PostgreSQL and Oracle have percentile_cont(0.5) WITHIN GROUP (ORDER BY sal)."
+    ],
+    [
+     "Why do people ask for the median of salaries?",
+     "One very high salary moves the average, but not the median."
+    ]
+   ],
+   "now": false
+  },
+  "out": {
+   "cols": [
+    "median"
+   ],
+   "rows": [
+    [
+     28500
+    ]
+   ],
+   "n": 1
+  },
+  "answer": "SELECT avg(sal) AS median\nFROM (SELECT sal, row_number() OVER (ORDER BY sal) AS r, count(*) OVER () AS n\n  FROM emp\n  WHERE sal IS NOT NULL)\nWHERE r IN ((n + 1) / 2, (n + 2) / 2);"
+ },
+ {
+  "id": "iv-share",
+  "group": "Interview: Salaries and ranks",
+  "db": "company",
+  "name": "Share of the total",
+  "note": "Show deptno and the share of the department in all salaries in percent, rounded to one place, as share. Leave out employees without a department everywhere.",
+  "try": "What does sum(sum(sal)) OVER () mean?",
+  "viva": [
+   "What does sum(sum(sal)) OVER () mean?",
+   "The inner sum belongs to GROUP BY. The outer one is a window function that runs over the finished groups."
+  ],
+  "iv": {
+   "n": 8,
+   "part": "Salaries and ranks",
+   "level": 2,
+   "trap": "SELECT deptno, round(sum(sal) / sum(sum(sal)) OVER () * 100, 1) AS share\nFROM emp\nWHERE deptno IS NOT NULL\nGROUP BY deptno;",
+   "why": "Whole number divided by whole number is a whole number: 0. Multiply by 100.0 first.",
+   "ways": [
+    "SELECT deptno, round(100.0 * sum(sal) / (SELECT sum(sal) FROM emp WHERE deptno IS NOT NULL), 1) AS share\nFROM emp\nWHERE deptno IS NOT NULL\nGROUP BY deptno;"
+   ],
+   "follow": [
+    [
+     "What does sum(sum(sal)) OVER () mean?",
+     "The inner sum belongs to GROUP BY. The outer one is a window function that runs over the finished groups."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "deptno",
+    "share"
+   ],
+   "rows": [
+    [
+     10,
+     32
+    ],
+    [
+     20,
+     37.2
+    ],
+    [
+     30,
+     30.7
+    ]
+   ],
+   "n": 3
+  },
+  "answer": "SELECT deptno, round(100.0 * sum(sal) / sum(sum(sal)) OVER (), 1) AS share\nFROM emp\nWHERE deptno IS NOT NULL\nGROUP BY deptno;"
+ },
+ {
+  "id": "iv-dupmail",
+  "group": "Interview: Repeats and cleaning",
+  "db": "interview",
+  "name": "The same e-mail twice",
+  "note": "Which e-mail addresses occur more than once? Capital and small letters count as equal. Show the address in small letters as email.",
+  "try": "How do you stop it from happening again?",
+  "viva": [
+   "How do you stop it from happening again?",
+   "A unique index on lower(email). SQLite, PostgreSQL and Oracle can index an expression."
+  ],
+  "iv": {
+   "n": 10,
+   "part": "Repeats and cleaning",
+   "level": 1,
+   "trap": "SELECT lower(email) AS email\nFROM person\nGROUP BY email\nHAVING count(*) > 1;",
+   "why": "The groups are made with the original spelling, so Asha@x.in and asha@x.in land in two groups. Group by the same expression that you show.",
+   "ways": [
+    "SELECT DISTINCT lower(a.email) AS email\nFROM person a\nJOIN person b ON lower(a.email) = lower(b.email) AND a.id <> b.id;"
+   ],
+   "follow": [
+    [
+     "How do you stop it from happening again?",
+     "A unique index on lower(email). SQLite, PostgreSQL and Oracle can index an expression."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "email"
+   ],
+   "rows": [
+    [
+     "asha@mail.in"
+    ],
+    [
+     "ravi@mail.in"
+    ]
+   ],
+   "n": 2
+  },
+  "answer": "SELECT lower(email) AS email\nFROM person\nGROUP BY lower(email)\nHAVING count(*) > 1;"
+ },
+ {
+  "id": "iv-latest",
+  "group": "Interview: Repeats and cleaning",
+  "db": "interview",
+  "name": "The latest row of each user",
+  "note": "Show user_id, day and amount of the last purchase of each user. If there are two on the last day, take the one with the larger buy_id.",
+  "try": "How does PostgreSQL say it in one line?",
+  "viva": [
+   "How does PostgreSQL say it in one line?",
+   "SELECT DISTINCT ON (user_id) … ORDER BY user_id, day DESC, buy_id DESC."
+  ],
+  "iv": {
+   "n": 12,
+   "part": "Repeats and cleaning",
+   "level": 2,
+   "trap": "SELECT b.user_id, b.day, b.amount\nFROM buy b\nJOIN (SELECT user_id, max(day) AS d\n  FROM buy\n  GROUP BY user_id) m ON m.user_id = b.user_id AND m.d = b.day;",
+   "why": "Two purchases on the last day give two rows for this user.",
+   "ways": [
+    "SELECT user_id, day, amount\nFROM buy b\nWHERE NOT EXISTS (SELECT 1\n  FROM buy x\n  WHERE x.user_id = b.user_id AND (x.day > b.day OR x.day = b.day AND x.buy_id > b.buy_id));"
+   ],
+   "follow": [
+    [
+     "How does PostgreSQL say it in one line?",
+     "SELECT DISTINCT ON (user_id) … ORDER BY user_id, day DESC, buy_id DESC."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "user_id",
+    "day",
+    "amount"
+   ],
+   "rows": [
+    [
+     1,
+     "2025-02-14",
+     450
+    ],
+    [
+     2,
+     "2025-03-05",
+     250
+    ],
+    [
+     4,
+     "2025-03-09",
+     900
+    ],
+    [
+     5,
+     "2025-03-20",
+     400
+    ]
+   ],
+   "n": 4
+  },
+  "answer": "SELECT user_id, day, amount\nFROM (SELECT user_id, day, amount, row_number() OVER (PARTITION BY user_id ORDER BY day DESC, buy_id DESC) AS r\n  FROM buy)\nWHERE r = 1;"
+ },
+ {
+  "id": "iv-swap",
+  "group": "Interview: Repeats and cleaning",
+  "db": "interview",
+  "name": "Swap two values in one statement",
+  "note": "In app_user every 'free' plan must become 'paid', and every 'paid' plan 'free'. Use one UPDATE.",
+  "try": "Why does the single UPDATE not mix things up?",
+  "viva": [
+   "Why does the single UPDATE not mix things up?",
+   "All new values are calculated from the old rows. The order of the rows plays no role."
+  ],
+  "iv": {
+   "n": 13,
+   "part": "Repeats and cleaning",
+   "level": 1,
+   "trap": "UPDATE app_user SET plan = 'paid'\nWHERE plan = 'free';\nUPDATE app_user SET plan = 'free'\nWHERE plan = 'paid';",
+   "why": "After the first statement everybody is paid, and the second one makes everybody free.",
+   "ways": [],
+   "follow": [
+    [
+     "Why does the single UPDATE not mix things up?",
+     "All new values are calculated from the old rows. The order of the rows plays no role."
+    ]
+   ],
+   "now": false
+  },
+  "check": [
+   [
+    "SELECT user_id, plan FROM app_user",
+    "the plans"
+   ]
+  ],
+  "answer": "UPDATE app_user SET plan = CASE plan WHEN 'free' THEN 'paid' WHEN 'paid' THEN 'free' ELSE plan END;"
+ },
+ {
+  "id": "iv-missing",
+  "group": "Interview: Repeats and cleaning",
+  "db": "interview",
+  "name": "Which numbers are missing?",
+  "note": "The numbers in ticket_no should have no gaps. Show every missing number between the smallest and the largest as n.",
+  "try": "How would you show the gaps as ranges?",
+  "viva": [
+   "How would you show the gaps as ranges?",
+   "With lead(no): a gap goes from no + 1 to the next number - 1, wherever the next one is larger than no + 1."
+  ],
+  "iv": {
+   "n": 14,
+   "part": "Repeats and cleaning",
+   "level": 3,
+   "trap": "SELECT no + 1 AS n\nFROM ticket_no\nWHERE no + 1 NOT IN (SELECT no\n  FROM ticket_no) AND no < (SELECT max(no)\n  FROM ticket_no);",
+   "why": "This finds only the first number of each gap. If 7 and 8 are missing, it shows 7.",
+   "ways": [],
+   "follow": [
+    [
+     "How would you show the gaps as ranges?",
+     "With lead(no): a gap goes from no + 1 to the next number - 1, wherever the next one is larger than no + 1."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "n"
+   ],
+   "rows": [
+    [
+     6
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   "n": 3
+  },
+  "answer": "WITH RECURSIVE a(n) AS (SELECT min(no)\n  FROM ticket_no\n  UNION ALL SELECT n + 1\n  FROM a\n  WHERE n < (SELECT max(no) FROM ticket_no)) SELECT n\nFROM a\nWHERE n NOT IN (SELECT no\n  FROM ticket_no);"
+ },
+ {
+  "id": "iv-three",
+  "group": "Interview: Days in a row",
+  "db": "interview",
+  "name": "Three equal numbers in a row",
+  "note": "The table reading has id and num. Which numbers stand at least three times directly one after the other, ordered by id? Show each once as num. The ids have no gaps.",
+  "try": "What changes if the question is \"at least 10 in a row\"?",
+  "viva": [
+   "What changes if the question is \"at least 10 in a row\"?",
+   "Nobody writes ten lags. Then use the island trick: id minus row_number inside each num is constant within a run."
+  ],
+  "iv": {
+   "n": 15,
+   "part": "Days in a row",
+   "level": 2,
+   "trap": "SELECT num\nFROM reading\nGROUP BY num\nHAVING count(*) >= 3;",
+   "why": "It counts how often a number occurs anywhere, not in a row.",
+   "ways": [],
+   "follow": [
+    [
+     "What changes if the question is \"at least 10 in a row\"?",
+     "Nobody writes ten lags. Then use the island trick: id minus row_number inside each num is constant within a run."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "num"
+   ],
+   "rows": [
+    [
+     8
+    ]
+   ],
+   "n": 1
+  },
+  "answer": "SELECT DISTINCT num\nFROM (SELECT num, lag(num, 1) OVER (ORDER BY id) AS a, lag(num, 2) OVER (ORDER BY id) AS b\n  FROM reading)\nWHERE num = a AND num = b;"
+ },
+ {
+  "id": "iv-seats",
+  "group": "Interview: Days in a row",
+  "db": "interview",
+  "name": "Two free seats side by side",
+  "note": "Show seat_no of every free seat that has another free seat directly next to it (free = 'Y').",
+  "try": "And if there is a gangway between seat 5 and 6?",
+  "viva": [
+   "And if there is a gangway between seat 5 and 6?",
+   "Then the numbers are not enough. Store the row of the seat, and compare only inside a row."
+  ],
+  "iv": {
+   "n": 16,
+   "part": "Days in a row",
+   "level": 2,
+   "trap": "SELECT a.seat_no\nFROM seat a\nJOIN seat b ON abs(a.seat_no - b.seat_no) = 1\nWHERE a.free = 'Y' AND b.free = 'Y';",
+   "why": "A seat with free seats on both sides finds two partners and appears twice.",
+   "ways": [
+    "SELECT DISTINCT a.seat_no\nFROM seat a\nJOIN seat b ON b.seat_no IN (a.seat_no - 1, a.seat_no + 1)\nWHERE a.free = 'Y' AND b.free = 'Y';"
+   ],
+   "follow": [
+    [
+     "And if there is a gangway between seat 5 and 6?",
+     "Then the numbers are not enough. Store the row of the seat, and compare only inside a row."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "seat_no"
+   ],
+   "rows": [
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   "n": 5
+  },
+  "answer": "SELECT seat_no\nFROM seat s\nWHERE free = 'Y' AND EXISTS (SELECT 1\n  FROM seat x\n  WHERE x.free = 'Y' AND abs(x.seat_no - s.seat_no) = 1);"
+ },
+ {
+  "id": "iv-streak",
+  "group": "Interview: Days in a row",
+  "db": "interview",
+  "name": "The longest streak",
+  "note": "login holds one row for each user and day. Show user_id and the largest number of days in a row as days.",
+  "try": "Why does day minus row number work?",
+  "viva": [
+   "Why does day minus row number work?",
+   "Inside a streak both grow by one each day, so the difference stays the same. After a gap the day jumps, and the difference is a new one."
+  ],
+  "iv": {
+   "n": 17,
+   "part": "Days in a row",
+   "level": 3,
+   "trap": "SELECT user_id, count(*) AS days\nFROM login\nGROUP BY user_id;",
+   "why": "That is the number of all days, with and without gaps.",
+   "ways": [],
+   "follow": [
+    [
+     "Why does day minus row number work?",
+     "Inside a streak both grow by one each day, so the difference stays the same. After a gap the day jumps, and the difference is a new one."
+    ],
+    [
+     "What if a user can log in twice on one day?",
+     "Take the different days first, with SELECT DISTINCT user_id, day."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "user_id",
+    "days"
+   ],
+   "rows": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "n": 4
+  },
+  "answer": "SELECT user_id, max(n) AS days\nFROM (SELECT user_id, count(*) AS n\n  FROM (SELECT user_id, julianday(day) - row_number() OVER (PARTITION BY user_id ORDER BY day) AS g\n    FROM login)\n  GROUP BY user_id, g)\nGROUP BY user_id;"
+ },
+ {
+  "id": "iv-islands",
+  "group": "Interview: Days in a row",
+  "db": "interview",
+  "name": "Every streak with start and end",
+  "note": "Show for each unbroken series of login days user_id, its first day as starts, and its last day as ends.",
+  "try": "What is this family of questions called?",
+  "viva": [
+   "What is this family of questions called?",
+   "Gaps and islands. The series are the islands."
+  ],
+  "iv": {
+   "n": 18,
+   "part": "Days in a row",
+   "level": 3,
+   "trap": "SELECT user_id, min(day) AS starts, max(day) AS ends\nFROM login\nGROUP BY user_id;",
+   "why": "All streaks of a user are melted into one, across the gaps.",
+   "ways": [
+    "SELECT user_id, min(day) AS starts, max(day) AS ends\nFROM (SELECT user_id, day, sum(new) OVER (PARTITION BY user_id ORDER BY day) AS g\n  FROM (SELECT user_id, day, CASE WHEN julianday(day) - julianday(lag(day) OVER (PARTITION BY user_id ORDER BY day)) = 1 THEN 0 ELSE 1 END AS new\n    FROM login))\nGROUP BY user_id, g;"
+   ],
+   "follow": [
+    [
+     "What is this family of questions called?",
+     "Gaps and islands. The series are the islands."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "user_id",
+    "starts",
+    "ends"
+   ],
+   "rows": [
+    [
+     1,
+     "2025-03-01",
+     "2025-03-03"
+    ],
+    [
+     1,
+     "2025-03-06",
+     "2025-03-07"
+    ],
+    [
+     2,
+     "2025-03-01",
+     "2025-03-01"
+    ],
+    [
+     2,
+     "2025-03-04",
+     "2025-03-05"
+    ],
+    [
+     4,
+     "2025-03-02",
+     "2025-03-02"
+    ],
+    [
+     5,
+     "2025-03-03",
+     "2025-03-04"
+    ]
+   ],
+   "n": 6
+  },
+  "answer": "SELECT user_id, min(day) AS starts, max(day) AS ends\nFROM (SELECT user_id, day, julianday(day) - row_number() OVER (PARTITION BY user_id ORDER BY day) AS g\n  FROM login)\nGROUP BY user_id, g;"
+ },
+ {
+  "id": "iv-warmer",
+  "group": "Interview: Days in a row",
+  "db": "interview",
+  "name": "Warmer than the day before",
+  "note": "temp holds day and degree. On which days was it warmer than on the day before? Some days are missing in the table. Show day.",
+  "try": "How do you save the version with lag?",
+  "viva": [
+   "How do you save the version with lag?",
+   "Fetch the previous day too, and check that it is date(day, '-1 day')."
+  ],
+  "iv": {
+   "n": 19,
+   "part": "Days in a row",
+   "level": 1,
+   "trap": "SELECT day\nFROM (SELECT day, degree, lag(degree) OVER (ORDER BY day) AS before\n  FROM temp)\nWHERE degree > before;",
+   "why": "lag takes the previous row, not the previous day. After a missing day it compares with an older one.",
+   "ways": [],
+   "follow": [
+    [
+     "How do you save the version with lag?",
+     "Fetch the previous day too, and check that it is date(day, '-1 day')."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "day"
+   ],
+   "rows": [
+    [
+     "2025-05-02"
+    ],
+    [
+     "2025-05-06"
+    ]
+   ],
+   "n": 2
+  },
+  "answer": "SELECT a.day\nFROM temp a\nJOIN temp b ON b.day = date(a.day, '-1 day')\nWHERE a.degree > b.degree;"
+ },
+ {
+  "id": "iv-sessions",
+  "group": "Interview: Days in a row",
+  "db": "interview",
+  "name": "How many visits?",
+  "note": "click holds user_id and at. A new visit begins if the last click of the user is more than 30 minutes ago, or if there is none. Show user_id and the number of visits as visits.",
+  "try": "How do you get a number for each visit?",
+  "viva": [
+   "How do you get a number for each visit?",
+   "A running sum of the new marks: sum(new) OVER (PARTITION BY user_id ORDER BY at)."
+  ],
+  "iv": {
+   "n": 20,
+   "part": "Days in a row",
+   "level": 3,
+   "trap": "SELECT user_id, sum(CASE WHEN strftime('%s', at) - strftime('%s', before) > 1800 THEN 1 ELSE 0 END) AS visits\nFROM (SELECT user_id, at, lag(at) OVER (PARTITION BY user_id ORDER BY at) AS before\n  FROM click)\nGROUP BY user_id;",
+   "why": "The first click has no click before it, so the comparison is unknown and the first visit is not counted.",
+   "ways": [],
+   "follow": [
+    [
+     "How do you get a number for each visit?",
+     "A running sum of the new marks: sum(new) OVER (PARTITION BY user_id ORDER BY at)."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "user_id",
+    "visits"
+   ],
+   "rows": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "n": 3
+  },
+  "answer": "SELECT user_id, sum(new) AS visits\nFROM (SELECT user_id, CASE WHEN strftime('%s', at) - strftime('%s', lag(at) OVER (PARTITION BY user_id ORDER BY at)) <= 1800 THEN 0 ELSE 1 END AS new\n  FROM click)\nGROUP BY user_id;"
+ },
+ {
+  "id": "iv-never",
+  "group": "Interview: Joins and missing partners",
+  "db": "shop",
+  "name": "Customers who never ordered",
+  "note": "Show the name of every customer without any order.",
+  "try": "Which of the three ways do you prefer?",
+  "viva": [
+   "Which of the three ways do you prefer?",
+   "NOT EXISTS. It says what is meant, and NULL does no harm."
+  ],
+  "iv": {
+   "n": 21,
+   "part": "Joins and missing partners",
+   "level": 1,
+   "trap": "SELECT c.name\nFROM customer c\nLEFT JOIN orders o ON o.cust_id = c.cust_id\nWHERE o.status <> 'delivered';",
+   "why": "For customers without an order the status is NULL, and the comparison is not true. Exactly those people disappear.",
+   "ways": [
+    "SELECT name\nFROM customer c\nWHERE NOT EXISTS (SELECT 1\n  FROM orders o\n  WHERE o.cust_id = c.cust_id);",
+    "SELECT name\nFROM customer\nWHERE cust_id NOT IN (SELECT cust_id\n  FROM orders\n  WHERE cust_id IS NOT NULL);"
+   ],
+   "follow": [
+    [
+     "Which of the three ways do you prefer?",
+     "NOT EXISTS. It says what is meant, and NULL does no harm."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Farhan"
+    ]
+   ],
+   "n": 1
+  },
+  "answer": "SELECT c.name\nFROM customer c\nLEFT JOIN orders o ON o.cust_id = c.cust_id\nWHERE o.order_id IS NULL;"
+ },
+ {
+  "id": "iv-reports",
+  "group": "Interview: Joins and missing partners",
+  "db": "company",
+  "name": "Managers with three or more people",
+  "note": "Show ename of every manager with at least three direct reports.",
+  "try": "Why group by empno and not only by ename?",
+  "viva": [
+   "Why group by empno and not only by ename?",
+   "Two managers can have the same name. Their people would be counted together."
+  ],
+  "iv": {
+   "n": 24,
+   "part": "Joins and missing partners",
+   "level": 2,
+   "trap": "SELECT ename\nFROM emp\nWHERE empno IN (SELECT mgr\n  FROM emp\n  GROUP BY mgr\n  HAVING count(*) > 3);",
+   "why": "At least three includes three. Read such borders twice.",
+   "ways": [
+    "SELECT ename\nFROM emp\nWHERE empno IN (SELECT mgr\n  FROM emp\n  GROUP BY mgr\n  HAVING count(*) >= 3);"
+   ],
+   "follow": [
+    [
+     "Why group by empno and not only by ename?",
+     "Two managers can have the same name. Their people would be counted together."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "ename"
+   ],
+   "rows": [
+    [
+     "Lata"
+    ],
+    [
+     "Kabir"
+    ]
+   ],
+   "n": 2
+  },
+  "answer": "SELECT m.ename\nFROM emp m\nJOIN emp e ON e.mgr = m.empno\nGROUP BY m.empno, m.ename\nHAVING count(*) >= 3;"
+ },
+ {
+  "id": "iv-both",
+  "group": "Interview: Joins and missing partners",
+  "db": "shop",
+  "name": "Bought this and that",
+  "note": "Show the name of every customer who has bought both 'Notebook' and 'Calculator', in the same order or in different ones.",
+  "try": "What does count(DISTINCT …) protect against?",
+  "viva": [
+   "What does count(DISTINCT …) protect against?",
+   "Somebody who bought two notebooks in two orders has count 2 without DISTINCT."
+  ],
+  "iv": {
+   "n": 25,
+   "part": "Joins and missing partners",
+   "level": 2,
+   "trap": "SELECT DISTINCT c.name\nFROM customer c\nJOIN orders o ON o.cust_id = c.cust_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.prod_id = i.prod_id\nWHERE p.name = 'Notebook' AND p.name = 'Calculator';",
+   "why": "WHERE looks at one row at a time, and one row has one product. So nobody is found.",
+   "ways": [],
+   "follow": [
+    [
+     "What does count(DISTINCT …) protect against?",
+     "Somebody who bought two notebooks in two orders has count 2 without DISTINCT."
+    ],
+    [
+     "How do you add \"but never a Lab coat\"?",
+     "With NOT EXISTS for this product, or with HAVING sum(p.name = …) = 0 without the WHERE."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Anita"
+    ],
+    [
+     "Bharat"
+    ]
+   ],
+   "n": 2
+  },
+  "answer": "SELECT c.name\nFROM customer c\nJOIN orders o ON o.cust_id = c.cust_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.prod_id = i.prod_id\nWHERE p.name IN ('Notebook', 'Calculator')\nGROUP BY c.cust_id, c.name\nHAVING count(DISTINCT p.name) = 2;"
+ },
+ {
+  "id": "iv-mutual",
+  "group": "Interview: Joins and missing partners",
+  "db": "interview",
+  "name": "Friends on both sides",
+  "note": "follows holds a and b: a follows b. Show each pair who follow each other once, the smaller number first, as p and q.",
+  "try": "Can somebody follow himself?",
+  "viva": [
+   "Can somebody follow himself?",
+   "Only if no CHECK (a <> b) forbids it. The condition a < b leaves such rows out."
+  ],
+  "iv": {
+   "n": 26,
+   "part": "Joins and missing partners",
+   "level": 2,
+   "trap": "SELECT x.a AS p, x.b AS q\nFROM follows x\nJOIN follows y ON y.a = x.b AND y.b = x.a;",
+   "why": "Every pair appears twice, as (1, 2) and as (2, 1).",
+   "ways": [
+    "SELECT min(a, b) AS p, max(a, b) AS q\nFROM follows\nWHERE a <> b\nGROUP BY 1, 2\nHAVING count(*) = 2;"
+   ],
+   "follow": [
+    [
+     "Can somebody follow himself?",
+     "Only if no CHECK (a <> b) forbids it. The condition a < b leaves such rows out."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "p",
+    "q"
+   ],
+   "rows": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "n": 2
+  },
+  "answer": "SELECT x.a AS p, x.b AS q\nFROM follows x\nJOIN follows y ON y.a = x.b AND y.b = x.a\nWHERE x.a < x.b;"
+ },
+ {
+  "id": "iv-pivot",
+  "group": "Interview: Totals and tables turned round",
+  "db": "interview",
+  "name": "From rows to columns",
+  "note": "sale holds product, quarter (1 to 4) and amount, with at most one row for each product and quarter. Show product and the columns q1, q2, q3 and q4. A quarter without a sale is 0.",
+  "try": "What if the quarters are not known in advance?",
+  "viva": [
+   "What if the quarters are not known in advance?",
+   "SQL needs fixed columns. Then the program builds the query, or the table is turned in the report."
+  ],
+  "iv": {
+   "n": 28,
+   "part": "Totals and tables turned round",
+   "level": 1,
+   "trap": "SELECT product, CASE WHEN quarter = 1 THEN amount ELSE 0 END AS q1, CASE WHEN quarter = 2 THEN amount ELSE 0 END AS q2, CASE WHEN quarter = 3 THEN amount ELSE 0 END AS q3, CASE WHEN quarter = 4 THEN amount ELSE 0 END AS q4\nFROM sale;",
+   "why": "Each row is still a row of its own. Only the sum over the group brings the four numbers into one line.",
+   "ways": [],
+   "follow": [
+    [
+     "What if the quarters are not known in advance?",
+     "SQL needs fixed columns. Then the program builds the query, or the table is turned in the report."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "product",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+   ],
+   "rows": [
+    [
+     "Bag",
+     20,
+     0,
+     35,
+     0
+    ],
+    [
+     "Lamp",
+     0,
+     15,
+     0,
+     0
+    ],
+    [
+     "Pen",
+     40,
+     55,
+     0,
+     60
+    ]
+   ],
+   "n": 3
+  },
+  "answer": "SELECT product, sum(CASE WHEN quarter = 1 THEN amount ELSE 0 END) AS q1, sum(CASE WHEN quarter = 2 THEN amount ELSE 0 END) AS q2, sum(CASE WHEN quarter = 3 THEN amount ELSE 0 END) AS q3, sum(CASE WHEN quarter = 4 THEN amount ELSE 0 END) AS q4\nFROM sale\nGROUP BY product;"
+ },
+ {
+  "id": "iv-cancel",
+  "group": "Interview: Totals and tables turned round",
+  "db": "interview",
+  "name": "The cancellation rate",
+  "note": "ride holds day, user_id and status ('done' or 'cancelled'). Show for each day the share of cancelled rides, rounded to 2 places, as rate. Rides of users with banned = 'Y' in app_user don't count.",
+  "try": "What does a day show on which only banned users ordered?",
+  "viva": [
+   "What does a day show on which only banned users ordered?",
+   "It is missing. If it should stay, start from a list of days."
+  ],
+  "iv": {
+   "n": 29,
+   "part": "Totals and tables turned round",
+   "level": 2,
+   "trap": "SELECT r.day, round(count(CASE WHEN r.status = 'cancelled' THEN 1 ELSE 0 END) * 1.0 / count(*), 2) AS rate\nFROM ride r\nJOIN app_user u ON u.user_id = r.user_id\nWHERE u.banned = 'N'\nGROUP BY r.day;",
+   "why": "count counts everything that is not NULL, also 0. So the rate is always 1. Use sum, or leave out the ELSE.",
+   "ways": [
+    "SELECT r.day, round(1.0 * sum(r.status = 'cancelled') / count(*), 2) AS rate\nFROM ride r\nJOIN app_user u ON u.user_id = r.user_id AND u.banned = 'N'\nGROUP BY r.day;"
+   ],
+   "follow": [
+    [
+     "What does a day show on which only banned users ordered?",
+     "It is missing. If it should stay, start from a list of days."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "day",
+    "rate"
+   ],
+   "rows": [
+    [
+     "2025-03-01",
+     0.33
+    ],
+    [
+     "2025-03-02",
+     0.67
+    ],
+    [
+     "2025-03-03",
+     0
+    ]
+   ],
+   "n": 3
+  },
+  "answer": "SELECT r.day, round(avg(CASE WHEN r.status = 'cancelled' THEN 1.0 ELSE 0 END), 2) AS rate\nFROM ride r\nJOIN app_user u ON u.user_id = r.user_id\nWHERE u.banned = 'N'\nGROUP BY r.day;"
+ },
+ {
+  "id": "iv-points",
+  "group": "Interview: Totals and tables turned round",
+  "db": "interview",
+  "name": "The points table",
+  "note": "game holds team_a, team_b, goals_a and goals_b. A win gives 3 points, a draw 1. Show team and points for every team that has played.",
+  "try": "How do you add teams without a game?",
+  "viva": [
+   "How do you add teams without a game?",
+   "LEFT JOIN from a table of all teams, and coalesce(sum(p), 0)."
+  ],
+  "iv": {
+   "n": 30,
+   "part": "Totals and tables turned round",
+   "level": 2,
+   "trap": "SELECT team, sum(p) AS points\nFROM (SELECT team_a AS team, CASE WHEN goals_a > goals_b THEN 3 WHEN goals_a = goals_b THEN 1 ELSE 0 END AS p\n  FROM game\n  UNION SELECT team_b, CASE WHEN goals_b > goals_a THEN 3 WHEN goals_a = goals_b THEN 1 ELSE 0 END\n  FROM game)\nGROUP BY team;",
+   "why": "UNION removes equal rows. Two wins of a team are the same row (team, 3), and one of them is lost. Use UNION ALL.",
+   "ways": [],
+   "follow": [
+    [
+     "How do you add teams without a game?",
+     "LEFT JOIN from a table of all teams, and coalesce(sum(p), 0)."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "team",
+    "points"
+   ],
+   "rows": [
+    [
+     "Blues",
+     4
+    ],
+    [
+     "Golds",
+     0
+    ],
+    [
+     "Greens",
+     2
+    ],
+    [
+     "Reds",
+     7
+    ]
+   ],
+   "n": 4
+  },
+  "answer": "SELECT team, sum(p) AS points\nFROM (SELECT team_a AS team, CASE WHEN goals_a > goals_b THEN 3 WHEN goals_a = goals_b THEN 1 ELSE 0 END AS p\n  FROM game\n  UNION ALL SELECT team_b, CASE WHEN goals_b > goals_a THEN 3 WHEN goals_a = goals_b THEN 1 ELSE 0 END\n  FROM game)\nGROUP BY team;"
+ },
+ {
+  "id": "iv-winner",
+  "group": "Interview: Totals and tables turned round",
+  "db": "interview",
+  "name": "Who has won?",
+  "note": "vote has one row for each vote, with candidate. Show the candidate with the most votes. If several have the same number, show all of them.",
+  "try": "Why can rank() look at count(*)?",
+  "viva": [
+   "Why can rank() look at count(*)?",
+   "Window functions run after GROUP BY and HAVING, so the groups are finished."
+  ],
+  "iv": {
+   "n": 31,
+   "part": "Totals and tables turned round",
+   "level": 2,
+   "trap": "SELECT candidate\nFROM vote\nGROUP BY candidate\nORDER BY count(*) DESC\nLIMIT 1;",
+   "why": "With a tie it names only one of the winners, and which one is a matter of chance.",
+   "ways": [
+    "SELECT candidate\nFROM (SELECT candidate, rank() OVER (ORDER BY count(*) DESC) AS r\n  FROM vote\n  GROUP BY candidate)\nWHERE r = 1;"
+   ],
+   "follow": [
+    [
+     "Why can rank() look at count(*)?",
+     "Window functions run after GROUP BY and HAVING, so the groups are finished."
+    ]
+   ],
+   "now": false
+  },
+  "out": {
+   "cols": [
+    "candidate"
+   ],
+   "rows": [
+    [
+     "Mira"
+    ]
+   ],
+   "n": 1
+  },
+  "answer": "SELECT candidate\nFROM vote\nGROUP BY candidate\nHAVING count(*) = (SELECT max(n)\n  FROM (SELECT count(*) AS n FROM vote GROUP BY candidate));"
+ },
+ {
+  "id": "iv-growth",
+  "group": "Interview: Time and growth",
+  "db": "interview",
+  "name": "Growth from month to month",
+  "note": "Show each month of the table buy as month ('2025-01') with its sum of amount as total, and the growth against the month before in the table in percent, rounded to 1 place, as growth. The first month has NULL.",
+  "try": "What if the month before had a total of 0?",
+  "viva": [
+   "What if the month before had a total of 0?",
+   "Division by zero. Write nullif(…, 0), and the growth is NULL."
+  ],
+  "iv": {
+   "n": 35,
+   "part": "Time and growth",
+   "level": 2,
+   "trap": "SELECT month, total, round(100.0 * (total - lag(total) OVER (ORDER BY month)) / total, 1) AS growth\nFROM (SELECT strftime('%Y-%m', day) AS month, sum(amount) AS total\n  FROM buy\n  GROUP BY 1);",
+   "why": "Growth is measured against the old value, not against the new one. From 100 to 200 is 100 percent, not 50.",
+   "ways": [],
+   "follow": [
+    [
+     "What if the month before had a total of 0?",
+     "Division by zero. Write nullif(…, 0), and the growth is NULL."
+    ],
+    [
+     "What if a month has no sales at all?",
+     "It is missing, and lag jumps to an older month. Start from a calendar."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "month",
+    "total",
+    "growth"
+   ],
+   "rows": [
+    [
+     "2025-01",
+     800,
+     null
+    ],
+    [
+     "2025-02",
+     1300,
+     62.5
+    ],
+    [
+     "2025-03",
+     1650,
+     26.9
+    ]
+   ],
+   "n": 3
+  },
+  "answer": "SELECT month, total, round(100.0 * (total - lag(total) OVER (ORDER BY month)) / lag(total) OVER (ORDER BY month), 1) AS growth\nFROM (SELECT strftime('%Y-%m', day) AS month, sum(amount) AS total\n  FROM buy\n  GROUP BY 1);"
+ },
+ {
+  "id": "iv-avg3",
+  "group": "Interview: Time and growth",
+  "db": "interview",
+  "name": "Average of three days",
+  "note": "Show day and the average degree of this row and the two rows before it as m, ordered by day. The first two rows use what is there.",
+  "try": "What is the difference between ROWS and RANGE?",
+  "viva": [
+   "What is the difference between ROWS and RANGE?",
+   "ROWS counts rows. RANGE looks at values, and takes all rows with an equal value together."
+  ],
+  "iv": {
+   "n": 36,
+   "part": "Time and growth",
+   "level": 2,
+   "trap": "SELECT day, avg(degree) OVER (ORDER BY day) AS m\nFROM temp;",
+   "why": "With ORDER BY alone the window goes from the very first row to this one. That is a running average over everything.",
+   "ways": [],
+   "follow": [
+    [
+     "What is the difference between ROWS and RANGE?",
+     "ROWS counts rows. RANGE looks at values, and takes all rows with an equal value together."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "day",
+    "m"
+   ],
+   "rows": [
+    [
+     "2025-05-01",
+     36
+    ],
+    [
+     "2025-05-02",
+     37
+    ],
+    [
+     "2025-05-03",
+     37
+    ],
+    [
+     "2025-05-05",
+     38.333333333333336
+    ],
+    [
+     "2025-05-06",
+     39.333333333333336
+    ],
+    [
+     "2025-05-07",
+     40
+    ]
+   ],
+   "n": 6
+  },
+  "answer": "SELECT day, avg(degree) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS m\nFROM temp;"
+ },
+ {
+  "id": "iv-return",
+  "group": "Interview: Time and growth",
+  "db": "interview",
+  "name": "Came back the next day",
+  "note": "Which share of the users logged in again on the day directly after their first login? Show it as one number between 0 and 1, as share.",
+  "try": "What is this number called in a product team?",
+  "viva": [
+   "What is this number called in a product team?",
+   "Day 1 retention."
+  ],
+  "iv": {
+   "n": 37,
+   "part": "Time and growth",
+   "level": 3,
+   "trap": "SELECT 1.0 * count(DISTINCT a.user_id) / (SELECT count(DISTINCT user_id)\n  FROM login) AS share\nFROM login a\nJOIN login b ON b.user_id = a.user_id AND b.day = date(a.day, '+1 day');",
+   "why": "It counts everybody who ever came on two days in a row. The question is only about the day after the first login.",
+   "ways": [],
+   "follow": [
+    [
+     "What is this number called in a product team?",
+     "Day 1 retention."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "share"
+   ],
+   "rows": [
+    [
+     0.5
+    ]
+   ],
+   "n": 1
+  },
+  "answer": "SELECT avg(EXISTS (SELECT 1 FROM login l WHERE l.user_id = f.user_id AND l.day = date(f.d, '+1 day'))) AS share\nFROM (SELECT user_id, min(day) AS d\n  FROM login\n  GROUP BY user_id) f;"
+ },
+ {
+  "id": "iv-overlap",
+  "group": "Interview: Time and growth",
+  "db": "interview",
+  "name": "Two bookings at the same time",
+  "note": "booking holds id, room, starts and ends. Show each pair of bookings of the same room that overlap, the smaller id first, as a and b. If one ends exactly when the other starts, that is no overlap.",
+  "try": "How do you remember the condition?",
+  "viva": [
+   "How do you remember the condition?",
+   "Two periods overlap if each one starts before the other one ends."
+  ],
+  "iv": {
+   "n": 38,
+   "part": "Time and growth",
+   "level": 3,
+   "trap": "SELECT x.id AS a, y.id AS b\nFROM booking x\nJOIN booking y ON y.room = x.room AND x.id < y.id\nWHERE y.starts > x.starts AND y.starts < x.ends;",
+   "why": "The booking with the larger id can begin earlier, or at the same time. Then it is not found.",
+   "ways": [],
+   "follow": [
+    [
+     "How do you remember the condition?",
+     "Two periods overlap if each one starts before the other one ends."
+    ],
+    [
+     "How can the database forbid it?",
+     "PostgreSQL has EXCLUDE constraints, and newer versions have WITHOUT OVERLAPS in a key."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "n": 2
+  },
+  "answer": "SELECT x.id AS a, y.id AS b\nFROM booking x\nJOIN booking y ON y.room = x.room AND x.id < y.id\nWHERE x.starts < y.ends AND y.starts < x.ends;"
+ },
+ {
+  "id": "iv-peak",
+  "group": "Interview: Time and growth",
+  "db": "interview",
+  "name": "Most rooms in use",
+  "note": "How many bookings run at the same time at most, over all rooms? A booking that ends at 10:00 and one that starts at 10:00 do not count together. Show the number as peak.",
+  "try": "Why is it enough to look at the moments when something starts?",
+  "viva": [
+   "Why is it enough to look at the moments when something starts?",
+   "The number grows only at a start. So the largest value is reached at one of them."
+  ],
+  "iv": {
+   "n": 39,
+   "part": "Time and growth",
+   "level": 3,
+   "trap": "SELECT coalesce(max(n), 0) AS peak\nFROM (SELECT sum(d) OVER (ORDER BY at, d DESC ROWS UNBOUNDED PRECEDING) AS n\n  FROM (SELECT starts AS at, 1 AS d\n    FROM booking\n    UNION ALL SELECT ends, -1\n    FROM booking));",
+   "why": "At 10:00 the start is counted before the end, so for a moment both count. The end must come first.",
+   "ways": [
+    "SELECT coalesce(max((SELECT count(*) FROM booking y WHERE y.starts <= x.starts AND y.ends > x.starts)), 0) AS peak\nFROM booking x;"
+   ],
+   "follow": [
+    [
+     "Why is it enough to look at the moments when something starts?",
+     "The number grows only at a start. So the largest value is reached at one of them."
+    ]
+   ],
+   "now": false
+  },
+  "out": {
+   "cols": [
+    "peak"
+   ],
+   "rows": [
+    [
+     3
+    ]
+   ],
+   "n": 1
+  },
+  "answer": "SELECT coalesce(max(n), 0) AS peak\nFROM (SELECT sum(d) OVER (ORDER BY at, d ROWS UNBOUNDED PRECEDING) AS n\n  FROM (SELECT starts AS at, 1 AS d FROM booking UNION ALL SELECT ends, -1 FROM booking));"
+ },
+ {
+  "id": "iv-week",
+  "group": "Interview: Time and growth",
+  "db": "interview",
+  "name": "Bought again within 7 days",
+  "note": "Which users made a second purchase at most 7 days after an earlier one? Two purchases on the same day count too. Show each user_id once.",
+  "try": "Why is it enough to look at neighbours with lag?",
+  "viva": [
+   "Why is it enough to look at neighbours with lag?",
+   "If any two purchases are close, the ones between them are even closer."
+  ],
+  "iv": {
+   "n": 40,
+   "part": "Time and growth",
+   "level": 2,
+   "trap": "SELECT user_id\nFROM buy\nGROUP BY user_id\nHAVING julianday(max(day)) - julianday(min(day)) <= 7 AND count(*) > 1;",
+   "why": "Between the first and the last purchase there may be months, although two in the middle are close together.",
+   "ways": [
+    "SELECT DISTINCT user_id\nFROM (SELECT user_id, julianday(day) - julianday(lag(day) OVER (PARTITION BY user_id ORDER BY day)) AS gap\n  FROM buy)\nWHERE gap <= 7;"
+   ],
+   "follow": [
+    [
+     "Why is it enough to look at neighbours with lag?",
+     "If any two purchases are close, the ones between them are even closer."
+    ]
+   ],
+   "now": true
+  },
+  "out": {
+   "cols": [
+    "user_id"
+   ],
+   "rows": [
+    [
+     1
+    ],
+    [
+     4
+    ]
+   ],
+   "n": 2
+  },
+  "answer": "SELECT DISTINCT a.user_id\nFROM buy a\nJOIN buy b ON b.user_id = a.user_id AND b.buy_id <> a.buy_id AND julianday(b.day) - julianday(a.day) BETWEEN 0 AND 7;"
  },
  {
   "id": "pgcast",
@@ -5098,4 +6778,106 @@ export const labs = [
    ]
   ]
  }
+];
+export const spoken = [
+ [
+  "What is the difference between DELETE, TRUNCATE and DROP?",
+  "DELETE removes chosen rows and can be rolled back. TRUNCATE empties the whole table at once. DROP removes the table itself.",
+  "#learn-changing-data"
+ ],
+ [
+  "WHERE or HAVING?",
+  "WHERE chooses rows before the groups are made, HAVING chooses groups afterwards.",
+  "#run-having"
+ ],
+ [
+  "In which order does a SELECT run?",
+  "FROM and joins, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT.",
+  "#learn-select"
+ ],
+ [
+  "Primary key or UNIQUE?",
+  "A table has one primary key, and it is never NULL. It can have many UNIQUE rules, and those usually allow NULL.",
+  "#learn-relational-model"
+ ],
+ [
+  "UNION or UNION ALL?",
+  "UNION removes equal rows and needs time for it. UNION ALL keeps everything.",
+  "#run-iv-points"
+ ],
+ [
+  "What is NULL = NULL?",
+  "Unknown. Write IS NULL.",
+  "#learn-null"
+ ],
+ [
+  "When does an index not help?",
+  "If a large part of the table fits, if the column stands inside a function, or with LIKE and a % at the front.",
+  "#learn-indexes"
+ ],
+ [
+  "Clustered or non-clustered index?",
+  "A clustered index decides how the rows themselves lie, so there is only one. A non-clustered index holds pointers to the rows, and there can be many.",
+  "#learn-indexes"
+ ],
+ [
+  "Explain ACID with an example.",
+  "A bank transfer: both updates or none (atomicity), no negative balance (consistency), nobody sees the half (isolation), and it survives a power cut (durability).",
+  "#run-transfer"
+ ],
+ [
+  "What is a deadlock, and what does the database do?",
+  "Two transactions wait for each other. The database notices the circle and rolls one of them back.",
+  "#machine-locks"
+ ],
+ [
+  "Name the isolation levels.",
+  "READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE. Each one forbids more: dirty read, non-repeatable read, phantom.",
+  "#learn-transactions"
+ ],
+ [
+  "3NF or BCNF, in one sentence?",
+  "In BCNF every rule starts from a key. 3NF allows an exception if the right side is part of a key.",
+  "#ladder"
+ ],
+ [
+  "What are 4NF, 5NF and 6NF?",
+  "4NF separates lists that have nothing to do with each other. 5NF splits what fits together only in three or more parts. 6NF leaves one fact in each table.",
+  "#ladder"
+ ],
+ [
+  "Why would you denormalize?",
+  "To save joins in reports that are read often. The price is that the copies must be kept equal.",
+  "#learn-decomposition"
+ ],
+ [
+  "View or materialized view?",
+  "A view stores the query. A materialized view stores the result too, which gets old until it is refreshed.",
+  "#run-matview"
+ ],
+ [
+  "Procedure or function?",
+  "A function returns a value and can stand in a SELECT. A procedure is called as a statement.",
+  "#learn-procedures"
+ ],
+ [
+  "What is SQL injection, and how do you stop it?",
+  "Input is glued into the text of a query and changes its meaning. Use bind variables.",
+  "#learn-oracle-security"
+ ],
+ [
+  "SQL or NoSQL?",
+  "It depends on the data. Fixed structure, joins and transactions speak for SQL. Documents of many shapes, spread over many machines, speak for NoSQL.",
+  "#learn-json-arrays"
+ ],
+ [
+  "A query has become slow. What do you do?",
+  "Look at the plan first. Is a large table read completely? Are the estimates far off? Then think about an index, the statistics or another way to write it.",
+  "#learn-query-processing"
+ ],
+ [
+  "CHAR or VARCHAR?",
+  "CHAR(n) always has the same length and is filled up with blanks. VARCHAR(n) stores only what is there.",
+  "#learn-changing-data"
+ ]
 ];
