@@ -23,6 +23,7 @@ export function discover({ cols, rows }, maxLeft = 3) {
   const idn = c => /(^|[\s_])(id|no|code|roll|number|num|key|isbn|pin|email|reg)s?($|[\s_])|(id|no|code)$/i.test(c); for (const f of out) { f.score = Math.min(1, f.groups / 3) * .5 + Math.min(1, (f.rows - f.groups) / 5) * .3 + (f.l.length === 1 ? .15 : f.l.length === 2 ? 0 : -.25) + (f.l.every(j => idn(cols[j])) ? .2 : 0) - (f.values <= 2 ? .3 : 0) - (/date|day|time|marks|grade|amount|qty|quantity|price|fee/i.test(cols[f.l[0]]) ? .35 : 0); f.on = f.score >= .45; }
   // Two columns that decide each other, such as code and title: one direction is enough. The number or the earlier column leads.
   for (const f of out) { if (!f.on || f.l.length > 1) continue; const g = out.find(x => x.on && x.l.length === 1 && x.l[0] === f.r && x.r === f.l[0]); if (!g) continue; const a = f.l[0], b = f.r, lead = idn(cols[a]) !== idn(cols[b]) ? idn(cols[a]) : a < b; (lead ? g : f).on = false; (lead ? g : f).twin = true; }
+  if (!uk.length && part(rows, all).length === rows.length) uk.push(all); // only the whole row is unique
   uk.sort((a, b) => a.length - b.length || a.reduce((x, j) => x + j - (idn(cols[j]) ? 2 : 0) + (/date|time|marks|grade|amount|qty|quantity|price|rate|fee|salary/i.test(cols[j]) ? 9 : 0), 0) - b.reduce((x, j) => x + j - (idn(cols[j]) ? 2 : 0) + (/date|time|marks|grade|amount|qty|quantity|price|rate|fee|salary/i.test(cols[j]) ? 9 : 0), 0));
   return { fds: out.sort((a, b) => b.score - a.score || a.l.length - b.l.length), unique: uk, constant };
 }
