@@ -238,7 +238,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|learn/|breakit/|tools/|tutorials/|roadmaps/|lab-programs/|regwire/|busstop/|patchcord/|probetip/|casetrail/|ioe-labs/).*)",
+      "source": "/((?!api/|assets/|images/|learn/|breakit/|tools/|tutorials/|roadmaps/|lab-programs/|regwire/|busstop/|patchcord/|probetip/|casetrail/|rowcall/|ioe-labs/).*)",
       "destination": "/app.html"
     }
   ],
@@ -313,6 +313,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/rowcall/vendor/pg/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
     },

@@ -4,6 +4,7 @@ const P = (i, n) => ['probetip', 'run', i, n], R = (i, n) => ['regwire', 'run', 
 const S = (s, n) => C('probetip', s, n);
 const N = (i, n) => ['patchcord', 'run', i, n];
 const B = (i, n) => ['busstop', 'run', i, n];
+const D = (i, n) => ['rowcall', 'run', i, n], DC = (s, n) => C('rowcall', s, n);
 const Y = 'yes', H = 'part', X = 'no';
 
 export const RGPV = [
@@ -165,6 +166,49 @@ export const RGPV = [
       ['AGC and AVC with the multiplier MPY634', Y, [P('avc', 'Automatic volume control')], ''],
       ['PLL with the MPY634: free frequency, capture and lock range', Y, [P('pll', 'The loop'), P('pllrange', 'Both ranges'), S('pll-565-lock-range-capture-range', 'Calculator for the 565')], 'The VCO is one ready part, not built from op-amps'],
       ['Low-dropout regulator with op-amps, compared with TPS7250', Y, [P('ldo', 'With an op-amp'), P('ldoic', 'TPS7250 and 7805')], ''],
+    ] },
+  { name: 'Database Management Systems', code: 'CS502', when: 'CSE, fifth semester', tool: 'RowCall', learn: 'rowcall',
+    units: [
+      ['I', 'DBMS concepts, file approach, schemas, instances, data independence', [['what-is-a-database', 'What is a database?']]],
+      ['I', 'Data models compared, languages, interfaces, overall structure, DBA and designer', [['data-models', 'Data models']]],
+      ['I', 'ER model, generalization, aggregation, specialization, ER diagram into tables', [['er-model', 'The ER model']]],
+      ['II', 'Domains, relations, keys, integrity constraints, intension and extension, assertions', [['relational-model', 'Tables, keys and rules']]],
+      ['II', 'DDL, DML, complex queries, joins, indexing', [['select', 'SELECT'], ['joins', 'Joins'], ['groups', 'Groups'], ['subqueries', 'Subqueries'], ['changing-data', 'DDL and DML']]],
+      ['II', 'Relational algebra with division and outer union', [['algebra', 'Relational algebra']]],
+      ['II', 'Tuple and domain relational calculus', [['calculus', 'Relational calculus']]],
+      ['III', 'Functional and multivalued dependencies, normal forms', [['dependencies', 'Dependencies and keys'], ['normal-forms', 'Normal forms']]],
+      ['III', 'Decomposition, lossless join, preservation, null values and dangling tuples', [['decomposition', 'Splitting without loss']]],
+      ['III', 'Query optimization: steps, algorithms, heuristics, cost', [['query-processing', 'Query processing']]],
+      ['IV', 'Transactions, conflict and view serializability, recoverability', [['transactions', 'Transactions'], ['serializability', 'Serializability']]],
+      ['IV', 'Log-based recovery, checkpoints, concurrent transactions', [['recovery', 'Recovery']]],
+      ['IV', 'Locking, timestamps, deadlocks, validation, granularity, multiversion', [['locks', 'Locks'], ['more-concurrency', 'Validation, multiversion, granularity']]],
+      ['IV', 'Distributed, mining, warehouse, OODBMS, temporal, deductive, multimedia, web, mobile', [['advanced-databases', 'Advanced databases']]],
+      ['V', 'Oracle: files, memory, processes, tablespaces, servers, links, dictionary', [['oracle-architecture', 'Inside Oracle']]],
+      ['V', 'Security, roles, privileges, profiles, invoker rights', [['oracle-security', 'Users, roles and rights']]],
+      ['V', 'Joins, ANY, ALL, EXISTS, hierarchical queries, inline views, flashback', [['oracle-sql', 'Oracle queries']]],
+      ['V', 'PL/SQL: blocks, branches, loops, cursors, exceptions', [['plsql', 'PL/SQL'], ['cursors', 'Cursors']]],
+      ['V', 'Procedures, functions, triggers, mutating errors', [['procedures', 'Procedures and functions'], ['triggers', 'Triggers']]],
+    ],
+    items: [
+      ['Delete duplicate rows', Y, [D('dupes', 'Find them'), D('deldup', 'Delete them')], ''],
+      ['Display alternate rows', Y, [D('alternate', 'Every second row')], ''],
+      ['Delete alternate rows', Y, [D('delalt', 'Delete every second row')], ''],
+      ['Update several rows with a single statement', Y, [D('update', 'UPDATE with CASE')], ''],
+      ['Third highest and third lowest salary', Y, [D('third', 'Third highest'), D('thirdlow', 'Third lowest')], ''],
+      ['Display the 3rd, 4th and 9th rows', Y, [D('nthrows', 'Only some positions')], ''],
+      ['Names that start with J, K, L or M', Y, [D('likejm', 'LIKE')], ''],
+      ['Employees hired in the first half of the month', Y, [D('firsthalf', 'First half of a month')], ''],
+      ['Three records in the first row, two in the second, one in the third', Y, [D('triangle', 'Three, two, one')], ''],
+      ['ROLLBACK, COMMIT and savepoints', Y, [D('transfer', 'Transfer money'), D('savepoint', 'Savepoint')], ''],
+      ['PL/SQL for select, insert, update and delete', Y, [D('pldml', 'All four in one block'), D('plblock', 'The first block')], ''],
+      ['PL/SQL block that deletes a record and returns 1 or 0', Y, [D('pldelete', '1 or 0')], ''],
+      ['Name and hire date of all employees with a cursor', Y, [D('plcursor', 'Cursor')], ''],
+      ['First five highly paid employees with cursors', Y, [D('plfive', 'The five best paid')], ''],
+      ['Trigger on insert, update or delete after 7 o\'clock', Y, [D('trigtime', 'Closed after 7')], ''],
+      ['Trigger that acts like a primary key', Y, [D('trigdup', 'Refuse a repeated key')], ''],
+      ['Trigger that performs ON DELETE CASCADE', Y, [D('trigcascade', 'Cascade by trigger')], ''],
+      ['Trigger that blocks deletion from emp on Sunday', Y, [D('trigday', 'No deletion on Sundays')], ''],
+      ['Case study with the ER model, and a mini project', H, [D('create', 'CREATE TABLE'), DC('3nf-decomposition-calculator', '3NF decomposition')], 'The database part, with six sample projects in the chapter “A mini project”. The screens of the application are up to you'],
     ] },
 ];
 
@@ -330,4 +374,19 @@ export const IOE = [
       ['Client-server models', H, [N('dns-web', 'A browser asks a server')], 'Using a server, not programming one'],
       ['Proxy server', Y, [N('sec-proxy', 'A proxy that blocks sites and keeps a log')], ''],
     ] },
+  { name: 'Database Management System', code: 'ENCT 301', when: 'Year 3, Part I', tool: 'RowCall', url: 'https://portal.tu.edu.np/downloads/ENCT301DBMS_2026_03_23_10_45_40.pdf',
+    items: [
+      ['ER modelling and conversion into tables', H, [D('create', 'Tables and keys from a rule')], 'RowCall draws the diagram from the tables, not the other way round'],
+      ['SQL: definition, queries, joins, subqueries, views', Y, [D('join', 'Joins'), D('having', 'Groups'), D('corr', 'Subqueries'), D('view', 'View'), D('alter', 'ALTER')], ''],
+      ['Constraints, triggers, procedures', Y, [D('create', 'Constraints'), D('trigaudit', 'Trigger'), D('plout', 'Procedure')], 'PL/SQL as in Oracle'],
+      ['Functional dependencies and normal forms', Y, [DC('candidate-key-calculator', 'Candidate keys'), DC('normal-form-calculator-2nf-3nf-bcnf', 'Normal form'), DC('bcnf-decomposition-calculator', 'BCNF')], 'Also from your own rows, under Design'],
+      ['Query processing, cost, materialized views', Y, [DC('selection-cost-calculator-linear-binary-index', 'Cost of a selection'), DC('join-cost-calculator-nested-loop-hash-merge', 'Cost of a join'), D('matview', 'Materialized view')], 'Step by step also shows the real plan of PostgreSQL'],
+      ['Ordered indices and B+ trees', Y, [DC('b-plus-tree-insertion-calculator', 'B+ tree'), DC('index-block-access-calculator', 'Block accesses')], ''],
+      ['Hashing', Y, [DC('extendible-hashing-calculator', 'Extendible hashing')], ''],
+      ['Transactions and serializability', Y, [D('transfer', 'A transaction'), DC('conflict-serializability-calculator', 'Conflict'), DC('view-serializability-calculator', 'View')], ''],
+      ['Locks and deadlocks', Y, [DC('two-phase-locking-deadlock-simulator', 'Two-phase locking'), DC('multiple-granularity-locking-calculator', 'Multiple granularity')], ''],
+      ['Log-based recovery', Y, [DC('log-based-recovery-undo-redo-calculator', 'Undo and redo')], ''],
+      ['Users and rights', Y, [D('grant', 'GRANT'), D('rls', 'Rights on single rows')], 'In PostgreSQL'],
+      ['NoSQL with MongoDB', X, [], 'Needs MongoDB. JSON documents can be practised in PostgreSQL'],
+    ], more: 'The syllabus gives no numbered list of practicals. These lines follow its units.' },
 ];

@@ -1,4 +1,4 @@
-// Pages that show the complete code of the programs inside RegWire, BusStop and PatchCord, one page per topic.
+// Pages that show the complete code of the programs inside RegWire, BusStop, PatchCord and RowCall, one page per topic.
 // Used by scripts/tools.js (builds the pages) and src/pages/LabPrograms.jsx (links to them).
 // `group` must match the group name in the tool's own data file.
 export const PROGRAM_PAGES = [
@@ -23,4 +23,15 @@ export const PROGRAM_PAGES = [
   { tool: 'patchcord', dir: 'configs', slug: 'wifi-access-point', group: 'Wi-Fi', label: 'Networks: Wi-Fi, WPA2 and guest networks' },
   { tool: 'patchcord', dir: 'configs', slug: 'network-security', group: 'Network security', label: 'Cyber security: attacks and defences' },
   { tool: 'patchcord', dir: 'configs', slug: 'ipv6-and-complete-networks', group: ['IPv6', 'Complete networks'], label: 'Networks: IPv6 and complete networks' },
+  { tool: 'rowcall', dir: 'queries', slug: 'select-where-null', group: ['First queries', 'NULL and conditions'], label: 'SQL: SELECT, WHERE and NULL' },
+  { tool: 'rowcall', dir: 'queries', slug: 'joins', group: 'Joins', label: 'SQL: joins' },
+  { tool: 'rowcall', dir: 'queries', slug: 'group-by-having', group: 'Groups and totals', label: 'SQL: GROUP BY and HAVING' },
+  { tool: 'rowcall', dir: 'queries', slug: 'subqueries-window-functions', group: ['Subqueries', 'Sets and windows'], label: 'SQL: subqueries, sets and window functions' },
+  { tool: 'rowcall', dir: 'queries', slug: 'dbms-lab-queries', group: ['Classic lab questions', 'Change the data'], label: 'SQL: classic DBMS lab queries' },
+  { tool: 'rowcall', dir: 'queries', slug: 'plsql-programs', group: 'PL/SQL', label: 'SQL: PL/SQL blocks, cursors, procedures' },
+  { tool: 'rowcall', dir: 'queries', slug: 'oracle-queries', group: 'Oracle queries', label: 'SQL: Oracle queries' },
+  { tool: 'rowcall', dir: 'queries', slug: 'postgresql-queries', group: ['PostgreSQL', 'JSON and arrays'], label: 'SQL: PostgreSQL and JSON' },
+  { tool: 'rowcall', dir: 'queries', slug: 'sql-for-machine-learning', group: ['SQL for machine learning', 'Vectors and AI search'], label: 'SQL: machine learning and pgvector' },
+  { tool: 'rowcall', dir: 'queries', slug: 'transactions-triggers', group: 'Transactions and triggers', label: 'SQL: transactions and triggers' },
+  { tool: 'rowcall', dir: 'queries', slug: 'find-the-mistake', group: 'Find the mistake', label: 'SQL: queries with a mistake' },
 ];

@@ -20,7 +20,7 @@ Computer Science in Jabalpur, India. It brings together the things a computer sc
 junior developer needs in one place:
 
 - **AI tools** for studying, research, coding and job applications, which work in the browser with no account.
-- **Five virtual labs** for Verilog, 8086 and 8085 assembly, computer networks, cyber security, electronics and process mining, which run entirely in the browser.
+- **Six virtual labs** for Verilog, 8086 and 8085 assembly, computer networks, cyber security, electronics, process mining and SQL databases, which run entirely in the browser.
 - **Lab programs** with code and real output for C, C++, Java and Python.
 - **Long-form articles** on interview preparation, AI engineering, systems and career topics.
 - **Structured tutorials**: multi-part courses with full text, code and exercises.
@@ -69,20 +69,22 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | [PatchCord](https://zeroapi.in/patchcord/) | Computer networks and network security with Cisco IOS-style commands. Follow each packet and see why a ping failed | 86 experiments (22 on security, all inside the simulation), 35 calculators with steps, 27 chapters |
 | [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 213 experiments, 56 calculators with steps (signals, control, machines, communication), 31 chapters. Real parts by number with their datasheet limits, and sensors |
 | [CaseTrail](https://zeroapi.in/casetrail/) | Process mining. Open a CSV, XES or OCEL file and see the process as a map, find delays and skipped steps, ask questions in plain words, check cases against a BPMN diagram, build a dashboard | 37 exercises with checked answers, 6 hunts, 12 algorithms by hand, 22 chapters, one real log. Checked against PM4Py |
+| [RowCall](https://zeroapi.in/rowcall/) | SQL and database systems. Run SQL, PL/SQL or real PostgreSQL and see why a row is missing, get the smallest table on which a wrong query fails, find the dependencies in your own table and split it into normal forms | 123 exercises with checked answers, 10 queries to repair, 22 calculators with steps, 38 chapters. Runs SQLite and PostgreSQL (PGlite, with pgvector) in the browser, and keeps the user's own databases there |
 
-BusStop, PatchCord and ProbeTip also print a lab record. PatchCord's simulator was compared with
+BusStop, PatchCord, ProbeTip and RowCall also print a lab record. PatchCord's simulator was compared with
 real Linux network stacks, and ProbeTip's with ngspice.
 
 CaseTrail is independent and not connected with Celonis or any other maker of process mining software.
+RowCall is independent and not connected with SQLite, PostgreSQL, Oracle, MySQL or Microsoft.
 PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademarks of Cisco.
 
 ### 3. Lab programs ([/lab-programs](https://zeroapi.in/lab-programs))
 
 48 programs with aim, code, sample input and real output: C (13), C++ (12), Java (11) and Python (12).
-20 more pages list the complete code of the Verilog, 8086 and 8085 programs and the network configurations, topic by topic.
+31 more pages list the complete code of the Verilog, 8086 and 8085 programs the network configurations and the SQL queries with their results, topic by topic.
 
-**84 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (25),
-[computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (37), and [process mining](https://zeroapi.in/casetrail/solve/) (12).
+**142 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
+[computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), and [databases](https://zeroapi.in/rowcall/solve/) (22).
 
 ### 4. Articles ([/learn](https://zeroapi.in/learn))
 
@@ -127,7 +129,7 @@ topics, curated resources and time estimates.
 ## Privacy in one paragraph
 
 ZeroAPI does not store the text you paste into a tool or the files you upload. That input is sent to the AI
-provider (currently Groq) only to produce your answer. The five virtual labs run in your browser, and what you
+provider (currently Groq) only to produce your answer. The six virtual labs run in your browser, and what you
 build there stays in your browser. Anonymous, aggregated counters (visits, tool runs,
 article views) are kept in Redis with hashed identifiers. Google Analytics and Google AdSense use cookies as
 described in the [Privacy Policy](https://zeroapi.in/privacy). Consent for visitors from the EEA, UK and
@@ -156,7 +158,7 @@ The site is a single-page React app, but every content page is also written as r
 2. `vite build --ssr src/prerender-data.js` bundles the content (articles, tutorials, challenges, roadmaps, tool pages).
 3. `node scripts/prerender.js` writes about 340 HTML pages with full text, titles, descriptions,
    canonical links, Open Graph tags and JSON-LD (Article, Course, WebApplication, FAQPage, LearningResource),
-   plus `sitemap.xml` and `404.html`. `scripts/tools.js` prepares the pages of the five virtual labs.
+   plus `sitemap.xml` and `404.html`. `scripts/tools.js` prepares the pages of the six virtual labs.
 
 When the page loads, React replaces the static HTML with the interactive app. Unknown `/learn/…`,
 `/breakit/…`, `/tools/…`, `/tutorials/…` and `/roadmaps/…` addresses return a real 404.
@@ -198,11 +200,12 @@ neuralkit/
 │   ├── busstop/              8086, 8085 and computer organization lab
 │   ├── patchcord/            Computer networks lab
 │   ├── probetip/             Circuits, signals and control lab
-│   └── casetrail/            Process mining lab
+│   ├── casetrail/            Process mining lab
+│   └── rowcall/              SQL and database lab
 ├── scripts/
 │   ├── gen-post-index.mjs    Builds src/data/postIndex.js from src/posts (runs before dev/build)
 │   ├── prerender.js          Writes static HTML for every page + sitemap.xml
-│   ├── tools.js              Titles, share images and code pages for the five virtual labs
+│   ├── tools.js              Titles, share images and code pages for the six virtual labs
 │   ├── solvers.js            One page for each calculator in the virtual labs
 │   ├── check-lab-programs.mjs  Checks the lab programs
 │   └── retheme.mjs           One-off palette/font migration helper
@@ -243,7 +246,7 @@ three places.
 
 **A syllabus:** which lab belongs to which experiment is listed in `scripts/syllabusData.js`. The build writes `/rgpv-labs/` and `/ioe-labs/` from it and stops if a lab doesn't exist. After a change also run `node scripts/syllabus.js`. The texts of the pages for teachers are in `scripts/teacherPages.js`.
 
-**A virtual lab:** `public/regwire`, `public/busstop`, `public/patchcord`, `public/probetip` and `public/casetrail` are generated copies.
+**A virtual lab:** `public/regwire`, `public/busstop`, `public/patchcord`, `public/probetip`, `public/casetrail` and `public/rowcall` are generated copies.
 Change the lab's own source, then export it again.
 
 **A BreakIt challenge:** add it to `src/data/breakitChallenges.js`; set `theorySlug` to link a guide.

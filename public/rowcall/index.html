@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol!=="file:"&&/\/rowcall$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<title>RowCall: Free Online SQL, PostgreSQL and DBMS Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run SQL, PL/SQL and real PostgreSQL in the browser, and keep your own tables. Ask why a row is missing. 133 DBMS lab exercises with checked answers.">
+<link rel="canonical" href="https://zeroapi.in/rowcall/">
+<meta property="og:title" content="RowCall: a database lab that tells you why a row is missing">
+<meta property="og:description" content="SQL, normalization, transactions and indexes, step by step in the browser. Free, without login.">
+<meta name="theme-color" content="#14503c">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="sql" data-view="write">
+<header>
+  <a class="skip" href="#main">Skip to the main part</a>
+  <a class="brand" href="#sql">RowCall</a>
+  <nav class="top" aria-label="Main"><a href="#sql" data-p="sql">SQL</a><a href="#design" data-p="design">Design</a><a href="#practice" data-p="practice">Practice</a><a href="#machines" data-p="machines">Calculators</a><a href="#learn" data-p="learn">Learn</a><a id="labs" href="https://zeroapi.in/lab-programs">All Labs</a><a href="#about" data-p="about">About</a></nav>
+  <span class="grow"></span>
+  <a id="home" class="quiet" href="/" hidden>ZeroAPI</a>
+  <button id="record" class="quiet" type="button">Lab record</button>
+  <button id="share" class="quiet" type="button">Share</button>
+</header>
+<div id="job" role="region" aria-label="Exercise" hidden></div>
+<main id="main">
+  <h1 class="sr">RowCall: SQL and database lab</h1>
+  <section id="write" aria-label="Database and query">
+    <div id="dbbar"></div>
+    <div id="edbox"><div id="ed"></div><p class="leave"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> runs the query. To leave the editor, press <kbd>Esc</kbd>, then <kbd>Tab</kbd>.</p></div>
+    <div id="runbar"></div>
+    <div id="tables" role="region" aria-label="Tables"></div>
+  </section>
+  <section id="side" aria-label="Result and explanation">
+    <div class="bar" role="tablist" aria-label="Result and explanation"></div>
+    <div id="pane" class="pane"></div>
+  </section>
+</main>
+<nav id="nav" aria-label="Views"></nav>
+<div id="design" class="page" role="main"></div>
+<div id="diagram" class="page" role="main"></div>
+<div id="practice" class="page" role="main"></div>
+<div id="machines" class="page" role="main"></div>
+<div id="learn" class="page" role="main"></div>
+<div id="about" class="page" role="main"></div>
+<div id="mine" class="page" role="main"></div>
+<div id="recordp" class="page" role="main"></div>
+<div id="toast" role="status"></div>
+<input id="file" type="file" accept=".sql,.txt,.csv,.tsv,.db,.sqlite,.sqlite3,text/csv" hidden aria-label="File">
+<script type="module" src="app.js"></script>
+<script type="module" src="guide.js"></script>
+<script type="module" src="a11y.js"></script>
+</body>
+</html>

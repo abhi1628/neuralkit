@@ -1,4 +1,4 @@
-// src/components/LabsSection.jsx: the five virtual labs, near the top of the home page.
+// src/components/LabsSection.jsx: the six virtual labs, near the top of the home page.
 // They are plain folders in public/, so these are ordinary links, not router links.
 import { Link } from 'react-router-dom';
 import { LAB_TOOLS } from '../data/labTools';
@@ -8,7 +8,7 @@ export default function LabsSection() {
   return (
     <section id="labs" className="labs-section" aria-labelledby="labs-title">
       <div className="section-kicker">Virtual labs</div>
-      <h2 className="section-title" id="labs-title">Five labs that tell you why</h2>
+      <h2 className="section-title" id="labs-title">Six labs that tell you why</h2>
       <p className="section-sub">For lab classes and exams. They open at once, work on a phone, and need no login.</p>
       <div className="labs-grid">
         {LAB_TOOLS.map((t) => (

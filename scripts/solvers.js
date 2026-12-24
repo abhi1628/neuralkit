@@ -1,4 +1,4 @@
-// scripts/solvers.js: gives every solver inside BusStop, PatchCord, ProbeTip and CaseTrail its own page, e.g. /patchcord/solve/crc-calculator.html
+// scripts/solvers.js: gives every solver inside BusStop, PatchCord, ProbeTip, CaseTrail and RowCall its own page, e.g. /patchcord/solve/crc-calculator.html
 // The page runs the tool's own solver, and below it stands an example that the same solver calculated at build time.
 // Texts: scripts/solverText.js. Called by scripts/tools.js.
 import fs from 'fs';
@@ -10,6 +10,7 @@ const KIND = {
   patchcord: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Computer Networks Calculators' },
   probetip: { math: 'practicals/all.js', ui: 'practicals/ui.js', fn: 'drawPractical', title: 'Signals, Control and Logic Calculators' },
   casetrail: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Process Mining Calculators' },
+  rowcall: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'DBMS Calculators' },
 };
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const solverUrl = (tool, id) => `${SOLVERS[tool][id][0]}.html`;

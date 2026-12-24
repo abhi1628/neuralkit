@@ -15,9 +15,9 @@ const slug = (c) => c.toLowerCase().split(' ')[0] + (c.includes(' ') && !c.inclu
 const href = ([t, k, i]) => (k === 'solve' ? `${SITE}/${t}/solve/${i}.html` : `${SITE}/${t}/#run-${i}`);
 
 const PAGES = [
-  { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, CS304, EC303 to EC405 | ZeroAPI',
-    desc: 'Free browser labs matched to ten RGPV subjects: electrical, digital, electronic devices, networks, signals, communication, control and analog circuits.',
-    intro: 'This page matches the experiments of ten subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
+  { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, CS304, CS502, EC303 to EC405 | ZeroAPI',
+    desc: 'Free browser labs matched to eleven RGPV subjects: electrical, digital, DBMS, electronic devices, networks, signals, communication, control, analog circuits.',
+    intro: 'This page matches the experiments of eleven subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
     after: `<p>Four more subjects are matched topic by topic: <a href="${SITE}/busstop/learn/syllabus.html">Computer Organization and Architecture, CD504 (C)</a> and <a href="${SITE}/patchcord/learn/syllabus.html">Computer Networks, Cyber Security CS-503 (C) and Cyber Security Operations</a>.</p>`,
     who: 'Compared with the syllabus documents of the AICTE-based scheme published by RGPV, December 2026. ZeroAPI is not connected with RGPV. Check the current scheme of your branch before you plan a course.' },
   { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Labs Online (BCT, BEI): Digital Logic, Networks, 8085, 8086 | ZeroAPI',
@@ -36,7 +36,7 @@ h1,h2{font-family:"Barlow Semi",Arial,sans-serif;line-height:1.15}h1{font-size:3
 table{border-collapse:collapse;width:100%;margin:10px 0}th{text-align:left;border-bottom:3px solid #14221c;padding:7px 10px 7px 0;font-size:15px}td{border-bottom:1px solid #cfdad4;padding:8px 10px 8px 0;vertical-align:top}section .x td:nth-child(2){width:38%}section .x td:first-child{width:34px;color:#4c5d55}section .x td:nth-child(3){width:112px;white-space:nowrap}.n{text-align:center;font-weight:700}
 b.yes,b.part,b.no{display:inline-block;padding:1px 9px;border-radius:3px;font-size:14px}b.yes{background:#0a7a4b;color:#fff}b.part{background:#ffcf33;color:#14221c}b.no{background:#e6ebe8;color:#4c5d55}.k{color:#4c5d55;font-size:14.5px}.box{background:#eef6f1;border-left:6px solid #0a7a4b;padding:10px 18px;margin:20px 0}
 footer{margin-top:36px;border-top:1px solid #cfdad4;padding-top:12px;color:#4c5d55;font-size:14.5px}
-@media(max-width:640px){h1{font-size:29px}section .x td:first-child{width:26px}section .x td:nth-child(3){width:84px;white-space:normal}.sum td:nth-child(3),.sum th:nth-child(3){display:none}}
+@media(max-width:640px){h1{font-size:29px}section .x td:first-child{width:26px}section .x td:nth-child(3){width:84px;white-space:normal}.sum td:nth-child(3),.sum th:nth-child(3){display:none}.x{table-layout:fixed}.x th:first-child{width:28px}.x th:nth-child(3){width:78px}section .x td:nth-child(2){width:auto}.x td{overflow-wrap:break-word}.sum td,.sum th{padding-right:4px;font-size:13.5px}.sum .n{padding-left:3px}}
 @page{size:A4;margin:14mm 13mm}@media print{body{font-size:10.6pt;line-height:1.4}main{padding:0;max-width:none}.top{display:none}h1{font-size:23pt}h2{font-size:15pt;margin-top:20px;break-after:avoid}.m{break-after:avoid}tr{break-inside:avoid}td{padding:4px 8px 4px 0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{text-decoration:none}.k{font-size:10pt}}`;
 
 function html(p) {
@@ -46,7 +46,7 @@ function html(p) {
     const cells = (k) => k.map((x) => `<td class="n">${x}</td>`).join('');
     rows += `<tr><td><a href="#${slug(s.code)}">${e(s.name)}</a></td><td>${e(s.code)}</td><td>${e(s.tool)}</td>${cells(k)}</tr>`;
     body += `<section id="${slug(s.code)}"><h2>${e(s.name)}</h2><p class="m">${e(s.code)}, ${e(s.when)}. Tool: ${e(s.tool)}.${s.url ? ` <a href="${s.url}">Official syllabus</a>` : ''}</p>`
-      + (s.units ? `<table><thead><tr><th>Unit</th><th>Topic</th><th>Read</th></tr></thead><tbody>${s.units.map(([u, t, l]) => `<tr><td>${u}</td><td>${e(t)}</td><td>${l.map(([c, name]) => `<a href="${SITE}/probetip/learn/${c}.html">${e(name)}</a>`).join(', ') || '<span class="k">Not covered</span>'}</td></tr>`).join('')}</tbody></table>` : '')
+      + (s.units ? `<table><thead><tr><th>Unit</th><th>Topic</th><th>Read</th></tr></thead><tbody>${s.units.map(([u, t, l]) => `<tr><td>${u}</td><td>${e(t)}</td><td>${l.map(([c, name]) => `<a href="${SITE}/${s.learn || 'probetip'}/learn/${c}.html">${e(name)}</a>`).join(', ') || '<span class="k">Not covered</span>'}</td></tr>`).join('')}</tbody></table>` : '')
       + `<table class="x"><thead><tr><th>No.</th><th>${s.topics ? 'Topic' : p.dir === 'rgpv-labs' ? 'Experiment' : 'Practical in the syllabus'}</th><th>Match</th><th>Open the lab</th></tr></thead><tbody>${s.items.map(([t, m, l, note]) => { const w = weight(t), no = w > 1 ? `${n + 1}-${n + w}` : n + 1; n += w; return `<tr><td>${no}</td><td>${e(t.replace(/ \(practicals.*\)/, ''))}</td><td><b class="${m}">${WORD[m]}</b></td><td>${l.map((x) => `<a href="${href(x)}">${e(x[3])}</a>`).join(', ')}${l.length && note ? '<br>' : ''}${note ? `<span class="k">${e(note)}</span>` : ''}</td></tr>`; }).join('')}</tbody></table>${s.more ? `<p class="k">${e(s.more)}</p>` : ''}</section>`;
   }
   const url = `${SITE}/${p.dir}/`, ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: p.h1, description: p.desc, url, inLanguage: 'en', author: { '@type': 'Person', name: 'Prof. Abhishek Singh', url: `${SITE}/about` } };
@@ -60,7 +60,7 @@ function html(p) {
 <h1>${e(p.h1)}</h1>
 <p>${e(p.intro)}</p>
 <div class="sum"><table><thead><tr><th>Subject</th><th>Code</th><th>Tool</th><th class="n">Ready</th><th class="n">Partly</th><th class="n">Not covered</th></tr></thead><tbody>${rows}<tr><td><b>Total</b></td><td></td><td></td>${total.map((x) => `<td class="n">${x}</td>`).join('')}</tr></tbody></table></div>${p.after}
-<div class="box"><p><b>What the labs add</b></p><p>They explain why a voltage, signal or ping has its result. They can also hide one fault for students to find. BusStop, PatchCord and ProbeTip print a lab record. The labs support practical work, but they don't replace real instruments.</p><p>For teachers: <a href="${SITE}/probetip/for-teachers/">ProbeTip</a>, <a href="${SITE}/regwire/for-teachers/">RegWire</a>, <a href="${SITE}/busstop/for-teachers/">BusStop</a>, <a href="${SITE}/patchcord/for-teachers/">PatchCord</a>, <a href="${SITE}/casetrail/for-teachers/">CaseTrail</a></p></div>
+<div class="box"><p><b>What the labs add</b></p><p>They explain why a voltage, signal or ping has its result. They can also hide one fault for students to find. BusStop, PatchCord, ProbeTip and RowCall print a lab record. The labs support practical work, but they don't replace real instruments.</p><p>For teachers: <a href="${SITE}/probetip/for-teachers/">ProbeTip</a>, <a href="${SITE}/regwire/for-teachers/">RegWire</a>, <a href="${SITE}/busstop/for-teachers/">BusStop</a>, <a href="${SITE}/patchcord/for-teachers/">PatchCord</a>, <a href="${SITE}/casetrail/for-teachers/">CaseTrail</a>, <a href="${SITE}/rowcall/for-teachers/">RowCall</a></p></div>
 ${body}
 <h2>Something missing?</h2><p>Tell me which practical matters most to your class, and I will try to add it: <a href="${SITE}/contact">zeroapi.in/contact</a>.</p>
 <footer>Made by Abhishek Singh, Assistant Professor of Computer Science, Jabalpur, India. ${e(p.who)}<br><a href="${SITE}/">ZeroAPI</a> &nbsp; <a href="${SITE}/lab-programs">All Labs</a> &nbsp; <a href="${SITE}/${p.dir === 'rgpv-labs' ? 'ioe-labs/">IOE (Nepal)' : 'rgpv-labs/">RGPV'}</a> &nbsp; <a href="${SITE}/about">About</a> &nbsp; <a href="${SITE}/privacy">Privacy Policy</a></footer>
@@ -68,7 +68,7 @@ ${body}
 }
 
 /* ───────── checking ───────── */
-const DATA = { regwire: 'programs.js', busstop: 'programs.js', patchcord: 'labs.js', probetip: 'labs.js', casetrail: 'labs.js' };
+const DATA = { regwire: 'programs.js', busstop: 'programs.js', patchcord: 'labs.js', probetip: 'labs.js', casetrail: 'labs.js', rowcall: 'labs.js' };
 async function known(root) {
   const o = {};
   for (const [t, f] of Object.entries(DATA)) {
@@ -79,7 +79,7 @@ async function known(root) {
 }
 function check(k) {
   for (const s of [...RGPV, ...IOE]) for (const [t, , l] of s.items) for (const [tool, kind, id] of l) if (kind === 'run' ? !k[tool].labs.some((x) => x.id === id) : !k[tool].pages.has(id)) throw new Error(`syllabus ${s.code}, "${t}": ${tool} has no ${id}`);
-  for (const s of RGPV) for (const u of s.units || []) for (const [c] of u[2]) if (!k.probetip.lessons.some((x) => x.id === c)) throw new Error(`syllabus ${s.code}: no chapter ${c}`);
+  for (const s of RGPV) for (const u of s.units || []) for (const [c] of u[2]) if (!k[s.learn || 'probetip'].lessons.some((x) => x.id === c)) throw new Error(`syllabus ${s.code}: no chapter ${c}`);
 }
 
 /** How many experiments and calculators each tool has. The website shows these numbers. */
@@ -95,7 +95,7 @@ export async function publishSyllabus(dist) {
 /* ───────── the line above each lab in the tools ───────── */
 const SUBJECT = {
   probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements', 'Communication': 'Communication Systems', 'Power electronics': 'Power Electronics' },
-  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' }, casetrail: 'Process mining',
+  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' }, casetrail: 'Process mining', rowcall: 'Database Management Systems',
 };
 // The topic of each ProbeTip lab. Labs that are not listed show the name of their group.
 const TOPIC = Object.fromEntries(Object.entries({

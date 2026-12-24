@@ -1,0 +1,6 @@
+// "My databases": kept in this browser (IndexedDB), never sent anywhere. { id, name, eng, bytes, src, at }
+const open = () => new Promise((ok, no) => { const r = indexedDB.open('rowcall', 1); r.onupgradeneeded = () => r.result.createObjectStore('mine', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(Object.assign(new Error('This browser does not let the page keep a database. A private window does that. Use Save to keep a file.'), { told: true })); });
+const act = async (mode, f) => { const d = await open(); try { return await new Promise((ok, no) => { const t = d.transaction('mine', mode), r = f(t.objectStore('mine')); t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => no(Object.assign(new Error(/quota/i.test(t.error?.name || '') ? 'There is no room left for this database in the browser. Save it as a file.' : 'The database could not be kept in this browser. Save it as a file.'), { told: true })); }); } finally { d.close(); } };
+export const find = id => act('readonly', s => s.get(id)), store = r => act('readwrite', s => s.put(r)), remove = id => act('readwrite', s => s.delete(id));
+export const all = async () => (await act('readonly', s => s.getAll())).sort((a, b) => a.name.localeCompare(b.name));
+export const fresh = () => 'my-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);

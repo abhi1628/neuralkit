@@ -1,13 +1,14 @@
 import { LAB_COUNTS as N } from './labCounts.js';
 
-const count = (id) => `${N[id].labs} ${id === 'casetrail' ? 'exercises' : 'experiments'}${N[id].more ? `, ${N[id].more} calculators` : ''}${N[id].puzzles ? `, ${N[id].puzzles} puzzles` : ''}`;
-// The five virtual labs in public/. Used on the home page, the lab hub and in scripts/prerender.js.
+const count = (id) => `${N[id].labs} ${id === 'casetrail' || id === 'rowcall' ? 'exercises' : 'experiments'}${N[id].more ? `, ${N[id].more} calculators` : ''}${N[id].puzzles ? `, ${N[id].puzzles} puzzles` : ''}`;
+// The six virtual labs in public/. Used on the home page, the lab hub and in scripts/prerender.js.
 export const LAB_TOOLS = [
   { id: 'probetip', name: 'ProbeTip', subject: 'Circuits and electronics', desc: 'Touch any wire to see why its voltage is what it is. Multimeter, oscilloscope, real part numbers, sensors, AM and FM.', count: count('probetip') },
   { id: 'regwire', name: 'RegWire', subject: 'Verilog and digital design', desc: 'Your code becomes a board with switches and lamps. Click any value to see the line behind it.', count: count('regwire') },
   { id: 'busstop', name: 'BusStop', subject: 'Computer organization, 8085 and 8086', desc: 'Watch every value travel on the bus. Solve Booth, cache and pipeline numericals step by step.', count: count('busstop') },
   { id: 'patchcord', name: 'PatchCord', subject: 'Networks and cyber security', desc: 'Type Cisco IOS-style commands, follow every packet, find out why a ping failed, and see attacks work and fail.', count: count('patchcord') },
   { id: 'casetrail', name: 'CaseTrail', subject: 'Process mining', desc: 'Open a CSV and see the process as a metro map. Find delays, repeats and skipped steps, draw it in BPMN, and ask why.', count: count('casetrail') },
+  { id: 'rowcall', name: 'RowCall', subject: 'SQL and databases', desc: 'Run SQL, PL/SQL and real PostgreSQL, keep your own tables, and ask why a row is missing. Normal forms, transactions and B+ trees by hand.', count: count('rowcall') },
 ];
 
 // The cards on /lab-programs. scripts/prerender.js writes the same cards as static HTML.
@@ -17,4 +18,5 @@ export const LAB_CARDS = [
   { id: 'patchcord', title: 'Computer networks labs', sub: 'Cisco IOS-style commands', learn: 'Computer networks tutorial', desc: 'Switches, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists, Wi-Fi and IPv6. Network security: ARP spoofing, SYN flood, firewall, RADIUS and more, all inside the simulation.' },
   { id: 'probetip', title: 'Circuit labs', sub: 'Electrical, electronics, digital, communication, control', learn: 'Circuits, signals and control tutorial', desc: 'Theorems, resonance, diodes, transistors, op-amps, SCRs, switching regulators, logic gates, counters, AM and FM, bridges and sensors.' },
   { id: 'casetrail', title: 'Process mining labs', sub: 'Data science', learn: 'Process mining tutorial', desc: 'Event logs, variants, waiting times, rules, root causes and messy data, with logs from a college, hospital, bank and shop, and a real one. BPMN, object-centric logs, dashboards. Alpha, heuristic and inductive miner by hand.' },
+  { id: 'rowcall', title: 'SQL and DBMS labs', sub: 'Database systems', learn: 'SQL and DBMS tutorial', desc: 'SELECT, joins, groups, subqueries, window functions, views and transactions on nine databases, plus queries with a mistake. PL/SQL with cursors and procedures. PostgreSQL with JSON, roles, vectors and SQL for machine learning. Keys, 3NF, BCNF, serializability, locks, recovery, B+ tree and hashing with steps.' },
 ].map((x) => ({ ...x, name: LAB_TOOLS.find((t) => t.id === x.id).name, count: count(x.id), more: N[x.id].more }));

@@ -249,6 +249,19 @@ export default function SchemaVisualizer() {
   const counts = issues.reduce((a, i) => ({ ...a, [i.level]: (a[i.level] || 0) + 1 }), {});
   const hasTables = !!schema && schema.tables.length > 0;
 
+  // RowCall (public/rowcall) reads "#s=": the text, deflated, in base64url. Only the CREATE TABLE statements go along.
+  const openInRowCall = async () => {
+    const win = window.open('', '_blank');
+    try {
+      const create = sql.replace(/^\s*--.*$/gm, '').split(/;\s*(?:\n|$)/).filter((q) => /^\s*CREATE\s+TABLE/i.test(q)).map((q) => `${q.trim()};`).join('\n');
+      const zip = new Blob([JSON.stringify({ t: create, n: 'My schema', e: /\b(big|small)?serial\b|\bpublic\.|\bnow\(\)|::|\bjsonb?\b|\btimestamptz\b|with time zone|\buuid\b/i.test(create) ? 'pg' : 'lite' })]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      const bytes = new Uint8Array(await new Response(zip).arrayBuffer());
+      const code = btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      trackEvent('tool_selected', { tool_name: 'RowCall from schema' });
+      if (win) { win.opener = null; win.location.href = `/rowcall/#s=${code}`; } else window.location.href = `/rowcall/#s=${code}`;
+    } catch { win?.close(); setError('This browser is too old for the direct way. Open RowCall and paste the SQL there.'); }
+  };
+
   return (
     <div style={{ display: 'grid', gap: 16, fontFamily: tk.sans }}>
       {/* input */}
@@ -262,6 +275,11 @@ export default function SchemaVisualizer() {
           <Btn tk={tk} onClick={() => load(SAMPLE_SQL)}>Try a sample</Btn>
           {sql && <Btn tk={tk} onClick={() => load('')}>Clear</Btn>}
         </div>
+        {hasTables && (
+          <div style={{ fontSize: '0.84rem', color: tk.sub, lineHeight: 1.6 }}>
+            Want to run queries on these tables? <button type="button" onClick={openInRowCall} style={{ background: 'none', border: 0, padding: 0, font: 'inherit', color: tk.ac, textDecoration: 'underline', cursor: 'pointer' }}>Open them in RowCall</button>, the SQL lab. The schema travels inside the link and is not uploaded.
+          </div>
+        )}
         {error && <Notice tk={tk} kind="bad">{error}</Notice>}
         {schema && !hasTables && sql.trim() && <Notice tk={tk} kind="warn">No <code style={{ fontFamily: tk.mono }}>CREATE TABLE</code> statements were found. Check that the text contains table definitions (views, functions and data are ignored).</Notice>}
       </div>
