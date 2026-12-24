@@ -53,7 +53,12 @@ export default function Navbar({ setActiveSection }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, [menuOpen]);
 
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  // A section that is still loading (Dev Tools, Playground) is not on the page yet, so look again for up to 3 seconds
+  const scrollTo = (id, tries = 30) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else if (tries) setTimeout(() => scrollTo(id, tries - 1), 100);
+  };
 
   // Helper to post view analytics for internal tab navigations
   const trackSectionView = (sectionName) => {
@@ -72,7 +77,7 @@ export default function Navbar({ setActiveSection }) {
     { label: 'Tutorials',  action: () => { navigate('/tutorials'); trackSectionView('tutorials'); } },
     { label: 'Roadmaps',   action: () => { navigate('/roadmaps');  trackSectionView('roadmaps'); } },
     { label: 'BreakIt',    action: () => { navigate('/breakit');   trackSectionView('breakit-dashboard'); } },
-    { label: 'Playground', action: () => { scrollTo('playground'); trackSectionView('playground'); } },
+    { label: 'Playground', action: () => { setActiveSection?.('ai'); scrollTo('playground'); trackSectionView('playground'); } },
     { label: 'All Labs', action: () => { navigate('/lab-programs'); trackSectionView('lab-programs'); } },
     { label: 'About',      action: () => { scrollTo('about');      trackSectionView('about'); } },
   ];

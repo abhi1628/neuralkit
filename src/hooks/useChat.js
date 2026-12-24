@@ -2,7 +2,8 @@
 // Zer0 chat logic v3 — context-aware + topic tracking for follow-up suggestions
 
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { GROQ_API_URL, CHAT_SYSTEM_PROMPT } from '../constants';
+import { GROQ_API_URL, CHAT_SYSTEM_PROMPT, MODELS } from '../constants';
+import { getClientId } from '../resumeCore';
 
 const MAX_MESSAGES_PER_SESSION = 10;
 const SESSION_KEY = 'zeroapi_chat_session';
@@ -149,11 +150,12 @@ export function useChat() {
 
       const res = await fetch(GROQ_API_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Client-Id': getClientId() },
         body: JSON.stringify({
           messages: apiMessages,
-          model: 'llama-3.1-8b-instant',
-          max_tokens: 800,
+          model: MODELS.LIGHT,
+          reasoning_effort: 'low', // thinking also uses up max_tokens
+          max_tokens: 1400,
           temperature: 0.7,
           toolId: 'chatbot',
         }),

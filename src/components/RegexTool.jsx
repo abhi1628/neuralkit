@@ -1,8 +1,8 @@
 // src/components/RegexTool.jsx
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTheme } from '../ThemeContext';
-import { GROQ_API_URL, TOOL_MODELS } from '../constants';
-import { fetchWithBackoff } from '../utils';
+import { TOOL_MODELS } from '../constants';
+import { aiCall } from '../resumeCore';
 import { runRegexSafely, detectPotentialReDoS } from '../lib/safeRegex';
 
 const PRESETS = [
@@ -191,13 +191,8 @@ export default function RegexTool() {
       : `Generate a regex for this request. If an example number/string is included, match THAT exact format:\n\n${description.trim().slice(0, 500)}`;
 
     try {
-      const res = await fetchWithBackoff(GROQ_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: TOOL_MODELS.regexGenerator || TOOL_MODELS.codeExplainer,
-          max_tokens: 2500,
-          temperature: 0.1,
+      const { text: raw } = await aiCall({
+          toolId: 'regex-generator', model: TOOL_MODELS.regexGenerator, json: true, reasoning: 'low', maxTokens: 2500, temperature: 0.1,
           messages: [
             {
               role: 'system',
@@ -229,11 +224,7 @@ CRITICAL RULES:
             },
             { role: 'user', content: userPrompt },
           ],
-        }),
       });
-      const data = await res.json();
-      const raw = data?.choices?.[0]?.message?.content || '';
-      if (!raw) throw new Error(data?.error?.message || 'Empty response from AI.');
 
       const parsed = repairJson(raw);
       if (!parsed.pattern) throw new Error('AI response missing pattern.');

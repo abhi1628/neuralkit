@@ -308,11 +308,11 @@ export const TOOL_PAGES = [
       'Read the report card and practise the weakest answers again.',
     ],
     good: ['Campus placement preparation', 'Practising technical explanations out loud', 'Building confidence before HR rounds'],
-    output: ["Seven questions for the role and experience level you choose, mixing technical, problem-solving and situational questions.", "Two minutes per question, with a countdown timer.", "A score out of 10 for each answer, with feedback, a strength and one thing to improve.", "A final report card with your average score."],
+    output: ["Seven questions for the role and experience level you choose, mixing technical, problem-solving and situational questions.", "Two minutes per question, with a countdown timer.", "A mark out of 10 for each answer. The report lists the points a good answer needs, and quotes your own words for each point you covered.", "A final report card with your average score."],
     example: {"input": "Role: Data Analyst. Level: Junior (0 to 2 years).", "note": "You might be asked to explain the difference between INNER and LEFT JOIN, how you would handle missing values, or how you would present a finding to a non-technical manager. Each answer is scored, and the report shows which ones to practise."},
     tips: ["Answer in full sentences, as you would speak in the interview.", "Practise the lowest-scoring answers again a day later.", "Roles available include frontend, backend, full stack, data scientist, ML engineer, DevOps, product manager, Android, React Native and data analyst."],
     faq: [
-      { q: 'Is the score what a real interviewer would give?', a: 'No. It is practice feedback from an AI model, useful for spotting weak answers, not a prediction of a real interview result.' },
+      { q: 'Is the score what a real interviewer would give?', a: 'No. The AI compares your answer with a list of expected points, and a point counts only if your own words show it. That is for spotting weak answers, but it is not a prediction of a real interview result.' },
       { q: "Can I skip a question?", a: "Yes. A skipped question scores 0 and appears in the report so you know to prepare it." },
     ],
   },

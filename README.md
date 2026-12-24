@@ -58,7 +58,7 @@ Plus the **[Code Playground](https://zeroapi.in/playground)**: run Python, C, C+
 TypeScript with custom input, compare against expected output, get AI explanations of errors, and share code by link.
 Python also has a step-by-step visualizer and a **Viva** tab, which asks questions about the code you have just written.
 
-### 2. Virtual labs (4)
+### 2. Virtual labs (5)
 
 Each lab explains *why* something happened, can hide a fault for you to find, and works offline after the first visit.
 

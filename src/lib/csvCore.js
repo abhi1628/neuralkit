@@ -8,6 +8,9 @@
 //  • sensible chart suggestion, duplicate-label aggregation, top-N + "Other", safe down-sampling
 
 export const MAX_ROWS = 200000;
+// Math.max(...list) overflows the call stack at about 125,000 values
+export const minOf = (a) => { let m = Infinity; for (const v of a) if (v < m) m = v; return m; };
+export const maxOf = (a) => { let m = -Infinity; for (const v of a) if (v > m) m = v; return m; };
 export const MAX_COLS = 200;
 
 /* ═══════════════════════════════════════════════════════════════
@@ -209,12 +212,12 @@ export function inferColumns(headers, rows) {
       out.unreadable = { count: bad.length, samples: [...new Set(bad)].slice(0, 4) };
       const good = out.nums.filter((v) => v !== null);
       const sum = good.reduce((a, b) => a + b, 0);
-      out.stats = { count: good.length, min: Math.min(...good), max: Math.max(...good), sum, mean: sum / good.length, median: median(good) };
+      out.stats = { count: good.length, min: minOf(good), max: maxOf(good), sum, mean: sum / good.length, median: median(good) };
       out.isId = pureInts && good.length > 5 && uniq.size === nonEmpty.length && /(^|[^a-z])(id|no|roll|sr|sno|serial|index)([^a-z]|$)/i.test(name);
     } else if (type === 'date') {
       out.times = times;
       const g = times.filter((t) => t !== null);
-      out.stats = { count: g.length, min: Math.min(...g), max: Math.max(...g) };
+      out.stats = { count: g.length, min: minOf(g), max: maxOf(g) };
     } else if (type === 'category' || type === 'text') {
       if (numShare >= 0.5 && numShare < 0.8) { // mostly numbers but some junk → tell the user
         const bad = vals.filter((v, i) => !isNullish(v) && !nums[i]);
@@ -262,8 +265,8 @@ const AGG = {
   sum: (a) => a.reduce((s, v) => s + v, 0),
   avg: (a) => a.reduce((s, v) => s + v, 0) / a.length,
   count: (a) => a.length,
-  max: (a) => Math.max(...a),
-  min: (a) => Math.min(...a),
+  max: (a) => maxOf(a),
+  min: (a) => minOf(a),
 };
 
 function fmtDateLabel(ts, spanDays, monthly) {
@@ -354,7 +357,7 @@ export function buildSeries(columns, rows, o) {
   let labels;
   if (isDate) {
     const ts = table.map((t) => keyTime.get(t.key) ?? Number(t.key));
-    const span = (Math.max(...ts) - Math.min(...ts)) / 86400000;
+    const span = (maxOf(ts) - minOf(ts)) / 86400000;
     const monthly = ts.every((t) => new Date(t).getUTCDate() === 1);
     labels = ts.map((t) => fmtDateLabel(t, span, monthly));
   } else labels = table.map((t) => t.key);
