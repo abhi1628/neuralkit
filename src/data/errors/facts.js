@@ -1,0 +1,7 @@
+// What the examples of each language were checked with (scripts/check-errors.mjs)
+export function checkedWith(e) {
+  if (e.noRun) return 'This message depends on your computer or device, so it was not produced here. The text follows the usual wording.';
+  if (e.needs) return 'Both programs were run with Python 3.13 and NumPy.';
+  return { python: 'Both programs were run with Python 3.14.', c: 'Both programs were compiled and run with GCC 15.', cpp: 'Both programs were compiled and run with G++ 15.', java: 'Both programs were compiled and run with Java 25.', javascript: 'Both programs were run with Node.js 22 and Deno 2.9.', typescript: 'Both programs were checked and run with Deno 2.9 and TypeScript 6.', sql: 'Both queries were run on real databases: MySQL 8.4, PostgreSQL 17 and SQLite. Oracle was not run here. Its message is quoted.', plsql: 'Both blocks were run in RowCall, the PL/SQL lab of this site. Oracle itself was not run here. Its message is quoted.', verilog: 'Both designs were compiled with Icarus Verilog 12.', 8086: 'Both programs were tried in BusStop, the 8086 lab of this site. MASM itself was not run here. Its message is quoted.', cisco: 'Both were typed into PatchCord, the network simulator of this site, and not into a real device.' }[e.lang];
+}
+export const TITLE = (e) => `${e.title.length > 62 ? e.title.replace(/^ERROR (\d+)(?: \(\w+\))?: (.{0,44})\b.*$/, 'ERROR $1: $2…') : e.title}: Cause and Fix`;

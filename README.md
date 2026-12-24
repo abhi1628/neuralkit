@@ -7,7 +7,7 @@
 **Free AI tools, virtual labs, tutorials and debugging practice for engineering students and developers.**
 No signup. No API key. No paywall.
 
-[zeroapi.in](https://zeroapi.in) · [Tools](https://zeroapi.in/#tools) · [Labs](https://zeroapi.in/lab-programs) · [Articles](https://zeroapi.in/learn) · [Tutorials](https://zeroapi.in/tutorials) · [BreakIt](https://zeroapi.in/breakit) · [Roadmaps](https://zeroapi.in/roadmaps) · [About](https://zeroapi.in/about)
+[zeroapi.in](https://zeroapi.in) · [Tools](https://zeroapi.in/#tools) · [Labs](https://zeroapi.in/lab-programs) · [Articles](https://zeroapi.in/learn) · [Tutorials](https://zeroapi.in/tutorials) · [BreakIt](https://zeroapi.in/breakit) · [Roadmaps](https://zeroapi.in/roadmaps) · [Error Doctor](https://zeroapi.in/errors) · [About](https://zeroapi.in/about)
 
 </div>
 
@@ -26,6 +26,7 @@ junior developer needs in one place:
 - **Structured tutorials**: multi-part courses with full text, code and exercises.
 - **BreakIt**: short "find the bug" challenges based on realistic production code.
 - **Career roadmaps**: step-by-step learning paths with topics and resources.
+- **Error Doctor**: paste an error message and see its meaning, its usual causes and a repaired example. It works with rules, not with AI.
 - **A Code Playground** that runs Python, C, C++, Java, JavaScript and TypeScript in the browser.
 
 The name says the idea: *zero* setup. Students should not need an API key, a credit card or a login
@@ -58,7 +59,7 @@ Plus the **[Code Playground](https://zeroapi.in/playground)**: run Python, C, C+
 TypeScript with custom input, compare against expected output, get AI explanations of errors, and share code by link.
 Python also has a step-by-step visualizer and a **Viva** tab, which asks questions about the code you have just written.
 
-### 2. Virtual labs (5)
+### 2. Virtual labs (6)
 
 Each lab explains *why* something happened, can hide a fault for you to find, and works offline after the first visit.
 
@@ -69,7 +70,7 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | [PatchCord](https://zeroapi.in/patchcord/) | Computer networks and network security with Cisco IOS-style commands. Follow each packet and see why a ping failed | 86 experiments (22 on security, all inside the simulation), 35 calculators with steps, 27 chapters |
 | [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 213 experiments, 56 calculators with steps (signals, control, machines, communication), 31 chapters. Real parts by number with their datasheet limits, and sensors |
 | [CaseTrail](https://zeroapi.in/casetrail/) | Process mining. Open a CSV, XES or OCEL file and see the process as a map, find delays and skipped steps, ask questions in plain words, check cases against a BPMN diagram, build a dashboard | 37 exercises with checked answers, 6 hunts, 12 algorithms by hand, 22 chapters, one real log. Checked against PM4Py |
-| [RowCall](https://zeroapi.in/rowcall/) | SQL and database systems. Run SQL, PL/SQL or real PostgreSQL and see why a row is missing, get the smallest table on which a wrong query fails, find the dependencies in your own table climb with it from 1NF to 6NF, and practise interview questions | 153 exercises with checked answers (30 of them interview questions), 10 queries to repair, 24 calculators with steps, 39 chapters. Runs SQLite and PostgreSQL (PGlite, with pgvector) in the browser, and keeps the user's own databases there |
+| [RowCall](https://zeroapi.in/rowcall/) | SQL and database systems. Run SQL, PL/SQL or real PostgreSQL and see why a row is missing, get the smallest table on which a wrong query fails, find the dependencies in your own table, climb with it from 1NF to 6NF, and practise interview questions | 153 exercises with checked answers (30 of them interview questions), 10 queries to repair, 24 calculators with steps, 39 chapters. Runs SQLite and PostgreSQL (PGlite, with pgvector) in the browser, and keeps the user's own databases there |
 
 BusStop, PatchCord, ProbeTip and RowCall also print a lab record. PatchCord's simulator was compared with
 real Linux network stacks, and ProbeTip's with ngspice.
@@ -81,7 +82,7 @@ PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademark
 ### 3. Lab programs ([/lab-programs](https://zeroapi.in/lab-programs))
 
 48 programs with aim, code, sample input and real output: C (13), C++ (12), Java (11) and Python (12).
-33 more pages list the complete code of the Verilog, 8086 and 8085 programs the network configurations and the SQL queries with their results, topic by topic.
+33 more pages list the complete code of the Verilog, 8086 and 8085 programs, the network configurations and the SQL queries with their results, topic by topic.
 
 **144 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
 [computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), and [databases](https://zeroapi.in/rowcall/solve/) (24).
@@ -117,9 +118,23 @@ Data Scientist · ML Engineer · Data Analyst · DevOps Engineer · Python Devel
 Agentic AI Developer · Software Development Engineer (SDE). Each roadmap is split into phases with
 topics, curated resources and time estimates.
 
-### 8. Around the site
+### 8. Error Doctor ([/errors](https://zeroapi.in/errors))
 
-- **Tech trivia**: quick AI-generated quiz questions on the homepage.
+Paste an error message, and see what it means, the line, the usual causes, and a broken example with its repaired
+version. It covers 176 errors: Python (39), C (24), C++ (14), Java (34), JavaScript (14), TypeScript (4), SQL (18),
+PL/SQL (7), Verilog (8), 8086 assembly (6) and Cisco IOS (8). Each one has its own page.
+
+- **No AI.** Rules recognise the message, and everything is read in the browser. If a message is unknown, the page says so.
+- **Many sources**: it also knows the wording of Turbo C++, Dev-C++, Code::Blocks, Visual Studio, Eclipse, MySQL Workbench, phpMyAdmin and SQL Server.
+- **With several errors** it names the one to repair first.
+- **Your own Python program** can be run in the browser, and you see the values of the variables at the line where it stopped.
+- **Repair it yourself**: the broken examples can be edited and run. SQL, Verilog and 8086 examples open in the labs.
+- **Checked by running.** Every broken and repaired program was run with GCC 15, Java 25, Python 3.14, Node.js, Deno,
+  Icarus Verilog, MySQL, PostgreSQL and SQLite. Messages of Oracle and MASM are quoted, as they could not be run,
+  and the pages say so.
+
+### 9. Around the site
+
 - **Ask the Author**: questions answered from the author's own knowledge base.
 - **Feedback wall** and article reactions.
 - **Email updates** for new articles.
@@ -129,8 +144,8 @@ topics, curated resources and time estimates.
 ## Privacy in one paragraph
 
 ZeroAPI does not store the text you paste into a tool or the files you upload. That input is sent to the AI
-provider (currently Groq) only to produce your answer. The six virtual labs run in your browser, and what you
-build there stays in your browser. Anonymous, aggregated counters (visits, tool runs,
+provider (currently Groq) only to produce your answer. The six virtual labs and Error Doctor run in your browser, and what you
+build or paste there stays in your browser. Anonymous, aggregated counters (visits, tool runs,
 article views) are kept in Redis with hashed identifiers. Google Analytics and Google AdSense use cookies as
 described in the [Privacy Policy](https://zeroapi.in/privacy). Consent for visitors from the EEA, UK and
 Switzerland is collected through Google's certified consent message, configured in AdSense.
@@ -156,12 +171,12 @@ The site is a single-page React app, but every content page is also written as r
 
 1. `vite build` builds the app.
 2. `vite build --ssr src/prerender-data.js` bundles the content (articles, tutorials, challenges, roadmaps, tool pages).
-3. `node scripts/prerender.js` writes about 340 HTML pages with full text, titles, descriptions,
+3. `node scripts/prerender.js` writes about 700 HTML pages with full text, titles, descriptions,
    canonical links, Open Graph tags and JSON-LD (Article, Course, WebApplication, FAQPage, LearningResource),
    plus `sitemap.xml` and `404.html`. `scripts/tools.js` prepares the pages of the six virtual labs.
 
 When the page loads, React replaces the static HTML with the interactive app. Unknown `/learn/…`,
-`/breakit/…`, `/tools/…`, `/tutorials/…` and `/roadmaps/…` addresses return a real 404.
+`/breakit/…`, `/tools/…`, `/tutorials/…`, `/roadmaps/…` and `/errors/…` addresses return a real 404.
 
 ### Performance
 
@@ -201,13 +216,16 @@ neuralkit/
 │   ├── patchcord/            Computer networks lab
 │   ├── probetip/             Circuits, signals and control lab
 │   ├── casetrail/            Process mining lab
-│   └── rowcall/              SQL and database lab
+│   ├── rowcall/              SQL and database lab
+│   └── js-worker.js          Runs the JavaScript examples of Error Doctor
 ├── scripts/
 │   ├── gen-post-index.mjs    Builds src/data/postIndex.js from src/posts (runs before dev/build)
 │   ├── prerender.js          Writes static HTML for every page + sitemap.xml
 │   ├── tools.js              Titles, share images and code pages for the six virtual labs
 │   ├── solvers.js            One page for each calculator in the virtual labs
 │   ├── check-lab-programs.mjs  Checks the lab programs
+│   ├── check-errors.mjs      Runs every example of Error Doctor and compares the messages
+│   ├── test-error-doctor.mjs Checks that messages from many programs are recognised
 │   └── retheme.mjs           One-off palette/font migration helper
 ├── src/
 │   ├── main.jsx              Entry: preloads the current page, then renders
@@ -248,6 +266,9 @@ three places.
 
 **A virtual lab:** `public/regwire`, `public/busstop`, `public/patchcord`, `public/probetip`, `public/casetrail` and `public/rowcall` are generated copies.
 Change the lab's own source, then export it again.
+
+**An error for Error Doctor:** add it to the file of its language in `src/data/errors/` (pattern, meaning, causes, a broken and a repaired program).
+Then run `node scripts/check-errors.mjs --write`, which runs both programs and stores their output, and `node scripts/test-error-doctor.mjs`.
 
 **A BreakIt challenge:** add it to `src/data/breakitChallenges.js`; set `theorySlug` to link a guide.
 

@@ -9,7 +9,7 @@ import appStyles from './appStyles';
 // ── Pages and heavy tools are code-split (see lazyPages.jsx) ──
 import {
   BlogList, BlogPost, Privacy, Contact, About, BreakIt, BreakItChallenge, RoadmapList, RoadmapDetail,
-  TutorialList, TutorialSeries, TutorialPost, ToolDetailView, CodePlayground, LabPrograms, MCQPanel, UploadTool,
+  TutorialList, TutorialSeries, TutorialPost, ErrorHub, ErrorPage, ToolDetailView, CodePlayground, LabPrograms, MCQPanel, UploadTool,
   ResumeBuilderTool, LabLens, RegexTool, CitationFormatter, DevToolsPanel, AnalyticsDashboard,
 } from './lazyPages';
 import { UPLOAD_TOOLS } from './data/uploadTools';
@@ -22,7 +22,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import LabsSection from './components/LabsSection';
-import TriviaSection from './components/TriviaSection';
+import ErrorDoctorBox from './components/ErrorDoctorBox';
 import ToolCard from './components/ToolCard';
 import ToolPanel from './components/ToolPanel';
 import AskAuthor from './components/AskAuthor';
@@ -202,7 +202,7 @@ function AppInner() {
       <Navbar setActiveSection={setActiveSection} />
       <HeroSection visitorStats={visitorStats} />
       <LabsSection />
-      <TriviaSection />
+      <ErrorDoctorBox />
 
       {activeSection === 'ai'  && <AIToolsSection  activeTool={activeTool} setActiveTool={setActiveTool} />}
       <Suspense fallback={<PanelLoading />}>
@@ -275,6 +275,8 @@ export default function App() {
           <Route path="/playground"  element={<PageWrapper><CodePlayground /></PageWrapper>} />
           <Route path="/lab-programs" element={<PageWrapper><LabPrograms /></PageWrapper>} />
           <Route path="/lab-programs/:lang" element={<PageWrapper><LabPrograms /></PageWrapper>} />
+          <Route path="/errors"      element={<PageWrapper><ErrorHub /></PageWrapper>} />
+          <Route path="/errors/:slug" element={<PageWrapper><ErrorPage /></PageWrapper>} />
           <Route path="/breakit"     element={<PageWrapper><BreakItPage /></PageWrapper>} />
           <Route path="/breakit/:slug" element={<PageWrapper><BreakItChallengePage /></PageWrapper>} />
           <Route path="/roadmaps"    element={<PageWrapper><RoadmapListPage /></PageWrapper>} />
