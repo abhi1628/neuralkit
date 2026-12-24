@@ -263,7 +263,7 @@ export const TOOL_PAGES = [
     good: ['DBMS coursework and normalization exercises', 'Understanding an unfamiliar database', 'Project documentation'],
     output: ["Each table as a box with its columns.", "Primary keys and foreign keys marked PK and FK.", "Relationship lines with crow's-foot ends showing one, zero-or-one and many.", "Junction tables (many-to-many links) shown in a different colour."],
     example: {"input": "CREATE TABLE statements for students, courses and an enrollments table with foreign keys to both.", "note": "The diagram shows students and courses each linked to enrollments with a one-to-many line, and marks enrollments as the junction table that creates the many-to-many relationship."},
-    tips: ["Include the FOREIGN KEY or REFERENCES clauses; relationships are drawn from them.", "Click a table to see its column count and primary key.", "Use it to check a normalization exercise: a table with too many unrelated columns stands out quickly."],
+    tips: ["Include the FOREIGN KEY or REFERENCES clauses; relationships are drawn from them.", "Click a table to see its column count and primary key.", "Use it to check a normalization exercise: a table with too many unrelated columns stands out quickly.", "To run queries on the same tables, press Open them in RowCall. The SQL lab opens with your schema."],
     faq: [
       { q: 'Is my schema sent anywhere?', a: 'The diagram is drawn in your browser from the SQL you provide.' },
       { q: 'Which SQL dialects work?', a: 'Standard CREATE TABLE syntax as used by PostgreSQL, MySQL and SQLite works best.' },
