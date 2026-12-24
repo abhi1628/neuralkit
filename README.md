@@ -68,7 +68,7 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | [BusStop](https://zeroapi.in/busstop/) | 8086 and 8085 assembly and computer organization. Watch every value travel on the bus | 80 experiments (27 for the 8085, with an 8255), 17 calculators with steps, 18 chapters |
 | [PatchCord](https://zeroapi.in/patchcord/) | Computer networks and network security with Cisco IOS-style commands. Follow each packet and see why a ping failed | 86 experiments (22 on security, all inside the simulation), 35 calculators with steps, 27 chapters |
 | [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope, Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 213 experiments, 56 calculators with steps (signals, control, machines, communication), 31 chapters. Real parts by number with their datasheet limits, and sensors |
-| [CaseTrail](https://zeroapi.in/casetrail/) | Process mining. Open a CSV or XES file and see the process as a map, find delays and skipped steps, ask questions in plain words | 31 exercises with checked answers, 6 hunts, 12 algorithms by hand, 18 chapters. Checked against PM4Py |
+| [CaseTrail](https://zeroapi.in/casetrail/) | Process mining. Open a CSV, XES or OCEL file and see the process as a map, find delays and skipped steps, ask questions in plain words, check cases against a BPMN diagram, build a dashboard | 37 exercises with checked answers, 6 hunts, 12 algorithms by hand, 22 chapters, one real log. Checked against PM4Py |
 
 BusStop, PatchCord and ProbeTip also print a lab record. PatchCord's simulator was compared with
 real Linux network stacks, and ProbeTip's with ngspice.
