@@ -1,4 +1,4 @@
-// src/lib/runSmall.js: runs the short programs of Error Doctor.
+// src/lib/runSmall.js: runs the short programs of Error Doctor and the answers in Drive Day.
 // Python and JavaScript run in the visitor's browser. C, C++ and Java use the same runner as the Code Playground. TypeScript is left out, as that runner may not check types.
 import { LANG_MAP } from '../constants';
 import { runPython, BrowserPythonUnavailable } from './browserPython';
@@ -26,10 +26,10 @@ async function runServer(lang, code, input) {
 }
 export const CAN_RUN = new Set(['python', 'javascript', 'c', 'cpp', 'java']);
 /** → { ok, out, text } */
-export async function runSmall(lang, code, input = '', onStatus, { local = false } = {}) {
+export async function runSmall(lang, code, input = '', onStatus, { local = false, timeout } = {}) {
   if (lang === 'javascript') return runJs(code);
   if (lang === 'python') {
-    try { const r = await runPython(code, input, { onStatus }); return { ok: r.ok, out: r.stdout, text: r.text }; } catch (e) { if (local || !(e instanceof BrowserPythonUnavailable)) throw e; }
+    try { const r = await runPython(code, input, { onStatus, timeout }); return { ok: r.ok, out: r.stdout, text: r.text, slow: r.kind === 'timeout' }; } catch (e) { if (local || !(e instanceof BrowserPythonUnavailable)) throw e; }
   }
   return runServer(lang, code, input);
 }

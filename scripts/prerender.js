@@ -39,7 +39,7 @@ if (!fs.existsSync(dataFile)) {
   console.error('❌ dist-ssr/prerender-data.js not found. Run `npm run build` (it builds it first).');
   process.exit(1);
 }
-const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES, ERRORS, ERROR_LANGS, ERROR_RUNS, ERROR_TABLES, checkedWith, errorTitle, errorMeaning, errorReasons } = await import(pathToFileURL(dataFile).href);
+const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES, ERRORS, ERROR_LANGS, ERROR_RUNS, ERROR_TABLES, checkedWith, errorTitle, errorMeaning, errorReasons, DRIVE_TOPICS, DRIVE_MAKERS, makeQuestion, TOPIC_TEXT, CODING_TEXT, DRIVE_PROBLEMS, driveSolution, DRIVE_ANSWERS, driveShow, driveResult } = await import(pathToFileURL(dataFile).href);
 if (!Array.isArray(BLOG_POSTS) || BLOG_POSTS.length === 0) {
   console.error('❌ BLOG_POSTS is empty — refusing to publish a site with no articles.');
   process.exit(1);
@@ -92,7 +92,7 @@ function page({ urlPath, title, description, type = 'website', body, jsonLd, noi
 
 // Same links as src/components/SiteFooter.jsx, so crawlers see About/Contact/Privacy on every page.
 const FOOTER = `<footer class="pr pr-foot"><nav>${[
-  ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'], ['/errors', 'Error Doctor'],
+  ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'], ['/drive-day', 'Drive Day'], ['/errors', 'Error Doctor'],
   ['/playground', 'Code Playground'], ['/lab-programs', 'All Labs'], ['/regwire/', 'Verilog Lab'], ['/busstop/', '8086 Lab'], ['/patchcord/', 'Networks Lab'], ['/probetip/', 'Circuits Lab'], ['/casetrail/', 'Process Mining Lab'], ['/rowcall/', 'SQL and DBMS Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
 ].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
@@ -587,6 +587,53 @@ ${ERROR_LANGS.map(([k, n]) => `<h2 id="${k}">${esc(n)}</h2><ul class="list">${ER
   console.log(`✓ /errors + ${ERRORS.length} errors`);
 }
 
+/* ───────── /drive-day: the mock test (same texts as src/pages/DriveDay.jsx and DriveTopic.jsx) ───────── */
+{
+  const rich = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>'), li = (l) => l.map((x) => `<li>${rich(x)}</li>`).join(''), crumbs = (l) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Drive Day', '/drive-day'], ...l].map(([n, u], k) => ({ '@type': 'ListItem', position: k + 1, name: n, item: SITE + u })) });
+  const table = (tb) => (tb ? `<table><thead><tr>${tb.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '');
+  for (const t of DRIVE_TOPICS) {
+    const x = TOPIC_TEXT[t.id], urlPath = `/drive-day/${t.id}`, i = DRIVE_TOPICS.indexOf(t), near = [...DRIVE_TOPICS.slice(i + 1), ...DRIVE_TOPICS.slice(0, i)].slice(0, 5);
+    write(urlPath, page({
+      urlPath, title: `${t.name}: Aptitude Questions with Solutions | ZeroAPI`, type: 'article',
+      description: `${t.name} for campus placement tests: the rules, six solved questions, the usual mistakes, and free practice with new numbers every time.`,
+      body: `<main class="pr"><article><p class="meta"><a href="/drive-day">Drive Day</a> / ${esc(t.part)}</p>
+<h1>${esc(t.name)}</h1><p class="lede">${esc(x.lede)}</p>
+<h2>The rules</h2><ul>${li(x.rules)}</ul>
+<h2>Watch out</h2><p>${esc(x.watch)}</p>
+<h2>Six solved questions</h2>
+${t.q.map(([id], k) => { const q = makeQuestion(id, 'page'); return `<h3>Question ${k + 1}</h3><p>${esc(q.q)}</p>${table(q.tb)}<p>${q.options.map((o, j) => `${'ABCD'[j]}. ${esc(o.t)}`).join(' &nbsp; ')}</p><p><strong>Answer: ${'ABCD'[q.answer]}. ${esc(q.options[q.answer].t)}</strong></p><ol>${li(q.steps)}</ol><p><strong>Short way:</strong> ${esc(q.short)}</p>${q.options.some((o) => o.why) ? `<p><strong>Why the others are wrong</strong></p><ul>${q.options.map((o, j) => (o.why ? `<li>${'ABCD'[j]}. ${esc(o.t)}: ${esc(o.why)}</li>` : '')).join('')}</ul>` : ''}`; }).join('\n')}
+<h2>Practise more</h2><p>With JavaScript on, this page gives you as many questions of this topic as you like. Other topics:</p><ul>${near.map((n) => `<li><a href="/drive-day/${n.id}">${esc(n.name)}</a></li>`).join('')}</ul>
+<p><a href="/drive-day">Take a full test with a clock</a></p></article></main>`,
+      jsonLd: crumbs([[t.name, urlPath]]),
+    }));
+    extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: null, priority: '0.8' });
+  }
+  write('/drive-day/coding', page({
+    urlPath: '/drive-day/coding', type: 'article', title: '30 Coding Problems for Campus Placement, with Solutions | ZeroAPI',
+    description: 'Thirty coding problems of campus level with the idea, the usual trap, and solutions in Python, Java and C++. Solve each one in the browser against hidden tests.',
+    body: `<main class="pr"><article><p class="meta"><a href="/drive-day">Drive Day</a> / Coding</p><h1>30 coding problems for a campus drive</h1><p class="lede">${esc(CODING_TEXT.lede)}</p>
+<h2>Four habits that bring marks</h2><ul>${li(CODING_TEXT.rules)}</ul>
+${DRIVE_PROBLEMS.map((p, i) => `<h2 id="${p.id}">${i + 1}. ${esc(p.title)}</h2><p class="meta">${esc(p.topic)}</p><p>${rich(p.text)}</p>${[0, 1].map((k) => `<p><strong>Example ${k + 1}</strong>: ${p.sig.p.map(([n], j) => `<code>${esc(n)} = ${esc(driveShow(p.tests[k][j + 1]))}</code>`).join(', ')} → <code>${esc(driveResult(DRIVE_ANSWERS[p.id][k], p.sig.r))}</code>. ${rich(p.ex[k])}</p>`).join('')}<p><strong>Limits</strong>: ${p.lim.map(esc).join('; ')}.</p><p><strong>Idea</strong>: ${rich(p.idea)}</p><p><strong>Take care</strong>: ${rich(p.slow)}</p><p><strong>Cost</strong>: ${esc(p.cost)}.</p><pre><code>${esc(driveSolution(p, 'python'))}</code></pre>`).join('\n')}
+</article></main>`, jsonLd: crumbs([['Coding', '/drive-day/coding']]),
+  }));
+  extraUrls.push({ loc: `${SITE}/drive-day/coding`, lastmod: null, priority: '0.8' });
+  write('/drive-day', page({
+    urlPath: '/drive-day', title: 'Drive Day: Free Campus Placement Mock Test with Aptitude and Coding | ZeroAPI',
+    description: 'Free mock test for campus placement: aptitude with a clock on every question, then coding with hidden tests. See which mistake you made. No login, no AI.',
+    body: `<main class="pr"><h1>Drive Day</h1>
+<p class="lede">Sit a campus drive before the real one: aptitude with a clock on every question, then coding with hidden tests. Afterwards you see which mistake you made, and get the same question with new numbers.</p>
+<p><em>The test loads here when JavaScript is on.</em></p>
+<h2>How the test works</h2><ul><li>Round 1 has aptitude questions. Each one has its own clock, and there is no way back.</li><li>Round 2 has one to five coding problems with one clock for all. You write a function in Python, Java, C++ or C. Hidden tests check it, and part marks count.</li><li>Choose a ready pattern, or set the number of questions, the seconds for each and the topics yourself, to match the company that is coming.</li><li>One link gives a whole class the same paper.</li></ul>
+<h2>What the result tells you</h2><ul><li>The wrong options are made from mistakes that students really make. So the result can say what went wrong, for example that you took a percent of the wrong number.</li><li>You see how long each question took, and how much time went into questions that brought no mark.</li><li>For a program you see the first input on which it fails, or that it is right but too slow.</li><li>Every question can be tried again with new numbers.</li></ul>
+${['Numerical ability', 'Logical reasoning'].map((part) => `<h2>${part}</h2><ul class="list">${DRIVE_TOPICS.filter((t) => t.part === part).map((t) => `<li><a href="/drive-day/${t.id}">${esc(t.name)}</a>${esc(TOPIC_TEXT[t.id].lede)}</li>`).join('')}</ul>`).join('')}
+<h2>Coding</h2><ul class="list"><li><a href="/drive-day/coding">30 coding problems with solutions</a>${esc(CODING_TEXT.lede)}</li></ul>
+<h2>Good to know</h2><ul><li>Companies change their pattern from year to year. Ask your placement cell for the current one.</li><li>All questions are written for this site. They are not from any company’s papers.</li><li>There are ${DRIVE_MAKERS.size} kinds of aptitude questions, with new numbers every time.</li><li>It works without AI and without a login. Answers and results stay in your browser. It is for practice, not for giving marks.</li></ul></main>`,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Drive Day', url: `${SITE}/drive-day`, applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` } },
+  }));
+  extraUrls.push({ loc: `${SITE}/drive-day`, lastmod: null, priority: '0.9' });
+  console.log(`✓ /drive-day + ${DRIVE_TOPICS.length} topics + coding`);
+}
+
 /* ───────── /roadmaps ───────── */
 const RM = Array.isArray(ROADMAPS) ? ROADMAPS : [];
 const ROADMAP_TOOL_LINKS = {
@@ -669,6 +716,7 @@ const homeHtml = page({
 <h2 id="labs">Virtual labs</h2>
 <ul class="list">${LAB_TOOLS.map((t) => `<li><a href="/${t.id}/">${esc(t.name)}: ${esc(t.subject)}</a>${esc(t.desc)} ${esc(t.count)}.</li>`).join('')}</ul>
 <p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a>. Teaching a class? <a href="/probetip/for-teachers/">Pages for teachers</a></p>
+<h2>Drive Day</h2><p><a href="/drive-day">A free mock test for campus placement</a>: aptitude with a clock on every question, then coding with hidden tests. Afterwards you see which mistake you made.</p>
 <h2 id="tools">Free AI tools</h2>
 <ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/errors">Error Doctor</a>Paste an error message and see its meaning, its causes and a repaired example.</li><li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li></ul>
 <h2>Learn</h2>
@@ -696,7 +744,7 @@ const kept = [...existing.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0])
     const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
     if (!loc) return false;
     if (loc.startsWith(`${SITE}/learn`) || (BREAKIT && loc.startsWith(`${SITE}/breakit`))) return false;
-    return !['/tools', '/tutorials', '/roadmaps', '/playground', '/lab-programs', '/errors'].some((p) => loc === `${SITE}${p}` || loc.startsWith(`${SITE}${p}/`));
+    return !['/tools', '/tutorials', '/roadmaps', '/playground', '/lab-programs', '/errors', '/drive-day'].some((p) => loc === `${SITE}${p}` || loc.startsWith(`${SITE}${p}/`));
   });
 const today = new Date().toISOString().slice(0, 10);
 const newest = learnUrls.map((u) => u.lastmod).filter(Boolean).sort().pop() || today;

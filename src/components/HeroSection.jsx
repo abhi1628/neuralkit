@@ -5,7 +5,7 @@ const MAP = [
   { title: 'Labs',     desc: 'Circuits, Verilog, 8085, 8086 and computer networks, matched to the syllabus.', target: 'labs' },
   { title: 'AI tools', desc: 'Research summarizer, code explainer, MCQ generator, resume analyzer and builder, LabLens, regex and citation helpers.', target: 'tools' },
   { title: 'Learn',    desc: 'Guides, tutorial series and roadmaps for engineering students.', route: '/learn' },
-  { title: 'Practice', desc: 'Run Python, C, C++, Java and JavaScript in the browser, and find out what an error message means.', target: 'playground' },
+  { title: 'Practice', desc: 'Run Python, C, C++, Java and JavaScript in the browser, and take a mock test for campus placement.', target: 'playground' },
 ];
 
 export default function HeroSection({ visitorStats }) {

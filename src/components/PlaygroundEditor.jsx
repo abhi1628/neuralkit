@@ -185,7 +185,7 @@ export default function PlaygroundEditor({ value, onChange, lang, fontSize, tk, 
           c.complete.of(completionFor(lang)),
           c.indent.of(indentUnit.of(indentFor(lang))),
           c.theme.of([themeFor(tk, fontSize, minHeight, maxHeight), syntaxHighlighting(highlightFor(tk.d))]),
-          EditorView.contentAttributes.of({ 'aria-label': 'Code editor', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }),
+          EditorView.contentAttributes.of({ tabindex: '0', 'aria-label': 'Code editor', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }),
           EditorView.updateListener.of((u) => {
             for (const tr of u.transactions) {
               if (tr.isUserEvent('input.paste')) tr.changes.iterChanges((a, b, c1, d1, text) => onPasteRef.current?.(text.toString()));

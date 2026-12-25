@@ -253,7 +253,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|learn/|breakit/|errors/|tools/|tutorials/|roadmaps/|lab-programs/|regwire/|busstop/|patchcord/|probetip/|casetrail/|rowcall/|ioe-labs/).*)",
+      "source": "/((?!api/|assets/|images/|learn/|breakit/|errors/|drive-day/|tools/|tutorials/|roadmaps/|lab-programs/|regwire/|busstop/|patchcord/|probetip/|casetrail/|rowcall/|ioe-labs/).*)",
       "destination": "/app.html"
     }
   ],

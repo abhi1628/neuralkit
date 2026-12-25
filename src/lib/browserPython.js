@@ -26,7 +26,7 @@ export function browserPythonSupported() {
   return typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined';
 }
 
-export function runPython(code, stdin = '', { onStatus } = {}) {
+export function runPython(code, stdin = '', { onStatus, timeout = RUN_TIMEOUT_MS } = {}) {
   if (!browserPythonSupported()) return Promise.reject(new BrowserPythonUnavailable('This browser cannot run Python locally.'));
   const w = worker || freshWorker();
   const id = ++seq;
@@ -43,7 +43,7 @@ export function runPython(code, stdin = '', { onStatus } = {}) {
       if (phase === 'load') { reject(new BrowserPythonUnavailable('Python took too long to start in your browser.')); return; }
       resolve({
         ok: false, kind: 'timeout', stdout: '', stderr: '', images: [], ms: Math.round(performance.now() - started), hasStdout: false, hasStderr: true,
-        text: `Stopped after ${RUN_TIMEOUT_MS / 1000} seconds. Check for an infinite loop, or a program waiting for input you didn't provide.`,
+        text: `Stopped after ${timeout / 1000} seconds. Check for an infinite loop, or a program waiting for input you didn't provide.`,
       });
     };
     const onErr = () => { finish(); worker = null; reject(new BrowserPythonUnavailable('Python could not start in your browser.')); };
@@ -53,7 +53,7 @@ export function runPython(code, stdin = '', { onStatus } = {}) {
       if (data.type === 'started') {
         started = performance.now();
         clearTimeout(timer);
-        timer = setTimeout(() => stop('run'), RUN_TIMEOUT_MS);
+        timer = setTimeout(() => stop('run'), timeout);
         onStatus?.('Running…');
         return;
       }
