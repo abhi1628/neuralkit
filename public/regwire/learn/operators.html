@@ -22,6 +22,6 @@
   <b>assign</b> full_sum  = a + b;
 <b>endmodule</b></pre><a class="runit" href="../#run-operators-1">Try it on the board</a></div><p>Set both to 9. <code>short_sum</code> shows 2, because 18 is <code>10010</code> and the left bit is lost.</p><h2>Order of work</h2><p><code>*</code> comes before <code>+</code>, <code>+</code> before <code>&lt;&lt;</code>, comparisons before <code>&amp;</code>, and <code>&amp;&amp;</code> before <code>||</code>. <code>a &amp; b == c</code> means <code>a &amp; (b == c)</code>, which is rarely what you want. When in doubt, use brackets.</p><div class="task"><h2>Now see it happen</h2><p>Open "Bitwise or logical?" and set a to 6 and b to 1. Compare bit_and with logic_and.</p><a class="runit" href="../#run-operators">Open it</a><details><summary>What you should find</summary><p>0110 and 0001 share no bit, so the bitwise result is 0. Both numbers are non-zero, so the logical result is 1.</p></details></div><details class="viva"><summary>What does ^data do when data is a vector?</summary><p>It XORs all the bits together. The result is 1 when the number of 1s is odd, which is why it is used for parity.</p></details>
 <nav class="nextprev"><a href="data-types.html">Before: Data types</a><a href="three-styles.html">Next: Three styles of writing</a></nav>
-<p class="fineprint">© 2026 Abhishek Singh. All rights reserved.</p></article></div>
+<p class="fineprint">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</p></article></div>
 </body>
 </html>

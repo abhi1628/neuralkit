@@ -18,6 +18,6 @@ WHERE sal &gt; (SELECT avg(sal) FROM emp x
            FROM emp GROUP BY deptno)
 SELECT * FROM a WHERE m &gt; 40000;</pre><p><code>WITH RECURSIVE</code> can use itself. It walks through a tree, such as all employees below a manager, and stops when a round brings nothing new.</p><div class="mcs"><a class="runit" href="../#run-corr">The best paid of each department</a><a class="runit" href="../#run-recursive">Everybody below a manager</a></div><div class="task"><h2>Now try it</h2><p>Who has taken all courses of department 1?</p><a class="runit" href="../#run-division">Open the exercise</a><details><summary>What you should find</summary><p>Asha, Ravi, Sana and Yash.</p></details></div><details class="viva"><summary>What is the difference between IN and EXISTS?</summary><p>IN compares a value with a list. EXISTS only asks whether a row was found, so NULLs in the list do no harm.</p></details><details class="viva"><summary>When does a scalar subquery fail?</summary><p>When it gives more than one row. Most systems stop with an error. SQLite silently takes the first row.</p></details>
 <nav class="nextprev"><a href="groups.html">Before: Groups and totals</a><a href="windows-sets.html">Next: Sets and window functions</a></nav>
-<p class="fineprint">© 2026 Abhishek Singh. All rights reserved.</p></article></div>
+<p class="fineprint">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</p></article></div>
 </body>
 </html>

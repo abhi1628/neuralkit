@@ -34,6 +34,6 @@
   <b>assign</b> lamp = (state == ON);       <i>// 3. output</i>
 <b>endmodule</b></pre><a class="runit" href="../#run-clocked-2">Try it on the board</a></div><p>Open the <b>States</b> tab after running it. The diagram is found by trying every input in every state, so it shows what your code really does, not what you meant.</p><h2>Moore and Mealy</h2><ul><li><b>Moore</b>: the output depends only on the state. It is steady and easy to follow.</li><li><b>Mealy</b>: the output depends on the state and the input. It reacts one clock sooner and often needs fewer states.</li></ul><div class="task"><h2>Now see it happen</h2><p>Open "4-bit up/down counter" and click X Why? before touching anything. Then follow its advice.</p><a class="runit" href="../#run-counter">Open it</a><details><summary>What you should find</summary><p>q is worked out from its own old value and never had a first one. Turning rst on gives it one.</p></details></div><details class="viva"><summary>Why are state machines often written with two always blocks?</summary><p>One holds the memory and has a clock. The other decides the next state and has none. Keeping them apart makes each simple and avoids mixing = and &lt;=.</p></details>
 <nav class="nextprev"><a href="assignments.html">Before: = or &lt;= ?</a><a href="testbenches.html">Next: Testbenches</a></nav>
-<p class="fineprint">© 2026 Abhishek Singh. All rights reserved.</p></article></div>
+<p class="fineprint">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</p></article></div>
 </body>
 </html>

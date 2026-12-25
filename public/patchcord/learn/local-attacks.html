@@ -19,6 +19,6 @@
  <b>ip</b> dhcp snooping trust
  <b>ip</b> arp inspection trust</pre><p>A device with a fixed address is not in the list. Trust its port, or add it by hand with <code>ip source binding</code>.</p><h2>All five in the lab</h2><ul><li><a href="../#run-sec-macflood">MAC flooding</a></li><li><a href="../#run-sec-arp">ARP spoofing</a></li><li><a href="../#run-sec-dhcp">A false DHCP server</a></li><li><a href="../#run-sec-starve">DHCP starvation</a></li><li><a href="../#run-sec-twin">Evil twin</a></li></ul><details class="viva"><summary>What is a man-in-the-middle attack?</summary><p>The attacker stands between two devices, reads or changes what they send, and passes it on, so that both believe they talk to each other directly.</p></details><details class="viva"><summary>Why does ARP inspection need DHCP snooping?</summary><p>It has to know which address belongs to which device. DHCP snooping writes that list.</p></details><details class="viva"><summary>How do you notice MAC flooding?</summary><p>The MAC table is full of addresses behind one port, and the switch floods frames it used to send to one port.</p></details>
 <nav class="nextprev"><a href="cyber-crime.html">Before: Cyber crime and who is behind it</a><a href="tcp-ip-attacks.html">Next: Weak points of TCP/IP</a></nav>
-<p class="fineprint">© 2026 Abhishek Singh. All rights reserved.</p></article></div>
+<p class="fineprint">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</p></article></div>
 </body>
 </html>
