@@ -304,7 +304,7 @@ export const agenticaiDeveloperRoadmap = {
     { name: 'Generative AI Engineer roadmap', url: '/roadmaps/genai-developer' },
     { name: 'ML Engineer roadmap', url: '/roadmaps/ml-engineer' }
   ],
-  relatedTools: ['codePlayground', 'codeExplainer', 'mockInterview'],
+  relatedTools: ['codePlayground', 'codeExplainer', 'errorDoctor'],
   meta: {
     keywords: 'agentic ai roadmap, agentic ai developer roadmap 2026, ai agent roadmap, ai engineer roadmap, tool calling, mcp, langgraph',
     ogImage: '/images/roadmaps/agenticai-developer.webp'

@@ -278,7 +278,7 @@ export const mlEngineerRoadmap = {
     { name: '30 data science interview questions', url: '/learn/30-data-science-interview-questions-2026-faang' },
     { name: 'System design interview patterns', url: '/learn/system-design-interview-patterns' }
   ],
-  relatedTools: ['codePlayground', 'codeExplainer', 'csvVisualizer'],
+  relatedTools: ['codePlayground', 'codeExplainer', 'rowCall'],
   meta: {
     keywords: 'ml engineer roadmap, machine learning engineer roadmap 2026, mlops roadmap, ai ml engineer roadmap',
     ogImage: '/images/roadmaps/ml-engineer-roadmap.webp'

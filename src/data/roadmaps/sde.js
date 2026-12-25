@@ -205,7 +205,7 @@ export const sdeRoadmap = {
       project: 'Do five mock interviews (with friends or online), keep a log of mistakes, and fix your resume until it passes an ATS check.',
       resources: [
         { name: 'Tech Interview Handbook (free)', url: 'https://www.techinterviewhandbook.org/' },
-        { name: 'ZeroAPI: Mock Interview', url: '/tools/mock-interview' },
+        { name: 'ZeroAPI: SQL interview questions', url: '/rowcall/queries/sql-interview-questions' },
         { name: 'ZeroAPI: ATS-friendly resume guide', url: '/learn/ats-resume-2026' },
         { name: 'ZeroAPI: Resume Analyzer', url: '/tools/resume-analyzer' }
       ]
@@ -313,7 +313,7 @@ export const sdeRoadmap = {
     { name: 'ATS-friendly resume guide', url: '/learn/ats-resume-2026' },
     { name: 'DevOps Engineer roadmap', url: '/roadmaps/devops-engineer' }
   ],
-  relatedTools: ['codePlayground', 'mockInterview', 'resumeAnalyzer'],
+  relatedTools: ['codePlayground', 'errorDoctor', 'resumeAnalyzer'],
   meta: {
     keywords: 'sde roadmap 2026, software engineer roadmap, dsa roadmap, placement preparation, software developer roadmap',
     ogImage: '/images/roadmaps/sde.webp'

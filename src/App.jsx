@@ -10,7 +10,7 @@ import appStyles from './appStyles';
 import {
   BlogList, BlogPost, Privacy, Contact, About, BreakIt, BreakItChallenge, RoadmapList, RoadmapDetail,
   TutorialList, TutorialSeries, TutorialPost, ErrorHub, ErrorPage, ToolDetailView, CodePlayground, LabPrograms, MCQPanel, UploadTool,
-  ResumeBuilderTool, LabLens, RegexTool, CitationFormatter, DevToolsPanel, AnalyticsDashboard,
+  ResumeBuilderTool, LabLens, RegexTool, CitationFormatter, AnalyticsDashboard,
 } from './lazyPages';
 import { UPLOAD_TOOLS } from './data/uploadTools';
 import { slugForCard } from './data/toolPages';
@@ -206,7 +206,6 @@ function AppInner() {
 
       {activeSection === 'ai'  && <AIToolsSection  activeTool={activeTool} setActiveTool={setActiveTool} />}
       <Suspense fallback={<PanelLoading />}>
-        {activeSection === 'dev' && <DevToolsPanel />}
         {activeSection === 'ai'  && <CodePlayground />}
       </Suspense>
 

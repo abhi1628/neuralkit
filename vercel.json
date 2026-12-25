@@ -87,17 +87,32 @@
     },
     {
       "source": "/tools/schema",
-      "destination": "/tools/sql-schema-visualizer",
+      "destination": "/rowcall/",
       "permanent": true
     },
     {
       "source": "/tools/csv",
-      "destination": "/tools/csv-visualizer",
+      "destination": "/playground",
       "permanent": true
     },
     {
       "source": "/tools/interview",
-      "destination": "/tools/mock-interview",
+      "destination": "/rowcall/queries/sql-interview-questions",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sql-schema-visualizer",
+      "destination": "/rowcall/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-visualizer",
+      "destination": "/playground",
+      "permanent": true
+    },
+    {
+      "source": "/tools/mock-interview",
+      "destination": "/rowcall/queries/sql-interview-questions",
       "permanent": true
     },
     {

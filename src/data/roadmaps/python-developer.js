@@ -125,7 +125,7 @@ export const pythonDeveloperRoadmap = {
       resources: [
         { name: 'SQLBolt: interactive SQL lessons', url: 'https://sqlbolt.com/' },
         { name: 'PostgreSQL tutorial (official)', url: 'https://www.postgresql.org/docs/current/tutorial.html' },
-        { name: 'ZeroAPI: SQL Schema Visualizer', url: '/tools/sql-schema-visualizer' }
+        { name: 'ZeroAPI: RowCall, SQL and database lab', url: '/rowcall/' }
       ]
     },
     {

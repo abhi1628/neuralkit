@@ -94,7 +94,7 @@ export const dataScientistRoadmap = {
       resources: [
         { name: 'Seaborn tutorial', url: 'https://seaborn.pydata.org/tutorial.html' },
         { name: 'Kaggle Learn: data visualisation', url: 'https://www.kaggle.com/learn/data-visualization' },
-        { name: 'ZeroAPI: CSV Visualizer', url: '/tools/csv-visualizer' }
+        { name: 'ZeroAPI: Code Playground with pandas and matplotlib', url: '/playground' }
       ]
     },
     {
@@ -258,7 +258,7 @@ export const dataScientistRoadmap = {
     { name: 'ML Engineer roadmap', url: '/roadmaps/ml-engineer' },
     { name: 'SQL window functions and CTEs', url: '/learn/sql-window-functions-ctes-2026' }
   ],
-  relatedTools: ['codePlayground', 'csvVisualizer', 'mcqGenerator'],
+  relatedTools: ['codePlayground', 'rowCall', 'mcqGenerator'],
   meta: {
     keywords: 'data scientist roadmap 2026, data science roadmap, learn data science, data science career',
     ogImage: '/images/roadmaps/data-scientist-roadmap.webp'

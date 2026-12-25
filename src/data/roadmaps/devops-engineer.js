@@ -261,7 +261,7 @@ export const devopsEngineerRoadmap = {
     { name: 'SDE roadmap', url: '/roadmaps/sde' },
     { name: 'System design interview patterns', url: '/learn/system-design-interview-patterns' }
   ],
-  relatedTools: ['codePlayground', 'codeExplainer', 'mockInterview'],
+  relatedTools: ['codePlayground', 'codeExplainer', 'errorDoctor'],
   meta: {
     keywords: 'devops roadmap 2026, devops engineer roadmap, learn devops, docker kubernetes terraform',
     ogImage: '/images/roadmaps/devops-engineer-roadmap.webp'

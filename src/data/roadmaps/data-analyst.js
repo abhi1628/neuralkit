@@ -54,7 +54,7 @@ export const dataAnalystRoadmap = {
       resources: [
         { name: 'SQLBolt: interactive SQL lessons', url: 'https://sqlbolt.com/' },
         { name: 'ZeroAPI: SQL window functions and CTEs', url: '/learn/sql-window-functions-ctes-2026' },
-        { name: 'ZeroAPI: SQL Schema Visualizer', url: '/tools/sql-schema-visualizer' }
+        { name: 'ZeroAPI: RowCall, SQL and database lab', url: '/rowcall/' }
       ]
     },
     {
@@ -88,7 +88,7 @@ export const dataAnalystRoadmap = {
       resources: [
         { name: 'Microsoft Learn: Power BI training', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi' },
         { name: 'Tableau Public (free)', url: 'https://public.tableau.com/' },
-        { name: 'ZeroAPI: CSV Visualizer', url: '/tools/csv-visualizer' }
+        { name: 'ZeroAPI: Code Playground with pandas and matplotlib', url: '/playground' }
       ]
     },
     {
@@ -219,7 +219,7 @@ export const dataAnalystRoadmap = {
     { name: 'UPI MDR explained with data', url: '/learn/upi-mdr-explained-data-2026' },
     { name: 'ATS-friendly resume guide', url: '/learn/ats-resume-2026' }
   ],
-  relatedTools: ['csvVisualizer', 'sqlSchemaVisualizer', 'resumeAnalyzer'],
+  relatedTools: ['rowCall', 'codePlayground', 'resumeAnalyzer'],
   meta: {
     keywords: 'data analyst roadmap 2026, data analyst roadmap, learn data analysis, excel sql power bi',
     ogImage: '/images/roadmaps/data-analyst-roadmap.webp'

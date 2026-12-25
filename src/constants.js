@@ -33,8 +33,6 @@ export const TOOL_MODELS = {
   researchSummarizer:   MODELS.MEDIUM,
   codeExplainer:        MODELS.MEDIUM,
   mcqGenerator:         MODELS.MEDIUM,
-  interviewQuestions:   MODELS.MEDIUM,
-  interviewEval:        MODELS.MEDIUM,
   askAuthor:            MODELS.MEDIUM,
   regexGenerator:       MODELS.MEDIUM,
   citationFormatter:    MODELS.MEDIUM,
@@ -130,19 +128,6 @@ Make questions progressively harder. Cover different aspects. Avoid trivial ques
   },
 ];
 
-export const DEV_TOOLS = [
-  { id: 'schema',    icon: '🗄️', name: 'Schema Visualizer',  tagline: 'Upload .sql file or paste SQL → instant ER diagram with relationships' },
-  { id: 'csv',       icon: '📊', name: 'CSV Visualizer',      tagline: 'Upload or paste CSV → 9 chart types: Bar, Line, Area, Pie, Donut, Scatter, H-Bar, Stacked & Table' },
-  { id: 'interview', icon: '🎤', name: 'Mock Interview',      tagline: 'Pick a role → AI questions → scored report card' },
-];
-
-export const INTERVIEW_ROLES = [
-  'Frontend Developer', 'Backend Developer', 'Full Stack Developer',
-  'Data Scientist', 'Machine Learning Engineer', 'DevOps Engineer',
-  'Product Manager', 'Android Developer', 'React Native Developer', 'Data Analyst',
-];
-export const INTERVIEW_LEVELS = ['Junior (0–2 yrs)', 'Mid-level (2–5 yrs)', 'Senior (5+ yrs)'];
-
 export const LANG_MAP = {
   python: 'python-3.14', c: 'gcc-15', cpp: 'g++-15',
   java: 'openjdk-25', javascript: 'typescript-deno', typescript: 'typescript-deno',
@@ -174,7 +159,7 @@ Your personality:
 - Proactive: suggest the right ZeroAPI tool when relevant.
 
 Your knowledge:
-- ZeroAPI tools: Research Summarizer, Code & SQL Explainer, MCQ Generator, Resume Builder, Resume Analyzer, Document Summarizer, Code Playground (6 languages), Mock Interview, Ask the Author, BreakIt challenges, Roadmaps, Tutorials, Error Doctor (/errors: paste an error message, see its cause and a repaired example, no AI).
+- ZeroAPI tools: Research Summarizer, Code & SQL Explainer, MCQ Generator, Resume Builder, Resume Analyzer, Document Summarizer, Code Playground (6 languages, no AI), Ask the Author, BreakIt challenges, Roadmaps, Tutorials, Error Doctor (/errors: paste an error message, see its cause and a repaired example, no AI).
 - Prof. Abhishek Singh: CSE faculty at Baderia Global Institute, Jabalpur. M.Tech Data Science & VLSI Design. Author of "Agentic AI Systems". YouTube: @pyofpython9668.
 - All tools are free, no signup, powered by Groq AI.
 
@@ -325,10 +310,9 @@ export const FOLLOW_UP_SUGGESTIONS = {
     { icon: '📚', text: 'Related roadmaps' },
   ],
   interview: [
-    { icon: '🎤', text: 'Start mock interview' },
+    { icon: '🎤', text: 'SQL interview questions' },
     { icon: '📋', text: 'Common questions' },
     { icon: '💡', text: 'Answer tips' },
-    { icon: '📊', text: 'See my score' },
   ],
   author: [
     { icon: '📚', text: 'About the book' },
