@@ -69,3 +69,4 @@ body.plain{display:block;height:auto;overflow:auto}
 .graph{border:1px solid var(--rule);padding:6px}.graph .osc .glow,.graph .osc .shade{display:none}.graph .osc .fine{stroke:#9aa}.graph .zero0 text{fill:#fff}.graph .chs>span{margin-left:14px}
 /* phones: the note about a bigger screen */
 #big{display:none}@media(max-width:900px){#big:not([hidden]){display:flex;flex:none;gap:10px;align-items:center;padding:8px 12px;background:#12181c;color:#fff;font-size:15px;line-height:1.3}#big p{margin:0;flex:1}#big button{background:var(--ye);color:#12181c;font-weight:700;min-height:44px;flex:none}}body:not([data-page=lab]) #big{display:none!important}
+#use{flex:none;padding:3px 12px 4px;border-top:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent);color:var(--soft);font-size:13.5px;line-height:1.35;text-align:center}@media(max-width:900px){body[data-page=lab] #use,body[data-page=editor] #use{display:none}}@media print{#use{display:none}}

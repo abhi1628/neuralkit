@@ -31,6 +31,6 @@
   my_and u2 (.a(t), .b(c), .y(y));
 <b>endmodule</b></pre><a class="runit" href="../#run-first-module-2">Try it on the board</a></div><p><code>.a(t)</code> means "connect pin <code>a</code> of this copy to my wire <code>t</code>". You can also connect by order, as in <code>my_and u1 (a, b, t);</code>, but one swapped name then gives a bug with no error message. Use names.</p><div class="task"><h2>Now see it happen</h2><p>Open "Full adder from two half adders", go to the Circuit tab and click a box.</p><a class="runit" href="../#run-full-adder">Open it</a><details><summary>What you should find</summary><p>You go inside that copy. Both copies come from the same module, but each has its own wires.</p></details></div><details class="viva"><summary>Can you write code outside a module?</summary><p>Almost none. Circuits must be inside a module. Only directives such as `timescale, and in SystemVerilog a few shared definitions, can be outside.</p></details>
 <nav class="nextprev"><a href="history.html">Before: A short history</a><a href="numbers.html">Next: Numbers and the four values</a></nav>
-<p class="fineprint">© 2026 Abhishek Singh. All rights reserved.</p></article></div>
+<p class="fineprint">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</p></article></div>
 </body>
 </html>

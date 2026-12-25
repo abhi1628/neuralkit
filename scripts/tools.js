@@ -80,7 +80,7 @@ function middle(article) {
 }
 
 function finish(html, t, { url, title, desc, article, jsonld, mid }) {
-  const body = (mid ? middle(article) : article).replace(/<\/article>\s*$/, `${unit(SLOT.end)}${FOOT}</article>`);
+  const body = (mid ? middle(article) : article).replace(/<\/article>\s*$/, `${unit(SLOT.end)}${article.includes('Free to use for learning and teaching') ? '' : '<p class="fineprint">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</p>'}${FOOT}</article>`);
   return access(html
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}">`)
