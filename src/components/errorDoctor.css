@@ -90,3 +90,15 @@
   .ed .ed-msg, .ed .ed-prog, .ed-home .ed-msg { font-size: 16px; } /* smaller text makes iPhones zoom in */
   .ed-ans { margin-top: 28px; padding-top: 22px; }
 }
+
+/* under a failed run in the Playground */
+.ed-pg { border-left: 4px solid var(--highlight); padding: 2px 0 2px 16px; color: var(--text-primary); font-size: 0.92rem; line-height: 1.6; min-width: 0; }
+.ed-pg h3 { font-size: 1.02rem; line-height: 1.4; margin: 0 0 6px; overflow-wrap: anywhere; }
+.ed-pg h4 { font-size: 0.92rem; margin: 14px 0 6px; }
+.ed-pg p { margin: 0 0 8px; }
+.ed-pg .ed-why li { margin-bottom: 6px; }
+.ed-pg code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-tertiary); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+.ed-pg .ed-code { margin: 0 0 12px; } .ed-pg .ed-code code { background: none; padding: 0; }
+.ed-pg details > summary { cursor: pointer; font-weight: 600; padding: 9px 0; color: var(--accent); }
+.ed-pg .ed-row { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+.ed-pg .ed-row a { color: var(--accent); font-size: 0.9rem; padding: 8px 0; text-underline-offset: 3px; }

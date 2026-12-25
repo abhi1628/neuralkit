@@ -33,7 +33,6 @@ export const TOOL_MODELS = {
   researchSummarizer:   MODELS.MEDIUM,
   codeExplainer:        MODELS.MEDIUM,
   mcqGenerator:         MODELS.MEDIUM,
-  codePlayground:       MODELS.MEDIUM,
   interviewQuestions:   MODELS.MEDIUM,
   interviewEval:        MODELS.MEDIUM,
   askAuthor:            MODELS.MEDIUM,

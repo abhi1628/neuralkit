@@ -2,8 +2,7 @@
 //
 //  • Real editor: syntax colours, auto-indent, bracket/quote pairing, Tab / Shift+Tab, Ctrl+/ comment, undo-safe
 //  • Program input (stdin) + test cases with pass/fail
-//  • AI that USES your run: explain (beginner / line-by-line / exam / review) and fix-the-error with a diff + Apply/Undo
-//  • Instant rule-based error hints (work even when AI is unavailable)
+//  • After a failed run: the cause, usual reasons and a repaired example from Error Doctor (rules, no AI)
 //  • Short share links (code compressed into the URL #fragment — old ?code= links still work and no longer crash)
 //  • Autosave per language, 6 verified examples per language, history, download, Replit hand-off
 //
@@ -13,21 +12,21 @@ import { useState, useRef, useEffect, useMemo, useCallback, lazy, Suspense } fro
 import { useSearchParams, useLocation, Link } from 'react-router-dom';
 import BackButton from './BackButton';
 import { useTheme } from '../ThemeContext';
-import { LANGUAGES, LANG_MAP, TOOL_MODELS } from '../constants';
+import { LANGUAGES, LANG_MAP } from '../constants';
 import { trackEvent } from '../utils';
 import { copyTo, downloadBlob } from '../resumeCore';
 import {
-  highlight, editEnter, editTab, editComment, editType, editBackspace, needsInput, parseRun, compareOutput, quickHint,
-  diffLines, compactDiff, parseMarkdown, inlineParts, encodeShare, decodeShare, EXAMPLE_LIB, EXPLAIN_MODES, explainCode, fixCode,
+  highlight, editEnter, editTab, editComment, editType, editBackspace, needsInput, parseRun, compareOutput,
+  encodeShare, decodeShare, EXAMPLE_LIB,
   downloadName, REPLIT_TEMPLATE, errorLines,
 } from '../playgroundCore';
-import OutputActions from './OutputActions';
 import { runPython, BrowserPythonUnavailable, browserPythonSupported } from '../lib/browserPython';
 
 // CodeMirror editor, loaded on demand; the lightweight editor below is shown until it arrives.
 const PlaygroundEditor = lazy(() => import('./PlaygroundEditor'));
 const PyVisualizer = lazy(() => import('./PyVisualizer'));
 const PyViva = lazy(() => import('./PyViva'));
+const PlaygroundError = lazy(() => import('./PlaygroundError'));
 
 const LS = { history: 'zeroapi:playground:history', last: 'zeroapi:playground:v2:last', fs: 'zeroapi:playground:v2:fs', code: (l) => `zeroapi:playground:v2:${l}`, pyEngine: 'zeroapi:playground:pyengine' };
 const MAX_OUT = 20000;
@@ -170,45 +169,8 @@ function Btn({ tk, children, onClick, disabled, kind = 'soft', title, style, 'ar
   );
 }
 
-function Markdown({ text, tk }) {
-  const blocks = useMemo(() => parseMarkdown(text), [text]);
-  const inl = (s) => inlineParts(s).map((p, i) => (p.t === 'bold' ? <strong key={i} style={{ color: tk.text }}>{p.v}</strong> : p.t === 'code' ? <code key={i} style={{ fontFamily: tk.mono, fontSize: '0.86em', background: tk.soft, padding: '1px 5px', borderRadius: 4 }}>{p.v}</code> : <span key={i}>{p.v}</span>));
-  return (
-    <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.88rem', lineHeight: 1.7, color: tk.sub, display: 'grid', gap: 10 }}>
-      {blocks.map((b, i) => {
-        if (b.type === 'heading') return <div key={i} style={{ fontFamily: tk.mono, fontSize: '0.74rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: tk.ac, marginTop: 6 }}>{b.text}</div>;
-        if (b.type === 'para') return <div key={i}>{inl(b.text)}</div>;
-        if (b.type === 'list') return <ul key={i} style={{ margin: 0, paddingLeft: 20 }}>{b.items.map((it, k) => <li key={k} style={{ marginBottom: 3 }}>{inl(it)}</li>)}</ul>;
-        if (b.type === 'code') return <pre key={i} style={{ margin: 0, padding: '10px 12px', background: tk.soft, border: `1px solid ${tk.line}`, borderRadius: 8, fontFamily: tk.mono, fontSize: '0.78rem', overflowX: 'auto', color: tk.text }}>{b.text}</pre>;
-        if (b.type === 'table') return (
-          <div key={i} style={{ overflowX: 'auto' }}>
-            <table style={{ borderCollapse: 'collapse', fontFamily: tk.mono, fontSize: '0.74rem', minWidth: '100%' }}>
-              <thead><tr>{b.head.map((c, k) => <th key={k} style={{ textAlign: 'left', padding: '6px 10px', borderBottom: `1px solid ${tk.acLine}`, color: tk.ac, whiteSpace: 'nowrap' }}>{c}</th>)}</tr></thead>
-              <tbody>{b.rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j} style={{ padding: '5px 10px', borderBottom: `1px solid ${tk.line}`, color: tk.text, whiteSpace: 'nowrap' }}>{c}</td>)}</tr>)}</tbody>
-            </table>
-          </div>
-        );
-        return null;
-      })}
-    </div>
-  );
-}
-
-function DiffView({ before, after, tk }) {
-  const rows = useMemo(() => compactDiff(diffLines(before, after)), [before, after]);
-  return (
-    <pre style={{ margin: 0, padding: '8px 0', background: tk.soft, border: `1px solid ${tk.line}`, borderRadius: 8, fontFamily: tk.mono, fontSize: '0.74rem', overflowX: 'auto', lineHeight: 1.6 }}>
-      {rows.map((r, i) => (
-        <div key={i} style={{ padding: '0 10px', whiteSpace: 'pre', background: r.t === 'add' ? `${tk.good}22` : r.t === 'del' ? `${tk.bad}22` : 'transparent', color: r.t === 'skip' ? tk.mute : r.t === 'add' ? tk.good : r.t === 'del' ? tk.bad : tk.sub }}>
-          {r.t === 'add' ? '+ ' : r.t === 'del' ? '- ' : r.t === 'skip' ? '  ' : '  '}{r.text}
-        </div>
-      ))}
-    </pre>
-  );
-}
-
-const TABS = [['input', 'Input'], ['output', 'Output'], ['tests', 'Tests'], ['ai', 'AI help']];
-const PY_TABS = [['input', 'Input'], ['output', 'Output'], ['visualize', 'Visualize'], ['viva', 'Viva'], ['tests', 'Tests'], ['ai', 'AI help']];
+const TABS = [['input', 'Input'], ['output', 'Output'], ['tests', 'Tests']];
+const PY_TABS = [['input', 'Input'], ['output', 'Output'], ['visualize', 'Visualize'], ['viva', 'Viva'], ['tests', 'Tests']];
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 /* ═════════════════════ main component ═════════════════════ */
@@ -250,12 +212,6 @@ export default function CodePlayground() {
   const [runErr, setRunErr] = useState('');
   const [testsRunning, setTestsRunning] = useState(false);
 
-  const [aiMode, setAiMode] = useState('beginner');
-  const [explaining, setExplaining] = useState(false);
-  const [explanation, setExplanation] = useState('');
-  const [fixing, setFixing] = useState(false);
-  const [fix, setFix] = useState(null);
-  const [aiErr, setAiErr] = useState('');
   const [undoCode, setUndoCode] = useState(null);
 
   const [fontSize, setFontSize] = useState(() => lsGet(LS.fs, 14));
@@ -266,7 +222,7 @@ export default function CodePlayground() {
   const [menu, setMenu] = useState(''); // '' | examples | history | more
   const narrow = useMedia('(max-width: 599px)');
   const [stepLine, setStepLine] = useState(0); // line highlighted by the visualiser
-  // Viva: while questions are being answered, the code is locked and Run, AI help and the other tabs are off.
+  // Viva: while questions are being answered, the code is locked and Run and the other tabs are off.
   const [vivaOn, setVivaOn] = useState(false);
   const pastedLines = useRef(new Set()); // lines the viva asks about first
   const onPasteText = useCallback((text) => { text.split('\n').forEach((l) => { if (l.trim()) pastedLines.current.add(l.trim()); }); }, []);
@@ -313,18 +269,18 @@ export default function CodePlayground() {
     lsSet(LS.code(lang.value), { code, stdin, cases });
     const saved = lsGet(LS.code(l.value));
     setLang(l); setCode(saved?.code ?? l.starter); setStdin(saved?.stdin ?? ''); setCases(saved?.cases ?? []);
-    setResult(null); setRunErr(''); setExplanation(''); setFix(null); setAiErr(''); setUndoCode(null); setMenu('');
+    setResult(null); setRunErr(''); setUndoCode(null); setMenu('');
     if (l.value !== 'python') setTab((t) => (t === 'visualize' || t === 'viva' ? 'output' : t));
   };
 
   const resetCode = () => {
     if (code !== lang.starter && !window.confirm('Reset to the starter program? Your current code will be replaced.')) return;
-    setUndoCode(code); setCode(lang.starter); setStdin(''); setCases([]); setResult(null); setFix(null); setExplanation('');
+    setUndoCode(code); setCode(lang.starter); setStdin(''); setCases([]); setResult(null);
   };
 
   const loadExample = (ex) => {
     if (code !== lang.starter && code.trim() && !window.confirm('Replace your current code with this example?')) return;
-    setUndoCode(code); setCode(ex.code); setStdin(ex.stdin || ''); setCases([]); setResult(null); setFix(null); setExplanation(''); setMenu('');
+    setUndoCode(code); setCode(ex.code); setStdin(ex.stdin || ''); setCases([]); setResult(null); setMenu('');
     trackEvent('playground_example', { language: lang.label, title: ex.title });
   };
 
@@ -365,7 +321,7 @@ export default function CodePlayground() {
 
   const runCode = useCallback(async () => {
     if (!code.trim() || running || vivaOn) return;
-    setRunning(true); setRunErr(''); setFix(null); setAiErr(''); setTab('output'); setEngineNote('');
+    setRunning(true); setRunErr(''); setTab('output'); setEngineNote('');
     trackEvent('playground_run', { language: lang.label, engine: lang.value === 'python' ? pyEngine : 'server' });
     try {
       const r = await execute(code, stdin);
@@ -397,25 +353,7 @@ export default function CodePlayground() {
   };
   const passed = cases.filter((c) => c.status === 'pass').length;
 
-  /* ── AI ── */
-  const runExplain = async () => {
-    if (!code.trim() || explaining) return;
-    setExplaining(true); setAiErr(''); setTab('ai'); trackEvent('playground_explain', { language: lang.label, mode: aiMode });
-    try { setExplanation(await explainCode({ mode: aiMode, lang: lang.value, label: lang.label, code, stdin, run: result, model: TOOL_MODELS.codePlayground })); }
-    catch (e) { setAiErr(e?.message || 'Could not get an explanation. Please try again.'); }
-    setExplaining(false);
-  };
-  const runFix = async () => {
-    if (!result || result.ok || fixing) return;
-    setFixing(true); setAiErr(''); setFix(null); setTab('ai'); trackEvent('playground_fix', { language: lang.label });
-    try {
-      const f = await fixCode({ lang: lang.value, label: lang.label, code, stdin, run: result, model: TOOL_MODELS.codePlayground });
-      setFix({ ...f, original: code });
-    } catch (e) { setAiErr(e?.message || 'Could not suggest a fix. Please try again.'); }
-    setFixing(false);
-  };
-  const applyFix = () => { if (!fix?.fixed) return; setUndoCode(code); setCode(fix.fixed); setFix({ ...fix, applied: true }); flashMsg('Fix applied — press Run to try it.'); trackEvent('playground_fix_applied', { language: lang.label }); };
-  const undo = () => { if (undoCode == null) return; setCode(undoCode); setUndoCode(null); setFix((f) => (f ? { ...f, applied: false } : f)); };
+  const undo = () => { if (undoCode == null) return; setCode(undoCode); setUndoCode(null); };
 
   /* ── toolbar actions ── */
   const download = () => { downloadBlob(new Blob([code], { type: 'text/plain' }), downloadName(lang.value)); trackEvent('playground_download', { language: lang.label }); };
@@ -445,21 +383,13 @@ export default function CodePlayground() {
     const l = LANGUAGES.find((x) => x.value === e.language);
     if (l) setLang(l);
     setCode(e.code); setStdin(e.stdin || ''); setResult({ ok: !e.hasError, kind: e.hasError ? 'runtime_error' : 'success', text: e.output, stdout: e.output, stderr: '', ms: null });
-    setFix(null); setExplanation(''); setMenu(''); setTab('output');
+    setMenu(''); setTab('output');
     trackEvent('playground_history_load', { language: e.language });
   };
   const clearHistory = () => { try { localStorage.removeItem(LS.history); } catch { /* ignore */ } setRecent([]); setMenu(''); };
 
   /* ── derived output view ── */
   const outText = result ? (result.text.length > MAX_OUT ? `${result.text.slice(0, MAX_OUT)}\n… output truncated` : result.text) : '';
-  const hint = result && !result.ok ? quickHint(lang.value, result.text) : '';
-  // Error Doctor: the page of this error, if there is one. Its rules are loaded only after a failed run.
-  const [found, setFound] = useState(null), known = found && found.result === result ? found.entry : null;
-  useEffect(() => {
-    if (!result || result.ok || result.kind === 'timeout') return undefined; let on = true;
-    import('../lib/errorDoctor').then(({ diagnose }) => { const k = diagnose(result.text, { lang: lang.value }).items[0]; if (on && k) setFound({ result, entry: k.entry }); }).catch(() => {});
-    return () => { on = false; };
-  }, [result, lang.value]);
   const statusLabel = !result ? '' : result.ok ? '✓ Success' : result.kind === 'compile_error' ? '✗ Compile error' : result.kind === 'timeout' ? '✗ Timed out' : '✗ Runtime error';
   const examples = EXAMPLE_LIB[lang.value] || [];
   const lineCount = code.split('\n').length;
@@ -636,11 +566,12 @@ export default function CodePlayground() {
                     {errLines.map((n) => <Btn key={n} tk={tk} kind="danger" onClick={() => goToLine(n)} title={`Jump to line ${n} in the editor`}>line {n} →</Btn>)}
                   </div>
                 )}
-                {hint && <div style={{ background: `${tk.warn}14`, border: `1px solid ${tk.warn}44`, borderRadius: 10, padding: '10px 12px', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.text, lineHeight: 1.6 }}><b style={{ color: tk.warn }}>Quick hint · </b>{hint}</div>}
-                {known && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.88rem', color: tk.text, lineHeight: 1.6 }}><Link to="/errors" state={{ text: result.text, code, lang: lang.value }} style={{ color: tk.d ? '#34d399' : '#047857', fontWeight: 600 }}>Why does this happen? {known.title}</Link></div>}
+                {!result.ok && (
+                  <Suspense fallback={null}>
+                    <PlaygroundError result={result} code={code} lang={lang.value} onSteps={lang.value === 'python' && result.kind !== 'timeout' ? () => setTab('visualize') : null} />
+                  </Suspense>
+                )}
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  {!result.ok && <Btn tk={tk} kind="primary" onClick={runFix} disabled={fixing}>{fixing ? 'Finding the fix…' : 'Explain error & fix it'}</Btn>}
-                  <Btn tk={tk} kind="accent" onClick={runExplain} disabled={explaining}>{explaining ? 'Explaining…' : 'Explain my code'}</Btn>
                   {result.ok && <Btn tk={tk} onClick={() => addCase(stdin, result.stdout.trim())} disabled={cases.length >= MAX_CASES}>+ Save as test case</Btn>}
                   {result.ok && lang.value === 'python' && <Btn tk={tk} onClick={() => setTab('viva')}>Can you explain it? Take the viva</Btn>}
                 </div>
@@ -694,49 +625,6 @@ export default function CodePlayground() {
               onInput={() => setTab('input')} onLine={goToLine} />
           </Suspense>
         )}
-
-        {tab === 'ai' && (
-          <>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {Object.entries(EXPLAIN_MODES).map(([k, m]) => (
-                <button key={k} type="button" onClick={() => setAiMode(k)} aria-pressed={aiMode === k} title={m.hint} style={{ cursor: 'pointer', padding: '7px 11px', borderRadius: 999, fontFamily: tk.mono, fontSize: '0.68rem', background: aiMode === k ? tk.acSoft : 'transparent', color: aiMode === k ? tk.ac : tk.sub, border: `1px solid ${aiMode === k ? tk.ac : tk.line}` }}>{m.label}</button>
-              ))}
-            </div>
-            <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.78rem', color: tk.mute }}>{EXPLAIN_MODES[aiMode].hint}</div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <Btn tk={tk} kind="primary" onClick={runExplain} disabled={explaining}>{explaining ? <><span className="spinner" style={{ width: 10, height: 10 }} /> Explaining…</> : 'Explain my code'}</Btn>
-              <Btn tk={tk} kind="accent" onClick={runFix} disabled={fixing || !result || result.ok} title={!result ? 'Run your code first' : result.ok ? 'Your last run had no error' : ''}>{fixing ? 'Finding the fix…' : 'Explain error & fix it'}</Btn>
-            </div>
-            {aiErr && <div role="alert" style={{ color: tk.bad, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem' }}>⚠ {aiErr}</div>}
-
-            {fix && (
-              <div style={{ border: `1px solid ${tk.acLine}`, borderRadius: 12, padding: 14, display: 'grid', gap: 10, background: tk.acSoft }}>
-                <div style={{ fontFamily: tk.mono, fontSize: '0.66rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: tk.ac }}>What went wrong</div>
-                <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.9rem', color: tk.text, lineHeight: 1.65 }}>{fix.cause}</div>
-                {fix.fixed && fix.fixed.trim() !== fix.original.trim() ? (
-                  <>
-                    {fix.summary && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.sub }}><b style={{ color: tk.text }}>Fix: </b>{fix.summary}</div>}
-                    <DiffView before={fix.original} after={fix.fixed} tk={tk} />
-                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                      {!fix.applied ? <Btn tk={tk} kind="primary" onClick={applyFix}>✓ Apply fix</Btn> : <Btn tk={tk} kind="good" onClick={runCode}>▶ Run fixed code</Btn>}
-                      {undoCode != null && <Btn tk={tk} onClick={undo}>↶ Undo</Btn>}
-                    </div>
-                  </>
-                ) : <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.sub }}>No change to your code is needed for this.</div>}
-                {fix.tips.length > 0 && <ul style={{ margin: 0, paddingLeft: 18, fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.84rem', color: tk.sub, lineHeight: 1.6 }}>{fix.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>}
-                <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.72rem', color: tk.mute }}>AI suggestions can be wrong — read the change and run it before trusting it.</div>
-              </div>
-            )}
-            {!fix && undoCode != null && <div><Btn tk={tk} onClick={undo}>↶ Undo last code change</Btn></div>}
-
-            {explanation && (
-              <div style={{ border: `1px solid ${tk.line}`, borderRadius: 12, padding: 14 }}>
-                <Markdown text={explanation} tk={tk} />
-                <OutputActions text={explanation} filename="zeroapi-code-explanation" onClear={() => setExplanation('')} />
-              </div>
-            )}
-          </>
-        )}
       </div>
     </div>
   );
@@ -747,7 +635,7 @@ export default function CodePlayground() {
       <div className="section-head">
         <div className="section-kicker">Code playground</div>
         <h2 className="section-title">Run code in the browser</h2>
-        <p className="section-sub">Python, C, C++, Java, JavaScript and TypeScript. Python runs right in your browser, with numpy, pandas and charts. Add program input and test cases, and ask the AI to explain your code or fix an error.</p>
+        <p className="section-sub">Python, C, C++, Java, JavaScript and TypeScript. Python runs right in your browser, with numpy, pandas and charts. Add program input and test cases. When a program fails, you see the cause and a repaired example.</p>
       </div>
 
       <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -758,6 +646,7 @@ export default function CodePlayground() {
           }}>{l.label}</button>
         ))}
         <span aria-live="polite" style={{ marginLeft: 'auto', fontFamily: tk.mono, fontSize: '0.72rem', color: tk.good, minHeight: 16 }}>{flash}</span>
+        {undoCode != null && !vivaOn && <Btn tk={tk} onClick={undo}>↶ Bring back my code</Btn>}
       </div>
 
       <div style={focus

@@ -96,7 +96,7 @@ export default function PyViva({ code, stdin, tk, wide, pasted, onStepLine, onAc
     return (
       <div ref={boxRef} style={{ display: 'grid', gap: 12, justifyItems: 'start', scrollMarginTop: 130 }}>
         <p style={text}>Can you explain this program? Answer six short questions: what a variable holds, which line runs next, and what happens if a line is changed or deleted.</p>
-        <p style={{ ...text, color: tk.mute, fontSize: '0.8rem' }}>Answers come from running your code, not from AI. Lines you pasted are asked about first. Run, AI help and the other tabs are off until you finish.</p>
+        <p style={{ ...text, color: tk.mute, fontSize: '0.8rem' }}>Answers come from running your code, not from AI. Lines you pasted are asked about first. Run and the other tabs are off until you finish.</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" onClick={start} disabled={busy || !code.trim()} style={btn(true)}>{busy ? 'Preparing questions…' : 'Start viva'}</button>
           <button type="button" onClick={async () => setCopied((await onShare()) ? 'Link copied. It opens this program on the Viva tab.' : 'Could not copy the link.')} disabled={busy || !code.trim()} style={btn(false)}>Copy viva link</button>

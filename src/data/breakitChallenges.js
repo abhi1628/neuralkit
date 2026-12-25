@@ -31,7 +31,7 @@ df = pd.read_csv("sales.csv")
 df.dropna(inplace=True)
 df["revenue"] = df["price"] * df["quantity"]
 
-print(f"Total revenue: \${df['revenue'].sum():.2f}")`,
+print(f"Total revenue: ${'$'}{df['revenue'].sum():.2f}")`,
         language: "python",
         hints: [
           "Look at how missing values are handled. What does dropna() actually do?",
@@ -54,7 +54,7 @@ df_clean["revenue"] = df_clean["price"] * df_clean["quantity"]
 zero_qty = (df_clean["quantity"] == 0).sum()
 print(f"Rows with zero quantity: {zero_qty}")
 
-print(f"Total revenue: \${df_clean['revenue'].sum():.2f}")`,
+print(f"Total revenue: ${'$'}{df_clean['revenue'].sum():.2f}")`,
         explanation: "The bug: df.dropna() drops ANY row with ANY missing value. If even one column has NaN, the entire row is gone. This silently removes valid data where only non-critical columns are missing.\n\nThe fix: Use dropna(subset=[\"quantity\"]) to only drop rows where the specific column you need is missing. Also, check for zero vs NaN — 0 is valid data, NaN is missing data. The original code conflated them.\n\nThe lesson: \"Silent failures are worse than loud crashes.\"",
         lesson: "Silent failures are worse than loud crashes.",
         related: ["type-conversion-trap", "merge-mayhem"],
@@ -265,7 +265,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
 model = RandomForestClassifier()
 model.fit(X_train, y_train)
 
-print(f"Accuracy: \${model.score(X_train, y_train):.2f}")`,
+print(f"Accuracy: {model.score(X_train, y_train):.2f}")`,
         language: "python",
         hints: [
           "What dataset is model.score() using here? Training or test?",
@@ -281,15 +281,15 @@ model.fit(X_train, y_train)
 
 # WRONG: Training accuracy (memorization)
 train_acc = model.score(X_train, y_train)
-print(f"Training accuracy: \${train_acc:.2f} — IGNORE THIS")
+print(f"Training accuracy: {train_acc:.2f} — IGNORE THIS")
 
 # RIGHT: Test accuracy (generalization)
 test_acc = model.score(X_test, y_test)
-print(f"Test accuracy: \${test_acc:.2f}")
+print(f"Test accuracy: {test_acc:.2f}")
 
 # BETTER: Cross-validation (more robust)
 cv_scores = cross_val_score(model, X_train, y_train, cv=5)
-print(f"CV accuracy: \${cv_scores.mean():.2f} (+/- \${cv_scores.std():.2f})")`,
+print(f"CV accuracy: {cv_scores.mean():.2f} (+/- {cv_scores.std():.2f})")`,
         explanation: "The bug: model.score(X_train, y_train) evaluates on training data. A Random Forest with enough trees will memorize training data, giving ~99% accuracy. This tells you nothing about real-world performance.\n\nThe fix: Always evaluate on held-out test data. Better yet, use cross-validation for more robust estimates. Report test accuracy, not training accuracy.\n\nThe lesson: \"The metric you report is the metric you optimize. Choose wrong, optimize garbage.\"",
         lesson: "The metric you report is the metric you optimize. Choose wrong, optimize garbage.",
         related: ["leaky-validation", "silent-data-killer"],
@@ -314,7 +314,7 @@ y = df["target"]
 
 model = RandomForestClassifier()
 scores = cross_val_score(model, X_scaled, y, cv=5)
-print(f"CV accuracy: \${scores.mean():.2f}")`,
+print(f"CV accuracy: {scores.mean():.2f}")`,
         language: "python",
         hints: [
           "When you scale all data before splitting, what information leaks from test to train?",
@@ -338,12 +338,12 @@ pipeline = Pipeline([
 
 # Pipeline ensures scaler only sees training folds
 scores = cross_val_score(pipeline, X, y, cv=StratifiedKFold(5, shuffle=True, random_state=42))
-print(f"CV accuracy: \${scores.mean():.2f}")
+print(f"CV accuracy: {scores.mean():.2f}")
 
 # For final evaluation: fit on full train, evaluate on held-out test
 pipeline.fit(X_train, y_train)
 test_score = pipeline.score(X_test, y_test)
-print(f"Test accuracy: \${test_score:.2f}")`,
+print(f"Test accuracy: {test_score:.2f}")`,
         explanation: "The bug: Preprocessing (scaling, imputation) on ALL data before splitting leaks information from test folds into training. The scaler learns the global mean (including test data). The imputer uses global statistics. Your model effectively \"cheats\" by seeing test data patterns during preprocessing.\n\nThe fix: Use sklearn Pipeline. Preprocessing steps execute inside each CV fold, only seeing training data. This simulates real production where new data arrives unscaled.\n\nThe lesson: \"Preprocessing is part of training. Not a pre-step.\"",
         lesson: "Preprocessing is part of training. Not a pre-step.",
         related: ["accuracy-trap", "cache-invalidation"],
@@ -362,7 +362,7 @@ import numpy as np
  y_true = np.array([0]*990 + [1]*10)
 y_pred = np.zeros(1000) # Broken dummy prediction
 
-print(f"Deployment Accuracy Check: \${accuracy_score(y_true, y_pred)*100:.1f}%")`,
+print(f"Deployment Accuracy Check: {accuracy_score(y_true, y_pred)*100:.1f}%")`,
         language: "python",
         hints: [
           "If an algorithm blindly labels every entry as zero, does that signify intelligence or a statistical loop?",
@@ -409,7 +409,7 @@ for train_idx, test_idx in kf.split(time_series_data):
     model = LinearRegression().fit(X_tr, y_tr)
     scores.append(model.score(X_te, y_te))
 
-print(f"Average R2 Backtest Validation Result: \${np.mean(scores):.3f}")`,
+print(f"Average R2 Backtest Validation Result: {np.mean(scores):.3f}")`,
         language: "python",
         hints: [
           "Can a model safely look forward into tomorrow's trends when evaluating yesterday's entries?",
@@ -433,7 +433,7 @@ for train_idx, test_idx in tscv.split(time_series_data):
     model = LinearRegression().fit(X_tr, y_tr)
     scores.append(model.score(X_te, y_te))
 
-print(f"Causally Secure Time Validation Array Score: \${np.mean(scores):.3f}")`,
+print(f"Causally Secure Time Validation Array Score: {np.mean(scores):.3f}")`,
         explanation: "The bug: Shuffled validation routines cross-contaminate chronological matrices. They insert elements from futures directly into historical baseline models.",
         lesson: "Never let your data look forward in time.",
         related: ["leaky-validation", "optimized-query"]
@@ -682,7 +682,7 @@ import time
 import json
 
 def get_user_data(user_id, max_retries=3):
-    url = f"https://api.example.com/users/\${user_id}"
+    url = f"https://api.example.com/users/{user_id}"
     
     for attempt in range(max_retries):
         try:
@@ -716,7 +716,7 @@ for uid in range(1, 1000):
         with open("checkpoint.json", "w") as f:
             json.dump({"last_processed": uid, "results": results}, f)
 
-print(f"Successfully fetched \${len(results)}/999 users")`,
+print(f"Successfully fetched {len(results)}/999 users")`,
         explanation: "The bug: No status check means any non-200 response crashes on response.json(). No timeout means requests hang indefinitely. No retry means transient failures are fatal. No logging means you can't debug. No checkpoint means you restart from scratch.\n\nThe fix: Check status with raise_for_status(). Add timeout. Exponential backoff for retries. Log every failure. Save checkpoints to resume.\n\nThe lesson: \"Code that works in your notebook is not production code. The difference is what happens when things break.\"",
         lesson: "Code that works in your notebook is not production code. The difference is what happens when things break.",
         related: ["secure-api-key", "optimized-query"],
@@ -903,12 +903,12 @@ import json
 r = redis.Redis(host='localhost', port=6379, db=0)
 
 def get_product_price(product_id):
-    cached = r.get(f"price:\${product_id}")
+    cached = r.get(f"price:{product_id}")
     if cached:
         return json.loads(cached)
     
-    price = db.query(f"SELECT price FROM products WHERE id = \${product_id}")
-    r.set(f"price:\${product_id}", json.dumps(price))
+    price = db.query(f"SELECT price FROM products WHERE id = {product_id}")
+    r.set(f"price:{product_id}", json.dumps(price))
     return price`,
         language: "python",
         hints: [
@@ -923,12 +923,12 @@ from datetime import timedelta
 r = redis.Redis(host='localhost', port=6379, db=0, decode_responses=True)
 
 def get_product_price(product_id):
-    cache_key = f"price:\${product_id}"
+    cache_key = f"price:{product_id}"
     
     cached = r.get(cache_key)
     if cached:
         ttl = r.ttl(cache_key)
-        print(f"Cache hit! TTL remaining: \${ttl}s")
+        print(f"Cache hit! TTL remaining: {ttl}s")
         return json.loads(cached)
     
     price = db.query("SELECT price FROM products WHERE id = ?", (product_id,))
