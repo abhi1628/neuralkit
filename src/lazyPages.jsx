@@ -40,6 +40,8 @@ export const TutorialList    = lazyPage(() => import('./pages/TutorialList.jsx')
 export const TutorialSeries  = lazyPage(() => import('./pages/TutorialSeries.jsx'));
 export const TutorialPost    = lazyPage(() => import('./pages/TutorialPost.jsx'));
 export const ToolDetailView  = lazyPage(() => import('./pages/ToolDetailView'));
+export const DriveDay        = lazyPage(() => import('./pages/DriveDay'));
+export const DriveTopic      = lazyPage(() => import('./pages/DriveTopic'));
 const errors = () => import('./pages/ErrorDoctor');
 export const ErrorHub        = lazyPage(errors, (m) => m.ErrorHub);
 export const ErrorPage       = lazyPage(errors, (m) => m.ErrorPage);
@@ -80,6 +82,8 @@ export function preloadForPath(pathname) {
   else if (p.startsWith('/tools/')) jobs.push(ToolDetailView.preload());
   else if (p === '/playground') jobs.push(CodePlayground.preload());
   else if (p === '/lab-programs' || p.startsWith('/lab-programs/')) jobs.push(LabPrograms.preload());
+  else if (p === '/drive-day') jobs.push(DriveDay.preload());
+  else if (p.startsWith('/drive-day/')) jobs.push(DriveTopic.preload());
   else if (p === '/errors') jobs.push(ErrorHub.preload());
   else if (p.startsWith('/errors/')) jobs.push(ErrorPage.preload());
   // Never block the first render for more than 4 s, even on a very slow connection.

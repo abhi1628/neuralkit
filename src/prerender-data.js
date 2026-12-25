@@ -19,4 +19,9 @@ export { ERRORS, LANGS as ERROR_LANGS, SETUP as ERROR_TABLES } from './data/erro
 export { default as ERROR_RUNS } from './data/errors/runs.json';
 export { checkedWith, TITLE as errorTitle } from './data/errors/facts.js';
 export { meaning as errorMeaning, reasons as errorReasons } from './lib/errorDoctor.js';
+export { TOPICS as DRIVE_TOPICS, makeQuestion, MAKERS as DRIVE_MAKERS } from './lib/drive/make.js';
+export { TOPIC_TEXT, CODING_TEXT } from './data/drive/topics.js';
+export { PROBLEMS as DRIVE_PROBLEMS, solution as driveSolution } from './data/drive/coding.js';
+export { default as DRIVE_ANSWERS } from './data/drive/answers.json';
+export { show as driveShow, showResult as driveResult } from './lib/drive/run.js';
 export { LAB_LANGUAGES } from './data/labPrograms.js';

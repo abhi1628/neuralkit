@@ -15,7 +15,8 @@ const ALLOWED_COMPILERS = new Set(['python-3.14', 'gcc-15', 'g++-15', 'openjdk-2
 const MAX_CODE_BYTES = 64 * 1024;
 const MAX_INPUT_BYTES = 16 * 1024;
 const WINDOW_MS = 300000;  // 5 min
-const MAX_RUNS = 15;       // per IP per window
+const MAX_RUNS = 80;       // per IP per window. A college lab shares one address, so this has to be enough for a class
+const MAX_RUNS_DAY = 1500; // per IP per day, so that one address can't use up the month
 const TIMEOUT_MS = 20000;
 
 function getClientIp(req) {
@@ -41,7 +42,9 @@ async function allowRun(ip) {
       const redis = new Redis({ url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN });
       const n = await redis.incr(key);
       if (n === 1) await redis.expire(key, Math.ceil(WINDOW_MS / 1000));
-      return n <= MAX_RUNS;
+      const day = `zeroapi:runday:${ip}:${new Date().toISOString().slice(0, 10)}`, d = await redis.incr(day);
+      if (d === 1) await redis.expire(day, 90000);
+      return n <= MAX_RUNS && d <= MAX_RUNS_DAY;
     } catch { /* fall through to memory */ }
   }
   if (!globalThis.__runRate) globalThis.__runRate = new Map();
@@ -77,7 +80,7 @@ export default async function handler(req, res) {
   if (Buffer.byteLength(stdin, 'utf8') > MAX_INPUT_BYTES) return res.status(413).json({ error: 'Input is too long (max 16 KB).' });
 
   if (!(await allowRun(getClientIp(req)))) {
-    return res.status(429).json({ error: 'Too many code runs. Try again in a few minutes.' });
+    return res.status(429).json({ error: 'Too many programs were run from your internet connection. Wait a minute and try again. Python runs on your own device and has no limit.' });
   }
 
   const controller = new AbortController();

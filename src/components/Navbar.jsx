@@ -70,6 +70,7 @@ export default function Navbar({ setActiveSection }) {
   };
 
   const navLinks = [
+    { label: 'Drive Day',  action: () => { navigate('/drive-day'); trackSectionView('drive-day'); } },
     { label: 'Labs',       action: () => { scrollTo('labs'); trackSectionView('labs'); } },
     { label: 'AI Tools',   action: () => { setActiveSection?.('ai');  scrollTo('tools');    trackSectionView('ai-tools'); } },
     { label: 'Learn',      action: () => { navigate('/learn');     trackSectionView('blog-list'); } },

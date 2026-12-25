@@ -7,7 +7,7 @@
 **Free AI tools, virtual labs, tutorials and debugging practice for engineering students and developers.**
 No signup. No API key. No paywall.
 
-[zeroapi.in](https://zeroapi.in) · [Tools](https://zeroapi.in/#tools) · [Labs](https://zeroapi.in/lab-programs) · [Articles](https://zeroapi.in/learn) · [Tutorials](https://zeroapi.in/tutorials) · [BreakIt](https://zeroapi.in/breakit) · [Roadmaps](https://zeroapi.in/roadmaps) · [Error Doctor](https://zeroapi.in/errors) · [About](https://zeroapi.in/about)
+[zeroapi.in](https://zeroapi.in) · [Tools](https://zeroapi.in/#tools) · [Labs](https://zeroapi.in/lab-programs) · [Articles](https://zeroapi.in/learn) · [Tutorials](https://zeroapi.in/tutorials) · [BreakIt](https://zeroapi.in/breakit) · [Roadmaps](https://zeroapi.in/roadmaps) · [Drive Day](https://zeroapi.in/drive-day) · [Error Doctor](https://zeroapi.in/errors) · [About](https://zeroapi.in/about)
 
 </div>
 
@@ -131,7 +131,20 @@ PL/SQL (7), Verilog (8), 8086 assembly (6) and Cisco IOS (8). Each one has its o
   Icarus Verilog, MySQL, PostgreSQL and SQLite. Messages of Oracle and MASM are quoted, as they could not be run,
   and the pages say so.
 
-### 9. Around the site
+### 9. Drive Day ([/drive-day](https://zeroapi.in/drive-day))
+
+A mock test for campus placement: a round of aptitude questions, each with its own clock, and a coding round with hidden tests.
+Ready patterns, or set your own number of questions, seconds, topics and problems.
+
+- **The wrong options are real mistakes.** So the result says which mistake it was, and offers the same question with new numbers.
+- **90 kinds of aptitude questions** in 15 topics (percentages, time and work, series, seating and more). The numbers are new every time.
+  `scripts/check-drive.mjs` solves 36,000 of them a second time in another way.
+- **30 coding problems** in Python, Java, C++ and C. The student writes one function. Part marks count, and the result shows
+  the first input that fails, or that the program is right but too slow.
+- **One link, one paper:** a teacher can give a whole class the same test.
+- **No AI and no login.** Answers and results stay in the browser. It is for practice: the answers are part of the page.
+
+### 10. Around the site
 
 - **Ask the Author**: questions answered from the author's own knowledge base.
 - **Feedback wall** and article reactions.
@@ -142,7 +155,7 @@ PL/SQL (7), Verilog (8), 8086 assembly (6) and Cisco IOS (8). Each one has its o
 ## Privacy in one paragraph
 
 ZeroAPI does not store the text you paste into a tool or the files you upload. That input is sent to the AI
-provider (currently Groq) only to produce your answer. The six virtual labs and Error Doctor run in your browser, and what you
+provider (currently Groq) only to produce your answer. The six virtual labs, Error Doctor and Drive Day run in your browser, and what you
 build or paste there stays in your browser. Anonymous, aggregated counters (visits, tool runs,
 article views) are kept in Redis with hashed identifiers. Google Analytics and Google AdSense use cookies as
 described in the [Privacy Policy](https://zeroapi.in/privacy). Consent for visitors from the EEA, UK and
@@ -169,7 +182,7 @@ The site is a single-page React app, but every content page is also written as r
 
 1. `vite build` builds the app.
 2. `vite build --ssr src/prerender-data.js` bundles the content (articles, tutorials, challenges, roadmaps, tool pages).
-3. `node scripts/prerender.js` writes about 700 HTML pages with full text, titles, descriptions,
+3. `node scripts/prerender.js` writes about 720 HTML pages with full text, titles, descriptions,
    canonical links, Open Graph tags and JSON-LD (Article, Course, WebApplication, FAQPage, LearningResource),
    plus `sitemap.xml` and `404.html`. `scripts/tools.js` prepares the pages of the six virtual labs.
 
@@ -224,6 +237,8 @@ neuralkit/
 │   ├── check-lab-programs.mjs  Checks the lab programs
 │   ├── check-errors.mjs      Runs every example of Error Doctor and compares the messages
 │   ├── test-error-doctor.mjs Checks that messages from many programs are recognised
+│   ├── check-drive.mjs       Solves the aptitude questions of Drive Day a second time in another way
+│   ├── check-coding.mjs      Runs the coding problems of Drive Day with real compilers
 │   └── retheme.mjs           One-off palette/font migration helper
 ├── src/
 │   ├── main.jsx              Entry: preloads the current page, then renders
@@ -257,6 +272,10 @@ The build then skips that article automatically.
 **A new tutorial chapter:** add `src/posts/<series>-part-N.js`, list it in the series file, register it in
 `src/data/tutorialIndex.js` and in the chapter map in `src/pages/TutorialPost.jsx`. Use the same `slug` in all
 three places.
+
+**A question for Drive Day:** add a question maker to `src/data/drive/numerical.js` or `reasoning.js` (numbers, answer, and wrong values
+with the mistake behind each), and a second way to solve it in `scripts/check-drive.mjs`. Then run `node scripts/check-drive.mjs`.
+A coding problem goes into `src/data/drive/coding.js`. Then run `node scripts/check-coding.mjs --write`, which needs Python, Java and GCC.
 
 **A new tool page:** add an entry to `src/data/toolPages.js` (slug, name, description, steps, FAQs).
 
