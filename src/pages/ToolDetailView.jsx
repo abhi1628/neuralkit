@@ -12,7 +12,6 @@ import { UPLOAD_TOOLS_BY_KEY } from '../data/uploadTools';
 import ToolPanel from '../components/ToolPanel';
 import {
   MCQPanel, UploadTool, ResumeBuilderTool, LabLens, RegexTool, CitationFormatter,
-  SchemaVisualizer, CsvVisualizer, InterviewCoach,
 } from '../lazyPages';
 import PageFeedback from '../components/PageFeedback';
 
@@ -43,9 +42,6 @@ function ToolBody({ page }) {
     case 'lablens':   return <LabLens />;
     case 'regex':     return <RegexTool />;
     case 'citation':  return <CitationFormatter />;
-    case 'schema':    return <SchemaVisualizer />;
-    case 'csv':       return <CsvVisualizer />;
-    case 'interview': return <InterviewCoach />;
     default:          return null;
   }
 }

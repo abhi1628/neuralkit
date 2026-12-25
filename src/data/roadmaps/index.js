@@ -22,14 +22,13 @@ export const ROADMAPS = [
 // relatedTools ids → the page that tool lives on. Ids with no page are skipped.
 const TOOL_LINKS = {
   codePlayground: { name: 'Code Playground', url: '/playground' },
+  rowCall: { name: 'RowCall: SQL and DBMS Lab', url: '/rowcall/' },
+  errorDoctor: { name: 'Error Doctor', url: '/errors' },
   codeExplainer: { name: 'Code Explainer', url: '/tools/code-explainer' },
   documentSummarizer: { name: 'Document Summarizer', url: '/tools/document-summarizer' },
   researchSummarizer: { name: 'Research Summarizer', url: '/tools/research-summarizer' },
   mcqGenerator: { name: 'MCQ Generator', url: '/tools/mcq-generator' },
-  mockInterview: { name: 'Mock Interview', url: '/tools/mock-interview' },
   resumeAnalyzer: { name: 'Resume Analyzer', url: '/tools/resume-analyzer' },
-  csvVisualizer: { name: 'CSV Visualizer', url: '/tools/csv-visualizer' },
-  sqlSchemaVisualizer: { name: 'SQL Schema Visualizer', url: '/tools/sql-schema-visualizer' },
 };
 
 export function getRoadmapToolLinks(roadmap) {

@@ -36,7 +36,7 @@ to use AI for learning. Every tool is free to use within fair-use limits.
 
 ## What the website offers
 
-### 1. AI tools (12)
+### 1. AI tools (9)
 
 Each tool has its own page at `zeroapi.in/tools/<name>` with how-to steps and FAQs.
 
@@ -51,9 +51,6 @@ Each tool has its own page at `zeroapi.in/tools/<name>` with how-to steps and FA
 | LabLens | Explains a lab or blood-test report in plain English. Educational only, not a diagnosis | [/tools/lablens](https://zeroapi.in/tools/lablens) |
 | AI Regex Generator & Tester | Plain English → regular expression, with an explanation and a live tester protected against catastrophic backtracking | [/tools/regex-generator](https://zeroapi.in/tools/regex-generator) |
 | Citation Generator | APA, MLA, IEEE and Chicago from a DOI, arXiv ID, URL or messy reference, using real metadata | [/tools/citation-generator](https://zeroapi.in/tools/citation-generator) |
-| SQL Schema Visualizer | `CREATE TABLE` statements → ER diagram, drawn in the browser | [/tools/sql-schema-visualizer](https://zeroapi.in/tools/sql-schema-visualizer) |
-| CSV Chart Maker | Bar, line, area, pie, donut, scatter and stacked charts from a CSV file | [/tools/csv-visualizer](https://zeroapi.in/tools/csv-visualizer) |
-| AI Mock Interview | Role-based interview questions with a scored report card | [/tools/mock-interview](https://zeroapi.in/tools/mock-interview) |
 
 Plus the **[Code Playground](https://zeroapi.in/playground)**: run Python, C, C++, Java, JavaScript and
 TypeScript with custom input, compare against expected output, and share code by link. After a failed run it shows the cause and a repaired
@@ -239,7 +236,7 @@ neuralkit/
 │   ├── pages/                About, Contact, Privacy, BreakIt, Roadmaps, Tutorials, Tool pages
 │   ├── posts/                Articles and tutorial chapters (one JS file each)
 │   ├── data/                 Tool pages, BreakIt challenges, roadmaps, indexes, privacy/about text
-│   └── lib/                  Shared logic (markdown parser, citation resolvers, CSV, schema, …)
+│   └── lib/                  Shared logic (markdown parser, citation resolvers, …)
 ├── index.html                App shell (meta tags, fonts, AdSense script)
 └── vercel.json               Redirects, rewrites, headers, caching
 ```

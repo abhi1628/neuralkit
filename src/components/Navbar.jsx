@@ -53,7 +53,7 @@ export default function Navbar({ setActiveSection }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, [menuOpen]);
 
-  // A section that is still loading (Dev Tools, Playground) is not on the page yet, so look again for up to 3 seconds
+  // A section that is still loading (Playground) is not on the page yet, so look again for up to 3 seconds
   const scrollTo = (id, tries = 30) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -72,7 +72,6 @@ export default function Navbar({ setActiveSection }) {
   const navLinks = [
     { label: 'Labs',       action: () => { scrollTo('labs'); trackSectionView('labs'); } },
     { label: 'AI Tools',   action: () => { setActiveSection?.('ai');  scrollTo('tools');    trackSectionView('ai-tools'); } },
-    { label: 'Dev Tools',  action: () => { setActiveSection?.('dev'); scrollTo('devtools'); trackSectionView('dev-tools'); } },
     { label: 'Learn',      action: () => { navigate('/learn');     trackSectionView('blog-list'); } },
     { label: 'Tutorials',  action: () => { navigate('/tutorials'); trackSectionView('tutorials'); } },
     { label: 'Roadmaps',   action: () => { navigate('/roadmaps');  trackSectionView('roadmaps'); } },

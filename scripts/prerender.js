@@ -592,9 +592,8 @@ const RM = Array.isArray(ROADMAPS) ? ROADMAPS : [];
 const ROADMAP_TOOL_LINKS = {
   codePlayground: ['Code Playground', '/playground'], codeExplainer: ['Code Explainer', '/tools/code-explainer'],
   documentSummarizer: ['Document Summarizer', '/tools/document-summarizer'], researchSummarizer: ['Research Summarizer', '/tools/research-summarizer'],
-  mcqGenerator: ['MCQ Generator', '/tools/mcq-generator'], mockInterview: ['Mock Interview', '/tools/mock-interview'],
-  resumeAnalyzer: ['Resume Analyzer', '/tools/resume-analyzer'], csvVisualizer: ['CSV Visualizer', '/tools/csv-visualizer'],
-  sqlSchemaVisualizer: ['SQL Schema Visualizer', '/tools/sql-schema-visualizer'],
+  mcqGenerator: ['MCQ Generator', '/tools/mcq-generator'], rowCall: ['RowCall: SQL and DBMS Lab', '/rowcall/'],
+  resumeAnalyzer: ['Resume Analyzer', '/tools/resume-analyzer'], errorDoctor: ['Error Doctor', '/errors'],
 };
 const isExternal = (u) => /^https?:/.test(String(u || ''));
 for (const r of RM) {

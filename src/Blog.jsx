@@ -281,11 +281,11 @@ const CTA_CONFIGS = {
   },
   mock: {
     emoji: "🎤",
-    title: "Practice With a Free Mock Interview",
-    desc: "Simulate real technical and HR interviews with AI feedback. No signup. No API key. Unlimited practice.",
+    title: "Practise Before Your Interview",
+    desc: "Timed SQL interview questions with the reason behind each answer, and a viva on your own Python program. No AI, no signup.",
     buttons: [
-      { label: "Mock Interview →",  href: "/#tools", primary: true },
-      { label: "Resume Analyzer →", href: "/#tools", primary: false },
+      { label: "SQL interview questions →", href: "/rowcall/#interview", primary: true },
+      { label: "Code Playground →", href: "/playground", primary: false },
     ],
   },
   code: {
@@ -309,7 +309,7 @@ const CTA_CONFIGS = {
   all: {
     emoji: "🛠️",
     title: "All ZeroAPI Tools — Free, No Signup",
-    desc: "MCQ Generator, Code Explainer, Resume Analyzer, Mock Interview, Research Summarizer — everything free, zero API key.",
+    desc: "MCQ Generator, Code Explainer, Resume Analyzer, Research Summarizer — everything free, zero API key.",
     buttons: [
       { label: "Explore All Tools →", href: "/#tools", primary: true },
       { label: "Learn More →",        href: "/learn",  primary: false },

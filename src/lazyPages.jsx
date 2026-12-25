@@ -53,10 +53,6 @@ export const ResumeBuilderTool = lazyPage(() => import('./components/ResumeBuild
 export const LabLens           = lazyPage(() => import('./components/LabLens'));
 export const RegexTool         = lazyPage(() => import('./components/RegexTool'));
 export const CitationFormatter = lazyPage(() => import('./components/CitationFormatter'));
-export const DevToolsPanel     = lazyPage(() => import('./components/DevToolsPanel'));
-export const SchemaVisualizer  = lazyPage(() => import('./components/SchemaVisualizer'));
-export const CsvVisualizer     = lazyPage(() => import('./components/CsvVisualizer'));
-export const InterviewCoach    = lazyPage(() => import('./components/InterviewCoach'));
 
 /** Load the page for this address before the first render (called from main.jsx). */
 export function preloadForPath(pathname) {
@@ -90,4 +86,4 @@ export function preloadForPath(pathname) {
   return Promise.race([Promise.allSettled(jobs), new Promise((r) => setTimeout(r, 4000))]);
 }
 
-export const AnalyticsDashboard = lazyPage(() => import('./components/DevToolsPanel'), (m) => m.AnalyticsDashboardSnippet);
+export const AnalyticsDashboard = lazyPage(() => import('./components/SiteStats'));
