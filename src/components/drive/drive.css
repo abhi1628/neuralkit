@@ -1,6 +1,6 @@
 /* Drive Day. Colours come from appStyles.js. The hall ticket has its own two: --dd-paper and --dd-ink. */
 :root { --dd-paper: #ffd23f; --dd-ink: #1b2420; --dd-line: rgba(27, 36, 32, 0.32); }
-.dd { min-height: 100vh; background: var(--bg-primary); color: var(--text-primary); padding: 96px 32px 80px; line-height: 1.6; }
+.dd { overflow-x: clip; min-height: 100vh; background: var(--bg-primary); color: var(--text-primary); padding: 96px 32px 80px; line-height: 1.6; }
 .dd-in { max-width: 1120px; margin: 0 auto; }
 .dd h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; }
 .dd h2 { font-size: 1.35rem; line-height: 1.3; margin: 48px 0 12px; }
