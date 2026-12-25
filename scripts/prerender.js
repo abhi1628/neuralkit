@@ -481,11 +481,11 @@ console.log(`✓ /tools: ${TOOLS_LIST.length} tool pages`);
 /* ───────── /playground ───────── */
 write('/playground', page({
   urlPath: '/playground', title: 'Free Online Code Playground: Python, C, C++, Java, JavaScript | ZeroAPI',
-  description: 'Write and run Python, C, C++, Java, JavaScript and TypeScript in your browser, with AI explanations and fixes. Free, no signup.',
+  description: 'Write and run Python, C, C++, Java, JavaScript and TypeScript in your browser. See the cause of an error and a repaired example. Free, no signup, no AI.',
   body: `<main class="pr"><h1>Code Playground</h1>
-<p class="lede">Write and run Python, C, C++, Java, JavaScript and TypeScript in your browser. Ask the AI to explain an error or suggest a fix. No signup.</p>
+<p class="lede">Write and run Python, C, C++, Java, JavaScript and TypeScript in your browser. When a program fails, you see what the error means and how to repair it. No signup.</p>
 <p><em>The editor loads here when JavaScript is on.</em></p>
-<h2>What you can do</h2><ul><li>Run programs with custom input (the Input tab feeds <code>input()</code>, <code>scanf</code> and <code>Scanner</code> line by line)</li><li>Add test cases and compare your output with the expected output</li><li>Get an explanation of your code or of an error message, or ask the AI to suggest a fix</li><li>See the line an error points to, highlighted in the editor</li><li>Share code with a short link, download it, or open it in Replit</li></ul>
+<h2>What you can do</h2><ul><li>Run programs with custom input (the Input tab feeds <code>input()</code>, <code>scanf</code> and <code>Scanner</code> line by line)</li><li>Add test cases and compare your output with the expected output</li><li>See what an error message means, its usual causes and a repaired example. It comes from <a href="/errors">Error Doctor</a>, which uses rules and no AI</li><li>See the line an error points to, highlighted in the editor</li><li>Share code with a short link, download it, or open it in Replit</li></ul>
 <h2>Step-by-step Python visualiser</h2>
 <p>The Visualize tab runs a Python program one line at a time. You see which line runs next, the value of every variable, each function call with its return value, and how lists, dicts and objects change. When two names point to the same list, both arrows lead to the same box, which makes aliasing and recursion easy to follow.</p>
 <h2>Viva on your own code</h2>

@@ -56,7 +56,8 @@ Each tool has its own page at `zeroapi.in/tools/<name>` with how-to steps and FA
 | AI Mock Interview | Role-based interview questions with a scored report card | [/tools/mock-interview](https://zeroapi.in/tools/mock-interview) |
 
 Plus the **[Code Playground](https://zeroapi.in/playground)**: run Python, C, C++, Java, JavaScript and
-TypeScript with custom input, compare against expected output, get AI explanations of errors, and share code by link.
+TypeScript with custom input, compare against expected output, and share code by link. After a failed run it shows the cause and a repaired
+example from Error Doctor. The Playground uses no AI.
 Python also has a step-by-step visualizer and a **Viva** tab, which asks questions about the code you have just written.
 
 ### 2. Virtual labs (6)

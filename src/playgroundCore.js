@@ -4,7 +4,6 @@
 //  • short share links (deflate + base64url in the URL #fragment)
 //  • example library (verified by running them), instant error hints, line diff, mini-markdown, AI prompts
 
-import { aiCall, parseJsonLoose } from './resumeCore';
 
 /* ═══════════════════════════════════════════════════════════════
    Language metadata
@@ -233,45 +232,6 @@ export function quickHint(lang, text) {
   for (const [l, re, hint] of HINTS) if ((l === lang || l === 'any') && re.test(text || '')) return hint;
   return '';
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   Line diff (LCS)
-═══════════════════════════════════════════════════════════════ */
-export function diffLines(a, b) {
-  const A = String(a).split('\n'), B = String(b).split('\n');
-  const n = A.length, m = B.length;
-  if (n * m > 600000) return [...A.map((t) => ({ t: 'del', text: t })), ...B.map((t) => ({ t: 'add', text: t }))];
-  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const out = [];
-  let i = 0, j = 0;
-  while (i < n && j < m) {
-    if (A[i] === B[j]) { out.push({ t: 'same', text: A[i] }); i++; j++; }
-    else if (dp[i + 1][j] >= dp[i][j + 1]) out.push({ t: 'del', text: A[i++] });
-    else out.push({ t: 'add', text: B[j++] });
-  }
-  while (i < n) out.push({ t: 'del', text: A[i++] });
-  while (j < m) out.push({ t: 'add', text: B[j++] });
-  return out;
-}
-
-/** Collapses long unchanged runs, keeping 2 lines of context around changes. */
-export function compactDiff(d, ctx = 2) {
-  const keep = d.map((x) => x.t !== 'same');
-  const idx = d.map((_, i) => i);
-  const show = idx.map((i) => { for (let k = Math.max(0, i - ctx); k <= Math.min(d.length - 1, i + ctx); k++) if (keep[k]) return true; return false; });
-  const out = [];
-  let skipped = 0;
-  d.forEach((x, i) => { if (show[i]) { if (skipped) { out.push({ t: 'skip', text: `… ${skipped} unchanged line${skipped > 1 ? 's' : ''}` }); skipped = 0; } out.push(x); } else skipped++; });
-  if (skipped) out.push({ t: 'skip', text: `… ${skipped} unchanged line${skipped > 1 ? 's' : ''}` });
-  return out;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   Mini markdown → blocks (rendered by React, no innerHTML)
-═══════════════════════════════════════════════════════════════ */
-// Moved to ./lib/markdown.js so the text tools can use them without loading the whole playground.
-export { inlineParts, parseMarkdown } from './lib/markdown';
 
 /* ═══════════════════════════════════════════════════════════════
    Share links:  /playground#s=<token>   (deflate-raw → base64url; falls back to plain)
@@ -896,86 +856,3 @@ console.log(area({ kind: "square", side: 3 }));
   ],
 };
 
-/* ═══════════════════════════════════════════════════════════════
-   AI tasks
-═══════════════════════════════════════════════════════════════ */
-const clip = (s, n) => String(s || '').slice(0, n);
-
-export const EXPLAIN_MODES = {
-  beginner: { label: 'Beginner', hint: 'Plain-language walk-through' },
-  lines: { label: 'Line by line', hint: 'Every important line explained' },
-  exam: { label: 'Exam answer', hint: 'Aim, algorithm, dry run, complexity' },
-  review: { label: 'Review', hint: 'Bugs, edge cases, improvements' },
-};
-
-const MODE_PROMPT = {
-  beginner: `Explain the code for a beginner. Use these Markdown sections:
-## What it does
-One or two sentences.
-## How it works
-A short numbered list in plain language.
-## Key concepts
-A short bullet list of the programming ideas used.
-## Output
-What it prints or returns (use the real output if provided).`,
-  lines: `Explain the code line by line. For each important line or small group of lines, write "**Line N:** \`code\` — what it does". Skip blank lines and obvious braces. Finish with one sentence on what the whole program does.`,
-  exam: `Write an exam-ready answer (as a student would write in a university exam). Use these Markdown sections:
-## Aim
-One sentence.
-## Concept / Definition
-Define the main concept in 2-3 lines.
-## Algorithm
-Numbered steps.
-## Dry run
-A Markdown table tracing the program for the given input (or a small sample if none). Columns should be the key variables.
-## Output
-## Time and space complexity
-Give Big-O with a one-line reason.
-## Viva questions
-3 short questions an examiner might ask, with one-line answers.`,
-  review: `Review the code like a senior engineer teaching a student. Use these Markdown sections:
-## Bugs and risks
-Real problems only (or "None found").
-## Edge cases
-Inputs that could break it.
-## Complexity
-Time and space in Big-O.
-## Improvements
-At most 4 concrete suggestions, each with a tiny code snippet in a fenced block when helpful.`,
-};
-
-export async function explainCode({ mode = 'beginner', lang, label, code, stdin, run, model }) {
-  const runInfo = run ? `\n\nLAST RUN (${run.ok ? 'succeeded' : 'FAILED'}):\n${clip(run.text, 1500)}` : '';
-  const { text } = await aiCall({
-    toolId: 'code-playground', model, reasoning: 'low', maxTokens: 3500, temperature: 0.3,
-    messages: [
-      { role: 'system', content: `You are an expert ${label} teacher for university students. Be accurate and concise. Never invent output you cannot derive from the code. Format in Markdown.\n\n${MODE_PROMPT[mode] || MODE_PROMPT.beginner}` },
-      { role: 'user', content: `${label} code:\n\`\`\`\n${clip(code, 9000)}\n\`\`\`${stdin ? `\n\nProgram input:\n${clip(stdin, 500)}` : ''}${runInfo}` },
-    ],
-  });
-  return text;
-}
-
-export async function fixCode({ lang, label, code, stdin, run, model }) {
-  const { text } = await aiCall({
-    toolId: 'code-playground', model, json: true, reasoning: 'low', maxTokens: 7000, temperature: 0.2,
-    messages: [
-      { role: 'system', content: `You debug ${label} programs for students. Reply with ONE JSON object only:
-{"cause":"1-2 plain sentences: what went wrong and why","fix_summary":"what you changed, in one sentence","fixed_code":"the COMPLETE corrected program","tips":["1-3 short tips to avoid this next time"]}
-RULES
-1. Make the SMALLEST change that fixes the problem. Keep the student's variable names, style and structure.
-2. Do not add features or change what the program is meant to do.
-3. The program is run with the input provided (if any). If the failure is only because input is missing, say so in "cause" and return fixed_code identical to the original.
-4. fixed_code must be a full, runnable program for ${label} (no placeholders, no markdown fences).` },
-      { role: 'user', content: `PROGRAM:\n${clip(code, 9000)}\n\nINPUT PROVIDED:\n${clip(stdin, 500) || '(none)'}\n\nERROR / OUTPUT:\n${clip(run?.text, 2000)}` },
-    ],
-  });
-  const p = parseJsonLoose(text);
-  const fixed = String(p.fixed_code || '').replace(/^```[a-z+]*\n?|\n?```$/gi, '');
-  return {
-    cause: String(p.cause || '').trim(),
-    summary: String(p.fix_summary || '').trim(),
-    fixed: fixed.trim().length >= 5 ? fixed : '',
-    tips: (Array.isArray(p.tips) ? p.tips : []).map((t) => String(t).trim()).filter(Boolean).slice(0, 3),
-  };
-}
