@@ -14,7 +14,7 @@ const TALL = { vb: [400, 470], cpu: [4, 4, 392, 300], w: 104, fs: 15,
 const P = l => 'M' + l.map(p => p.join(' ')).join('L');
 export class BusMap {
   /** The 8085 has PC where the 8086 has IP, and ports in place of a screen */
-  names(k85) { NAME.IP = k85 ? 'PC' : 'IP'; NAME.IO = k85 ? 'Ports (8255)' : 'Screen, keyboard'; this.draw(this.tall); }
+  names(kind) { const k85 = kind !== 86; NAME.IP = k85 ? 'PC' : 'IP'; NAME.IO = kind === 51 ? 'Ports P0 to P3' : k85 ? 'Ports (8255)' : 'Screen, keyboard'; this.draw(this.tall); }
   constructor(box, pick) { this.box = box; this.pick = pick; this.vals = {}; this.draw(false); }
   draw(tall) {
     const g = this.g = tall ? TALL : WIDE; this.tall = tall; this.run?.cancel?.(); const [W, H] = g.vb, s = this.svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Map of the computer: processor, memory and input-output joined by buses' }); const line = (k, l) => S('path', { class: 'ln ' + k, d: P(l) }); s.append(S('rect', { class: 'cpu', x: g.cpu[0], y: g.cpu[1], width: g.cpu[2], height: g.cpu[3], rx: 14 }));
