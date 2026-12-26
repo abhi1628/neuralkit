@@ -5,6 +5,7 @@ export const TILES = [
 {"k":"labs","id":"busstop","u":"/busstop/","t":"BusStop","a":"Computer organization, 8085 and 8086","q":"What travels on the bus when I add?","n":"80 experiments, 17 calculators","s":["processors"],"bg":"#c4161c","ink":"#ffffff","x":"8086 8085 assembly register opcode addressing interrupt cache pipeline booth"},
 {"k":"labs","id":"patchcord","u":"/patchcord/","t":"PatchCord","a":"Networks and cyber security","q":"Why did my ping fail?","n":"86 experiments, 35 calculators","s":["networks"],"bg":"#f26a1b","ink":"#1b1208","x":"TCP UDP IP subnet subnetting router switch VLAN DNS DHCP OSPF NAT firewall ping"},
 {"k":"labs","id":"rowcall","u":"/rowcall/","t":"RowCall","a":"SQL and databases","q":"Why is this row missing?","n":"153 exercises, 24 calculators, 10 puzzles","s":["databases","placement"],"bg":"#14503c","ink":"#ffffff","d":"2026-12-24","x":"join SQL normalization normalisation 1NF 2NF 3NF BCNF transaction index PL/SQL subquery"},
+{"k":"labs","id":"lockstep","u":"/lockstep/","t":"LockStep","a":"Operating systems","q":"What if the scheduler had chosen differently?","n":"72 experiments, 46 calculators","s":["systems","programming"],"bg":"#bfe300","ink":"#15180b","d":"2026-12-26","x":"process thread fork exec wait pipe signal semaphore mutex deadlock race condition scheduling FCFS SJF round robin priority paging page replacement LRU FIFO banker disk SCAN shell script linux unix commands system call memory allocation dining philosophers producer consumer readers writers"},
 {"k":"labs","id":"pullthread","u":"/pullthread/","t":"PullThread","a":"Software engineering","q":"What breaks when a rule changes?","n":"29 exercises, 25 calculators, 11 puzzles","s":["software"],"bg":"#00798c","ink":"#ffffff","d":"2026-12-26","x":"SRS UML DFD COCOMO testing use case class diagram agile scrum requirement"},
 {"k":"labs","id":"casetrail","u":"/casetrail/","t":"CaseTrail","a":"Process mining","q":"Where do orders get stuck?","n":"37 exercises, 12 calculators, 6 puzzles","s":["data"],"bg":"#a3005a","ink":"#ffffff","x":"event log BPMN petri net bottleneck"},
 {"k":"practise","u":"/breakit","t":"BreakIt","w":"62 bugs","q":"Broken programs. You find out why.","s":["programming","data","databases","software","networks","placement"]},
@@ -20,6 +21,7 @@ export const TILES = [
 {"k":"practise","u":"/busstop/solve/","t":"Computer organization calculators","w":"17 sums","q":"Your own numbers, every step shown","s":["processors"]},
 {"k":"practise","u":"/patchcord/solve/","t":"Networks and cyber security calculators","w":"35 sums","q":"Your own numbers, every step shown","s":["networks"]},
 {"k":"practise","u":"/rowcall/solve/","t":"SQL and databases calculators","w":"24 sums","q":"Your own numbers, every step shown","s":["databases"]},
+{"k":"practise","u":"/lockstep/solve/","t":"Operating systems calculators","w":"46 sums","q":"Your own numbers, every step shown","s":["systems"]},
 {"k":"practise","u":"/pullthread/solve/","t":"Software engineering calculators","w":"25 sums","q":"Your own numbers, every step shown","s":["software"]},
 {"k":"practise","u":"/casetrail/solve/","t":"Process mining calculators","w":"12 sums","q":"Your own numbers, every step shown","s":["data"]},
 {"k":"read","u":"/tutorials/ml-exam-mastery","t":"Machine Learning","w":"5 parts","q":"A complete, exam-focused walkthrough of Machine Learning across five units.","s":["data","programming"]},
@@ -57,6 +59,7 @@ export const TILES = [
 {"k":"read","u":"/busstop/learn/","t":"Computer organization tutorial","w":"18 chapters","q":"The theory behind BusStop","s":["processors"]},
 {"k":"read","u":"/patchcord/learn/","t":"Computer networks tutorial","w":"27 chapters","q":"The theory behind PatchCord","s":["networks"]},
 {"k":"read","u":"/rowcall/learn/","t":"SQL and DBMS tutorial","w":"39 chapters","q":"The theory behind RowCall","s":["databases"]},
+{"k":"read","u":"/lockstep/learn/","t":"Operating systems tutorial","w":"31 chapters","q":"The theory behind LockStep","s":["systems"]},
 {"k":"read","u":"/pullthread/learn/","t":"Software engineering tutorial","w":"34 chapters","q":"The theory behind PullThread","s":["software"]},
 {"k":"read","u":"/casetrail/learn/","t":"Process mining tutorial","w":"22 chapters","q":"The theory behind CaseTrail","s":["data"]},
 {"k":"read","u":"/roadmaps/agenticai-developer","t":"Agentic AI Developer Roadmap","w":"Roadmap","q":"A practical agentic AI roadmap: what to learn in each phase, how long it takes, free resources and one…","s":["data","placement"]},
@@ -77,4 +80,4 @@ export const TILES = [
 {"k":"tools","u":"/tools/regex-generator","t":"Regex generator","w":"^\\d{4}$","q":"Describe it, then test it","s":["programming"]},
 {"k":"tools","u":"/tools/citation-generator","t":"Citation generator","w":"[1] IEEE","q":"APA, MLA, IEEE, Chicago","s":[]}
 ];
-export const IN_SUBJECT = {"circuits":90,"digital":15,"processors":40,"networks":71,"databases":72,"software":74,"programming":30,"data":58,"placement":30};
+export const IN_SUBJECT = {"circuits":90,"digital":15,"processors":40,"networks":71,"databases":72,"systems":80,"software":74,"programming":31,"data":58,"placement":30};

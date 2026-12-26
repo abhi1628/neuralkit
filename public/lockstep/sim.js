@@ -1,0 +1,34 @@
+// One run of a program: every step can be shown again. Keeps a copy of the whole machine every few hundred steps.
+import { World, who } from './eng/vm.js'; import './eng/lib.js'; import { loadMod, unload } from './eng/check.js';
+export const HUES = ['#1f66d0', '#b83b00', '#a3127a', '#00755e', '#7a5200', '#5b3fc4', '#9c1030', '#33691e', '#0b7285', '#8f3b76', '#495057', '#a05a00'];
+const FINE = 9000, MAXN = 9e6;
+export class Sim {
+  constructor(progs, o) {
+    this.o = o; this.steps = []; this.feeds = []; this.segs = new Map(); this.order = []; this.links = []; this.save = []; this.path = o.path ? o.path.map(x => [...x]) : null; this.used = 0; this.rnd = o.seed || 7; this.end = ''; const w = this.w = new World(progs, { fs: o.fs.clone(), input: o.input || '', eof: false, epoch: o.epoch, tick: o.path ? 0 : 1, loose: !!o.loose }); if (o.path) w.ttyEnd = true;
+    for (const p of progs) if (!p.wait) { w.boot(p, ['./' + p.name, ...(o.args || [])]); if (p.mod) loadMod(w); } this.save.push([0, w.clone()]); this.look();
+  }
+  get n() { return this.steps.length; }
+  /** Notes which thread runs, waits or has ended, for the drawing */
+  look() { const w = this.w, i = this.steps.length, cur = this.steps[i - 1]?.[0]; for (const p of w.procs) for (const t of p.th) { let s = p.state === 'zomb' && t.n === 0 ? 'z' : t.state === 'done' || p.state !== 'live' ? p.prog?.mod && p.state === 'live' && t.n === 0 ? 'm' : 'd' : p.stop ? 's' : w.ready(p, t) ? 'r' : 'w'; const why = s === 'w' ? t.wait?.k : ''; let L = this.segs.get(t.tid); if (!L) { if (t.user) continue; this.segs.set(t.tid, L = []); this.order.push({ tid: t.tid, pid: t.pid, n: t.n, fn: p.prog?.fns[t.fr[1]?.fn ?? t.fn]?.name || '', at: Math.max(0, i - (t.start ? 1 : 0)), by: cur }); this.order.sort((a, b) => this.rank(a) < this.rank(b) ? -1 : 1); } const q = L.at(-1); if (!q || q.s !== s || q.why !== why) { if (q) q.b = i; L.push({ s, why, a: q || !t.start ? i : Math.max(0, i - 1), b: i }); } else q.b = i; } }
+  rank(o) { const w = this.w, k = []; let p = w.proc(o.pid); for (let g = 0; p && g < 60; g++) { k.unshift(String(p.pid).padStart(6, '0')); const pp = p.ppid0 ?? p.ppid; p = pp > 1000 ? w.proc(pp) : null; } return k.join('.') + '!' + String(o.n).padStart(4, '0'); }
+  pick() {
+    const w = this.w; let A = w.able(), g = 0; if (this.path) { while (this.path.length && !this.path[0][1]) this.path.shift(); const q = this.path[0]; if (q) { while (!A.some(t => t.tid === q[0]) && w.advance() && g++ < 1000) A = w.able(); const t = A.find(x => x.tid === q[0]); if (t) return [t, q[1]]; this.path = null; } } while (!A.length && w.advance() && g++ < 1000) A = w.able(); if (!A.length) return null; const last = this.steps.at(-1)?.[0], c = A.find(t => t.tid === last), how = this.o.how || 'rr';
+    if (how === 'hand') return this.want ? (() => { const t = A.find(x => x.tid === this.want); return t ? [t, 1e5] : null; })() : null; if (how === 'fcfs' && c) return [c, 1e5]; if (how === 'prio') { const m = Math.min(...A.map(t => w.proc(t.pid).nice)), B = A.filter(t => w.proc(t.pid).nice === m); if (B.includes(c) && this.used < (this.o.slice || 60)) return [c, 1e5]; const i = B.indexOf(c); return [B[(i + 1) % B.length], 1e5]; } const q = this.o.slice || 60; if (how === 'random') { if (c && this.used < this.lim) return [c, 1e5]; this.lim = 5 + this.rand(q * 2); return [A[this.rand(A.length)], 1e5]; } if (c && this.used < q) return [c, 1e5]; const o = [...A].sort((x, y) => x.tid - y.tid), nx = o.find(t => t.tid > (last || 0)) || o[0]; return [c && this.w.yielded ? nx : nx, 1e5];
+  }
+  rand(n) { this.rnd = Math.imul(this.rnd, 1103515245) + 12345 & 0x7fffffff; return (this.rnd >> 8) % n; }
+  /** Makes one step. false: nobody can run now */
+  step() {
+    const w = this.w; if (w.n > MAXN) { this.end = 'long'; return false; } const q = this.pick(); if (!q) { this.finish(); return false; } const [t, max] = q, n0 = w.n, fine = this.steps.length < FINE; if (t.tid !== this.steps.at(-1)?.[0]) this.used = 0; const r = w.exec(t, fine ? Math.min(max, 3000) : Math.min(max, 400), fine ? 'stmt' : ''); const d = w.n - n0; this.used += d; if (r === 'yield' || r === 'block') this.used = 1e9; if (this.path?.length) { this.path[0][1] -= d; if (r === 'yield') this.used = 1e9; } this.steps.push([t.tid, d, w.now]); this.look(); if (this.steps.length % 300 === 0) this.save.push([this.steps.length, w.clone()]); this.end = ''; return true;
+  }
+  finish() { const w = this.w, L = w.live(); if (!L.length) { if (!this.un) { this.un = true; unload(w); this.look(); } this.end = 'done'; } else if (this.o.how === 'hand' && w.able().length) this.end = 'hand'; else this.end = L.some(([, t]) => t.wait?.k === 'tty') ? 'input' : 'stuck'; }
+  run(to = Infinity, ms = 1500) { const t = Date.now(); while (this.steps.length < to) { if (!this.step()) return; if ((this.steps.length & 63) === 0 && Date.now() - t > ms) { this.end = 'more'; return; } } }
+  feed(s) { this.w.tty += s; this.feeds.push([this.steps.length, s]); this.end = ''; }
+  close() { this.w.ttyEnd = true; this.feeds.push([this.steps.length, null]); this.end = ''; }
+  /** The machine after step i */
+  at(i) { if (i >= this.steps.length) return this.w; let k = this.save.length - 1; while (this.save[k][0] > i) k--; if (this.memo && this.memo[0] <= i && this.memo[0] >= this.save[k][0]) { return this.play(this.memo[0], this.memo[1], i); } return this.play(this.save[k][0], this.save[k][1].clone(), i); }
+  play(j, w, i) { for (; j < i; j++) { for (const [a, s] of this.feeds) if (a === j) { if (s === null) w.ttyEnd = true; else w.tty += s; } const [tid, d, now] = this.steps[j]; let g = 0; while (!w.able().some(t => t.tid === tid) && w.advance() && g++ < 1000); const t = w.th(tid); let left = d; while (left > 0 && t) { const n = w.n; const r = w.exec(t, left, ''); left -= w.n - n; if (w.n === n || r === 'end') break; } void now; } this.memo = [i, w]; return w; }
+  /** Forgets everything after step i. Used when the student takes over */
+  cut(i) { const w = this.at(i); if (i >= this.steps.length) return; this.memo = null; this.w = w; this.steps.length = i; this.feeds = this.feeds.filter(f => f[0] < i); this.save = this.save.filter(s => s[0] <= i); if (this.save.at(-1)[0] !== i) this.save.push([i, w.clone()]); for (const [k, L] of this.segs) { const M = L.filter(s => s.a <= i && !(s.a === i && i > 0 && L[0] !== s)); if (!M.length || !w.th(k)) { this.segs.delete(k); this.order = this.order.filter(o => o.tid !== k); continue; } M.at(-1).b = Math.min(M.at(-1).b, i); this.segs.set(k, M); } this.path = null; this.end = ''; this.un = false; this.used = 1e9; }
+  hue(tid) { const l = [...this.order].sort((a, b) => a.tid - b.tid), i = l.findIndex(o => o.tid === tid); return HUES[(i < 0 ? 10 : i) % HUES.length]; }
+  name(w, tid) { return who(w, tid); }
+}
