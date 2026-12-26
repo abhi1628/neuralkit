@@ -107,7 +107,7 @@ export function parseMarkdown(src) {
 /* ───────────── knowledge retrieval ───────────── */
 
 // 'llm', 'model', 'python' etc. appear in many titles — on their own they are not a reason to recommend a book
-const STOP = new Set('llm llms model models python code learn explain simple words the a an and or of to in on for with is are was were be been it this that these those how what why when which who do does did can could should would i you me my your we our as at by from about into over than then so if not no yes'.split(' '));
+const STOP = new Set('llm llms model models python code learn explain simple words the a an and or of to in on for with is are was were be been it this that these those how what why when which who do does did can could should would i you me my your we our as at by from about into over than then so if not no yes one two three four five month months week weeks best difference between example examples need want tell please every'.split(' '));
 const words = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9+#\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
 
 /** knowledge = [{ id, title, kind, url?, topics:[...], summary }] -> top matches with score>0 */
@@ -129,15 +129,26 @@ export function retrieve(question, knowledge, k = 3) {
     .map((x) => x.e);
 }
 
+/** The tiles of the homepage as knowledge, so that a new lab or article can be recommended without editing a list. */
+export function siteKnowledge(tiles, subjects, known = []) {
+  const have = new Set(known.map((k) => k.url).filter(Boolean));
+  const kinds = { labs: 'virtual lab', practise: 'practice page', read: 'tutorial or article', tools: 'tool' };
+  return tiles.filter((t) => !have.has(`https://zeroapi.in${t.u}`)).map((t) => ({
+    id: t.u, title: t.a ? `${t.t}: ${t.a}` : t.t, kind: kinds[t.k] || 'page', url: `https://zeroapi.in${t.u}`,
+    topics: [t.w || '', t.x || '', t.a || '', ...(t.k === 'labs' ? subjects.filter((s) => s.id === t.s[0]).flatMap((s) => s.tags) : [])],
+    summary: `${t.q}${t.n ? ` ${t.n}.` : ''}`,
+  }));
+}
+
 /* ───────────── prompt ───────────── */
 
 export function buildSystem(matches) {
   const ctx = matches.length
-    ? 'Relevant material by Abhishek Singh (you may point the learner to it; do not claim it says anything beyond what is listed here):\n' +
+    ? 'Relevant material on ZeroAPI by Abhishek Singh (when it helps, tell the learner in one sentence what to try there; you may point the learner to it; do not claim it says anything beyond what is listed here):\n' +
       matches.map((m) => `- ${m.title} (${m.kind})${m.url ? ` — ${m.url}` : ''}: ${m.summary}`).join('\n')
-    : 'No matching book or tutorial was found for this question, so answer from general knowledge and do not recommend any specific book.';
+    : 'Nothing on the site matches this question, so answer from general knowledge and do not recommend a specific book, lab or page.';
   return [
-    "You are \"Ask Prof. Abhishek Singh\", the ZeroAPI AI assistant of Prof. Abhishek Singh (Assistant Professor, Computer Science, BGIEM Jabalpur; author under CodeWorksPress). Students and developers ask you anything they are learning about.",
+    "You are the AI assistant of ZeroAPI, the site of Prof. Abhishek Singh (Assistant Professor, Computer Science, BGIEM Jabalpur; author under CodeWorksPress). Students and developers ask you anything they are learning about.",
     'You are an AI assistant, not Prof. Singh himself. Never claim to be him or to have personal experiences; do not say "I wrote" or "in my experience".',
     'Voice: warm, clear, encouraging, like a good teaching assistant. No flattery openers. Short paragraphs (max 3 sentences).',
     'Topics: any question a learner may have: programming and computer science subjects, AI and machine learning, maths, exam and interview preparation, placements and careers, projects, study methods, and general knowledge. Answer them all as a helpful teacher would.',
@@ -167,8 +178,7 @@ export function buildMessages({ history, question, matches, maxTurns = 6, maxCha
 }
 
 export const SUGGESTIONS = [
-  'How should I prepare for campus placements in three months?',
   'Explain recursion with a simple example',
-  'What is the difference between an AI agent and a normal chatbot?',
-  'Which programming language should I learn first, and why?',
+  'What is the difference between TCP and UDP?',
+  'How do I prepare for campus placement in three months?',
 ];

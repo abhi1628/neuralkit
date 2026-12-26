@@ -284,6 +284,8 @@ A coding problem goes into `src/data/drive/coding.js`. Then run `node scripts/ch
 
 **The homepage** fills itself. `scripts/gen-catalog.mjs` makes a tile for each lab, tutorial, article, roadmap and tool before every build. An article joins a subject through its category or tags (`src/data/subjects.js`), and carries "New" for two weeks. The search box uses `search.json`, which the build writes from all pages and experiments.
 
+**The editor on the homepage** shares its programs with the Playground (one per language, kept in the browser); both run code through `src/lib/runProgram.js`. The Ask box may recommend every tile of the homepage and what stands in `src/data/authorKnowledge.js`. Extra search words of a lab stand in `src/data/subjects.js` (`x`).
+
 **The menu and the footer** come from `src/data/siteGroups.js` (Labs, Learn, Placement, For teachers). The build stops if a link in the menu or on the homepage leads nowhere.
 
 **A new tool page:** add an entry to `src/data/toolPages.js` (slug, name, description, steps, FAQs).
