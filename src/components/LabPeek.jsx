@@ -1,4 +1,4 @@
-// src/components/LabPeek.jsx: a small working piece of one lab at the top of the homepage. Every visit starts with the next lab, so all seven get the same turns.
+// src/components/LabPeek.jsx: a small working piece of one lab at the top of the homepage. Every visit starts with the next lab, so all eight get the same turns.
 import { useState } from 'react';
 import { TILES } from '../data/catalog';
 import { trackEvent } from '../utils';
@@ -45,12 +45,19 @@ function Pull() {
   const P = [['Rule', `A member keeps at most ${c ? 2 : 3} books`, c], ['Code', `if (books >= ${c ? 2 : 3}) refuse();`, c], ['Test', c ? 'third book is issued: fails' : 'third book is issued: passes', c], ['Classes', 'Member, Book, Loan', false]];
   return [<div key="s"><ul className="pk-rows pull">{P.map(([k, v, hit]) => <li key={k} className={hit ? 'hit' : ''}><span>{k}</span><span>{v}</span></li>)}</ul><div className="pk-btns"><button type="button" className={c ? 'pk-sw on' : 'pk-sw'} aria-pressed={c} onClick={() => set(!c)}>{c ? 'Back to 3 books' : 'Change 3 books to 2'}</button></div></div>, c ? 'One number moved a line of code and broke a test. The classes stay as they are.' : 'Change the rule and see what moves.'];
 }
+function Lanes() {
+  const [p, set] = useState([]);
+  const n = (t) => p.filter((x) => x === t).length, done = p.length === 4; let c = 0; const reg = {}; p.forEach((t, i) => { if (p.indexOf(t) === i) reg[t] = c; else c = reg[t] + 1; });
+  const go = (t) => set([...p, t]), step = (t) => ['read', 'write'][n(t)];
+  return [<div key="s"><p className="pk-lane-h">counter = <b>{c}</b></p>{['A', 'B'].map((t) => <div key={t} className="pk-lane"><button type="button" className="pk-sw" disabled={n(t) === 2} onClick={() => go(t)}>{n(t) === 2 ? `${t} is done` : `Let ${t} ${step(t)}`}</button><span aria-hidden="true">{p.map((x, i) => <i key={i} className={x === t ? 'on' : ''}>{x === t ? (p.indexOf(t) === i ? 'read' : 'write') : ''}</i>)}</span></div>)}{p.length > 0 && <div className="pk-btns"><button type="button" className="pk-sw" onClick={() => set([])}>Again</button></div>}</div>,
+    !p.length ? 'Two threads both do counter++. You are the scheduler. Can you make the result 1?' : done ? (c === 2 ? 'The result is 2, as it should be. Now let both read before one writes.' : 'The result is 1. Both read 0, so one addition is lost. This is a race condition.') : `${p.at(-1)} ${p.indexOf(p.at(-1)) === p.length - 1 ? `has read ${reg[p.at(-1)]}` : `has written ${c}`}. Who is next?`];
+}
 function Flow() {
   const [w, set] = useState(null);
   const L = { a: ['M56 100H140', 'Order to check', '88 of 100 orders, after about one hour.'], b: ['M164 100H238', 'Check to pack', '88 orders, after about two hours. This part is fine.'], c: ['M262 100H328', 'Pack to send', 'Packed parcels wait 3 days here. This is where orders get stuck.'], s: ['M44 88C44 24 250 24 250 88', 'Order straight to pack', '12 orders skipped the check, and nobody stopped them.'] };
   return [<svg key="s" viewBox="0 0 384 150" role="group" aria-label="The way of 100 orders: order, check, pack, send">{Object.entries(L).map(([k, [d, n]]) => <g key={k} className={`${w === k ? 'hit on' : 'hit'} l-${k}`} {...press(n, w === k, () => set(k))}><path d={d} className="fat" /><path d={d} className="ln" /></g>)}{[[44, 'Order'], [152, 'Check'], [250, 'Pack'], [340, 'Send']].map(([x, t]) => <g key={t}><circle cx={x} cy="100" r="12" className="box" /><text x={x} y="136" textAnchor="middle">{t}</text></g>)}</svg>, w ? L[w][2] : 'Touch a line of the map.'];
 }
-const PLAY = { probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, pullthread: Pull, casetrail: Flow };
+const PLAY = { probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, pullthread: Pull, casetrail: Flow };
 
 function Bench({ id }) { const Play = PLAY[id]; return <PlayView play={Play} />; }
 function PlayView({ play: usePlay }) { const [bench, say] = usePlay(); return <><div className="pk-bench">{bench}</div><p className="pk-say" aria-live="polite">{say}</p></>; }

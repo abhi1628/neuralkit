@@ -1,4 +1,4 @@
-// scripts/tools.js: search and AdSense set-up for the seven lab tools (RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread).
+// scripts/tools.js: search and AdSense set-up for the eight lab tools (RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep).
 // They are plain folders in public/, so nothing else in the build touches them. prerender.js calls this after Vite has
 // copied them to dist/. The copies in public/ stay clean, because the same files also run on github.io.
 //
@@ -24,6 +24,7 @@ const TOOLS = [
   { id: 'probetip', name: 'ProbeTip', subject: 'Electronics tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Circuits, signals and control: tutorial and labs', what: 'circuit labs', extraName: 'Calculators with steps', hash: 'prac-' },
   { id: 'casetrail', name: 'CaseTrail', subject: 'Process mining tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Process mining: tutorial and exercises', what: 'process mining exercises', extraName: 'Algorithms by hand', hash: 'machine-' },
   { id: 'rowcall', name: 'RowCall', subject: 'SQL and DBMS tutorial', data: 'labs.js', extra: 'lessons.js', list: 'SQL and database systems: tutorial and exercises', what: 'SQL exercises', extraName: 'Calculators with steps', hash: 'machine-' },
+  { id: 'lockstep', name: 'LockStep', subject: 'Operating systems tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Operating systems: tutorial, C programs and shell scripts', what: 'operating system experiments', extraName: 'Calculators with steps', hash: 'machine-' },
   { id: 'pullthread', name: 'PullThread', subject: 'Software engineering tutorial', data: 'labs.js', extra: 'lessons.js', cases: 'cases.js', list: 'Software engineering: tutorial, case studies and exercises', what: 'software engineering exercises', extraName: 'Calculators with steps', hash: 'machine-' },
 ];
 
@@ -98,7 +99,9 @@ const KEYWORDS = {
   patchcord: /^( *)(interface|router|ip|no|vlan|switchport|access-list|network|hostname|enable|line|spanning-tree|encapsulation|ipv6|zone|class-map|policy-map|class|match|inspect|monitor|logging|aaa|radius|login|signature|event-action|username|crypto|transport)\b/g,
   rowcall: /\b(CONFLICT|DO|NOTHING|EXCLUDED|RETURNING|LATERAL|FILTER|WITHIN|LANGUAGE|RETURNS|ROLE|GRANT|REVOKE|POLICY|USING|ENABLE|SECURITY|MATERIALIZED|INDEX|EXECUTE|NEW|FOUND|ILIKE|INTERVAL|ROWS|PRECEDING|AND|DECLARE|REPLACE|FUNCTION|PROCEDURE|RETURN|IF|ELSIF|LOOP|WHILE|EXIT|CURSOR|OPEN|FETCH|CLOSE|EXCEPTION|INSTEAD|CONNECT|START|PRIOR|LEVEL|SELECT|DISTINCT|FROM|WHERE|GROUP|ORDER|BY|HAVING|LIMIT|OFFSET|JOIN|LEFT|FULL|CROSS|INNER|OUTER|ON|AS|AND|OR|NOT|IN|IS|NULL|LIKE|BETWEEN|EXISTS|CASE|WHEN|THEN|ELSE|END|UNION|ALL|INTERSECT|EXCEPT|WITH|RECURSIVE|OVER|PARTITION|ROWS|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|TRIGGER|ALTER|ADD|COLUMN|RENAME|TO|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|CHECK|DEFAULT|BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|BEFORE|AFTER|OF|FOR|EACH|ROW|RAISE|ABORT|DESC|ASC|INTEGER|TEXT|DATE|VARCHAR|CHAR)\b/g,
 };
-const COMMENT = { regwire: '//', busstop: ';', patchcord: '!', rowcall: '--' };
+KEYWORDS.lockstep = /\b(break|case|char|const|continue|default|do|double|else|enum|float|for|if|int|long|return|short|sizeof|static|struct|switch|typedef|unsigned|void|volatile|while|pid_t|size_t|ssize_t|FILE|DIR|sem_t|pthread_t|pthread_mutex_t)\b/g;
+KEYWORDS.shell = /\b(if|then|else|elif|fi|for|in|do|done|while|case|esac|read|echo|break)\b/g;
+const COMMENT = { lockstep: '//', shell: '#', regwire: '//', busstop: ';', patchcord: '!', rowcall: '--' };
 const code = (t, src) => `<pre>${src.replace(/\s+$/, '').split('\n').map((l) => { const i = l.indexOf(COMMENT[t]); const a = esc(i < 0 ? l : l.slice(0, i)).replace(KEYWORDS[t], (m, x, y) => (typeof y === 'string' ? `${x}<b>${y}</b>` : `<b>${m}</b>`)); return a + (i < 0 ? '' : `<i>${esc(l.slice(i))}</i>`); }).join('\n')}</pre>`;
 const cell = (v) => (v === null ? 'NULL' : esc(v));
 /** What a query gives, as it was calculated when the exercises were built. */
@@ -112,6 +115,7 @@ function programPage(t, page, pages, labs, extra) {
   if (!items.length) throw new Error(`${t.id}: no programs in "${page.group}"`);
   const [title, intro] = TEXT[page.slug].map((x) => x.replace('{n}', items.length));
   const part = (p, i) => {
+    if (t.id === 'lockstep') { const k = p.sh ? 'shell' : t.id; return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p><strong>Aim:</strong> ${esc(p.task)}</p><h3>${p.sh ? 'Script' : 'Program'}</h3>${code(k, p.code)}${p.input ? `<h3>Input</h3><pre>${esc(p.input.trim())}</pre>` : ''}<h3>Output</h3><pre>${esc(p.out)}</pre><p><strong>The idea:</strong> ${esc(p.hint)}</p>${p.any ? '<p>The order of some lines can differ. The scheduler decides it.</p>' : ''}<p><a class="runit" href="../#run-${esc(p.id)}">Try it yourself in LockStep</a></p>`; }
     const asked = t.id === 'rowcall' && p.id.startsWith('iv-'), q = asked ? p.iv.follow : Array.isArray(p.viva[0]) ? p.viva : [p.viva];
     const body = t.id === 'rowcall' ? `${p.start ? `<p>The query with the mistake:</p>${code(t.id, p.start)}<p>Repaired:</p>` : ''}${code(t.id, p.answer)}${result(p.out)}${p.iv ? `${p.iv.ways.map((w) => `<p>Another way:</p>${code(t.id, w)}`).join('')}${p.iv.trap && !p.start ? `<h3>The usual mistake</h3>${code(t.id, p.iv.trap)}<p>${esc(p.iv.why)}</p>` : ''}` : ''}`
       : t.id === 'regwire' ? `${code(t.id, p.design)}${p.testbench ? `<h3>Testbench</h3>${code(t.id, p.testbench)}` : ''}`
@@ -120,7 +124,7 @@ function programPage(t, page, pages, labs, extra) {
     return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p>${esc(p.note)}</p><p><a href="../#run-${esc(p.id)}">Run it in ${t.name}</a></p>${body}${asked ? '<h3>What they ask next</h3>' : `<p><strong>Try:</strong> ${esc(p.try)}</p>`}${q.map(([a, b]) => `<p><strong>${esc(a)}</strong> ${esc(b)}</p>`).join('')}`;
   };
   const article = `<article><h1>${esc(title)}</h1><p>${esc(intro)}</p>${extra}<p><strong>On this page:</strong> ${items.map((p) => `<a href="#${esc(p.id)}">${esc(p.name)}</a>`).join(', ')}.</p>${items.map(part).join('')}<h2>More</h2><ul>${pages.filter((x) => x !== page).map((x) => `<li><a href="${x.slug}.html">${esc(x.label)}</a></li>`).join('')}<li><a href="../learn/">${esc(t.list)}</a></li></ul></article>`;
-  return { title, desc: `${items.slice(0, 5).map((p) => p.name).join(', ')} and more. ${t.id === 'rowcall' ? 'Each with its query, the real result and a viva answer. Run it' : 'Complete commented code, results and viva answers. Run each one'} free in the browser.`, article };
+  return { title, desc: `${items.slice(0, 5).map((p) => p.name).join(', ')} and more. ${t.id === 'rowcall' ? 'Each with its query, the real result and a viva answer. Run it' : t.id === 'lockstep' ? 'Complete programs with their real output. Run them step by step' : 'Complete commented code, results and viva answers. Run each one'} free in the browser.`, article };
 }
 
 /** A finished project of PullThread with all its documents */

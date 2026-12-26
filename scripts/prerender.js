@@ -540,7 +540,7 @@ write('/lab-programs', page({
 <ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}${LAB_CARDS.map((L) => { const code = PROGRAM_PAGES.filter((p) => p.tool === L.id); return `<li><a href="/${L.id}/">${esc(L.title)} (${L.count})</a>${esc(L.desc)} <a href="/${L.id}/learn/">${esc(L.learn)}</a>${L.more ? `, <a href="/${L.id}/solve/">${L.more} calculators with steps</a>` : ''}, <a href="/${L.id}/for-teachers/">for teachers</a>${code.length ? `. Read the code: ${code.map((p) => `<a href="/${p.tool}/${p.dir}/${p.slug}.html">${esc(p.label.replace(/^[^:]*: /, ''))}</a>`).join(', ')}` : ''}</li>`; }).join('')}</ul><p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a></p></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
-// RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall and PullThread: see scripts/tools.js.
+// RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread and LockStep: see scripts/tools.js.
 extraUrls.push(...await publishTools(DIST, SITE));
 extraUrls.push(...await publishSyllabus(DIST)); // /rgpv-labs/ and /ioe-labs/: labs matched to a syllabus
 console.log(`✓ /lab-programs + ${LABS.length} languages`);
@@ -709,7 +709,7 @@ console.log(`✓ /roadmaps + ${RM.length} roadmaps`);
 fs.writeFileSync(path.join(DIST, 'app.html'), template.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, follow" />'));
 const homeHtml = page({
   urlPath: '/', title: 'ZeroAPI: Free Virtual Labs, Tutorials & Placement Tests',
-  description: 'Free virtual labs for circuits, Verilog, 8086, networks, SQL and software engineering, plus tutorials and a campus placement mock test. No signup, no installation.',
+  description: 'Free virtual labs for circuits, Verilog, 8086, networks, operating systems and SQL, plus tutorials and a campus placement mock test. No signup, no installation.',
   body: `<main class="pr">
 <h1>The engineering lab that never closes</h1>
 <p class="lede">Free virtual labs, tutorials and placement tests for engineering students. Everything opens in the browser, without login. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>

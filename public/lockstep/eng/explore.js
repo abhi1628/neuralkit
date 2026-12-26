@@ -1,0 +1,32 @@
+// Tries the orders in which the scheduler can run the threads and processes. It looks for deadlocks, crashes, lost updates and different outputs.
+// A path is a list of [thread, instructions]. The page can play it again, because the machine always does the same for the same path.
+import { World, place, MAPS } from './vm.js'; import { OP } from './cc.js'; import './lib.js';
+const RD = new Set([OP.LOAD, OP.LOADK]);
+/** o: input, fs, loose (sleep doesn't help), good(world) -> '' or what is wrong, ms, all (collect every output) */
+export function explore(progs, o) {
+  const t0 = Date.now(), end = t0 + (o.ms || 6000); const res = { states: 0, runs: 0, outputs: new Map(), dead: null, crash: null, bad: null, race: null, full: true, bound: 0, leak: null }; let hot = new Set(), acc = new Map(), again = false;
+  const key = (p, a) => a >= MAPS && a < 0x70000000 ? a : p.pid * 4294967296 + a;
+  const touch = function (p, t, op, a) { const k = key(p, a), wr = !RD.has(op); let e = acc.get(k); if (!e) acc.set(k, e = { r: new Set(), w: new Set() }); (wr ? e.w : e.r).add(t.tid); if (hot.has(k)) return true; if (e.w.size > 1 || e.w.size && [...e.r].some(x => !e.w.has(x))) { hot.add(k); again = true; return true; } return false; };
+  const start = () => { const w = new World(progs, { fs: o.fs.clone(), input: o.input || '', eof: true, log: false, tick: 0, loose: o.loose, epoch: o.epoch }); w.touch = touch; for (const p of progs) if (!p.wait) { w.boot(p, ['./' + p.name, ...(o.args || [])]); if (p.mod) while (w.procs.at(-1).th.some(t => t.state === 'run') && w.procs.at(-1).state === 'live') w.exec(w.procs.at(-1).th[0], 1e5, ''); } return w; };
+  const next = (w, t) => { const n0 = w.n; let g = 0; for (; ;) { const r = w.exec(t, 20000, 'vis'); if (r === 'slice') { if (++g > 400 || Date.now() > end) return -1; continue; } return [t.tid, w.n - n0, r]; } };
+  const access = (w, t) => { const p = w.proc(t.pid); if (p.nat || t.wait) return null; const op = p.prog.op[t.pc]; if (op < 2 || op > 5) return null; const st = t.st, a = op === OP.STORE ? st.at(-2) : st.at(-1); return { k: key(p, a), a, wr: !RD.has(op), p, line: p.prog.ln[t.pc] }; };
+  const races = (w, L, path) => { if (res.race || L.length < 2) return; const A = []; for (const t of L) { const x = access(w, t); if (!x) continue; const y = A.find(q => q.k === x.k && (q.wr || x.wr)); if (y) { res.race = { a: y.line, b: x.line, name: place(w, x.p, x.a).replace(/^the block/, 'the block'), wr: [y.wr, x.wr], path: path.slice() }; return; } A.push(x); } };
+  const finish = (w, path, L) => {
+    res.runs++; const bad = w.procs.find(p => p.crash); if (bad && !res.crash) res.crash = { ...bad.crash, pid: bad.pid, path: path.slice() }; if (L.length) { if (!res.dead) res.dead = { path: path.slice(), left: L.length }; } else { const z = w.procs.filter(p => p.leak && p.state !== 'live'); if (z.length && !res.leak) res.leak = z[0].leak; }
+    const s = w.text; let q = res.outputs.get(s); if (!q) { if (res.outputs.size < 3000) res.outputs.set(s, q = { n: 0, path: path.slice(), dead: L.length > 0 }); else { res.full = false; return; } } q.n++; if (!res.bad && !L.length && !bad && o.good) { const m = o.good(w); if (m) res.bad = { why: m, path: path.slice(), out: s }; }
+  };
+  const stopAt = () => o.all ? false : !!(res.dead || res.crash || res.bad);
+  function search(bound) {
+    const seen = new Map(), path = []; let cut = false; const w0 = start(); const stack = [{ w: w0, last: 0, cost: 0, len: 0, todo: null }];
+    while (stack.length) {
+      if (Date.now() > end || seen.size > (o.max || 150000)) { res.full = false; return true; } const nd = stack[stack.length - 1]; path.length = nd.len;
+      if (!nd.todo) { let L = nd.w.able(), g = 0; while (!L.length && nd.w.advance() && g++ < 1000) L = nd.w.able(); res.states++; if (!L.length) { const left = nd.w.live(); finish(nd.w, path, left); stack.pop(); if (stopAt()) return true; continue; } const h = nd.w.hash() * 1 + (bound < 99 ? nd.last : 0), s = seen.get(h); if (s !== undefined && s <= nd.cost) { stack.pop(); continue; } seen.set(h, nd.cost); races(nd.w, L, path); const cur = L.find(t => t.tid === nd.last); const y = nd.w.yielded === nd.last; let c = L.map(t => [t.tid, !cur || t === cur || y ? 0 : 1]).sort((a, b) => a[1] - b[1] || (a[0] === nd.last ? -1 : b[0] === nd.last ? 1 : 0)); const k = c.length; c = c.filter(x => nd.cost + x[1] <= bound); if (c.length < k) cut = true; nd.todo = c; }
+      const c = nd.todo.shift(); if (!c) { stack.pop(); continue; } const w = nd.todo.length ? nd.w.clone() : nd.w; if (nd.todo.length) w.touch = touch; else stack.pop(); w.log = false; const t = w.th(c[0]), r = next(w, t); if (r === -1) { res.endless = { line: w.lineOf(t) }; res.full = false; if (Date.now() > end) return true; continue; } w.yielded = r[2] === 'yield' ? c[0] : 0; path.length = nd.len; path.push([r[0], r[1]]); if (again) return 'again'; stack.push({ w, last: c[0], cost: nd.cost + c[1], len: path.length, todo: null });
+    } return cut ? 'cut' : false;
+  }
+  /** Long loops can't be tried completely. Then the threads take turns after every access, which shows most races at once. */
+  const probe = () => { const stop = Date.now() + 1500; for (let k = 0; k < 4; k++) { again = false; const w = start(), path = []; let last = 0; for (let i = 0; i < 60000 && Date.now() < stop; i++) { let L = w.able(), g = 0; while (!L.length && w.advance() && g++ < 1000) L = w.able(); if (!L.length) { finish(w, path, w.live()); break; } races(w, L, path); const s = L.map(t => t.tid).sort((a, b) => a - b), t = s.find(x => x > last) ?? s[0]; const r = next(w, w.th(t)); if (r === -1) break; path.push([r[0], r[1]]); last = t; if (again) break; } if (!again) break; } };
+  const bounds = o.all ? [Infinity] : [0, 1, 2, 3, 5, Infinity]; let done = false; for (const b of bounds) { let r; do { again = false; r = search(b); if (r === 'again') { if (o.all) { res.outputs.clear(); res.runs = 0; } res.dead = res.crash = res.bad = null; } } while (r === 'again'); res.bound = b; if (r === true) { done = true; break; } if (!r) break; } if (done && !stopAt()) { res.full = false; if (!o.all && !res.race) probe(); } res.ms = Date.now() - t0; res.outputs = [...res.outputs].map(([s, q]) => ({ s, ...q })); return res;
+}
+/** Joins neighbours in a path: [[1,20],[1,5]] -> [[1,25]] */
+export const tidy = p => { const o = []; for (const [t, n] of p) if (o.length && o.at(-1)[0] === t) o.at(-1)[1] += n; else o.push([t, n]); return o; };

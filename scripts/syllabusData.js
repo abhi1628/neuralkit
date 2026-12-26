@@ -6,6 +6,7 @@ const N = (i, n) => ['patchcord', 'run', i, n];
 const B = (i, n) => ['busstop', 'run', i, n];
 const D = (i, n) => ['rowcall', 'run', i, n], DC = (s, n) => C('rowcall', s, n);
 const E = (i, n) => ['pullthread', 'run', i, n], EC = (s, n) => C('pullthread', s, n);
+const O = (i, n) => ['lockstep', 'run', i, n], OC = (s, n) => C('lockstep', s, n);
 const Y = 'yes', H = 'part', X = 'no';
 
 export const RGPV = [
@@ -167,6 +168,30 @@ export const RGPV = [
       ['AGC and AVC with the multiplier MPY634', Y, [P('avc', 'Automatic volume control')], ''],
       ['PLL with the MPY634: free frequency, capture and lock range', Y, [P('pll', 'The loop'), P('pllrange', 'Both ranges'), S('pll-565-lock-range-capture-range', 'Calculator for the 565')], 'The VCO is one ready part, not built from op-amps'],
       ['Low-dropout regulator with op-amps, compared with TPS7250', Y, [P('ldo', 'With an op-amp'), P('ldoic', 'TPS7250 and 7805')], ''],
+    ] },
+  { name: 'Operating Systems', code: 'CS405, CD405 and AD405', when: 'CSE, Data Science and AI, fourth semester', tool: 'LockStep', learn: 'lockstep',
+    units: [
+      ['I', 'Functions of an operating system, evolution, services, system calls', [['what-is-an-os', 'What does it do?'], ['kernel', 'Kernel and system calls'], ['commands', 'Commands of UNIX'], ['shell-scripts', 'Shell scripts']]],
+      ['II', 'Processes, states, CPU scheduling, threads', [['processes', 'Processes and states'], ['fork-exec', 'fork, exec and wait'], ['scheduling', 'CPU scheduling'], ['queues', 'Several queues'], ['threads', 'Threads']]],
+      ['II', 'Mutual exclusion, semaphores, deadlock, IPC', [['race', 'Race conditions'], ['semaphores', 'Semaphores'], ['classic', 'Classic problems'], ['ipc', 'IPC'], ['deadlock', 'Deadlock'], ['bankers', 'Banker']]],
+      ['III', 'Partitions, swapping, paging, segmentation, overlays, virtual memory, demand paging', [['memory', 'Placing processes'], ['paging', 'Paging'], ['segmentation', 'Segmentation'], ['virtual-memory', 'Virtual memory'], ['page-replacement', 'Page replacement']]],
+      ['IV', 'Files, directories, allocation, protection, disk scheduling', [['files', 'Files and directories'], ['allocation', 'Allocation'], ['disk', 'Disk scheduling']]],
+      ['V', 'Input and output, buffering, network, distributed and multiprocessor systems, UNIX and Windows', [['io', 'Input and output'], ['rpc', 'Remote calls'], ['other-systems', 'Many processors'], ['linux-windows', 'Linux and Windows']]],
+    ],
+    items: [
+      ['FCFS CPU scheduling', Y, [O('fcfs', 'Program'), OC('fcfs-scheduling-calculator', 'With steps')], ''],
+      ['SJF CPU scheduling', Y, [O('sjf', 'Program'), O('srtf', 'With interruption'), OC('sjf-scheduling-calculator', 'With steps')], ''],
+      ['Priority CPU scheduling', Y, [O('priority', 'Program'), OC('priority-scheduling-calculator', 'With steps')], ''],
+      ['Round robin CPU scheduling', Y, [O('round-robin', 'Program'), OC('round-robin-scheduling-calculator', 'With steps')], ''],
+      ['Compare the scheduling algorithms', Y, [O('compare', 'Program'), OC('compare-cpu-scheduling-algorithms', 'Five algorithms')], ''],
+      ['Classical IPC: producer and consumer', Y, [O('producer', 'With semaphores'), O('producer-cond', 'With a condition')], ''],
+      ['Classical IPC: readers and writers', Y, [O('readers', 'Program')], ''],
+      ['Classical IPC: dining philosophers', Y, [O('philosophers', 'Program')], ''],
+      ['Compare page replacement algorithms', Y, [O('fifo-page', 'FIFO'), O('lru-page', 'LRU'), O('opt-page', 'Optimal'), OC('beladys-anomaly-calculator', 'Compare')], ''],
+      ['Compare disk and drum scheduling algorithms', H, [O('disk-fcfs', 'FCFS'), O('disk-sstf', 'SSTF'), O('disk-scan', 'SCAN'), OC('compare-disk-scheduling-algorithms', 'Compare')], 'Drums are explained in a chapter, without a program'],
+      ["Banker's algorithm", Y, [O('bankers', 'Program'), OC('bankers-algorithm-calculator', 'With steps')], ''],
+      ['Remote procedure call (RPC)', H, [O('rpc', 'Client, server and stub')], 'Over a message queue on one computer, without a network'],
+      ['Device driver for any device', H, [O('driver', 'A device to read'), O('driver-write', 'Read and write')], 'Runs in a model of the kernel, not on real hardware'],
     ] },
   { name: 'Software Engineering', code: 'CS403 and CD403', when: 'CSE and Data Science, fourth semester', tool: 'PullThread', learn: 'pullthread', topics: true,
     units: [
@@ -420,6 +445,16 @@ export const IOE = [
       ['Users and rights', Y, [D('grant', 'GRANT'), D('rls', 'Rights on single rows')], 'In PostgreSQL'],
       ['NoSQL with MongoDB', X, [], 'Needs MongoDB. JSON documents can be practised in PostgreSQL'],
     ], more: 'The syllabus gives no numbered list of practicals. These lines follow its units.' },
+  { name: 'Operating System', code: 'ENCT 254', when: 'Year 2, Part II', tool: 'LockStep', url: 'https://portal.tu.edu.np/downloads/2025_10_09_19_15_50.pdf',
+    items: [
+      ['Basic UNIX commands', Y, [O('sh-files', 'Files and directories'), O('sh-rights', 'Rights'), O('sh-pipe', 'Filters')], ''],
+      ['Shell programming', Y, [O('sh-evenodd', 'Even or odd'), O('sh-factorial', 'Factorial'), O('sh-menu', 'A menu'), O('sh-awk', 'awk')], ''],
+      ['Implementing the ls and grep commands', Y, [O('my-ls', 'ls'), O('my-grep', 'grep')], ''],
+      ['Programs with the I/O system calls of UNIX', Y, [O('my-cp', 'open, read, write'), O('lseek-hole', 'lseek'), O('my-stat', 'stat')], ''],
+      ['Scheduling algorithms, producer and consumer with semaphores', Y, [O('fcfs', 'FCFS'), O('sjf', 'SJF'), O('priority', 'Priority'), O('round-robin', 'Round robin'), O('producer', 'Producer and consumer')], ''],
+      ['Memory management: paging and segmentation', Y, [O('paging', 'Paging'), O('segments', 'Segmentation'), O('lru-page', 'LRU')], ''],
+      ['Term project', X, [], 'Own work of the students'],
+    ] },
   { name: 'Software Engineering', code: 'ENCT 352', when: 'Year 3, Part II', tool: 'PullThread', url: 'https://portal.tu.edu.np/downloads/ENCT352SOFTWAREENGINEERING_2026_04_25_10_01_01.pdf',
     items: [
       ['Preparation of an SRS from a standard template', Y, [E('kinds', 'From a statement'), E('vague-one', 'Testable requirements'), E('split', 'One thing each')], 'The lab file prints it in the order of IEEE 830'],

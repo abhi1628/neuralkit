@@ -7,6 +7,7 @@ export const SUBJECTS = [
   { id: 'processors', name: 'Processors', color: '#c4161c', tags: ['8086', '8085', 'assembly', 'computer organization', 'microprocessor', 'gpu architecture', 'cuda', 'gpu programming'] },
   { id: 'networks', name: 'Networks and security', color: '#f26a1b', tags: ['networking', 'sockets', 'cisco', 'cloud security', 'security', 'cyber security'] },
   { id: 'databases', name: 'Databases', color: '#14503c', tags: ['sql', 'database', 'postgresql', 'dbms', 'mongodb'] },
+  { id: 'systems', name: 'Operating systems', color: '#bfe300', tags: ['operating systems', 'operating system', 'linux', 'shell', 'bash', 'unix', 'kernel'] },
   { id: 'software', name: 'Software engineering', color: '#00798c', tags: ['system design', 'testing', 'uml', 'git', 'devops', 'docker', 'kubernetes', 'full stack', 'infrastructure', 'software engineering'] },
   { id: 'programming', name: 'C, C++, Java, Python', color: '#6c9400', tags: ['python', 'c++', 'c', 'java', 'javascript', 'node.js', 'data structures', 'algorithms', 'oop', 'concurrency'] },
   { id: 'data', name: 'AI and data', color: '#a3005a', tags: ['ai', 'ai engineering', 'machine learning', 'data science', 'data analysis', 'llm', 'agentic ai', 'process mining', 'pandas'] },
@@ -21,6 +22,7 @@ export const LABS = {
   busstop: { x: '8086 8085 assembly register opcode addressing interrupt cache pipeline booth', s: ['processors'], bg: '#c4161c', ink: '#ffffff', ask: 'What travels on the bus when I add?' },
   patchcord: { x: 'TCP UDP IP subnet subnetting router switch VLAN DNS DHCP OSPF NAT firewall ping', s: ['networks'], bg: '#f26a1b', ink: '#1b1208', ask: 'Why did my ping fail?' },
   rowcall: { x: 'join SQL normalization normalisation 1NF 2NF 3NF BCNF transaction index PL/SQL subquery', s: ['databases', 'placement'], bg: '#14503c', ink: '#ffffff', ask: 'Why is this row missing?', since: '2026-12-24' },
+  lockstep: { x: 'process thread fork exec wait pipe signal semaphore mutex deadlock race condition scheduling FCFS SJF round robin priority paging page replacement LRU FIFO banker disk SCAN shell script linux unix commands system call memory allocation dining philosophers producer consumer readers writers', s: ['systems', 'programming'], bg: '#bfe300', ink: '#15180b', ask: 'What if the scheduler had chosen differently?', since: '2026-12-26' },
   pullthread: { x: 'SRS UML DFD COCOMO testing use case class diagram agile scrum requirement', s: ['software'], bg: '#00798c', ink: '#ffffff', ask: 'What breaks when a rule changes?', since: '2026-12-26' },
   casetrail: { x: 'event log BPMN petri net bottleneck', s: ['data'], bg: '#a3005a', ink: '#ffffff', ask: 'Where do orders get stuck?' },
 };

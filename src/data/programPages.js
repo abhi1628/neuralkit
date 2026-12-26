@@ -1,4 +1,4 @@
-// Pages that show the complete code of the programs inside RegWire, BusStop, PatchCord and RowCall, and the case studies of PullThread, one page per topic.
+// Pages that show the complete code of the programs inside RegWire, BusStop, PatchCord, RowCall and LockStep, and the case studies of PullThread, one page per topic.
 // Used by scripts/tools.js (builds the pages) and src/pages/LabPrograms.jsx (links to them).
 // `group` must match the group name in the tool's own data file.
 export const PROGRAM_PAGES = [
@@ -36,6 +36,16 @@ export const PROGRAM_PAGES = [
   { tool: 'rowcall', dir: 'queries', slug: 'sql-interview-questions', group: ['Interview: Salaries and ranks', 'Interview: Repeats and cleaning', 'Interview: Joins and missing partners', 'Interview: Totals and tables turned round'], label: 'SQL: interview questions' },
   { tool: 'rowcall', dir: 'queries', slug: 'gaps-and-islands', group: ['Interview: Days in a row', 'Interview: Time and growth'], label: 'SQL: gaps, streaks and dates' },
   { tool: 'rowcall', dir: 'queries', slug: 'find-the-mistake', group: 'Find the mistake', label: 'SQL: queries with a mistake' },
+  { tool: 'lockstep', dir: 'programs', slug: 'shell-script-programs', group: 'Commands and shell scripts', label: 'Operating systems: shell scripts' },
+  { tool: 'lockstep', dir: 'programs', slug: 'system-call-programs-in-c', group: 'Files and system calls', label: 'Operating systems: system calls, ls, cp, grep in C' },
+  { tool: 'lockstep', dir: 'programs', slug: 'fork-exec-wait-programs-in-c', group: 'Processes', label: 'Operating systems: fork, exec, wait, signals' },
+  { tool: 'lockstep', dir: 'programs', slug: 'ipc-programs-in-c', group: 'Processes that talk', label: 'Operating systems: pipes, shared memory, messages, RPC' },
+  { tool: 'lockstep', dir: 'programs', slug: 'thread-semaphore-programs-in-c', group: 'Threads and locks', label: 'Operating systems: threads, semaphores, classic problems' },
+  { tool: 'lockstep', dir: 'programs', slug: 'cpu-scheduling-programs-in-c', group: 'CPU scheduling', label: 'Operating systems: FCFS, SJF, priority, round robin' },
+  { tool: 'lockstep', dir: 'programs', slug: 'bankers-algorithm-deadlock-programs-in-c', group: 'Deadlock', label: 'Operating systems: banker and deadlock' },
+  { tool: 'lockstep', dir: 'programs', slug: 'page-replacement-memory-programs-in-c', group: 'Memory', label: 'Operating systems: page replacement and memory' },
+  { tool: 'lockstep', dir: 'programs', slug: 'disk-scheduling-file-allocation-programs-in-c', group: 'Disk and file allocation', label: 'Operating systems: disk scheduling, file allocation' },
+  { tool: 'lockstep', dir: 'programs', slug: 'linux-device-driver-program', group: 'Inside the kernel', label: 'Operating systems: device driver, lottery' },
   { tool: 'pullthread', dir: 'cases', slug: 'library-management-system', group: [], label: 'Software engineering: library management system, SRS and UML' },
   { tool: 'pullthread', dir: 'cases', slug: 'atm-system', group: [], label: 'Software engineering: ATM system, SRS and UML' },
   { tool: 'pullthread', dir: 'cases', slug: 'parking-lot-system', group: [], label: 'Software engineering: parking lot system, SRS and UML' },
