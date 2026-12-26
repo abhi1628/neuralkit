@@ -234,7 +234,7 @@ neuralkit/
 │   └── js-worker.js          Runs the JavaScript examples of Error Doctor
 ├── scripts/
 │   ├── gen-post-index.mjs    Builds src/data/postIndex.js from src/posts (runs before dev/build)
-│   ├── gen-site-counts.mjs  Counts articles, chapters and errors for the homepage (runs before dev/build)
+│   ├── gen-catalog.mjs      Sorts all pages into subjects for the homepage (runs before dev/build)
 │   ├── prerender.js          Writes static HTML for every page + sitemap.xml
 │   ├── tools.js              Titles, share images and code pages for the seven virtual labs
 │   ├── solvers.js            One page for each calculator in the virtual labs
@@ -282,7 +282,9 @@ three places.
 with the mistake behind each), and a second way to solve it in `scripts/check-drive.mjs`. Then run `node scripts/check-drive.mjs`.
 A coding problem goes into `src/data/drive/coding.js`. Then run `node scripts/check-coding.mjs --write`, which needs Python, Java and GCC.
 
-**The menu, the footer and the homepage lists** come from `src/data/siteGroups.js` (Labs, Learn, Placement, For teachers). The build stops if a link in it leads nowhere.
+**The homepage** fills itself. `scripts/gen-catalog.mjs` makes a tile for each lab, tutorial, article, roadmap and tool before every build. An article joins a subject through its category or tags (`src/data/subjects.js`), and carries "New" for two weeks. The search box uses `search.json`, which the build writes from all pages and experiments.
+
+**The menu and the footer** come from `src/data/siteGroups.js` (Labs, Learn, Placement, For teachers). The build stops if a link in the menu or on the homepage leads nowhere.
 
 **A new tool page:** add an entry to `src/data/toolPages.js` (slug, name, description, steps, FAQs).
 

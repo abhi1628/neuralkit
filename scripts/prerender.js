@@ -23,9 +23,11 @@ import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { LAB_TOOLS, LAB_CARDS } from '../src/data/labTools.js';
 import { publishSyllabus } from './syllabus.js';
-import { publishTools } from './tools.js';
+import { publishTools, LAB_ROWS } from './tools.js';
 import { PROGRAM_PAGES } from '../src/data/programPages.js';
-import { GROUPS, SITE_LINKS, TIMETABLE, anchor, allLinks } from '../src/data/siteGroups.js';
+import { GROUPS, SITE_LINKS, allLinks } from '../src/data/siteGroups.js';
+import { SUBJECTS } from '../src/data/subjects.js';
+import { TILES } from '../src/data/catalog.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -705,7 +707,6 @@ console.log(`✓ /roadmaps + ${RM.length} roadmaps`);
 /* ───────── homepage ───────── */
 // Keep the untouched app shell first: vercel.json serves app.html for routes that exist only in the app.
 fs.writeFileSync(path.join(DIST, 'app.html'), template.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, follow" />'));
-const latest = BLOG_POSTS.filter((p) => p?.slug).slice().sort((x, y) => (isoDate(y.date) || '').localeCompare(isoDate(x.date) || '')).slice(0, 8);
 const homeHtml = page({
   urlPath: '/', title: 'ZeroAPI: Free Virtual Labs, Tutorials & Placement Tests',
   description: 'Free virtual labs for circuits, Verilog, 8086, networks, SQL and software engineering, plus tutorials and a campus placement mock test. No signup, no installation.',
@@ -714,17 +715,10 @@ const homeHtml = page({
 <p class="lede">Free virtual labs, tutorials and placement tests for engineering students. Everything opens in the browser, without login. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>
 <h2 id="labs">Virtual labs</h2>
 <ul class="list">${LAB_TOOLS.map((t) => `<li><a href="/${t.id}/">${esc(t.name)}: ${esc(t.subject)}</a>${esc(t.desc)} ${esc(t.count)}.</li>`).join('')}</ul>
-<p>Programs with output: <a href="/lab-programs/c">C</a>, <a href="/lab-programs/cpp">C++</a>, <a href="/lab-programs/java">Java</a>, <a href="/lab-programs/python">Python</a></p>
-<h2>Placement</h2><p><a href="/drive-day">A free mock test for campus placement</a>: aptitude with a clock on every question, then coding with hidden tests. Afterwards you see which mistake you made.</p>
-<h2 id="tools">Tools for study and placement</h2>
-<ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/errors">Error Doctor</a>Paste an error message and see its meaning, its causes and a repaired example.</li><li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li></ul>
-<h2>Learn</h2>
-<ul class="list"><li><a href="/tutorials">Tutorials</a>Python from zero, OOP in C++, ML exam prep and ML maths.</li><li><a href="/breakit">BreakIt</a>Find and fix real-world bugs in short challenges.</li><li><a href="/roadmaps">Career roadmaps</a>Step-by-step paths for data, ML, DevOps and software roles.</li></ul>
-<h2 id="teachers">For teachers: labs by subject code</h2>
-${TIMETABLE.map((t) => `<p><a href="${t.page}">${esc(t.name)}</a>: ${t.cells.map(([c, n]) => `<a href="${t.page}#${anchor(c)}">${esc(c)} ${esc(n)}</a>`).join(', ')}</p>`).join('')}
-<h2>Latest articles</h2>
-<ul class="list">${latest.map((p) => `<li><a href="/learn/${esc(p.slug)}">${esc(p.title)}</a>${esc(p.excerpt)}</li>`).join('')}</ul>
-<p><a href="/learn">All articles →</a> · <a href="/about">About ZeroAPI</a></p>
+${SUBJECTS.map((x) => `<h2>${esc(x.name)}</h2><ul class="list">${TILES.filter((t) => t.k !== 'labs' && t.s[0] === x.id).map((t) => `<li><a href="${esc(t.u)}">${esc(t.t)}</a>${esc(t.q)}</li>`).join('')}</ul>`).join('\n')}
+<h2 id="tools">More tools</h2>
+<ul class="list">${TILES.filter((t) => t.k !== 'labs' && !t.s.length).map((t) => `<li><a href="${esc(t.u)}">${esc(t.t)}</a>${esc(t.q)}</li>`).join('')}</ul>
+<p><a href="/learn">All articles</a> · <a href="/tutorials">All tutorials</a> · <a href="/roadmaps">All roadmaps</a> · <a href="/about">About ZeroAPI</a></p>
 </main>`,
 });
 fs.writeFileSync(path.join(DIST, 'index.html'), homeHtml);
@@ -737,12 +731,11 @@ write('/404', page({
 }));
 console.log('✓ 404.html');
 
-/* ───────── the menu and the timetable: every link must exist ───────── */
+/* ───────── the menu and the tiles: every link must exist ───────── */
 {
-  const miss = allLinks().map((l) => l.href || l.to).filter((u) => { const f = path.join(DIST, ...u.split('#')[0].split('/').filter(Boolean)); return !['', '.html', '/index.html'].some((x) => fs.existsSync(f + x) && fs.statSync(f + x).isFile()); });
-  for (const t of TIMETABLE) { const html = fs.readFileSync(path.join(DIST, t.page, 'index.html'), 'utf-8'); for (const [c] of t.cells) if (!html.includes(`id="${anchor(c)}"`)) miss.push(`${t.page}#${anchor(c)}`); }
-  if (miss.length) throw new Error(`src/data/siteGroups.js has links that lead nowhere: ${miss.join(', ')}`);
-  console.log(`✓ menu: ${allLinks().length} links, timetable: ${TIMETABLE.reduce((n, t) => n + t.cells.length, 0)} subjects`);
+  const miss = [...allLinks().map((l) => l.href || l.to), ...TILES.map((t) => t.u)].filter((u) => { const f = path.join(DIST, ...u.split('#')[0].split('/').filter(Boolean)); return !['', '.html', '/index.html'].some((x) => fs.existsSync(f + x) && fs.statSync(f + x).isFile()); });
+  if (miss.length) throw new Error(`The menu (src/data/siteGroups.js) or the homepage (src/data/subjects.js) has links that lead nowhere: ${miss.join(', ')}`);
+  console.log(`✓ menu: ${allLinks().length} links, homepage: ${TILES.length} tiles, all exist`);
 }
 
 /* ───────── sitemap.xml ───────── */
@@ -771,3 +764,19 @@ fs.writeFileSync(sitemapPath, sitemap);
 console.log(`✓ sitemap.xml: ${kept.length} kept + ${learnUrls.length + 1} learn + ${breakitUrls.length ? breakitUrls.length + 1 : 0} breakit + ${extraUrls.length} tools/tutorials/roadmaps URLs`);
 
 console.log(`\n✅ Prerender complete${warnings ? ` with ${warnings} warning(s) — see ⚠ lines above` : ''}.`);
+
+/* ───────── search.json: every page of the sitemap, for the search box of the homepage ───────── */
+{
+  const plain = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;/g, "'");
+  const kind = (u) => { const lab = LAB_TOOLS.find((t) => u.startsWith(`/${t.id}/`)); const p = u.split('/')[1]; return lab ? `${lab.name}, ${u.includes('/solve/') ? 'calculator' : u.includes('/learn/') ? 'chapter' : 'lab'}` : { errors: 'Error message', learn: 'Article', tutorials: 'Tutorial', breakit: 'BreakIt', roadmaps: 'Roadmap', tools: 'Tool', 'drive-day': 'Placement test', 'lab-programs': 'Lab programs' }[p] || 'Page'; };
+  const rows = [...fs.readFileSync(sitemapPath, 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => {
+    const u = loc.replace(SITE, '') || '/', f = path.join(DIST, ...u.split('/').filter(Boolean));
+    const file = [f, `${f}.html`, `${f}/index.html`].find((x) => fs.existsSync(x) && fs.statSync(x).isFile()); if (!file || u === '/') return null;
+    const html = fs.readFileSync(file, 'utf-8'), t = html.match(/<title>([^<]+)<\/title>/)?.[1], d = html.match(/<meta name="description" content="([^"]*)"/)?.[1] || '';
+    return t ? [plain(t).split(' | ')[0].replace(/: Cause and Fix$/, '').trim(), u, kind(u), plain(d)] : null;
+  }).filter(Boolean).concat(LAB_ROWS);
+  if (LAB_ROWS.some(([t, u]) => !t || u.endsWith('undefined'))) throw new Error('an experiment has no title or id');
+  if (rows.length < 1200) throw new Error(`search.json has only ${rows.length} pages`);
+  fs.writeFileSync(path.join(DIST, 'search.json'), JSON.stringify(rows));
+  console.log(`✓ search.json: ${rows.length} pages`);
+}
