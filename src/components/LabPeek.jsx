@@ -1,4 +1,4 @@
-// src/components/LabPeek.jsx: a small working piece of one lab at the top of the homepage. Every visit starts with the next lab, so all eight get the same turns.
+// src/components/LabPeek.jsx: a small working piece of one lab at the top of the homepage. Every visit starts with the next lab, so all nine get the same turns.
 import { useState } from 'react';
 import { TILES } from '../data/catalog';
 import { trackEvent } from '../utils';
@@ -57,7 +57,16 @@ function Flow() {
   const L = { a: ['M56 100H140', 'Order to check', '88 of 100 orders, after about one hour.'], b: ['M164 100H238', 'Check to pack', '88 orders, after about two hours. This part is fine.'], c: ['M262 100H328', 'Pack to send', 'Packed parcels wait 3 days here. This is where orders get stuck.'], s: ['M44 88C44 24 250 24 250 88', 'Order straight to pack', '12 orders skipped the check, and nobody stopped them.'] };
   return [<svg key="s" viewBox="0 0 384 150" role="group" aria-label="The way of 100 orders: order, check, pack, send">{Object.entries(L).map(([k, [d, n]]) => <g key={k} className={`${w === k ? 'hit on' : 'hit'} l-${k}`} {...press(n, w === k, () => set(k))}><path d={d} className="fat" /><path d={d} className="ln" /></g>)}{[[44, 'Order'], [152, 'Check'], [250, 'Pack'], [340, 'Send']].map(([x, t]) => <g key={t}><circle cx={x} cy="100" r="12" className="box" /><text x={x} y="136" textAnchor="middle">{t}</text></g>)}</svg>, w ? L[w][2] : 'Touch a line of the map.'];
 }
-const PLAY = { probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, pullthread: Pull, casetrail: Flow };
+function Automaton() {
+  const [w, set] = useState('');
+  const at = ['none', 'one', 'two', 'three'], step = (q, c) => (q === 3 ? 3 : c === '1' ? q + 1 : 0); let q = 0; const seen = [0]; for (const c of w) { q = step(q, c); seen.push(q); }
+  const X = [40, 133, 226, 319], yes = q === 3;
+  return [<div key="s"><svg viewBox="0 0 360 112" role="img" aria-label={`A machine with four states. It is in the state ${at[q]}.`}><path d="M59 66H112M152 66H205M245 66H298" className="ln" /><path d="M105 60l12 6-12 6zM198 60l12 6-12 6zM291 60l12 6-12 6z" className="tag" />{[86, 179, 272].map((x) => <text key={x} x={x} y="58" textAnchor="middle">1</text>)}<path d="M30 48C18 14 62 14 50 48M126 48C110 22 70 22 54 50M220 47C190 2 90 2 48 48" className="ln" style={{ strokeWidth: 1.6 }} /><text x="133" y="10" textAnchor="middle" className="sm">0</text>
+    {X.map((x, i) => <g key={x}><circle cx={x} cy="66" r="20" className="box" style={i === q ? { fill: i === 3 ? '#8fe0a0' : '#ff9ecb' } : undefined} />{i === 3 && <circle cx={x} cy="66" r="15.5" className="box" style={{ fill: 'none', strokeWidth: 1.6 }} />}<text x={x} y="106" textAnchor="middle" className="sm">{at[i]}</text></g>)}</svg>
+    <div className="pk-btns"><button type="button" className="pk-sw" disabled={w.length > 11} onClick={() => set(`${w}0`)}>Read 0</button><button type="button" className="pk-sw" disabled={w.length > 11} onClick={() => set(`${w}1`)}>Read 1</button>{w && <button type="button" className="pk-sw" onClick={() => set('')}>Again</button>}</div></div>,
+  !w ? 'It wants three 1s in a row. Feed it, letter by letter.' : yes ? `${w} is accepted: 111 is in it, and nothing can change that any more.` : w.endsWith('0') && seen.at(-2) > 0 ? `${w}: the 0 breaks the row. Back to the start.` : `${w}: refused so far. The machine only remembers how many 1s stand at the end: ${q}.`];
+}
+const PLAY = { probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, tapehead: Automaton, pullthread: Pull, casetrail: Flow };
 
 function Bench({ id }) { const Play = PLAY[id]; return <PlayView play={Play} />; }
 function PlayView({ play: usePlay }) { const [bench, say] = usePlay(); return <><div className="pk-bench">{bench}</div><p className="pk-say" aria-live="polite">{say}</p></>; }

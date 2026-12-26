@@ -540,7 +540,7 @@ write('/lab-programs', page({
 <ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}${LAB_CARDS.map((L) => { const code = PROGRAM_PAGES.filter((p) => p.tool === L.id); return `<li><a href="/${L.id}/">${esc(L.title)} (${L.count})</a>${esc(L.desc)} <a href="/${L.id}/learn/">${esc(L.learn)}</a>${L.more ? `, <a href="/${L.id}/solve/">${L.more} calculators with steps</a>` : ''}, <a href="/${L.id}/for-teachers/">for teachers</a>${code.length ? `. Read the code: ${code.map((p) => `<a href="/${p.tool}/${p.dir}/${p.slug}.html">${esc(p.label.replace(/^[^:]*: /, ''))}</a>`).join(', ')}` : ''}</li>`; }).join('')}</ul><p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a></p></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
-// RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread and LockStep: see scripts/tools.js.
+// RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep and TapeHead: see scripts/tools.js.
 extraUrls.push(...await publishTools(DIST, SITE));
 extraUrls.push(...await publishSyllabus(DIST)); // /rgpv-labs/ and /ioe-labs/: labs matched to a syllabus
 console.log(`✓ /lab-programs + ${LABS.length} languages`);

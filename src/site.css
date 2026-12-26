@@ -135,5 +135,6 @@ h2 { font-family: var(--display) !important; font-stretch: 104%; font-weight: 75
   .ph { padding: 28px 0 18px; } .ph-tint { padding: 22px 0 24px; } .ph-in, .pg-in { padding-inline: 16px; } .ph-wide, .pg-wide { padding-inline: 16px !important; } .pg .hd-kinds { padding-top: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .pg .hd-kinds button { white-space: nowrap; }
   .bk { grid-template-columns: minmax(0, 1fr); } .bk a { grid-template-columns: minmax(0, 1fr); } .bk small { grid-column: 1; grid-row: auto; } .labs > li { grid-template-columns: minmax(0, 1fr); gap: 12px; } .facts { grid-template-columns: 92px minmax(0, 1fr); } .chapters a { padding-left: 44px; }
 }
+.hd-miss { margin-top: 18px; color: var(--text-secondary); } .hd-miss a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 @media (max-width: 860px) { .hd-main > h2 { margin-top: 18px; } }
 [data-theme="dark"] { --cta: #c41522; --cta-hover: #a10f1a; }
