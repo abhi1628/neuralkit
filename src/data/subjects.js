@@ -18,7 +18,7 @@ export const SUBJECTS = [
 // The labs in the order of the subjects. `ask` is the question the lab answers, `since` shows "New" for two weeks.
 // `x`: words that people search for. The search box and the Ask box use them.
 export const LABS = {
-  probetip: { x: 'ohm resistor capacitor inductor diode transistor amplifier CSE common-emitter op-amp opamp filter theorem voltage current oscilloscope rectifier', s: ['circuits'], bg: '#ffc800', ink: '#1b1a12', ask: 'Why is this wire at 3 volts?' },
+  probetip: { x: 'ohm resistor capacitor inductor diode transistor amplifier CSE common-emitter op-amp opamp filter theorem voltage current oscilloscope rectifier PCB printed circuit board layout etching', s: ['circuits'], bg: '#ffc800', ink: '#1b1a12', ask: 'Why is this wire at 3 volts?' },
   regwire: { x: 'flip-flop counter adder multiplexer mux fsm gate testbench', s: ['digital'], bg: '#1b559e', ink: '#ffffff', ask: 'Which line of my code lit this lamp?' },
   busstop: { x: '8086 8085 assembly register opcode addressing interrupt cache pipeline booth', s: ['processors'], bg: '#c4161c', ink: '#ffffff', ask: 'What travels on the bus when I add?' },
   patchcord: { x: 'TCP UDP IP subnet subnetting router switch VLAN DNS DHCP OSPF NAT firewall ping', s: ['networks'], bg: '#f26a1b', ink: '#1b1208', ask: 'Why did my ping fail?' },
