@@ -1,0 +1,39 @@
+// The flow graph of one method, its cyclomatic complexity and a set of basis paths.
+const textOf = (src, L, n) => (src[L - 1] || '').trim();
+/** Nodes are straight pieces of code (blocks) and decisions. split = one node for each simple condition */
+export function flow(m, { split = false } = {}) {
+  const N = [], E = []; let row = 0; const node = (kind, line, o = {}) => { const n = { i: N.length, kind, lines: line ? [line] : [], ids: [], x: 0, y: row, ...o }; N.push(n); return n; }, edge = (a, b, t = '') => { E.push({ a: a.i, b: b.i, t }); };
+  const start = node('start', null); let open = [[start, '']], X = 0; const loops = [], outs = [], catches = []; const join = (n) => { for (const [a, t] of open) edge(a, n, t); open = []; }, next = (kind, line, o) => { row = Math.max(row, ...open.map(([a]) => a.y + 1), 0); while (N.some(q => q.y === row && Math.abs(q.x - X) < .7)) row++; const n = node(kind, line, { x: X, y: row, ...o }); join(n); return n; };
+  const plain = s => { if (!open.length) return; const l = open.length === 1 && open[0][1] === '' && open[0][0].kind === 'block' && open[0][0].x === X ? open[0][0] : null, n = l || next('block', null); if (!n.lines.includes(s.line)) n.lines.push(s.line); n.ids.push(s.id); if (!l) open = [[n, '']]; };
+  // a condition gives two lists of open ends
+  const cond = (e, id, line, yes = 'T', no = 'F') => { if (split && e.k === 'log') { const [t1, f1] = cond(e.a, null, line), and = e.op === '&&'; open = and ? t1 : f1; const [t2, f2] = cond(e.b, null, line); return and ? [t2, [...f1, ...f2]] : [[...t1, ...t2], f2]; } if (split && e.k === 'un' && e.op === '!' && e.e.k === 'log') { const [t, f] = cond(e.e, null, line); return [f, t]; } const n = next('if', line, { ids: id ? [id] : [], cond: e }); return [[[n, yes]], [[n, no]]]; };
+  const walk = s => {
+    if (!s || !open.length) return; switch (s.k) {
+      case 'block': s.s.forEach(walk); break; case 'vars': s.d.forEach(walk); break; case 'empty': break;
+      case 'if': { const [t, f] = cond(s.c, s.id, s.line), x0 = X, y0 = row; open = t; if (s.b) { X = x0 - 1; walk(s.a); const e1 = open, y1 = row; row = y0; X = x0 + 1; open = f; walk(s.b); row = Math.max(row, y1); open = [...e1, ...open]; } else { X = x0 + 1; walk(s.a); open = [...open, ...f]; } X = x0; break; }
+      case 'while': case 'for': { if (s.i) walk(s.i); const h0 = N.length; let t, f; if (s.c) [t, f] = cond(s.c, s.id, s.line); else { const n = next('block', s.line); n.ids.push(s.id); t = [[n, '']]; f = []; } const head = N[h0], L = { brk: [], cnt: [] }; loops.push(L); open = t; walk(s.b); loops.pop(); open.push(...L.cnt); if (s.u && open.length) { row = Math.max(row, 0); const n = next('block', s.line); n.up = 1; (s.u.d || [s.u]).forEach(q => n.ids.push(q.id)); open = [[n, '']]; } join(head); open = [...f, ...L.brk]; break; }
+      case 'do': { const b0 = N.length, L = { brk: [], cnt: [] }; loops.push(L); if (open.length === 1 && open[0][0].kind === 'block') { const e = open; open = e; const n = next('block', null); open = [[n, '']]; } walk(s.b); loops.pop(); open.push(...L.cnt); const h = N.length, [t, f] = open.length ? cond(s.c, s.id, s.cl) : [[], []]; if (N[b0]) { open = t; join(N[b0]); } void h; open = [...f, ...L.brk]; break; }
+      case 'each': { const n = next('if', s.line, { ids: [s.id] }), L = { brk: [], cnt: [] }; loops.push(L); open = [[n, 'T']]; walk(s.b); loops.pop(); open.push(...L.cnt); join(n); open = [[n, 'F'], ...L.brk]; break; }
+      case 'switch': { const n = next('switch', s.line, { ids: [s.id] }), L = { brk: [], sw: 1 }, x0 = X, y0 = row, k = s.cs.length; let fall = [], y1 = y0, def = false; loops.push(L); s.cs.forEach((c, i) => { X = x0 + i * 1.6 - (k - 1) * .8; row = y0; const lab = c.def ? 'default' : c.v.map(v => v.k === 'ename' ? v.n : v.t === 'char' ? `'${String.fromCharCode(v.v)}'` : v.op === '-' ? '-' + v.e.v : v.v).join(', '); if (c.def) def = true; open = [[n, lab], ...fall]; c.s.forEach(walk); fall = open; y1 = Math.max(y1, row); }); loops.pop(); X = x0; row = y1; open = [...fall, ...L.brk, ...(def ? [] : [[n, 'none']])]; break; }
+      case 'try': { const n = next('block', s.line); n.ids.push(s.id); open = [[n, '']]; const x0 = X; walk(s.b); let e = open; const y0 = row; for (const c of s.cs) { X += 1.6; row = n.y; open = [[n, c.t.join('|')]]; catches.push(c); walk(c.b); if (open.length === 1 && open[0][0] === n) { const z = next('block', c.b.line); open = [[z, '']]; } e = [...e, ...open]; } X = x0; row = Math.max(row, y0); open = e; if (s.f) walk(s.f); break; }
+      case 'break': { plain(s); if (s.auto) { const z = N.at(-1); z.lines = z.lines.filter(l => l !== s.line || z.ids.length > 1); } const L = loops.at(-1); L.brk.push(...open); open = []; break; }
+      case 'continue': plain(s); (loops.findLast(l => !l.sw) || { cnt: [] }).cnt.push(...open); open = []; break;
+      case 'return': case 'throw': plain(s); outs.push(...open.map(([a, t]) => [a, t || (s.k === 'throw' ? 'throws' : '')])); open = []; break;
+      default: plain(s);
+    }
+  };
+  // "break" inside an arrow case has no line of its own
+  walk(m.body); open.push(...outs); row = Math.max(...N.map(n => n.y)) + 1; X = 0; const end = node('end', null, { y: row }); for (const [a, t] of open) edge(a, end, t); let k = 1; for (const n of N) { n.ids = n.ids.filter(Boolean); n.lines.sort((a, b) => a - b); n.name = String(k++); }
+  const seen = new Set([0]); for (const q = [0]; q.length;) { const a = q.pop(); for (const e of E) if (e.a === a && !seen.has(e.b)) { seen.add(e.b); q.push(e.b); } } const uniq = []; for (const e of E) if (!uniq.some(u => u.a === e.a && u.b === e.b && u.t === e.t)) uniq.push(e);
+  const dec = N.filter(n => n.kind === 'if' || n.kind === 'switch').map(n => ({ n, k: uniq.filter(e => e.a === n.i).length - 1 })).concat(N.filter(n => n.kind === 'block' && uniq.filter(e => e.a === n.i).length > 1).map(n => ({ n, k: uniq.filter(e => e.a === n.i).length - 1 })));
+  const loose = N.filter(n => !seen.has(n.i)); return { N, E: uniq, start: start.i, end: end.i, V: uniq.length - N.length + 2, dec, unreachable: loose, simple: conds(m.body) + 1 };
+}
+/** Every simple condition counted: && and || add one each */
+export function conds(b) { let n = 0; const e = x => { if (!x || typeof x !== 'object') return; if (Array.isArray(x)) { x.forEach(e); return; } if (['if', 'while', 'do', 'each', 'tern'].includes(x.k) || x.k === 'for' && x.c) n++; if (x.k === 'log') n++; if (x.k === 'switch') n += x.cs.reduce((s, c) => s + (c.def ? 0 : c.v.length), 0); if (x.k === 'try') n += x.cs.length; for (const k in x) if (k !== 'k' && k !== 'm') e(x[k]); }; e(b); return n; }
+/** Independent paths: every new one brings an edge combination the others can't build */
+export function basis(G) {
+  const out = G.N.map(() => []); G.E.forEach((e, i) => out[e.a].push(i)); const best = []; for (const lim of [1, 2]) { best.length = 0; const all = []; let steps = 0; (function go(a, p, used) { if (all.length > 3000 || ++steps > 60000) return; if (a === G.end) { all.push(p.slice()); return; } for (const i of out[a]) { const u = used.get(i) || 0; if (u >= lim) continue; used.set(i, u + 1); p.push(i); go(G.E[i].b, p, used); p.pop(); used.set(i, u); } })(G.start, [], new Map());
+  all.sort((a, b) => a.length - b.length); const M = []; const add = p => { const v = new Array(G.E.length).fill(0); p.forEach(i => v[i]++); for (const r of M) { const f = v[r.at] / r.v[r.at]; if (f) for (let i = 0; i < v.length; i++) v[i] -= f * r.v[i]; } const at = v.findIndex(x => Math.abs(x) > 1e-9); if (at < 0) return false; M.push({ v, at }); M.sort((a, b) => a.at - b.at); return true; };
+  const V = G.E.length - G.N.length + 2; for (const p of all) { if (best.length >= V) break; if (add(p)) best.push(p); } if (best.length >= V || G.unreachable.length) break; } return best.map(p => ({ edges: p, nodes: [G.start, ...p.map(i => G.E[i].b)] }));
+}
+export { textOf };

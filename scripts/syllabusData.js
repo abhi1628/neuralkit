@@ -5,6 +5,7 @@ const S = (s, n) => C('probetip', s, n);
 const N = (i, n) => ['patchcord', 'run', i, n];
 const B = (i, n) => ['busstop', 'run', i, n];
 const D = (i, n) => ['rowcall', 'run', i, n], DC = (s, n) => C('rowcall', s, n);
+const E = (i, n) => ['pullthread', 'run', i, n], EC = (s, n) => C('pullthread', s, n);
 const Y = 'yes', H = 'part', X = 'no';
 
 export const RGPV = [
@@ -167,6 +168,36 @@ export const RGPV = [
       ['PLL with the MPY634: free frequency, capture and lock range', Y, [P('pll', 'The loop'), P('pllrange', 'Both ranges'), S('pll-565-lock-range-capture-range', 'Calculator for the 565')], 'The VCO is one ready part, not built from op-amps'],
       ['Low-dropout regulator with op-amps, compared with TPS7250', Y, [P('ldo', 'With an op-amp'), P('ldoic', 'TPS7250 and 7805')], ''],
     ] },
+  { name: 'Software Engineering', code: 'CS403 and CD403', when: 'CSE and Data Science, fourth semester', tool: 'PullThread', learn: 'pullthread', topics: true,
+    units: [
+      ['I', 'Product and process, linear, prototyping, RAD, incremental, spiral, component assembly, RUP', [['what-is-se', 'What is software engineering?'], ['models', 'Process models']]],
+      ['I', 'Agile processes, process improvement, CMM', [['agile', 'Scrum and XP'], ['quality', 'Quality, ISO and CMMI']]],
+      ['I', 'Product and process metrics', [['metrics', 'Measures for code']]],
+      ['II', 'Functional and non-functional requirements, sources, elicitation, validation', [['requirements', 'Requirements']]],
+      ['II', 'Function-oriented and object-oriented analysis, use case modelling', [['use-cases', 'Use cases'], ['dfd', 'Data flow diagrams']]],
+      ['II', 'System and software requirement specification, traceability', [['srs', 'The SRS'], ['traceability', 'Traceability']]],
+      ['III', 'Design process, concepts and principles, software modelling and UML', [['design', 'Coupling and cohesion'], ['uml', 'UML'], ['class-diagram', 'Class diagrams'], ['sequence', 'Sequence diagrams']]],
+      ['III', 'Architectural design, views and styles, component-based design', [['architecture', 'Architecture'], ['patterns', 'Patterns and reuse']]],
+      ['III', 'User interface design', [['ui', 'User interfaces']]],
+      ['III', 'Function-oriented design, SA/SD, design metrics', [['structured-design', 'Structure charts']]],
+      ['IV', 'Static and dynamic analysis, code inspections', [['coding', 'Reviews and debugging']]],
+      ['IV', 'Test fundamentals, levels, criteria, oracles, plans, metrics, tools', [['testing', 'Levels and words'], ['mutation', 'How good are the tests?']]],
+      ['IV', 'Black box and white box testing, test case design', [['black-box', 'Black box'], ['white-box', 'White box']]],
+      ['V', 'Maintenance, re-engineering, reverse engineering, program comprehension', [['maintenance', 'Maintenance']]],
+      ['V', 'Configuration management, versions, change control', [['configuration', 'Configuration and Git']]],
+      ['V', 'Planning, effort, schedule and cost estimation, tracking', [['size', 'Size'], ['cocomo', 'COCOMO'], ['schedule', 'PERT and CPM']]],
+      ['V', 'Risk, quality assurance', [['risk', 'Risks'], ['quality', 'Quality']]],
+    ],
+    items: [
+      ['Requirement models and SRS', Y, [E('kinds', 'From a statement'), E('vague-one', 'Testable requirements'), E('draw-use', 'Use cases')], 'The lab file puts them into the order of IEEE 830'],
+      ['Function-oriented analysis: DFD and data dictionary', Y, [E('draw-dfd', 'Level 1'), E('balance', 'Balancing')], ''],
+      ['Object-oriented design with UML', Y, [E('draw-class', 'Class'), E('draw-seq', 'Sequence'), E('draw-states', 'States')], 'Activity diagrams are made from the use cases. Component and deployment diagrams are only read'],
+      ['Architecture', H, [], 'A chapter explains the styles. There is no drawing tool for it'],
+      ['Coding', H, [E('extend-loan', 'A new function'), E('flatten', 'Refactoring')], 'A small part of Java'],
+      ['Test cases, black box and white box', Y, [EC('boundary-value-analysis-calculator', 'Boundary values'), E('cover-grade', 'Branches'), E('kill-triangle', 'Mutants')], ''],
+      ['Size, effort, cost and schedule', Y, [EC('function-point-calculator', 'Function points'), EC('cocomo-calculator', 'COCOMO'), EC('critical-path-method-calculator', 'CPM')], ''],
+      ['Change management', Y, [E('five-books', 'A change request'), E('buses', 'A larger one')], ''],
+    ], more: 'The syllabus gives no numbered experiments. It asks for one case study that goes through all phases. These lines follow the phases.' },
   { name: 'Database Management Systems', code: 'CS502', when: 'CSE, fifth semester', tool: 'RowCall', learn: 'rowcall',
     units: [
       ['I', 'DBMS concepts, file approach, schemas, instances, data independence', [['what-is-a-database', 'What is a database?']]],
@@ -389,4 +420,16 @@ export const IOE = [
       ['Users and rights', Y, [D('grant', 'GRANT'), D('rls', 'Rights on single rows')], 'In PostgreSQL'],
       ['NoSQL with MongoDB', X, [], 'Needs MongoDB. JSON documents can be practised in PostgreSQL'],
     ], more: 'The syllabus gives no numbered list of practicals. These lines follow its units.' },
+  { name: 'Software Engineering', code: 'ENCT 352', when: 'Year 3, Part II', tool: 'PullThread', url: 'https://portal.tu.edu.np/downloads/ENCT352SOFTWAREENGINEERING_2026_04_25_10_01_01.pdf',
+    items: [
+      ['Preparation of an SRS from a standard template', Y, [E('kinds', 'From a statement'), E('vague-one', 'Testable requirements'), E('split', 'One thing each')], 'The lab file prints it in the order of IEEE 830'],
+      ['UML diagrams: use case, activity, class, sequence', Y, [E('draw-use', 'Use cases'), E('draw-class', 'Classes'), E('draw-seq', 'Sequence')], 'The activity diagram is made from the use case'],
+      ['System architecture and component structure', H, [E('two-worlds', 'Classes and code')], 'Structure charts are drawn from the code. Component diagrams need another tool'],
+      ['Implementation of key modules', H, [E('extend-loan', 'Keep the book longer'), E('new-pin', 'Change the PIN')], 'A small part of Java'],
+      ['Unit and integration tests with documented results', Y, [E('forgotten-test', 'The missing test'), E('cover-grade', 'Branches'), E('kill-discount', 'Mutants')], 'The test report is part of the lab file'],
+      ['Git, CI/CD and Docker', X, [], 'Only a chapter. This needs a real computer and a server'],
+      ['Process modelling with DFD', Y, [E('draw-dfd', 'Level 1'), E('balance', 'Balancing')], ''],
+      ['Scrum: backlog, sprints, velocity', H, [EC('sprint-velocity-calculator', 'Velocity')], 'The page Sprint is a team game over six sprints'],
+      ['Maintenance effort', Y, [EC('software-maintenance-effort-calculator', 'Boehm')], ''],
+    ], more: 'The first six lines are the practicals of the syllabus. The others follow its chapters.' },
 ];

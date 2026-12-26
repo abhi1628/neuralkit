@@ -1,0 +1,26 @@
+// The threads: requirement - use case - method - test. Some are written by the student, the others come from running the tests.
+import { key, nameOf, owner } from './model.js';
+export function weave(M) {
+  const N = new Map(), E = []; const add = (id, k, name, o = {}) => { if (!N.has(id)) N.set(id, { id, k, name, ...o }); return N.get(id); }, link = (a, b, why, w = 1) => { if (N.has(a) && N.has(b) && !E.some(e => e.a === a && e.b === b)) E.push({ a, b, why, w }); };
+  for (const r of M.req.list) add('R:' + r.id, 'R', r.id, { text: r.text, n: r.n, r }); for (const u of M.use.list) add('U:' + key(u.name), 'U', u.name, { n: u.n, u });
+  const seen = new Set(); for (const m of M.methods) { if (seen.has(m.id)) continue; seen.add(m.id); add('M:' + m.id, 'M', m.name, { cls: m.cls, n: m.m.line, code: true, m: m.m }); } for (const c of M.cls.list) for (const m of c.me) { const o = owner(M, c.name, m.name) || c.name; add(`M:${o}.${m.name}`, 'M', m.name, { cls: o, code: false }).drawn = true; }
+  M.tests.forEach((t, i) => add('T:' + i, 'T', t.name, { t, n: t.n }));
+  for (const u of M.use.list) for (const r of u.req) link('R:' + r, 'U:' + key(u.name), `The use case "${u.name}" names ${r}.`);
+  for (const s of M.seq.list) for (const m of s.ms) if (m.me && !m.back) { const c = nameOf(M, m.b); if (c) link('U:' + key(s.name), `M:${owner(M, c, m.me) || c}.${m.me}`, `In the sequence "${s.name}", ${m.a} calls ${c}.${m.me}().`); }
+  M.tests.forEach((t, i) => { for (const id of t.runs) link('M:' + id, 'T:' + i, `The test "${t.name}" ran ${id}().`); for (const r of t.req) link('T:' + i, 'R:' + r, `The test "${t.name}" is written for ${r}.`); });
+  if (M.code) for (const c of M.code.calls) if (c.from.cls && c.to.cls && !c.from.ctor) link(`M:${c.from.cls}.${c.from.name}`, `M:${c.to.cls}.${c.to.name}`, `${c.from.cls}.${c.from.name}() calls ${c.to.name}() in line ${c.line}.`, 2);
+  return { N, E };
+}
+/** How strongly is a method tied to one requirement? Run by its tests, and not by the others (the Ochiai formula from fault localization) */
+export function suspects(M, rid) { const mine = M.tests.filter(t => t.req.includes(rid)), rest = M.tests.filter(t => !t.req.includes(rid)); if (!mine.length) return []; return M.methods.filter((m, i, l) => l.findIndex(x => x.id === m.id) === i).map(m => { const f = has => { const a = mine.filter(has).length, b = rest.filter(has).length; return { a, b, s: a ? a / Math.sqrt(mine.length * (a + b)) : 0 }; }, q = f(t => t.runs.has(m.id)); let top = q, way = null; for (const e of new Set(mine.flatMap(t => [...t.ev]))) if (m.ids.has(e.split(':')[0])) { const z = f(t => t.ev.has(e)); if (z.s > top.s + 1e-9) { top = z; way = e; } } return { id: m.id, ...q, s: top.s, way: way && top, of: mine.length, rest: rest.length }; }).filter(x => x.s > 0).sort((x, y) => y.s - x.s); }
+/** Pull one thread. Gives everything that moves with it: 1 = directly, 2 = through something else */
+export function pull(M, W, id) {
+  const out = new Map([[id, { d: 0, why: '' }]]), put = (x, d, why) => { if (x !== id && (!out.has(x) || out.get(x).d > d)) out.set(x, { d, why }); }, E = W.E, k = id[0], N = W.N; if (!N.has(id)) return out; const from = (a, kind) => E.filter(e => e.a === a && e.b[0] === kind), to = (b, kind) => E.filter(e => e.b === b && e.a[0] === kind);
+  const callers = (m, d) => { for (const e of to(m, 'M')) if (!out.has(e.a)) { put(e.a, d, e.why); callers(e.a, 2); } };
+  if (k === 'R') { const rid = id.slice(2); for (const e of from(id, 'U')) { put(e.b, 1, e.why); for (const f of from(e.b, 'M')) put(f.b, 2, f.why); } const S = suspects(M, rid); S.forEach((s, i) => put('M:' + s.id, s.s >= .7 || i === 0 ? 1 : 2, s.way ? `One way through it is taken by ${s.way.a} of ${s.of} ${s.of === 1 ? 'test' : 'tests'} for ${rid} and by ${s.way.b || 'none'} of the ${s.rest} others.` : `${s.a} of ${s.of} ${s.of === 1 ? 'test' : 'tests'} for ${rid} ${s.a === 1 ? 'runs' : 'run'} it, and ${s.b || 'none'} of the ${s.rest} others.`)); for (const e of to(id, 'T')) put(e.a, 1, e.why); }
+  else if (k === 'U') { for (const e of to(id, 'R')) put(e.a, 1, e.why); const u = N.get(id).u; for (const x of M.use.list) { if (x.inc.some(i => key(i) === key(u.name))) put('U:' + key(x.name), 1, `"${x.name}" includes it.`); if (x.ext.some(i => key(i) === key(u.name))) put('U:' + key(x.name), 1, `"${x.name}" extends it.`); } for (const i of u.inc) put('U:' + key(i), 2, `It includes "${i}".`); for (const e of from(id, 'M')) { put(e.b, 1, e.why); for (const f of from(e.b, 'T')) put(f.b, 2, f.why); } }
+  else if (k === 'M') { callers(id, 1); for (const e of from(id, 'T')) { put(e.b, 1, e.why); for (const f of from(e.b, 'R')) put(f.b, 2, `Through the test "${N.get(e.b).name}".`); } for (const e of to(id, 'U')) { put(e.a, 1, e.why); for (const f of to(e.a, 'R')) put(f.a, 2, f.why); } }
+  else { for (const e of from(id, 'R')) put(e.b, 1, e.why); for (const e of to(id, 'M')) put(e.a, 1, e.why); for (const [x] of [...out]) if (x[0] === 'R') for (const f of from(x, 'U')) put(f.b, 2, f.why); }
+  return out;
+}
+export const status = (M, rid) => { const l = M.tests.filter(t => t.req.includes(rid)); return !l.length ? 'untested' : l.some(t => t.ok === null) ? 'unknown' : l.every(t => t.ok) ? 'proven' : 'broken'; };

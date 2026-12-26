@@ -20,7 +20,7 @@ Computer Science in Jabalpur, India. It brings together the things a computer sc
 junior developer needs in one place:
 
 - **AI tools** for studying, research, coding and job applications, which work in the browser with no account.
-- **Six virtual labs** for Verilog, 8086 and 8085 assembly, computer networks, cyber security, electronics, process mining and SQL databases, which run entirely in the browser.
+- **Seven virtual labs** for Verilog, 8086 and 8085 assembly, computer networks, cyber security, electronics, process mining, SQL databases and software engineering, which run entirely in the browser.
 - **Lab programs** with code and real output for C, C++, Java and Python.
 - **Long-form articles** on interview preparation, AI engineering, systems and career topics.
 - **Structured tutorials**: multi-part courses with full text, code and exercises.
@@ -69,8 +69,9 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope (trackers, trigger, slow motion), Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is | 213 experiments, 56 calculators with steps (signals, control, machines, communication), 31 chapters. Real parts by number with their datasheet limits, and sensors |
 | [CaseTrail](https://zeroapi.in/casetrail/) | Process mining. Open a CSV, XES or OCEL file and see the process as a map, find delays and skipped steps, ask questions in plain words, check cases against a BPMN diagram, build a dashboard | 37 exercises with checked answers, 6 hunts, 12 algorithms by hand, 22 chapters, one real log. Checked against PM4Py |
 | [RowCall](https://zeroapi.in/rowcall/) | SQL and database systems. Run SQL, PL/SQL or real PostgreSQL and see why a row is missing, get the smallest table on which a wrong query fails, find the dependencies in your own table, climb with it from 1NF to 6NF, and practise interview questions | 153 exercises with checked answers (30 of them interview questions), 10 queries to repair, 24 calculators with steps, 39 chapters. Runs SQLite and PostgreSQL (PGlite, with pgvector) in the browser, and keeps the user's own databases there |
+| [PullThread](https://zeroapi.in/pullthread/) | Software engineering. Requirements, use cases, UML, DFD, Java code and tests in one linked project. Pull one requirement and see what it moves, find contradictions between the parts, compare sequence diagrams with what really ran | 40 exercises that are checked, 25 calculators with steps, a flow graph and mutation lab, a sprint game, 4 case studies, 34 chapters |
 
-BusStop, PatchCord, ProbeTip and RowCall also print a lab record. PatchCord's simulator was compared with
+BusStop, PatchCord, ProbeTip, RowCall and PullThread also print a lab record. PatchCord's simulator was compared with
 real Linux network stacks, and ProbeTip's with ngspice.
 
 CaseTrail is independent and not connected with Celonis or any other maker of process mining software.
@@ -80,10 +81,10 @@ PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademark
 ### 3. Lab programs ([/lab-programs](https://zeroapi.in/lab-programs))
 
 48 programs with aim, code, sample input and real output: C (13), C++ (12), Java (11) and Python (12).
-33 more pages list the complete code of the Verilog, 8086 and 8085 programs, the network configurations and the SQL queries with their results, topic by topic.
+33 more pages list the complete code of the Verilog, 8086 and 8085 programs, the network configurations and the SQL queries with their results, topic by topic. Four more show finished software projects from SRS to test report.
 
-**144 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
-[computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), and [databases](https://zeroapi.in/rowcall/solve/) (24).
+**169 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
+[computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), [databases](https://zeroapi.in/rowcall/solve/) (24), and [software engineering](https://zeroapi.in/pullthread/solve/) (25).
 
 ### 4. Articles ([/learn](https://zeroapi.in/learn))
 
@@ -155,7 +156,7 @@ Ready patterns, or set your own number of questions, seconds, topics and problem
 ## Privacy in one paragraph
 
 ZeroAPI does not store the text you paste into a tool or the files you upload. That input is sent to the AI
-provider (currently Groq) only to produce your answer. The six virtual labs, Error Doctor and Drive Day run in your browser, and what you
+provider (currently Groq) only to produce your answer. The seven virtual labs, Error Doctor and Drive Day run in your browser, and what you
 build or paste there stays in your browser. Anonymous, aggregated counters (visits, tool runs,
 article views) are kept in Redis with hashed identifiers. Google Analytics and Google AdSense use cookies as
 described in the [Privacy Policy](https://zeroapi.in/privacy). Consent for visitors from the EEA, UK and
@@ -184,7 +185,7 @@ The site is a single-page React app, but every content page is also written as r
 2. `vite build --ssr src/prerender-data.js` bundles the content (articles, tutorials, challenges, roadmaps, tool pages).
 3. `node scripts/prerender.js` writes about 720 HTML pages with full text, titles, descriptions,
    canonical links, Open Graph tags and JSON-LD (Article, Course, WebApplication, FAQPage, LearningResource),
-   plus `sitemap.xml` and `404.html`. `scripts/tools.js` prepares the pages of the six virtual labs.
+   plus `sitemap.xml` and `404.html`. `scripts/tools.js` prepares the pages of the seven virtual labs.
 
 When the page loads, React replaces the static HTML with the interactive app. Unknown `/learn/…`,
 `/breakit/…`, `/tools/…`, `/tutorials/…`, `/roadmaps/…` and `/errors/…` addresses return a real 404.
@@ -228,11 +229,12 @@ neuralkit/
 │   ├── probetip/             Circuits, signals and control lab
 │   ├── casetrail/            Process mining lab
 │   ├── rowcall/              SQL and database lab
+│   ├── pullthread/           Software engineering lab
 │   └── js-worker.js          Runs the JavaScript examples of Error Doctor
 ├── scripts/
 │   ├── gen-post-index.mjs    Builds src/data/postIndex.js from src/posts (runs before dev/build)
 │   ├── prerender.js          Writes static HTML for every page + sitemap.xml
-│   ├── tools.js              Titles, share images and code pages for the six virtual labs
+│   ├── tools.js              Titles, share images and code pages for the seven virtual labs
 │   ├── solvers.js            One page for each calculator in the virtual labs
 │   ├── check-lab-programs.mjs  Checks the lab programs
 │   ├── check-errors.mjs      Runs every example of Error Doctor and compares the messages
@@ -281,7 +283,7 @@ A coding problem goes into `src/data/drive/coding.js`. Then run `node scripts/ch
 
 **A syllabus:** which lab belongs to which experiment is listed in `scripts/syllabusData.js`. The build writes `/rgpv-labs/` and `/ioe-labs/` from it and stops if a lab doesn't exist. After a change also run `node scripts/syllabus.js`. The texts of the pages for teachers are in `scripts/teacherPages.js`.
 
-**A virtual lab:** `public/regwire`, `public/busstop`, `public/patchcord`, `public/probetip`, `public/casetrail` and `public/rowcall` are generated copies.
+**A virtual lab:** `public/regwire`, `public/busstop`, `public/patchcord`, `public/probetip`, `public/casetrail`, `public/rowcall` and `public/pullthread` are generated copies.
 Change the lab's own source, then export it again.
 
 **An error for Error Doctor:** add it to the file of its language in `src/data/errors/` (pattern, meaning, causes, a broken and a repaired program).
