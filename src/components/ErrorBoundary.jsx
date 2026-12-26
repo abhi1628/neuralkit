@@ -21,10 +21,10 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ minHeight: '100vh', background: 'var(--bg-primary, #f7f9f8)', color: 'var(--text-primary, #0f1a17)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: 'inherit', padding: '40px', textAlign: 'center' }}>
+        <div style={{ minHeight: '100vh', background: 'var(--bg-primary, #f5f7fc)', color: 'var(--text-primary, #0d1430)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: 'inherit', padding: '40px', textAlign: 'center' }}>
           <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>Something went wrong</h2>
-          <p style={{ color: 'var(--text-muted, #5f6b76)', marginBottom: '24px' }}>Please refresh the page to continue.</p>
-          <button onClick={() => window.location.reload()} style={{ background: 'var(--accent, #047857)', border: 'none', borderRadius: '4px', padding: '10px 20px', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>
+          <p style={{ color: 'var(--text-muted, #57607c)', marginBottom: '24px' }}>Please refresh the page to continue.</p>
+          <button onClick={() => window.location.reload()} style={{ background: 'var(--accent, #1746a2)', border: 'none', borderRadius: '4px', padding: '10px 20px', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>
             Refresh Page
           </button>
         </div>

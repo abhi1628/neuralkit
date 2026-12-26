@@ -84,7 +84,7 @@ export default function PyViva({ code, stdin, tk, wide, pasted, onStepLine, onAc
   const mono = { fontFamily: 'inherit' };
   const btn = (main) => ({
     ...sans, fontSize: '0.86rem', fontWeight: main ? 600 : 500, minHeight: 42, padding: '9px 16px', borderRadius: 4, cursor: 'pointer',
-    border: main ? 'none' : `1px solid ${tk.line}`, background: main ? tk.grad : 'transparent', color: main ? tk.onAc : tk.text,
+    border: main ? 'none' : `1px solid ${tk.line}`, background: main ? 'var(--cta)' : 'transparent', color: main ? '#fff' : tk.text,
   });
   const block = { margin: 0, ...mono, fontSize: '0.9rem', lineHeight: 1.6, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
   const text = { margin: 0, ...sans, fontSize: '0.88rem', lineHeight: 1.65, color: tk.sub };

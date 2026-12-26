@@ -34,7 +34,7 @@ const COLLAPSED_HEIGHT = 640;
 export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicClick, highlightedTopic = null }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#34d399' : '#047857';
+  const ac = isDark ? '#ffc933' : '#1746a2';
   
   const svgRef = useRef(null);
   const containerRef = useRef(null);
@@ -252,7 +252,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
         overflow: 'hidden', 
         borderRadius: '4px', 
         border: `1px solid var(--border-medium)`,
-        background: isDark ? '#0b1412' : '#f7f9f8'
+        background: isDark ? '#0a1024' : '#f5f7fc'
       }}
     >
       {/* Top Bar - Controls & Progress */}
@@ -526,15 +526,15 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
                   cy={node.y}
                   r={NODE_RADIUS}
                   fill={completed 
-                    ? (isDark ? 'rgba(52,211,153,0.25)' : 'rgba(4,120,87,0.15)') 
+                    ? (isDark ? 'rgba(130,170,255,0.25)' : 'rgba(27,79,160,0.15)') 
                     : unlocked 
-                      ? (isDark ? 'rgba(52,211,153,0.12)' : 'rgba(4,120,87,0.1)')
+                      ? (isDark ? 'rgba(130,170,255,0.12)' : 'rgba(27,79,160,0.1)')
                       : (isDark ? 'rgba(45,45,55,0.95)' : 'rgba(255,255,255,1)')
                   }
                   stroke={completed 
                     ? ac 
                     : unlocked 
-                      ? (isDark ? 'rgba(52,211,153,0.8)' : 'rgba(4,120,87,0.8)')
+                      ? (isDark ? 'rgba(130,170,255,0.8)' : 'rgba(27,79,160,0.8)')
                       : (isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)')
                   }
                   strokeWidth={completed ? 3 : isHovered ? 2.5 : 2}
@@ -593,7 +593,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
         <div style={{
           position: 'absolute', left: 0, right: 0, bottom: 0, height: '120px',
           display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '14px',
-          background: `linear-gradient(to bottom, rgba(0,0,0,0), ${isDark ? '#0b1412' : '#f7f9f8'} 70%)`
+          background: `linear-gradient(to bottom, rgba(0,0,0,0), ${isDark ? '#0a1024' : '#f5f7fc'} 70%)`
         }}>
           <button
             type="button"
@@ -654,7 +654,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
               width: '10px', 
               height: '10px', 
               borderRadius: '50%', 
-              background: isDark ? 'rgba(52,211,153,0.7)' : 'rgba(4,120,87,0.7)',
+              background: isDark ? 'rgba(130,170,255,0.7)' : 'rgba(27,79,160,0.7)',
               display: 'inline-block' 
             }}></span>
             <span style={{ 
@@ -708,7 +708,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
             left: Math.max(10, left),
             top: Math.max(50, top),
             background: isDark ? 'rgba(25,25,35,0.98)' : 'rgba(255,255,255,0.98)',
-            border: `1px solid ${isDark ? 'rgba(52,211,153,0.3)' : 'rgba(4,120,87,0.25)'}`,
+            border: `1px solid ${isDark ? 'rgba(130,170,255,0.3)' : 'rgba(27,79,160,0.25)'}`,
             borderRadius: '4px',
             padding: '14px 16px',
             width: `${tooltipWidth}px`,
@@ -797,7 +797,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
                     <span key={i} style={{
                       fontSize: '0.82rem',
                       color: 'var(--text-secondary)',
-                      background: isDark ? 'rgba(52,211,153,0.1)' : 'rgba(4,120,87,0.08)',
+                      background: isDark ? 'rgba(130,170,255,0.1)' : 'rgba(27,79,160,0.08)',
                       padding: '2px 8px',
                       borderRadius: '4px',
                       fontFamily: 'inherit'

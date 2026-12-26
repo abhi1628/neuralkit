@@ -37,8 +37,8 @@ function tokens(d) {
     d, text: 'var(--text-primary)', sub: 'var(--text-secondary)', mute: 'var(--text-muted)',
     line: 'var(--border-medium)', soft: 'var(--bg-tertiary)', card: 'var(--bg-secondary)',
     input: 'var(--bg-secondary)', inputLine: 'var(--border-strong)',
-    ac: 'var(--accent)', acSoft: d ? 'rgba(52,211,153,0.13)' : 'rgba(4,120,87,0.08)', acLine: d ? 'rgba(52,211,153,0.42)' : 'rgba(4,120,87,0.36)',
-    good: d ? '#34d399' : '#047857', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fb923c' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
+    ac: 'var(--accent)', acSoft: d ? 'rgba(130,170,255,0.13)' : 'rgba(27,79,160,0.08)', acLine: d ? 'rgba(130,170,255,0.42)' : 'rgba(27,79,160,0.36)',
+    good: d ? '#47cd89' : '#067647', bad: d ? '#f87171' : '#dc2626', warn: d ? '#fb923c' : '#b45309', info: d ? '#60a5fa' : '#2563eb',
     grad: 'var(--shelf)', mono: "'IBM Plex Mono', monospace", sans: "'IBM Plex Sans', sans-serif",
   };
 }
@@ -48,7 +48,7 @@ function Btn({ tk, children, onClick, disabled, kind = 'soft', style, title }) {
   const k = {
     soft: { background: tk.soft, border: `1px solid ${tk.line}`, color: tk.sub },
     accent: { background: tk.acSoft, border: `1px solid ${tk.acLine}`, color: tk.ac },
-    primary: { background: tk.grad, border: 'none', color: 'var(--bg-primary)', fontWeight: 700 },
+    primary: { background: 'var(--cta)', border: 'none', color: '#fff', fontWeight: 700 },
     danger: { background: 'transparent', border: `1px solid ${tk.bad}66`, color: tk.bad },
   }[kind];
   return <button type="button" title={title} onClick={onClick} disabled={disabled} style={{ fontFamily: 'inherit', fontSize: '0.86rem', borderRadius: 4, padding: '9px 14px', minHeight: 38, cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.55 : 1, display: 'inline-flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', ...k, ...style }}>{children}</button>;

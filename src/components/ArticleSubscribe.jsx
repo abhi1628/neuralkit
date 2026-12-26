@@ -60,9 +60,9 @@ export default function ArticleSubscribe({ theme, postSlug }) {
   const containerStyle = {
     marginTop: "40px",
     background: isDark
-      ? "rgba(52,211,153,0.04)"
-      : "rgba(4,120,87,0.04)",
-    border: `1px solid ${isDark ? "rgba(52,211,153,0.15)" : "rgba(4,120,87,0.15)"}`,
+      ? "rgba(130,170,255,0.04)"
+      : "rgba(27,79,160,0.04)",
+    border: `1px solid ${isDark ? "rgba(130,170,255,0.15)" : "rgba(27,79,160,0.15)"}`,
     borderRadius: "4px",
     padding: "28px 32px",
   };
@@ -121,12 +121,12 @@ export default function ArticleSubscribe({ theme, postSlug }) {
   const btnStyle = {
     background:
       status === "loading"
-        ? isDark ? "rgba(52,211,153,0.3)" : "rgba(4,120,87,0.3)"
-        : "var(--shelf)",
+        ? isDark ? "rgba(130,170,255,0.3)" : "rgba(27,79,160,0.3)"
+        : "var(--cta)",
     border: "none",
     borderRadius: "4px",
     padding: "10px 22px",
-    color: "var(--bg-primary)",
+    color: "#fff",
     fontWeight: 700,
     fontSize: "0.9rem",
     fontFamily: 'inherit',

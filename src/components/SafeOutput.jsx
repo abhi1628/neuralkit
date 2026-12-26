@@ -127,7 +127,7 @@ export function SafeFormatOutput({ text, theme }) {
   if (!text) return null;
 
   const lines = text.split('\n');
-  const ac = theme === 'dark' ? '#34d399' : '#047857';
+  const ac = theme === 'dark' ? '#ffc933' : '#1746a2';
 
   return (
     <div style={{ lineHeight: 1.85 }}>

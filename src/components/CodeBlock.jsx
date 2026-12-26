@@ -36,13 +36,13 @@ export default function CodeBlock({ code, label, accent, isDark, lang: forcedLan
           <button type="button" onClick={copy} style={btn} aria-label="Copy code">{copied ? "✓ Copied" : "Copy"}</button>
           {lang && (
             <button type="button" onClick={open} title={`Open this ${LANG_NAME[lang]} code in the ZeroAPI Playground, edit it and run it`}
-              style={{ ...btn, color: 'var(--bg-primary)', background: 'var(--shelf)', borderColor: 'var(--shelf)' }}>
+              style={{ ...btn, color: '#fff', background: 'var(--cta)', borderColor: 'var(--cta)' }}>
               ▶ Run in Playground
             </button>
           )}
         </div>
       </div>
-      <pre tabIndex={0} style={{ background: "#0f1f1a", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
+      <pre tabIndex={0} style={{ background: "#0f1833", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
         {html ? <code className="zc" dangerouslySetInnerHTML={{ __html: html }} /> : <code>{code}</code>}
       </pre>
     </div>

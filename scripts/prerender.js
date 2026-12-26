@@ -163,17 +163,17 @@ function write(urlPath, html) {
 // Readable styling for the static HTML (what crawlers and no-JS readers see, and the split second
 // before React takes over). Same palette as the site.
 const STATIC_CSS = [
-  '.pr .reader-feedback blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #047857;background:#f4f7f6}.pr .reader-feedback footer{font-size:.8rem;color:#5f6b76;margin-top:4px}',
-  '.pr{max-width:760px;margin:0 auto;padding:96px 24px 80px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#0f1a17;line-height:1.7}',
-  '.pr a{color:#047857}.pr h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px}',
+  '.pr .reader-feedback blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #1746a2;background:#f2f5fb}.pr .reader-feedback footer{font-size:.8rem;color:#57607c;margin-top:4px}',
+  '.pr{max-width:760px;margin:0 auto;padding:96px 24px 80px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#0d1430;line-height:1.7}',
+  '.pr a{color:#1746a2}.pr h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px}',
   '.pr h2{font-size:1.35rem;line-height:1.3;margin:40px 0 12px}.pr h3{font-size:1.05rem;margin:20px 0 6px}',
-  '.pr .meta{font-size:.85rem;color:#5f6b76}.pr .lede{font-size:1.1rem;color:#334155}',
-  '.pr pre{background:#0f1f1a;color:#e8f0ed;padding:16px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.6}',
-  '.pr table{border-collapse:collapse;width:100%;font-size:.9rem}.pr th,.pr td{border:1px solid #dbe3df;padding:8px 10px;text-align:left;vertical-align:top}',
-  '.pr aside,.pr .box{border:1px solid #dbe3df;border-radius:8px;padding:14px 16px;margin:20px 0;background:#fff}',
+  '.pr .meta{font-size:.85rem;color:#57607c}.pr .lede{font-size:1.1rem;color:#36405c}',
+  '.pr pre{background:#0f1833;color:#e8ecf7;padding:16px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.6}',
+  '.pr table{border-collapse:collapse;width:100%;font-size:.9rem}.pr th,.pr td{border:1px solid #d8ddeb;padding:8px 10px;text-align:left;vertical-align:top}',
+  '.pr aside,.pr .box{border:1px solid #d8ddeb;border-radius:8px;padding:14px 16px;margin:20px 0;background:#fff}',
   '.pr .list a{display:block;font-weight:600}.pr .list li{margin-bottom:18px}',
-  '.pr-foot{padding-top:0;padding-bottom:40px;border-top:1px solid #dbe3df;font-size:.9rem}',
-  '[data-theme="dark"] .pr{color:#e8f0ed}[data-theme="dark"] .pr .lede{color:#c3d0cb}',
+  '.pr-foot{padding-top:0;padding-bottom:40px;border-top:1px solid #d8ddeb;font-size:.9rem}',
+  '[data-theme="dark"] .pr{color:#e8ecf7}[data-theme="dark"] .pr .lede{color:#c2cae0}',
 ].join('');
 
 /* ───────── article blocks → HTML (mirrors renderContent in Blog.jsx) ───────── */

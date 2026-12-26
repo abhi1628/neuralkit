@@ -10,7 +10,7 @@ export default function WordCounter({ text, limit }) {
   const barColor = () => {
     if (pct >= 100) return 'var(--error)';
     if (pct >= 80)  return 'var(--warning)';
-    if (words > 0)  return theme === 'dark' ? '#34d399' : '#047857';
+    if (words > 0)  return theme === 'dark' ? '#47cd89' : '#067647';
     return 'var(--text-muted)';
   };
 

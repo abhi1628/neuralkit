@@ -16,7 +16,7 @@ export default function RoadmapDetail() {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#34d399' : '#047857';
+  const ac = isDark ? '#ffc933' : '#1746a2';
   
   const bgPrimary = 'var(--bg-primary)';
   const bgSecondary = 'var(--bg-secondary)';
@@ -96,11 +96,11 @@ export default function RoadmapDetail() {
           onClick={() => navigate('/roadmaps')} 
           style={{ 
             marginTop: '20px', 
-            background: 'var(--shelf)', 
+            background: 'var(--cta)', 
             border: 'none', 
             borderRadius: '4px', 
             padding: '10px 24px', 
-            color: 'var(--bg-primary)', 
+            color: '#fff', 
             fontWeight: 700, 
             cursor: 'pointer' 
           }}
@@ -460,7 +460,7 @@ export default function RoadmapDetail() {
               
               <div style={{ 
                 paddingLeft: '8px', 
-                borderLeft: `2px solid ${isDark ? 'rgba(52,211,153,0.25)' : 'rgba(4,120,87,0.2)'}`, 
+                borderLeft: `2px solid ${isDark ? 'rgba(130,170,255,0.25)' : 'rgba(27,79,160,0.2)'}`, 
                 marginLeft: '18px'
               }}>
                 {phase.why && (
@@ -558,10 +558,10 @@ export default function RoadmapDetail() {
                             fontSize: '0.86rem',
                             color: ac,
                             textDecoration: 'none',
-                            background: isDark ? 'rgba(52,211,153,0.1)' : 'rgba(4,120,87,0.06)',
+                            background: isDark ? 'rgba(130,170,255,0.1)' : 'rgba(27,79,160,0.06)',
                             padding: '4px 12px',
                             borderRadius: '4px',
-                            border: `1px solid ${isDark ? 'rgba(52,211,153,0.2)' : 'rgba(4,120,87,0.12)'}`
+                            border: `1px solid ${isDark ? 'rgba(130,170,255,0.2)' : 'rgba(27,79,160,0.12)'}`
                           }}
                         >
                           {res.name}{/^https?:/.test(res.url) ? '' : ''}
@@ -575,7 +575,7 @@ export default function RoadmapDetail() {
                   <div style={{
                     marginTop: '14px', padding: '12px 16px', borderRadius: '4px',
                     background: 'var(--accent-light)',
-                    border: `1px solid ${isDark ? 'rgba(52,211,153,0.18)' : 'rgba(4,120,87,0.12)'}`
+                    border: `1px solid ${isDark ? 'rgba(130,170,255,0.18)' : 'rgba(27,79,160,0.12)'}`
                   }}>
                     <div style={{ fontSize: '0.82rem', color: ac, fontFamily: 'inherit', marginBottom: '4px', letterSpacing: 0 }}>
                       BUILD THIS
@@ -631,7 +631,7 @@ export default function RoadmapDetail() {
             padding: '24px', 
             background: 'var(--accent-light)', 
             borderRadius: '4px', 
-            border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.1)'}` 
+            border: `1px solid ${isDark ? 'rgba(130,170,255,0.15)' : 'rgba(27,79,160,0.1)'}` 
           }}>
             <div style={{ 
               fontFamily: 'inherit', 
@@ -733,11 +733,11 @@ export default function RoadmapDetail() {
             <button
               onClick={handleDownloadImage}
               style={{
-                background: 'var(--shelf)',
+                background: 'var(--cta)',
                 border: 'none',
                 borderRadius: '4px',
                 padding: '12px 28px',
-                color: 'var(--bg-primary)',
+                color: '#fff',
                 fontWeight: 700,
                 fontSize: '0.9rem',
                 cursor: 'pointer',

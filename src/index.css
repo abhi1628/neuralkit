@@ -32,8 +32,8 @@ code {
   font-size: 0.85em;
   padding: 2px 6px;
   border-radius: 4px;
-  background: var(--bg-tertiary, #eef3f1);
-  color: var(--text-primary, #0f1a17);
+  background: var(--bg-tertiary, #e9eef8);
+  color: var(--text-primary, #0d1430);
 }
 
 /* Code inside a code block: the block already has its own dark background and colours. */

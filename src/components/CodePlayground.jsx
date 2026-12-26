@@ -64,7 +64,7 @@ function tokens(d) {
     acSoft: 'var(--accent-light)',
     acLine: 'var(--accent)',
     onAc: 'var(--bg-primary)',
-    good: d ? '#34d399' : '#047857',
+    good: d ? '#47cd89' : '#067647',
     bad: d ? '#ff6b6b' : '#dc2626',
     warn: d ? '#fb923c' : '#b45309',
     info: d ? '#60a5fa' : '#2563eb',
@@ -78,7 +78,7 @@ function Btn({ tk, children, onClick, disabled, kind = 'soft', title, style, 'ar
   const kinds = {
     soft: { background: tk.soft, border: `1px solid ${tk.line}`, color: tk.sub },
     accent: { background: tk.acSoft, border: `1px solid ${tk.acLine}`, color: tk.ac },
-    primary: { background: tk.grad, border: 'none', color: tk.onAc, fontWeight: 600 },
+    primary: { background: 'var(--cta)', border: 'none', color: '#fff', fontWeight: 600 },
     danger: { background: 'transparent', border: `1px solid ${tk.bad}66`, color: tk.bad },
     good: { background: `${tk.good}1f`, border: `1px solid ${tk.good}66`, color: tk.good },
   };
@@ -308,7 +308,7 @@ export default function CodePlayground() {
           <div style={{ position: 'relative' }}>
             <Btn tk={tk} kind="accent" onClick={() => setMenu(menu === 'examples' ? '' : 'examples')} aria-label="Examples">Examples</Btn>
             {menu === 'examples' && (
-              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 230, maxWidth: '85vw', background: tk.d ? '#13221e' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 4, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
+              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 230, maxWidth: '85vw', background: tk.d ? '#131d40' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 4, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
                 {examples.map((ex) => (
                   <button key={ex.title} type="button" onClick={() => loadExample(ex)} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', color: tk.text, padding: '9px 10px', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.9rem' }}>
                     {ex.title}{ex.stdin ? <span style={{ color: tk.mute, fontSize: '0.86rem' }}>  · uses input</span> : null}
@@ -323,7 +323,7 @@ export default function CodePlayground() {
             <div style={{ position: 'relative' }}>
               <Btn tk={tk} onClick={() => setMenu(menu === 'more' ? '' : 'more')} aria-expanded={menu === 'more'} aria-label="More actions">More ▾</Btn>
               {menu === 'more' && (
-                <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 210, background: tk.d ? '#13221e' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 4, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6, display: 'grid', gap: 2 }}>
+                <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30, minWidth: 210, background: tk.d ? '#131d40' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 4, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6, display: 'grid', gap: 2 }}>
                   {[
                     ['Larger text', () => { const n = Math.min(22, fontSize + 1); setFontSize(n); lsSet(LS.fs, n); }],
                     ['Smaller text', () => { const n = Math.max(11, fontSize - 1); setFontSize(n); lsSet(LS.fs, n); }],
@@ -350,7 +350,7 @@ export default function CodePlayground() {
           <div style={{ position: narrow ? 'static' : 'relative' }}>
             {!narrow && <Btn tk={tk} kind={recent.length ? 'accent' : 'soft'} onClick={() => setMenu(menu === 'history' ? '' : 'history')} title="Recent runs">History{recent.length ? ` (${recent.length})` : ''}</Btn>}
             {menu === 'history' && (
-              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 30, width: 300, maxWidth: '85vw', ...(narrow ? { left: 0, width: 'auto', maxWidth: 'none' } : {}), maxHeight: 360, overflowY: 'auto', background: tk.d ? '#13221e' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 4, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
+              <div style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, zIndex: 30, width: 300, maxWidth: '85vw', ...(narrow ? { left: 0, width: 'auto', maxWidth: 'none' } : {}), maxHeight: 360, overflowY: 'auto', background: tk.d ? '#131d40' : '#fff', border: `1px solid ${tk.line}`, borderRadius: 4, boxShadow: '0 12px 40px rgba(0,0,0,0.35)', padding: 6 }}>
                 {recent.length === 0 && <div style={{ padding: 12, color: tk.mute, fontSize: '0.9rem' }}>No runs yet.</div>}
                 {recent.length > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 8px 8px', borderBottom: `1px solid ${tk.line}` }}><span style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.ac, textTransform: 'none', letterSpacing: 0 }}>Recent runs</span><button type="button" onClick={clearHistory} style={{ background: 'none', border: 'none', color: tk.bad, fontSize: '0.82rem', cursor: 'pointer', fontFamily: 'inherit' }}>Clear</button></div>}
                 {recent.map((e) => (

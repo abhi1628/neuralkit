@@ -82,7 +82,7 @@ async function selfValidate(pattern, flags, testCases) {
 export default function RegexTool() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#34d399' : '#047857';
+  const ac = isDark ? '#ffc933' : '#1746a2';
 
   // ── Tabs ──
   const [tab, setTab] = useState('generate'); // 'generate' | 'test'
@@ -301,8 +301,8 @@ CRITICAL RULES:
     }
     const parts = [];
     let lastIndex = 0;
-    const matchColor = isDark ? 'rgba(52,211,153,0.35)' : 'rgba(4,120,87,0.18)';
-    const matchBorder = isDark ? 'rgba(52,211,153,0.6)' : 'rgba(4,120,87,0.4)';
+    const matchColor = isDark ? 'rgba(130,170,255,0.35)' : 'rgba(27,79,160,0.18)';
+    const matchBorder = isDark ? 'rgba(130,170,255,0.6)' : 'rgba(27,79,160,0.4)';
 
     matches.forEach((match, idx) => {
       if (match.index > lastIndex) {
@@ -357,11 +357,11 @@ CRITICAL RULES:
   };
 
   const btnPrimary = {
-    background: 'var(--shelf)',
+    background: 'var(--cta)',
     border: 'none',
     borderRadius: '4px',
     padding: '10px 22px',
-    color: 'var(--bg-primary)',
+    color: '#fff',
     fontWeight: 700,
     fontSize: '0.9rem',
     cursor: 'pointer',
@@ -416,7 +416,7 @@ CRITICAL RULES:
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: '0.9rem', fontWeight: 700, color: isDark ? '#e8f0ed' : '#065f46', marginBottom: '3px', lineHeight: 1.4 }}>
+        <div style={{ fontSize: '0.9rem', fontWeight: 700, color: isDark ? '#e8ecf7' : '#0f337c', marginBottom: '3px', lineHeight: 1.4 }}>
           Want to master regex deeply?
         </div>
         <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -662,7 +662,7 @@ CRITICAL RULES:
               </label>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                 {FLAG_OPTIONS.map((f) => (
-                  <label key={f.key} title={f.desc} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', background: flags[f.key] ? (isDark ? 'rgba(52,211,153,0.2)' : 'rgba(4,120,87,0.1)') : 'var(--bg-secondary)', border: `1px solid ${flags[f.key] ? ac : 'var(--border-medium)'}`, borderRadius: '4px', cursor: 'pointer', fontSize: '0.86rem', color: flags[f.key] ? ac : 'var(--text-secondary)', fontFamily: 'inherit', fontWeight: flags[f.key] ? 700 : 400 }}>
+                  <label key={f.key} title={f.desc} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', background: flags[f.key] ? (isDark ? 'rgba(130,170,255,0.2)' : 'rgba(27,79,160,0.1)') : 'var(--bg-secondary)', border: `1px solid ${flags[f.key] ? ac : 'var(--border-medium)'}`, borderRadius: '4px', cursor: 'pointer', fontSize: '0.86rem', color: flags[f.key] ? ac : 'var(--text-secondary)', fontFamily: 'inherit', fontWeight: flags[f.key] ? 700 : 400 }}>
                     <input type="checkbox" checked={flags[f.key]} onChange={(e) => setFlags(prev => ({ ...prev, [f.key]: e.target.checked }))} style={{ accentColor: ac, cursor: 'pointer' }} />
                     {f.label}
                   </label>
@@ -693,7 +693,7 @@ CRITICAL RULES:
 
           {/* Match Stats */}
           <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap' }}>
-            <div style={{ padding: '8px 14px', background: isDark ? 'rgba(52,211,153,0.1)' : 'rgba(4,120,87,0.08)', borderRadius: '4px', border: `1px solid var(--border-strong)` }}>
+            <div style={{ padding: '8px 14px', background: isDark ? 'rgba(130,170,255,0.1)' : 'rgba(27,79,160,0.08)', borderRadius: '4px', border: `1px solid var(--border-strong)` }}>
               <span style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: ac }}>Matches: </span>
               <span style={{ fontFamily: 'inherit', fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)' }}>{checking ? '…' : matchCount}</span>
             </div>
@@ -766,7 +766,7 @@ CRITICAL RULES:
                     {m.groups?.length > 0 && (
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingLeft: '28px' }}>
                         {m.groups.map((g, gi) => (
-                          <div key={gi} style={{ padding: '4px 8px', background: isDark ? 'rgba(52,211,153,0.08)' : 'rgba(4,120,87,0.06)', borderRadius: '4px', fontSize: '0.86rem', color: 'var(--text-secondary)', fontFamily: 'inherit' }}>
+                          <div key={gi} style={{ padding: '4px 8px', background: isDark ? 'rgba(130,170,255,0.08)' : 'rgba(27,79,160,0.06)', borderRadius: '4px', fontSize: '0.86rem', color: 'var(--text-secondary)', fontFamily: 'inherit' }}>
                             Group {gi + 1}: <span style={{ color: ac }}>{g || '—'}</span>
                           </div>
                         ))}

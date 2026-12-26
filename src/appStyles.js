@@ -5,15 +5,15 @@
 const appStyles = `
   :root {
     color-scheme: light;
-    --bg-primary: #f7f9f8; --bg-secondary: #ffffff; --bg-tertiary: #eef3f1;
-    --bg-elevated: #ffffff; --bg-code: #0f1f1a;
-    --text-primary: #0f1a17; --text-secondary: #334155; --text-muted: #5f6b76; --text-inverse: #ffffff;
-    --accent: #047857; --accent-hover: #065f46; --on-accent: #ffffff;
-    --accent-light: #e7f6ef; --accent-glow: rgba(4,120,87,0.15);
-    --highlight: #c2410c; --highlight-bg: #ffedd5; /* saffron, for badges, ratings and "new" tags — use sparingly */
-    --border-subtle: #e8eeeb; --border-medium: #dbe3df; --border-strong: #c3cec9;
-    --nav-bg: rgba(247,249,248,0.94);
-    --error: #b42318; --error-bg: rgba(180,35,24,0.07); --warning: #b45309; --success: #067647;
+    --bg-primary: #f5f7fc; --bg-secondary: #ffffff; --bg-tertiary: #e9eef8;
+    --bg-elevated: #ffffff; --bg-code: #0f1833;
+    --text-primary: #0d1430; --text-secondary: #36405c; --text-muted: #57607c; --text-inverse: #ffffff;
+    --accent: #1746a2; --accent-hover: #0f337c; --on-accent: #ffffff;
+    --accent-light: #e8eefb; --accent-glow: rgba(27,79,160,0.15);
+    --highlight: #7a5200; --highlight-bg: #fff0c2; /* gold, for badges, ratings and "new" tags — use sparingly */
+    --border-subtle: #e6e9f2; --border-medium: #d8ddeb; --border-strong: #bac3d8;
+    --nav-bg: rgba(245,247,252,0.94);
+    --error: #b42318; --error-bg: rgba(180,35,24,0.07); --warning: #8a5a00; --success: #067647;
     --gradient: var(--accent);
     --gradient-text: var(--accent);
     --glow: none;
@@ -22,14 +22,14 @@ const appStyles = `
   }
   [data-theme="dark"] {
     color-scheme: dark;
-    --bg-primary: #0b1412; --bg-secondary: #111d1a; --bg-tertiary: #172521;
-    --bg-elevated: #172521; --bg-code: #0f1f1a;
-    --text-primary: #e8f0ed; --text-secondary: #c3d0cb; --text-muted: #8fa39b; --text-inverse: #0b1412;
-    --accent: #34d399; --accent-hover: #6ee7b7; --on-accent: #022c22;
-    --accent-light: rgba(52,211,153,0.12); --accent-glow: rgba(52,211,153,0.2);
-    --highlight: #fb923c; --highlight-bg: rgba(251,146,60,0.14);
-    --border-subtle: #182722; --border-medium: #1f332c; --border-strong: #2f4a40;
-    --nav-bg: rgba(11,20,18,0.94);
+    --bg-primary: #0a1024; --bg-secondary: #111937; --bg-tertiary: #1a2449;
+    --bg-elevated: #1a2449; --bg-code: #0f1833;
+    --text-primary: #e8ecf7; --text-secondary: #c2cae0; --text-muted: #98a3c2; --text-inverse: #0a1024;
+    --accent: #ffc933; --accent-hover: #ffdc7a; --on-accent: #1d1500;
+    --accent-light: rgba(130,170,255,0.12); --accent-glow: rgba(130,170,255,0.2);
+    --highlight: #ffc933; --highlight-bg: rgba(255,201,51,0.14);
+    --border-subtle: #182145; --border-medium: #243060; --border-strong: #3a4980;
+    --nav-bg: rgba(10,16,36,0.94);
     --error: #f97066; --error-bg: rgba(249,112,102,0.1); --warning: #fb923c; --success: #47cd89;
   }
 
@@ -64,8 +64,8 @@ const appStyles = `
   /* ── Buttons ───────────────────────────────────────────── */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 4px; padding: 12px 20px; font-size: 0.95rem; font-weight: 600; cursor: pointer; white-space: nowrap; border: 1px solid transparent; text-decoration: none; }
   .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
-  .btn-primary { background: var(--shelf); color: var(--bg-primary); }
-  .btn-primary:hover { background: var(--accent); }
+  .btn-primary { background: var(--cta); color: #fff; }
+  .btn-primary:hover { background: var(--cta-hover); }
   .btn-secondary { background: transparent; color: var(--text-primary); border-color: var(--border-strong); }
   .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -94,8 +94,8 @@ const appStyles = `
   .tool-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
   .tool-textarea-error { border-color: var(--error) !important; }
 
-  .run-btn { background: var(--shelf); border: none; border-radius: 4px; padding: 13px 24px; color: var(--bg-primary); font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s; display: flex; align-items: center; gap: 10px; justify-content: center; }
-  .run-btn:hover { background: var(--accent); }
+  .run-btn { background: var(--cta); border: none; border-radius: 4px; padding: 13px 24px; color: #fff; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s; display: flex; align-items: center; gap: 10px; justify-content: center; }
+  .run-btn:hover { background: var(--cta-hover); }
   .run-btn-disabled { background: var(--bg-tertiary) !important; color: var(--text-muted) !important; cursor: not-allowed !important; box-shadow: none !important; transform: none !important; }
 
   .error-box { background: var(--error-bg); border: 1px solid var(--error); border-radius: 4px; padding: 14px; color: var(--error); font-size: 0.85rem; }
@@ -129,7 +129,7 @@ const appStyles = `
   .new-question-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   .text-link { background: none; border: none; color: var(--accent); cursor: pointer; text-decoration: underline; }
-  .code-editor { background: #0f1f1a; color: #e8f0ed; }
+  .code-editor { background: #0f1833; color: #e8ecf7; }
 
   /* Kept for any component still using the old class name */
   .tool-card-inactive { background: var(--bg-secondary) !important; border-color: var(--border-medium) !important; }
@@ -191,14 +191,14 @@ const appStyles = `
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(4,120,87,0.05), transparent);
+    background: linear-gradient(90deg, transparent, rgba(27,79,160,0.05), transparent);
     transition: left 0.5s;
   }
   .zer0-quick-reply:hover::before {
     left: 100%;
   }
   [data-theme="dark"] .zer0-quick-reply::before {
-    background: linear-gradient(90deg, transparent, rgba(52,211,153,0.08), transparent);
+    background: linear-gradient(90deg, transparent, rgba(130,170,255,0.08), transparent);
   }
   @media (max-width: 768px) {
     .zer0-chat-window {
@@ -235,7 +235,7 @@ const appStyles = `
     background: var(--accent);
   }
   .zer0-chat-window pre {
-    color: #e8f0ed;
+    color: #e8ecf7;
   }
   .zer0-chat-window code {
     font-family: var(--font-mono);
