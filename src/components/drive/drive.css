@@ -1,5 +1,5 @@
 /* Drive Day. Colours come from appStyles.js. The hall ticket has its own two: --dd-paper and --dd-ink. */
-:root { --dd-paper: #ffd23f; --dd-ink: #1b2420; --dd-line: rgba(27, 36, 32, 0.32); }
+:root { --dd-paper: #ffd23f; --dd-ink: #0d1430; --dd-line: rgba(13, 20, 48, 0.32); }
 .dd { overflow-x: clip; min-height: 100vh; background: var(--bg-primary); color: var(--text-primary); padding: 96px 32px 80px; line-height: 1.6; }
 .dd-in { max-width: 1120px; margin: 0 auto; }
 .dd h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; }
@@ -34,13 +34,13 @@
 .dd-ticket .no { font-family: var(--font-mono); letter-spacing: 0.06em; }
 .dd-ticket .who { display: block; font-size: 0.86rem; margin-bottom: 14px; } .dd-ticket p.who strong { font-size: 1.05rem; margin-left: 6px; }
 .dd-ticket .who input { display: block; width: 100%; font-size: 1.05rem; font-weight: 600; color: var(--dd-ink); background: transparent; border: 0; border-bottom: 2px solid var(--dd-ink); border-radius: 0; padding: 6px 0; min-height: 40px; }
-.dd-ticket .who input::placeholder { color: rgba(27, 36, 32, 0.72); font-weight: 400; }
+.dd-ticket .who input::placeholder { color: rgba(13, 20, 48, 0.72); font-weight: 400; }
 .dd-ticket :focus-visible { outline: 3px solid var(--dd-ink); outline-offset: 2px; }
 .dd-ticket table { width: 100%; } .dd-ticket th { text-align: left; font-weight: 500; font-size: 0.86rem; vertical-align: top; padding: 10px 14px 10px 0; white-space: nowrap; width: 1%; } .dd-ticket td { padding: 8px 0 10px; } .dd-ticket tr + tr > * { border-top: 1px solid var(--dd-line); } .dd-ticket td strong { display: block; font-size: 1.05rem; line-height: 1.3; }
 .dd-ticket .go { margin-top: auto; display: block; text-align: center; font: inherit; font-weight: 700; background: var(--dd-ink); color: #fff; border: 0; border-radius: 4px; padding: 13px 14px; min-height: 48px; cursor: pointer; text-decoration: none; }
 .dd-ticket .go:hover { background: #000; } .dd-ticket .go:disabled { opacity: 0.5; }
 .dd-ticket .meter { display: block; height: 8px; border: 1.5px solid var(--dd-ink); border-radius: 5px; margin-top: 8px; overflow: hidden; max-width: 320px; } .dd-ticket .meter i { display: block; height: 100%; background: var(--dd-ink); }
-.dd-stamp { margin-top: auto; align-self: center; width: 104px; height: 104px; border: 4px double #075e43; border-radius: 50%; color: #075e43; display: grid; place-content: center; grid-auto-flow: column; font-size: 2rem; font-weight: 700; transform: rotate(-11deg); }
+.dd-stamp { margin-top: auto; align-self: center; width: 104px; height: 104px; border: 4px double #1746a2; border-radius: 50%; color: #1746a2; display: grid; place-content: center; grid-auto-flow: column; font-size: 2rem; font-weight: 700; transform: rotate(-11deg); }
 .dd-stamp small { font-size: 1rem; align-self: end; padding-bottom: 5px; }
 @media (prefers-reduced-motion: no-preference) { .stamped .dd-stamp { animation: dd-stamp 0.45s 0.25s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; } }
 @keyframes dd-stamp { from { transform: rotate(6deg) scale(2.1); opacity: 0; } }
@@ -91,7 +91,7 @@
 .dd dl > div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; font-size: 0.9rem; padding: 2px 0; } .dd dt { color: var(--text-muted); } .dd dd { font-family: var(--font-mono); overflow-wrap: anywhere; margin: 0; } .dd-ex .res dd { font-weight: 600; }
 .dd-lang { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; } .dd-lang label { font-size: 0.9rem; font-weight: 600; } .dd-lang .dd-link { margin-left: auto; font-size: 0.9rem; }
 .dd-ed { border: 1px solid var(--border-strong); border-radius: 4px; overflow: clip; background: var(--bg-secondary); min-height: 300px; } .dd-ed > p { padding: 16px; }
-.dd-out pre { background: var(--bg-code); color: #e8f0ed; border-radius: 4px; padding: 12px 14px; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow-y: auto; margin: 0 0 12px; }
+.dd-out pre { background: var(--bg-code); color: #e8ecf7; border-radius: 4px; padding: 12px 14px; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow-y: auto; margin: 0 0 12px; }
 .dd-tests { list-style: none; padding: 0 !important; } .dd-tests li { padding: 7px 0; border-top: 1px solid var(--border-medium); font-size: 0.94rem; overflow-wrap: anywhere; } .dd-tests b { font-weight: 600; } .dd-tests .ok b { color: var(--success); } .dd-tests .no b { color: var(--error); } .dd-tests .cmp { display: block; color: var(--text-secondary); }
 
 /* the result */

@@ -28,7 +28,7 @@ export default function BreakItChallenge({ theme }) {
   const { slug } = useParams();
   const navigate = useNavigate();
   const isDark = theme === "dark";
-  const ac = isDark ? "#34d399" : "#047857";
+  const ac = isDark ? "#ffc933" : "#1746a2";
 
   const [hintIndex, setHintIndex] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
@@ -49,7 +49,7 @@ export default function BreakItChallenge({ theme }) {
     return (
       <div style={{ minHeight: "100vh", background: "var(--bg-primary)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
         <div style={{ fontFamily: 'inherit', fontSize: "1.5rem", fontWeight: 700, color: "var(--text-primary)" }}>Challenge not found</div>
-        <button onClick={() => navigate("/breakit")} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "var(--bg-primary)", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>
+        <button onClick={() => navigate("/breakit")} style={{ background: "var(--cta)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>
           All Challenges
         </button>
       </div>
@@ -90,7 +90,7 @@ export default function BreakItChallenge({ theme }) {
       <PageHead back={[{ to: "/breakit", label: "BreakIt" }]} title={challenge.title} color="#6c9400" facts={[challenge.category.name, challenge.level, challenge.time]}>{challenge.description}</PageHead>
       <div style={{ maxWidth: "800px", margin: "0 auto", padding: "36px 24px 80px" }}>
         {(solved || solvedToday) && (
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.25)", borderRadius: "4px", padding: "6px 16px", marginBottom: "24px", fontFamily: 'inherit', fontSize: "0.86rem", color: "var(--accent)" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(130,170,255,0.1)", border: "1px solid rgba(130,170,255,0.25)", borderRadius: "4px", padding: "6px 16px", marginBottom: "24px", fontFamily: 'inherit', fontSize: "0.86rem", color: "var(--accent)" }}>
             {solvedToday ? "Solved today!" : "Solved!"} · Streak: {streak} days
           </div>
         )}
@@ -113,12 +113,12 @@ export default function BreakItChallenge({ theme }) {
               <button onClick={() => navigator.clipboard.writeText(challenge.brokenCode)} style={{ background: "var(--bg-tertiary)", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "6px 14px", color: "var(--text-secondary)", fontFamily: 'inherit', fontSize: "0.86rem", cursor: "pointer" }}>
                 Copy
               </button>
-              <button onClick={openInPlayground} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "6px 18px", color: "var(--bg-primary)", fontFamily: 'inherit', fontSize: "0.86rem", fontWeight: 700, cursor: "pointer" }}>
+              <button onClick={openInPlayground} style={{ background: "var(--cta)", border: "none", borderRadius: "4px", padding: "6px 18px", color: "#fff", fontFamily: 'inherit', fontSize: "0.86rem", fontWeight: 700, cursor: "pointer" }}>
                 ▶ Run in Playground
               </button>
             </div>
           </div>
-          <pre tabIndex={0} style={{ background: "#0f1f1a", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
+          <pre tabIndex={0} style={{ background: "#0f1833", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
             <code>{challenge.brokenCode}</code>
           </pre>
         </div>
@@ -131,7 +131,7 @@ export default function BreakItChallenge({ theme }) {
             {challenge.hints.map((hint, i) => (
               <div key={i} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 {i < hintIndex ? (
-                  <div style={{ background: isDark ? "rgba(52,211,153,0.06)" : "rgba(4,120,87,0.06)", border: `1px solid ${ac}22`, borderRadius: "4px", padding: "14px 18px" }}>
+                  <div style={{ background: isDark ? "rgba(130,170,255,0.06)" : "rgba(27,79,160,0.06)", border: `1px solid ${ac}22`, borderRadius: "4px", padding: "14px 18px" }}>
                     <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: ac, marginBottom: "6px" }}>
                       Hint {i + 1} / {challenge.hints.length}
                     </div>
@@ -140,7 +140,7 @@ export default function BreakItChallenge({ theme }) {
                     </div>
                   </div>
                 ) : i === hintIndex ? (
-                  <button onClick={() => setHintIndex(i + 1)} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.08)", border: `1px dashed ${ac}44`, borderRadius: "4px", padding: "14px 18px", color: ac, fontFamily: 'inherit', fontSize: "0.9rem", cursor: "pointer", textAlign: "left", width: "100%" }}>
+                  <button onClick={() => setHintIndex(i + 1)} style={{ background: isDark ? "rgba(130,170,255,0.08)" : "rgba(27,79,160,0.08)", border: `1px dashed ${ac}44`, borderRadius: "4px", padding: "14px 18px", color: ac, fontFamily: 'inherit', fontSize: "0.9rem", cursor: "pointer", textAlign: "left", width: "100%" }}>
                     Show hint {i + 1} / {challenge.hints.length}
                   </button>
                 ) : (
@@ -154,7 +154,7 @@ export default function BreakItChallenge({ theme }) {
         </div>
 
         <div style={{ marginBottom: "32px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
-          <button onClick={handleSolve} disabled={solved} style={{ background: solved ? "var(--accent-light)" : "var(--shelf)", border: "none", borderRadius: "4px", padding: "14px 32px", color: solved ? "var(--accent)" : "var(--bg-primary)", fontFamily: 'inherit', fontWeight: 700, fontSize: "0.9rem", cursor: solved ? "default" : "pointer", transition: "all 0.2s" }}>
+          <button onClick={handleSolve} disabled={solved} style={{ background: solved ? "var(--accent-light)" : "var(--cta)", border: "none", borderRadius: "4px", padding: "14px 32px", color: solved ? "var(--accent)" : "#fff", fontFamily: 'inherit', fontWeight: 700, fontSize: "0.9rem", cursor: solved ? "default" : "pointer", transition: "all 0.2s" }}>
             {solved ? "Solved" : "I found the bug"}
           </button>
           <button onClick={() => setShowSolution(!showSolution)} style={{ background: "transparent", border: `1px solid ${showSolution ? "#f87171" : ac}44`, borderRadius: "4px", padding: "14px 32px", color: showSolution ? "var(--error)" : ac, fontFamily: 'inherit', fontWeight: 700, fontSize: "0.9rem", cursor: "pointer" }}>
@@ -167,11 +167,11 @@ export default function BreakItChallenge({ theme }) {
             <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: "var(--accent)", letterSpacing: 0, textTransform: 'none', marginBottom: "12px" }}>
               The repair
             </div>
-            <pre tabIndex={0} style={{ background: "#0f1f1a", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left", marginBottom: "20px" }}>
+            <pre tabIndex={0} style={{ background: "#0f1833", border: "1px solid rgba(130,170,255,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left", marginBottom: "20px" }}>
               <code>{challenge.solution}</code>
             </pre>
             
-            <div style={{ background: "var(--accent-light)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px", padding: "20px 24px" }}>
+            <div style={{ background: "var(--accent-light)", border: "1px solid rgba(130,170,255,0.2)", borderRadius: "4px", padding: "20px 24px" }}>
               <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: "var(--accent)", letterSpacing: 0, textTransform: 'none', marginBottom: "12px" }}>
                 Explanation
               </div>
@@ -182,7 +182,7 @@ export default function BreakItChallenge({ theme }) {
           </div>
         )}
 
-        <div style={{ marginBottom: "40px", background: isDark ? "rgba(52,211,153,0.04)" : "rgba(4,120,87,0.05)", border: `1px solid ${ac}22`, borderRadius: "4px", padding: "24px 28px", textAlign: "center" }}>
+        <div style={{ marginBottom: "40px", background: isDark ? "rgba(130,170,255,0.04)" : "rgba(27,79,160,0.05)", border: `1px solid ${ac}22`, borderRadius: "4px", padding: "24px 28px", textAlign: "center" }}>
   <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: ac, letterSpacing: 0, textTransform: 'none', marginBottom: "10px" }}>
     The Lesson
   </div>
@@ -218,7 +218,7 @@ export default function BreakItChallenge({ theme }) {
             })}
           </div>
           {nextChallenge && (
-            <button onClick={() => navigate(`/breakit/${nextChallenge.slug}`)} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "12px 24px", color: "var(--bg-primary)", fontFamily: 'inherit', fontWeight: 700, fontSize: "0.9rem", cursor: "pointer" }}>
+            <button onClick={() => navigate(`/breakit/${nextChallenge.slug}`)} style={{ background: "var(--cta)", border: "none", borderRadius: "4px", padding: "12px 24px", color: "#fff", fontFamily: 'inherit', fontWeight: 700, fontSize: "0.9rem", cursor: "pointer" }}>
               Next: {nextChallenge.title}
             </button>
           )}

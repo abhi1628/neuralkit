@@ -22,7 +22,7 @@ export default function HomeCode() {
   const [lang, setLang] = useState(() => { const l = get(LAST); return ORDER.includes(l) ? l : 'python'; });
   const [prog, setProg] = useState(() => open(lang)), [run, setRun] = useState({ state: 'idle' }), [status, setStatus] = useState('');
   const ta = useRef(null), turn = useRef(0);
-  const tk = useMemo(() => ({ d: dark, text: dark ? '#ffffff' : '#14201c', mute: dark ? '#8fa39b' : '#5f6b76', line: dark ? '#2f4a40' : '#d5ddd9', editor: dark ? '#0e1916' : '#ffffff', mono: 'var(--font-mono)' }), [dark]);
+  const tk = useMemo(() => ({ d: dark, text: dark ? '#ffffff' : '#0d1430', mute: dark ? '#98a3c2' : '#57607c', line: dark ? '#3a4980' : '#d5ddd9', editor: dark ? '#0e1630' : '#ffffff', mono: 'var(--font-mono)' }), [dark]);
   const name = LANGUAGES.find((x) => x.value === lang).label;
 
   const save = (p) => { put(KEY(lang), { cases: [], ...get(KEY(lang)), code: p.code, stdin: p.stdin }); put(LAST, lang); };

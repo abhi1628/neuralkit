@@ -256,13 +256,13 @@ function DocumentTool({ prompt, filename, icon, label }) {
                 />
                 <button
                   onClick={askFollowUp} disabled={qaLoading || !followUpQuestion.trim()}
-                  style={{ background: qaLoading || !followUpQuestion.trim() ? 'var(--bg-tertiary)' : 'var(--shelf)', border: 'none', borderRadius: '4px', padding: '12px 24px', color: qaLoading || !followUpQuestion.trim() ? 'var(--text-muted)' : 'var(--bg-primary)', fontWeight: 700, fontSize: '0.9rem', cursor: qaLoading || !followUpQuestion.trim() ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: '8px' }}
+                  style={{ background: qaLoading || !followUpQuestion.trim() ? 'var(--bg-tertiary)' : 'var(--cta)', border: 'none', borderRadius: '4px', padding: '12px 24px', color: qaLoading || !followUpQuestion.trim() ? 'var(--text-muted)' : '#fff', fontWeight: 700, fontSize: '0.9rem', cursor: qaLoading || !followUpQuestion.trim() ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: '8px' }}
                 >
                   {qaLoading ? <><span className="spinner" style={{ width: '12px', height: '12px' }} />Searching...</> : 'Ask'}
                 </button>
               </div>
               {qaAnswer && (
-                <div style={{ marginTop: '16px', background: isDark ? 'rgba(52,211,153,0.04)' : 'rgba(4,120,87,0.04)', border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.15)'}`, borderRadius: '4px', padding: '20px', fontSize: '0.9rem', lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                <div style={{ marginTop: '16px', background: isDark ? 'rgba(130,170,255,0.04)' : 'rgba(27,79,160,0.04)', border: `1px solid ${isDark ? 'rgba(130,170,255,0.15)' : 'rgba(27,79,160,0.15)'}`, borderRadius: '4px', padding: '20px', fontSize: '0.9rem', lineHeight: 1.75, color: 'var(--text-secondary)' }}>
                   <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: ac, marginBottom: '12px', letterSpacing: 0 }}>ANSWER WITH CITATIONS</div>
                   {qaAnswer.split('\n').map((line, i) => <div key={i} style={{ marginBottom: line.trim() === '' ? '12px' : '6px' }}>{line}</div>)}
                 </div>

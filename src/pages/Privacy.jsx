@@ -7,22 +7,22 @@ function Linked({ text }) {
   const parts = text.split(/(https:\/\/[^\s)]*[^\s).,;:!?])/g)   // a sentence's closing full stop is not part of the link;
   return parts.map((p, i) =>
     p.startsWith("https://")
-      ? <a key={i} href={p} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent, #047857)", overflowWrap: "anywhere" }}>{p.replace(/^https:\/\//, "")}</a>
+      ? <a key={i} href={p} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent, #1746a2)", overflowWrap: "anywhere" }}>{p.replace(/^https:\/\//, "")}</a>
       : <span key={i}>{p}</span>
   );
 }
 
 export default function Privacy() {
-  const text1 = "var(--text-primary, #0f1a17)";
-  const text2 = "var(--text-secondary, #334155)";
-  const text3 = "var(--text-muted, #5f6b76)";
-  const line = "var(--border-medium, #dbe3df)";
+  const text1 = "var(--text-primary, #0d1430)";
+  const text2 = "var(--text-secondary, #36405c)";
+  const text3 = "var(--text-muted, #57607c)";
+  const line = "var(--border-medium, #d8ddeb)";
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg-primary, #f7f9f8)", color: text1 }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-primary, #f5f7fc)", color: text1 }}>
       <main style={{ maxWidth: "760px", margin: "0 auto", padding: "52px 24px 80px" }}>
 
-        <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--accent, #047857)", marginBottom: "8px" }}>Legal</div>
+        <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--accent, #1746a2)", marginBottom: "8px" }}>Legal</div>
         <h1 style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.15, margin: "0 0 8px" }}>Privacy Policy</h1>
         <p style={{ fontSize: "0.88rem", color: text3, margin: "0 0 32px" }}>Last updated: {UPDATED}</p>
 
@@ -45,7 +45,7 @@ export default function Privacy() {
         <section style={{ marginBottom: "28px" }}>
           <h2 style={{ fontSize: "1.15rem", fontWeight: 600, margin: "0 0 10px" }}>10. Contact</h2>
           <p style={{ fontSize: "0.95rem", lineHeight: 1.75, color: text2, margin: 0 }}>
-            For anything about your data, email <a href={`mailto:${CONTACT}`} style={{ color: "var(--accent, #047857)" }}>{CONTACT}</a>.
+            For anything about your data, email <a href={`mailto:${CONTACT}`} style={{ color: "var(--accent, #1746a2)" }}>{CONTACT}</a>.
           </p>
         </section>
 

@@ -23,7 +23,7 @@ export default function Code({ c, ps, run, save, onEnd }) {
   const [now, setNow] = useState(run.start), [busy, setBusy] = useState(''), [out, setOut] = useState({}), [ask, setAsk] = useState(false), live = useRef(run), outBox = useRef(null), [touch] = useState(() => window.matchMedia?.('(pointer: coarse)').matches);
   useEffect(() => { live.current = run; }, [run]);
   const end = run.start + c.min * 60000, left = end - now, res = out[p.id];
-  const tk = useMemo(() => ({ d: dark, text: dark ? '#e8f0ed' : '#0f1a17', mute: dark ? '#8fa39b' : '#5f6b76', line: dark ? '#2f4a40' : '#c3cec9', soft: dark ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.04)', editor: dark ? '#0e1916' : '#ffffff', bad: dark ? '#ff6b6b' : '#dc2626', mono: 'var(--font-mono)' }), [dark]);
+  const tk = useMemo(() => ({ d: dark, text: dark ? '#e8ecf7' : '#0d1430', mute: dark ? '#98a3c2' : '#57607c', line: dark ? '#3a4980' : '#bac3d8', soft: dark ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.04)', editor: dark ? '#0e1630' : '#ffffff', bad: dark ? '#ff6b6b' : '#dc2626', mono: 'var(--font-mono)' }), [dark]);
   useEffect(() => { const t = setInterval(() => { const n = Date.now(); if (n >= end) onEnd(live.current); else setNow(n); }, 500); return () => clearInterval(t); }, [end, onEnd]);
   const put = (id, x) => { const r = live.current, n = { ...r, code: { ...r.code, [id]: { ...(r.code[id] || {}), ...x } } }; live.current = n; save(n); };
   const go = async (examples) => {

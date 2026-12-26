@@ -30,7 +30,7 @@ function renderContent(block, i, theme) {
   const isDark = theme === "dark";
   const text   = "var(--text-secondary)";
   const muted  = "var(--text-secondary)";
-  const ac = isDark ? "#34d399" : "#047857";
+  const ac = isDark ? "#ffc933" : "#1746a2";
   const border = "var(--border-medium)";
 
   switch (block.type) {
@@ -42,7 +42,7 @@ function renderContent(block, i, theme) {
             {Array.isArray(block.headers) && (
               <thead>
                 <tr>{block.headers.map((h, k) => (
-                  <th key={k} style={{ padding: "10px 12px", textAlign: "left", background: isDark ? "rgba(255,255,255,0.04)" : "#eef3f1", color: isDark ? "#e8f0ed" : "#0f1a17", borderBottom: `2px solid ${border}`, fontWeight: 600 }}>{h}</th>
+                  <th key={k} style={{ padding: "10px 12px", textAlign: "left", background: isDark ? "rgba(255,255,255,0.04)" : "#e9eef8", color: isDark ? "#e8ecf7" : "#0d1430", borderBottom: `2px solid ${border}`, fontWeight: 600 }}>{h}</th>
                 ))}</tr>
               </thead>
             )}
@@ -64,7 +64,7 @@ function renderContent(block, i, theme) {
             <thead>
               <tr>
                 {(block.headers || ["Version","Released","Status","Key Highlights"]).map(h => (
-                  <th key={h} style={{ padding: "10px 14px", textAlign: "left", background: isDark ? "#1f2937" : "#f0fdfa", color: ac, borderBottom: `2px solid ${ac}33`, whiteSpace: "nowrap" }}>{h}</th>
+                  <th key={h} style={{ padding: "10px 14px", textAlign: "left", background: isDark ? "#1f2937" : "#e8eefb", color: ac, borderBottom: `2px solid ${ac}33`, whiteSpace: "nowrap" }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -74,7 +74,7 @@ function renderContent(block, i, theme) {
                   <td style={{ padding: "10px 14px", color: ac, fontWeight: 700, borderBottom: `1px solid ${border}`, whiteSpace: "nowrap" }}>{row.version}</td>
                   <td style={{ padding: "10px 14px", color: text, borderBottom: `1px solid ${border}`, whiteSpace: "nowrap" }}>{row.released}</td>
                   <td style={{ padding: "10px 14px", borderBottom: `1px solid ${border}`, whiteSpace: "nowrap" }}>
-                    <span style={{ background: row.status.includes("Current") ? "rgba(52,211,153,0.12)" : row.status.includes("Active") ? "rgba(52,211,153,0.08)" : "rgba(255,255,255,0.05)", border: `1px solid ${row.status.includes("Current") ? "rgba(52,211,153,0.3)" : row.status.includes("Active") ? `${ac}33` : "rgba(255,255,255,0.1)"}`, borderRadius: "4px", padding: "2px 10px", fontSize: "0.82rem", color: row.status.includes("Current") ? "var(--accent)" : row.status.includes("Active") ? ac : muted }}>{row.status}</span>
+                    <span style={{ background: row.status.includes("Current") ? "rgba(130,170,255,0.12)" : row.status.includes("Active") ? "rgba(130,170,255,0.08)" : "rgba(255,255,255,0.05)", border: `1px solid ${row.status.includes("Current") ? "rgba(130,170,255,0.3)" : row.status.includes("Active") ? `${ac}33` : "rgba(255,255,255,0.1)"}`, borderRadius: "4px", padding: "2px 10px", fontSize: "0.82rem", color: row.status.includes("Current") ? "var(--accent)" : row.status.includes("Active") ? ac : muted }}>{row.status}</span>
                   </td>
                   <td style={{ padding: "10px 14px", color: text, borderBottom: `1px solid ${border}`, lineHeight: 1.5 }}>{row.highlight}</td>
                 </tr>
@@ -94,11 +94,11 @@ function renderContent(block, i, theme) {
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <div style={{ minWidth: 0 }}>
               <div style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px 4px 0 0", padding: "7px 14px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", color: "var(--error)" }}>✗ {block.before.version}</div>
-              <pre tabIndex={0} style={{ background: "#0f1f1a", border: "1px solid rgba(248,113,113,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.before.code}</code></pre>
+              <pre tabIndex={0} style={{ background: "#0f1833", border: "1px solid rgba(248,113,113,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.before.code}</code></pre>
             </div>
             <div style={{ minWidth: 0 }}>
-              <div style={{ background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px 4px 0 0", padding: "7px 14px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", color: "var(--accent)" }}>✓ {block.after.version}</div>
-              <pre tabIndex={0} style={{ background: "#0f1f1a", border: "1px solid rgba(52,211,153,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.after.code}</code></pre>
+              <div style={{ background: "rgba(130,170,255,0.08)", border: "1px solid rgba(130,170,255,0.2)", borderRadius: "4px 4px 0 0", padding: "7px 14px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", color: "var(--accent)" }}>✓ {block.after.version}</div>
+              <pre tabIndex={0} style={{ background: "#0f1833", border: "1px solid rgba(130,170,255,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.after.code}</code></pre>
             </div>
           </div>
         </div>
@@ -133,7 +133,7 @@ function renderContent(block, i, theme) {
 
     case "callout":
       return (
-        <div key={i} style={{ background: isDark ? "rgba(52,211,153,0.06)" : "rgba(4,120,87,0.06)", borderLeft: `3px solid ${calloutColor(block.icon, ac)}`, borderRadius: "0 4px 4px 0", padding: "16px 20px", margin: "28px 0" }}>
+        <div key={i} style={{ background: isDark ? "rgba(130,170,255,0.06)" : "rgba(27,79,160,0.06)", borderLeft: `3px solid ${calloutColor(block.icon, ac)}`, borderRadius: "0 4px 4px 0", padding: "16px 20px", margin: "28px 0" }}>
           <p style={{ fontSize: "0.92rem", color: text, lineHeight: 1.75, margin: 0 }}>{block.text}</p>
         </div>
       );
@@ -143,7 +143,7 @@ function renderContent(block, i, theme) {
         <div key={i} style={{ margin: "24px 0", display: "flex", flexDirection: "column", gap: "10px" }}>
           {block.items.map((item, j) => (
             <div key={j} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-              <div style={{ background: "var(--accent-light)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
+              <div style={{ background: "var(--accent-light)", border: "1px solid rgba(130,170,255,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
                 <span style={{ color: "var(--accent)", fontWeight: 700 }}>✓ </span>{item.do}
               </div>
               <div style={{ background: isDark ? "rgba(248,113,113,0.06)" : "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
@@ -188,7 +188,7 @@ function renderContent(block, i, theme) {
             <div style={{ fontSize: "0.82rem", fontFamily: 'inherit', color: "var(--error)", marginBottom: "6px", letterSpacing: 0 }}>✗ WEAK</div>
             <div style={{ fontSize: "0.9rem", color: text, lineHeight: 1.65, textAlign: "left" }}>{block.bad}</div>
           </div>
-          <div style={{ background: "rgba(52,211,153,0.06)", padding: "12px 16px" }}>
+          <div style={{ background: "rgba(130,170,255,0.06)", padding: "12px 16px" }}>
             <div style={{ fontSize: "0.82rem", fontFamily: 'inherit', color: "var(--accent)", marginBottom: "6px", letterSpacing: 0 }}>✓ STRONG</div>
             <div style={{ fontSize: "0.9rem", color: text, lineHeight: 1.65, textAlign: "left" }}>{block.good}</div>
           </div>
@@ -212,7 +212,7 @@ function renderContent(block, i, theme) {
 
     case "checklist":
       return (
-        <div key={i} style={{ margin: "24px 0", background: isDark ? "rgba(52,211,153,0.03)" : "rgba(4,120,87,0.04)", border: `1px solid ${ac}22`, borderRadius: "4px", padding: "20px 22px" }}>
+        <div key={i} style={{ margin: "24px 0", background: isDark ? "rgba(130,170,255,0.03)" : "rgba(27,79,160,0.04)", border: `1px solid ${ac}22`, borderRadius: "4px", padding: "20px 22px" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {block.items.map((item, j) => (
               <div key={j} style={{ display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
@@ -226,7 +226,7 @@ function renderContent(block, i, theme) {
     case "cta":
       return (
         <div key={i} style={{ margin: "32px 0", textAlign: "center" }}>
-          <a href={block.href} style={{ display: "inline-block", background: "var(--shelf)", color: "var(--bg-primary)", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "4px", textDecoration: "none", fontFamily: 'inherit' }}>{block.text}</a>
+          <a href={block.href} style={{ display: "inline-block", background: "var(--cta)", color: "#fff", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "4px", textDecoration: "none", fontFamily: 'inherit' }}>{block.text}</a>
           {block.note && <div style={{ marginTop: "10px", fontSize: "0.86rem", color: muted, fontFamily: 'inherit' }}>{block.note}</div>}
         </div>
       );
@@ -240,7 +240,7 @@ function renderContent(block, i, theme) {
 function BlogComments({ slug, theme }) {
   const isDark = theme === "dark";
   const LIKE_KEY = `zeroapi_liked_${slug}`;
-  const ac       = isDark ? "#34d399" : "#047857";
+  const ac       = isDark ? "#ffc933" : "#1746a2";
 
   // Init liked from localStorage instantly — no flash on refresh
   const [liked, setLiked] = useState(() => {
@@ -513,13 +513,13 @@ function BlogComments({ slug, theme }) {
                 alignSelf: "flex-start",
                 background: submitting || !message.trim()
                   ? "var(--bg-tertiary)"
-                  : "var(--shelf)",
+                  : "var(--cta)",
                 border: "none",
                 borderRadius: "4px",
                 padding: "10px 24px",
                 color: submitting || !message.trim()
                   ? "var(--text-muted)"
-                  : "var(--bg-primary)",
+                  : "#fff",
                 fontFamily: 'inherit',
                 fontWeight: 700,
                 fontSize: "0.9rem",
@@ -639,7 +639,7 @@ export function BlogPost({ theme }) {
     return (
       <div style={{ minHeight: "100vh", background: "var(--bg-primary)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
         <div style={{ fontFamily: 'inherit', fontSize: "1.5rem", fontWeight: 700, color: "var(--text-primary)" }}>Article not found</div>
-        <button onClick={() => navigate("/learn")} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "var(--bg-primary)", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>Back to Learn</button>
+        <button onClick={() => navigate("/learn")} style={{ background: "var(--cta)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>Back to Learn</button>
       </div>
     );
   }

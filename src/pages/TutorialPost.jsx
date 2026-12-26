@@ -120,7 +120,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
         <div key={i} style={{ margin: "24px 0", display: "flex", flexDirection: "column", gap: "10px" }}>
           {block.items.map((item, j) => (
             <div key={j} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-              <div style={{ background: "var(--accent-light)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
+              <div style={{ background: "var(--accent-light)", border: "1px solid rgba(130,170,255,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
                 <span style={{ color: "var(--accent)", fontWeight: 700 }}>✓ </span>{item.do}
               </div>
               <div style={{ background: isDark ? "rgba(248,113,113,0.06)" : "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
@@ -174,7 +174,7 @@ function renderContent(block, i, theme, seriesColor = "#10b981") {
     case "cta":
       return (
         <div key={i} style={{ margin: "32px 0", textAlign: "center" }}>
-          <a href={block.href} style={{ display: "inline-block", background: "var(--shelf)", color: "var(--bg-primary)", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "4px", textDecoration: "none", fontFamily: 'inherit' }}>{block.text}</a>
+          <a href={block.href} style={{ display: "inline-block", background: "var(--cta)", color: "#fff", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "4px", textDecoration: "none", fontFamily: 'inherit' }}>{block.text}</a>
           {block.note && <div style={{ marginTop: "10px", fontSize: "0.86rem", color: muted, fontFamily: 'inherit' }}>{block.note}</div>}
         </div>
       );
@@ -292,7 +292,7 @@ export default function TutorialPost({ theme }) {
     return (
       <div style={{ minHeight: "100vh", background: "var(--bg-primary)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
         <div style={{ fontFamily: 'inherit', fontSize: "1.5rem", fontWeight: 700, color: "var(--text-primary)" }}>{error}</div>
-        <button onClick={() => navigate("/tutorials")} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "var(--bg-primary)", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>
+        <button onClick={() => navigate("/tutorials")} style={{ background: "var(--cta)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>
           All Tutorials
         </button>
       </div>

@@ -11,7 +11,7 @@ function formatMarkdown(text) {
   return text
     .replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight:700">$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/`(.+?)`/g, '<code style="background:rgba(4,120,87,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;">$1</code>')
+    .replace(/`(.+?)`/g, '<code style="background:rgba(27,79,160,0.1);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;">$1</code>')
     .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">$1</a>')
     .replace(/\n/g, '<br/>');
 }
@@ -51,7 +51,7 @@ export default function ChatWidget() {
 
   const handleQuickReply = (text) => { if (isLoading || isLimited) return; sendMessage(text); };
 
-  const ac = isDark ? '#34d399' : '#047857';
+  const ac = isDark ? '#ffc933' : '#1746a2';
   const bg = isDark ? '#0f0f1a' : '#ffffff';
   const border = 'var(--border-medium)';
   const text = 'var(--text-primary)';

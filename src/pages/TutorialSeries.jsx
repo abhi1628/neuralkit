@@ -34,7 +34,7 @@ export default function TutorialSeries({ theme }) {
     return (
       <div style={{ minHeight: "100vh", background: "var(--bg-primary)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
         <div style={{ fontFamily: 'inherit', fontSize: "1.5rem", fontWeight: 700, color: "var(--text-primary)" }}>Series not found</div>
-        <button onClick={() => navigate("/tutorials")} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "var(--bg-primary)", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>All Tutorials</button>
+        <button onClick={() => navigate("/tutorials")} style={{ background: "var(--cta)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>All Tutorials</button>
       </div>
     );
   }
@@ -59,7 +59,7 @@ export default function TutorialSeries({ theme }) {
         return (
           <div key={i} style={{ margin: "24px 0" }}>
             {block.label && <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", color: seriesColor, letterSpacing: 0, marginBottom: "8px", textTransform: 'none', textAlign: "left" }}>{block.label}</div>}
-            <pre tabIndex={0} style={{ background: "#0f1f1a", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
+            <pre tabIndex={0} style={{ background: "#0f1833", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
               <code>{block.code}</code>
             </pre>
           </div>
@@ -77,7 +77,7 @@ export default function TutorialSeries({ theme }) {
           <div key={i} style={{ margin: "24px 0", display: "flex", flexDirection: "column", gap: "10px" }}>
             {block.items.map((item, j) => (
               <div key={j} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-                <div style={{ background: "var(--accent-light)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
+                <div style={{ background: "var(--accent-light)", border: "1px solid rgba(130,170,255,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
                   <span style={{ color: "var(--accent)", fontWeight: 700 }}>✓ </span>{item.do}
                 </div>
                 <div style={{ background: isDark ? "rgba(248,113,113,0.06)" : "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
@@ -131,7 +131,7 @@ export default function TutorialSeries({ theme }) {
       case "cta":
         return (
           <div key={i} style={{ margin: "32px 0", textAlign: "center" }}>
-            <button onClick={() => navigate(block.href)} style={{ display: "inline-block", background: "var(--shelf)", color: "var(--bg-primary)", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "4px", textDecoration: "none", fontFamily: 'inherit', border: "none", cursor: "pointer" }}>{block.text}</button>
+            <button onClick={() => navigate(block.href)} style={{ display: "inline-block", background: "var(--cta)", color: "#fff", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "4px", textDecoration: "none", fontFamily: 'inherit', border: "none", cursor: "pointer" }}>{block.text}</button>
             {block.note && <div style={{ marginTop: "10px", fontSize: "0.86rem", color: muted, fontFamily: 'inherit' }}>{block.note}</div>}
           </div>
         );
@@ -208,7 +208,7 @@ export default function TutorialSeries({ theme }) {
         {/* Start CTA */}
         <div style={{ marginTop: "48px", paddingTop: "32px", borderTop: `1px solid var(--border-medium)` }}>
           <div style={{ textAlign: "center" }}>
-            <button onClick={() => navigate(`/tutorials/${series.slug}/${series.parts[0].slug}`)} style={{ display: "inline-block", background: "var(--shelf)", color: "var(--bg-primary)", fontWeight: 700, fontSize: "1rem", padding: "14px 36px", borderRadius: "4px", textDecoration: "none", fontFamily: 'inherit', border: "none", cursor: "pointer" }}>
+            <button onClick={() => navigate(`/tutorials/${series.slug}/${series.parts[0].slug}`)} style={{ display: "inline-block", background: "var(--cta)", color: "#fff", fontWeight: 700, fontSize: "1rem", padding: "14px 36px", borderRadius: "4px", textDecoration: "none", fontFamily: 'inherit', border: "none", cursor: "pointer" }}>
               Start Part 1: {series.parts[0].title.split(":")[0]}
             </button>
             <div style={{ marginTop: "10px", fontSize: "0.86rem", color: "var(--text-muted)", fontFamily: 'inherit' }}>{series.parts[0].readTime} · Quiz included</div>

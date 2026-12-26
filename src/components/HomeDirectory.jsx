@@ -2,14 +2,16 @@
 // The tiles come from src/data/catalog.js, which scripts/gen-catalog.mjs writes before every build. /search.json (all pages) is written by scripts/prerender.js.
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { TILES, IN_SUBJECT } from '../data/catalog';
+import { TILES } from '../data/catalog';
 import { SUBJECTS } from '../data/subjects';
 import LabPeek from './LabPeek';
 import Tile, { Go } from './Tile';
 import { inApp } from '../lib/siteUi';
 
-const KINDS = [['labs', 'Labs'], ['practise', 'Practise'], ['read', 'Read'], ['tools', 'Tools']];
-const FEW = 8;
+// The groups of tiles. One subject has only a few labs and tools, so there everything to do stands together.
+const ALL = [['labs', 'Virtual labs', ['labs']], ['practise', 'Practise', ['practise']], ['read', 'Read', ['read']], ['tools', 'Tools', ['tools']]];
+const ONE = [['do', 'Do it yourself', ['labs', 'practise', 'tools']], ['read', 'Read', ['read']]];
+const FEW = 6;
 const ERRORISH = /error|exception|traceback|fatal|undefined|segmentation|warning|expected|cannot|not found|denied|invalid|unterminated|ora-\d|\n/i;
 
 let pagesOnce; // all pages of the site, loaded when the search box or a subject needs them
@@ -28,7 +30,7 @@ function find(q, pages) {
 
 export default function HomeDirectory({ visitorStats, onAsk, children }) {
   const [params] = useSearchParams(), navigate = useNavigate();
-  const subject = SUBJECTS.find((s) => s.id === params.get('subject')), kind = KINDS.find(([k]) => k === params.get('show'))?.[0];
+  const subject = SUBJECTS.find((s) => s.id === params.get('subject'));
   const [q, setQ] = useState(''), [pages, setPages] = useState([]), [open, setOpen] = useState({}), [pasted, setPasted] = useState('');
   const need = () => { if (!pages.length) loadPages().then(setPages); };
   useEffect(() => { if (subject) loadPages().then(setPages); }, [subject]);
@@ -40,15 +42,9 @@ export default function HomeDirectory({ visitorStats, onAsk, children }) {
   const doctor = () => navigate('/errors', { state: { text: pasted || q } });
   const lab = subject && TILES.find((t) => t.k === 'labs' && t.s[0] === subject.id);
   const more = lab ? [['Chapters', 'learn'], ['Calculators', 'solve']].map(([n, dir]) => [n, pages.filter(([, u]) => u.startsWith(`/${lab.id}/${dir}/`) && u !== `/${lab.id}/${dir}/`)]).filter(([, l]) => l.length) : [];
-  const url = (s, k) => { const p = new URLSearchParams(); if (s) p.set('subject', s); if (k) p.set('show', k); return p.size ? `/?${p}` : '/'; };
-  const list = (k) => {
-    const l = inSubject.filter((t) => t.k === k);
-    if (k !== 'read') return l;
-    // Under Everything: the tutorial series, then the newest articles, then the rest.
-    return subject ? [...l.filter((t) => t.u.endsWith('/learn/')), ...l.filter((t) => !t.u.endsWith('/learn/'))] : l;
-  };
-
-  const few = subject && !kind && inSubject.length < 13; // a small subject is one group without headings
+  const url = (s) => (s ? `/?subject=${s}` : '/');
+  // The tutorial series of the lab comes before the articles of a subject.
+  const list = (kinds) => kinds.flatMap((k) => { const l = inSubject.filter((t) => t.k === k); return subject && k === 'read' ? [...l.filter((t) => t.u.endsWith('/learn/')), ...l.filter((t) => !t.u.endsWith('/learn/'))] : l; });
 
   return (
     <>
@@ -78,27 +74,24 @@ export default function HomeDirectory({ visitorStats, onAsk, children }) {
         ) : (
           <>
             <nav className="hd-subjects" aria-label="Subjects"><ul>
-              <li><Link to={url('', kind)} preventScrollReset aria-current={subject ? undefined : 'true'}>Everything</Link></li>
-              {SUBJECTS.map((s) => <li key={s.id} style={{ '--bg': s.color }}><Link to={url(s.id, kind)} preventScrollReset aria-current={subject === s ? 'true' : undefined}>{s.name} <small>{IN_SUBJECT[s.id]}</small></Link></li>)}
+              <li><Link to={url()} preventScrollReset aria-current={subject ? undefined : 'true'}>All subjects</Link></li>
+              {SUBJECTS.map((s) => <li key={s.id} style={{ '--bg': s.color }}><Link to={url(s.id)} preventScrollReset aria-current={subject === s ? 'true' : undefined}>{s.name}</Link></li>)}
             </ul></nav>
-            <div className="hd-main">
-              <div className="hd-kinds" role="group" aria-label="Kind of page">
-                {[['', 'All'], ...KINDS].map(([k, n]) => { const c = k ? inSubject.filter((t) => t.k === k).length : inSubject.length; return c ? <Link key={n} to={url(subject?.id, k)} aria-current={(kind || '') === k ? 'true' : undefined}>{n}{k && <> <small>{c}</small></>}</Link> : null; })}
-              </div>
-              {few ? <section aria-label={subject.name}><ul className="tiles">{KINDS.flatMap(([k]) => list(k)).map((t) => <Tile key={t.u} t={t} />)}</ul></section> : KINDS.filter(([k]) => !kind || k === kind).map(([k, n]) => {
-                const l = list(k), key = `${subject?.id}-${k}`, all = kind || open[key] || l.length <= FEW + 1;
+            <div className="hd-main" style={subject && { '--bg': subject.color }}>
+              <h2>{subject ? subject.name : 'All subjects'}</h2>
+              {(subject ? ONE : ALL).map(([k, n, kinds]) => {
+                const l = list(kinds), key = `${subject?.id}-${k}`, all = k === 'labs' || open[key] || l.length <= FEW + 1;
                 return l.length ? (
                   <section key={key} id={k} aria-labelledby={`g-${k}`}>
-                    <h2 id={`g-${k}`}>{n}</h2>
+                    <h3 id={`g-${k}`}>{n}</h3>
                     <ul className="tiles">{(all ? l : l.slice(0, FEW)).map((t) => <Tile key={t.u} t={t} />)}
-                      {k === 'labs' && !subject && <li><Link to="/contact" className="tile ask"><strong>Which lab is missing?</strong><span className="q">Tell me the subject and I will look at it.</span></Link></li>}
+                      {k === 'labs' && <li><Link to="/contact" className="tile ask"><strong>Which lab is missing?</strong><span className="q">Tell me the subject and I will look at it.</span></Link></li>}
                     </ul>
                     {!all && <button type="button" className="hd-more" onClick={() => setOpen({ ...open, [key]: true })}>Show all {l.length}</button>}
                   </section>
                 ) : null;
               })}
-              {!kind && more.map(([n, l]) => <section key={n} className="hd-lines" aria-label={n}><h2>{n}</h2><ul>{l.map(([t, u]) => <li key={u}><a href={u}>{t}</a></li>)}</ul></section>)}
-              {kind && !inSubject.some((t) => t.k === kind) && <p className="hd-none">Nothing here yet. <Link to={url(subject?.id)}>Show the whole subject</Link></p>}
+              {more.map(([n, l]) => <section key={n} className="hd-lines" aria-label={n}><h3>{n}</h3><ul>{l.map(([t, u]) => <li key={u}><a href={u}>{t}</a></li>)}</ul></section>)}
             </div>
           </>
         )}

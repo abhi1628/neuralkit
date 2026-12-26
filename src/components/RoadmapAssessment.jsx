@@ -6,7 +6,7 @@ import { trackEvent } from '../utils';
 export default function RoadmapAssessment({ roadmap, onComplete }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#34d399' : '#047857';
+  const ac = isDark ? '#ffc933' : '#1746a2';
   
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -130,11 +130,11 @@ export default function RoadmapAssessment({ roadmap, onComplete }) {
           <button
             onClick={() => onComplete?.(Array.from(skippedTopics), totalHoursSaved)}
             style={{
-              background: 'var(--shelf)',
+              background: 'var(--cta)',
               border: 'none',
               borderRadius: '4px',
               padding: '12px 28px',
-              color: 'var(--bg-primary)',
+              color: '#fff',
               fontWeight: 700,
               fontSize: '0.9rem',
               cursor: 'pointer',

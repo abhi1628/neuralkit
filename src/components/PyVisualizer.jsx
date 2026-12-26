@@ -174,7 +174,7 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
         <p style={{ margin: 0, color: tk.sub, fontSize: '0.86rem', lineHeight: 1.6 }}>
           Watch your program run one line at a time: which line runs next, the value of every variable, and how lists, dicts and objects change. Programs that use <code>input()</code> read from the Input tab.
         </p>
-        <button type="button" onClick={start} disabled={busy} style={{ ...btn(busy), background: tk.grad || tk.ac, color: tk.onAc, border: 'none', fontWeight: 600, padding: '9px 16px', fontFamily: 'inherit', fontSize: '0.9rem', opacity: 1 }}>
+        <button type="button" onClick={start} disabled={busy} style={{ ...btn(busy), background: 'var(--cta)', color: '#fff', border: 'none', fontWeight: 600, padding: '9px 16px', fontFamily: 'inherit', fontSize: '0.9rem', opacity: 1 }}>
           {busy ? 'Preparing…' : '▶ Step through my code'}
         </button>
         {busy && status && <div role="status" style={{ ...mono, fontSize: '0.86rem', color: tk.mute }}>{status}</div>}

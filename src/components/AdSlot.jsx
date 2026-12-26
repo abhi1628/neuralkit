@@ -26,7 +26,7 @@ const SLOTS = {
 
 const CSS = `
 .zx-ad{margin:40px 0;text-align:center}
-.zx-ad-label{font-size:0.7rem;letter-spacing:0.04em;color:var(--text-muted,#5f6b76);margin-bottom:6px}
+.zx-ad-label{font-size:0.7rem;letter-spacing:0.04em;color:var(--text-muted,#57607c);margin-bottom:6px}
 .zx-ad:has(ins[data-ad-status="unfilled"]){display:none}
 `;
 
@@ -60,7 +60,7 @@ export default function AdSlot({ placement = "inArticle" }) {
   const host = typeof window !== "undefined" ? window.location.hostname : "";
   if (import.meta.env.DEV || /^(localhost|127\.|192\.168\.|10\.)/.test(host)) {
     return (
-      <div style={{ margin: "40px 0", padding: "28px", border: "1px dashed var(--border-strong,#c3cec9)", borderRadius: "4px", textAlign: "center", fontSize: "0.9rem", color: "var(--text-muted,#5f6b76)" }}>
+      <div style={{ margin: "40px 0", padding: "28px", border: "1px dashed var(--border-strong,#bac3d8)", borderRadius: "4px", textAlign: "center", fontSize: "0.9rem", color: "var(--text-muted,#57607c)" }}>
         Ad slot: {placement} (shown only on the live site)
       </div>
     );
