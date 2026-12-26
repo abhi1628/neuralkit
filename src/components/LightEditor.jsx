@@ -5,7 +5,7 @@ import { highlight, editEnter, editTab, editComment, editType, editBackspace } f
 const SYNTAX_CSS = (d) => `
 .pgt-kw{color:${d ? '#c4a7ff' : '#047857'};font-weight:600}.pgt-ty{color:${d ? '#67e8f9' : '#0e7490'}}.pgt-bi{color:${d ? '#7dd3fc' : '#0369a1'}}
 .pgt-fn{color:${d ? '#93c5fd' : '#1d4ed8'}}.pgt-str{color:${d ? '#86efac' : '#15803d'}}.pgt-num{color:${d ? '#fdba74' : '#c2410c'}}
-.pgt-com{color:${d ? '#7b8294' : '#6b7280'};font-style:italic}.pgt-pp{color:${d ? '#f0abfc' : '#a21caf'}}
+.pgt-com{color:${d ? '#97a3b3' : '#5b6472'};font-style:italic}.pgt-pp{color:${d ? '#f0abfc' : '#a21caf'}}
 .pg-ta::selection{background:${d ? 'rgba(52,211,153,0.35)' : 'rgba(4,120,87,0.25)'};color:transparent}
 .pg-ta{-webkit-text-fill-color:transparent}
 `;

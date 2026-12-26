@@ -56,11 +56,11 @@ export default function ResumeBuilder({ sourceText, analysis, jd = '', role = ''
   // plain render helper (not a component) so it never remounts
   const choice = ({ active, onClick, title, desc }) => (
     <button key={title} type="button" onClick={onClick} aria-pressed={active} style={{
-      textAlign: 'left', padding: '12px 14px', borderRadius: 12, cursor: 'pointer', background: active ? tk.acSoft : tk.soft,
+      textAlign: 'left', padding: '12px 14px', borderRadius: 4, cursor: 'pointer', background: active ? tk.acSoft : tk.soft,
       border: `1px solid ${active ? tk.ac : tk.line}`, color: tk.text, flex: '1 1 220px',
     }}>
-      <div style={{ fontFamily: tk.sans, fontWeight: 700, fontSize: '0.88rem' }}>{title}</div>
-      <div style={{ fontFamily: tk.sans, fontSize: '0.76rem', color: tk.mute, marginTop: 3, lineHeight: 1.45 }}>{desc}</div>
+      <div style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: '0.88rem' }}>{title}</div>
+      <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 3, lineHeight: 1.45 }}>{desc}</div>
     </button>
   );
 
@@ -71,7 +71,7 @@ export default function ResumeBuilder({ sourceText, analysis, jd = '', role = ''
 
         {(phase === 'setup' || phase === 'error') && (
           <>
-            <div style={{ fontFamily: tk.sans, fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6 }}>
+            <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6 }}>
               We’ll rebuild your resume using {issues.length ? `the ${issues.length} fixes from your review` : 'your resume'}{jd ? ' and tailor it to the job description' : ''}.
               We ask the AI to keep your employers, dates, degrees and numbers, and we flag changes we detect.
             </div>
@@ -80,18 +80,18 @@ export default function ResumeBuilder({ sourceText, analysis, jd = '', role = ''
               {choice({ active: polish === 'light', onClick: () => setPolish('light'), title: 'Light polish', desc: 'Keep my wording; fix grammar, tense and structure.' })}
             </div>
             {polish === 'strong' && (
-              <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontFamily: tk.sans, fontSize: '0.82rem', color: tk.sub, cursor: 'pointer', lineHeight: 1.5 }}>
+              <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, cursor: 'pointer', lineHeight: 1.5 }}>
                 <input type="checkbox" checked={placeholders} onChange={(e) => setPlaceholders(e.target.checked)} style={{ marginTop: 3 }} />
                 <span>Mark where a number would help with a placeholder like <b>[add %]</b>, so you can fill in the real figure. We flag numbers and tools that aren’t in your resume, so you can check them.</span>
               </label>
             )}
             {error && <Notice tk={tk} kind="bad">{error}</Notice>}
-            <Btn tk={tk} onClick={build} full>{phase === 'error' ? 'Try again' : '✨ Build my improved resume'}</Btn>
+            <Btn tk={tk} onClick={build} full>{phase === 'error' ? 'Try again' : 'Build my improved resume'}</Btn>
           </>
         )}
 
         {phase === 'working' && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: tk.sans, color: tk.sub, fontSize: '0.9rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'inherit', color: tk.sub, fontSize: '0.9rem' }}>
             <Spinner /> Rewriting your resume… this takes 15–30 seconds.
           </div>
         )}
@@ -99,10 +99,10 @@ export default function ResumeBuilder({ sourceText, analysis, jd = '', role = ''
         {phase === 'done' && afterScore && (
           <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              {beforeScore != null && <><ScoreRing tk={tk} score={beforeScore} size={84} label="before" /><span style={{ fontFamily: tk.mono, color: tk.mute }}>→</span></>}
+              {beforeScore != null && <><ScoreRing tk={tk} score={beforeScore} size={84} label="before" /><span style={{ fontFamily: 'inherit', color: tk.mute }}></span></>}
               <ScoreRing tk={tk} score={afterScore.overall} size={104} label="now" />
             </div>
-            <div style={{ flex: 1, minWidth: 200, fontFamily: tk.sans, fontSize: '0.86rem', color: tk.sub, lineHeight: 1.6 }}>
+            <div style={{ flex: 1, minWidth: 200, fontFamily: 'inherit', fontSize: '0.86rem', color: tk.sub, lineHeight: 1.6 }}>
               {beforeScore != null && afterScore.overall > beforeScore
                 ? <>Up <b style={{ color: tk.good }}>{afterScore.overall - beforeScore} points</b> on the same fixed rules (without the AI rating).</>
                 : 'Re-scored with the same fixed rules as your review, without the AI rating.'}

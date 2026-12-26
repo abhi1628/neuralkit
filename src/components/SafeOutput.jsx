@@ -143,7 +143,7 @@ export function SafeFormatOutput({ text, theme }) {
               fontWeight: isBold ? 700 : 400,
               color: isBold ? ac : (theme === 'dark' ? 'rgba(255,255,255,0.88)' : '#2c3e50'),
               fontSize: '0.9rem',
-              letterSpacing: '0.01em',
+              letterSpacing: 0,
               paddingLeft: isBold ? '0' : '4px',
               textAlign: 'left',
             }}

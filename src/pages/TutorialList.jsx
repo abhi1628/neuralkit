@@ -1,51 +1,17 @@
-import { useNavigate } from "react-router-dom";
-import seriesData from "../posts/ml-foundations-series";
-import pythonSeriesData from "../posts/python-unlocked-series";
-import oopCppSeriesData from "../posts/oop-cpp-mastery-series";
-import mlExamSeriesData from "../posts/ml-exam-mastery-series";
+// src/pages/TutorialList.jsx: /tutorials. Courses and lab tutorials come from src/data/catalog.js, so a new series appears by itself.
+import { TILES } from '../data/catalog';
+import PageHead from '../components/PageHead';
+import Tile from '../components/Tile';
 
-// In the future, this will be an array of all series
-const ALL_SERIES = [seriesData, pythonSeriesData, oopCppSeriesData, mlExamSeriesData];
-
-export default function TutorialList({ theme }) {
-  const navigate = useNavigate();
-  const isDark = theme === "dark";
-  const ac = isDark ? "#34d399" : "#047857";
-
+const COURSES = TILES.filter((t) => t.u.startsWith('/tutorials/')), LABS = TILES.filter((t) => /^\/[a-z]+\/learn\/$/.test(t.u));
+export default function TutorialList() {
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
-      <div style={{ maxWidth: "860px", margin: "0 auto", padding: "44px 24px 100px" }}>
-
-        <div style={{ marginBottom: "48px" }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: isDark ? "rgba(16,185,129,0.1)" : "rgba(16,185,129,0.08)", border: `1px solid ${isDark ? "rgba(16,185,129,0.2)" : "rgba(16,185,129,0.18)"}`, borderRadius: "100px", padding: "5px 16px", marginBottom: "20px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "#10b981", letterSpacing: "0.15em" }}>
-            TUTORIALS
-          </div>
-          <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(2rem,5vw,3rem)", fontWeight: 800, color: isDark ? "#f1f5f9" : "#0f1a17", letterSpacing: "-0.03em", marginBottom: "12px", lineHeight: 1.1, textAlign: "left" }}>Structured Learning Paths</h1>
-          <p style={{ color: isDark ? "rgba(241,245,249,0.55)" : "#475569", fontSize: "1rem", fontWeight: 300, textAlign: "left" }}>Multi-part series with code, quizzes, and real projects. Master topics from zero to production.</p>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          {ALL_SERIES.map(series => (
-            <article key={series.slug} onClick={() => navigate(`/tutorials/${series.slug}`)}
-              style={{ background: isDark ? "rgba(255,255,255,0.025)" : "#fff", border: `1px solid ${isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.1)"}`, borderRadius: "16px", padding: "28px", cursor: "pointer", transition: "all 0.2s", display: "flex", gap: "20px", alignItems: "flex-start" }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = `${ac}44`; e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 32px rgba(0,0,0,0.2)"; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.1)"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
-                  <span style={{ background: `${series.categoryColor}18`, border: `1px solid ${series.categoryColor}33`, borderRadius: "100px", padding: "3px 12px", fontSize: "0.65rem", fontFamily: "'IBM Plex Mono',monospace", color: series.categoryColor, whiteSpace: "nowrap" }}>{series.category}</span>
-                  <span style={{ fontSize: "0.68rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", fontFamily: "'IBM Plex Mono',monospace", whiteSpace: "nowrap" }}>{series.totalParts} parts · {series.estimatedTime}</span>
-                </div>
-                <h2 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(1rem,2vw,1.25rem)", fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a", marginBottom: "8px", letterSpacing: "-0.02em", lineHeight: 1.3, textAlign: "left" }}>{series.title}</h2>
-                <p style={{ fontSize: "0.85rem", color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.6)", lineHeight: 1.65, margin: 0, textAlign: "left" }}>{series.description}</p>
-                <div style={{ marginTop: "12px", display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                  {series.tags.map(tag => <span key={tag} style={{ fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.35)", fontFamily: "'IBM Plex Mono',monospace" }}>#{tag}</span>)}
-                </div>
-              </div>
-              <span style={{ color: ac, fontSize: "1.1rem", flexShrink: 0, alignSelf: "center", opacity: 0.7 }}>→</span>
-            </article>
-          ))}
-        </div>
+    <main className="pg">
+      <PageHead title="Tutorials" wide>Read a subject from its first chapter to the exam. Every course has code that runs, and quizzes on the way.</PageHead>
+      <div className="pg-in pg-wide">
+        <section><h2>Courses</h2><ul className="tiles">{COURSES.map((t) => <Tile key={t.u} t={t} />)}</ul></section>
+        <section><h2>The theory of each lab</h2><ul className="tiles">{LABS.map((t) => <Tile key={t.u} t={t} />)}</ul></section>
       </div>
-    </div>
+    </main>
   );
 }

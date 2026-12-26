@@ -271,9 +271,9 @@ console.log(`✓ ${learnUrls.length} articles written with full text`);
 
 /* ───────── /learn ───────── */
 write('/learn', page({
-  urlPath: '/learn', title: 'Guides & Tutorials | ZeroAPI Learn',
+  urlPath: '/learn', title: 'Articles on Python, SQL, C++, AI and Interviews | ZeroAPI',
   description: 'Practical guides on Python, SQL, AI engineering, system design and careers for developers and engineering students.',
-  body: `<main class="pr"><h1>Guides &amp; Tutorials</h1>
+  body: `<main class="pr"><h1>Articles</h1>
 <p class="lede">Practical guides for developers, students and job seekers, by ${esc(AUTHOR)}.</p>
 <ul class="list">${BLOG_POSTS.filter((p) => p?.slug).map((p) => `<li><a href="/learn/${esc(p.slug)}">${esc(p.title)}</a><span class="meta">${esc(p.category)}${p.date ? ` · ${esc(p.date)}` : ''}</span><br>${esc(p.excerpt)}</li>`).join('')}</ul></main>`,
 }));
@@ -332,7 +332,7 @@ ${Array.isArray(ch.related) && ch.related.length ? `<p class="meta">Related chal
   write('/breakit', page({
     urlPath: '/breakit', title: 'BreakIt: find and fix real-world bugs | ZeroAPI',
     description: 'Short debugging challenges in Python, SQL, machine learning, APIs, DevOps, cloud and Java. Read the broken code, find the bug, see the fix.',
-    body: `<main class="pr"><h1>BreakIt: find the bug, fix the bug</h1>
+    body: `<main class="pr"><h1>BreakIt</h1>
 <p class="lede">Short debugging challenges based on mistakes that break real systems. No signup.</p>
 ${BREAKIT.map((cat) => `<h2>${esc(cat.name)}</h2><ul class="list">${cat.challenges.map((ch) => `<li><a href="/breakit/${esc(ch.slug)}">${esc(ch.title)}</a>${esc(ch.description)}</li>`).join('')}</ul>`).join('\n')}</main>`,
   }));
@@ -365,7 +365,7 @@ ${ABOUT.INTRO.map((t) => `<p>${esc(t)}</p>`).join('')}
 write('/contact', page({
   urlPath: '/contact', title: 'Contact | ZeroAPI',
   description: 'Contact Prof. Abhishek Singh, who builds and runs ZeroAPI, a free AI tools and learning site for engineering students.',
-  body: `<main class="pr"><h1>Contact</h1>
+  body: `<main class="pr"><h1>Write to me</h1>
 <p><strong>${esc(AUTHOR)}</strong><br>Assistant Professor, CSE Department<br>Baderia Global Institute of Engineering and Management<br>Jabalpur, Madhya Pradesh, India</p>
 <p>Email: <a href="mailto:abhi16.2007@gmail.com">abhi16.2007@gmail.com</a></p>
 <p>YouTube: <a href="https://www.youtube.com/@pyofpython9668" rel="noopener">pyofpython</a></p>
@@ -436,7 +436,7 @@ ${(post.content || []).map(block).join('\n')}
 write('/tutorials', page({
   urlPath: '/tutorials', title: 'Free Programming & ML Tutorials | ZeroAPI',
   description: 'Free multi-part tutorials: Python from zero, OOP in C++, machine learning exam preparation and ML math foundations. Full text, code and projects.',
-  body: `<main class="pr"><h1>Structured learning paths</h1>
+  body: `<main class="pr"><h1>Tutorials</h1>
 <p class="lede">Free, multi-part tutorials by ${esc(AUTHOR)}, written for engineering students and self-learners.</p>
 ${SERIES.map(({ series, parts }) => `<h2><a href="/tutorials/${esc(series.slug)}">${esc(series.title)}</a></h2><p>${esc(series.description)}</p><ol>${(parts || []).map((p) => `<li><a href="/tutorials/${esc(series.slug)}/${esc(p.slug)}">${esc(p.title)}</a></li>`).join('')}</ol>`).join('\n')}</main>`,
 }));

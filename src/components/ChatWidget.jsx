@@ -53,9 +53,9 @@ export default function ChatWidget() {
 
   const ac = isDark ? '#34d399' : '#047857';
   const bg = isDark ? '#0f0f1a' : '#ffffff';
-  const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
-  const text = isDark ? '#fff' : '#1a1a1a';
-  const textMuted = isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)';
+  const border = 'var(--border-medium)';
+  const text = 'var(--text-primary)';
+  const textMuted = 'var(--text-secondary)';
 
   const currentReplies = QUICK_REPLIES[activeContext] || QUICK_REPLIES.general;
   const remaining = 10 - messageCount;
@@ -68,16 +68,13 @@ export default function ChatWidget() {
           aria-label="Chat with Zer0"
           style={{
             position: 'fixed', bottom: '24px', right: '24px',
-            width: '56px', height: '56px', borderRadius: '50%',
-            background: `${ac}`,
-            border: 'none', color: '#fff', fontSize: '1.4rem', fontWeight: 700,
+            width: '52px', height: '52px', borderRadius: 4,
+            background: 'var(--shelf)',
+            border: 'none', color: 'var(--bg-primary)', fontSize: '1.4rem', fontWeight: 800, fontFamily: 'var(--display)',
             cursor: 'pointer',
-            boxShadow: `0 4px 20px ${isDark ? 'rgba(52,211,153,0.3)' : 'rgba(4,120,87,0.25)'}`,
-            zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center',
             transition: 'transform 0.2s',
           }}
-          onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
-          onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
         >Z</button>
       )}
 
@@ -86,30 +83,30 @@ export default function ChatWidget() {
           position: 'fixed',
           ...(isMobile
             ? { top: 0, left: 0, right: 0, bottom: 0, borderRadius: 0, width: '100%', height: '100vh' }
-            : { bottom: '90px', right: '24px', width: '380px', height: '600px', maxHeight: '80vh', borderRadius: '20px' }
+            : { bottom: '90px', right: '24px', width: '380px', height: '600px', maxHeight: '80vh', borderRadius: '4px' }
           ),
           background: bg, border: `1px solid ${border}`,
           boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.6)' : '0 20px 60px rgba(0,0,0,0.15)',
           zIndex: 9999, display: 'flex', flexDirection: 'column', overflow: 'hidden',
-          fontFamily: "'IBM Plex Sans', sans-serif",
+          fontFamily: 'inherit',
         }}>
           {/* Header */}
           <div style={{
             padding: '16px 20px', borderBottom: `1px solid ${border}`,
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-            background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+            background: 'var(--bg-secondary)',
             flexShrink: 0,
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{
                 width: '36px', height: '36px', borderRadius: '50%',
-                background: `${ac}`,
+                background: 'var(--shelf)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '1rem', fontWeight: 700, color: '#fff',
+                fontSize: '1rem', fontWeight: 700, color: 'var(--bg-primary)',
               }}>Z</div>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.95rem', color: text }}>Zer0</div>
-                <div style={{ fontSize: '0.7rem', color: textMuted, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <div style={{ fontSize: '0.86rem', color: textMuted, display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: isLimited ? '#ef4444' : isLoading ? '#fb923c' : '#22c55e', display: 'inline-block' }} />
                   {isLimited ? 'Limit reached' : isLoading ? 'Thinking...' : 'Online'}
                 </div>
@@ -118,9 +115,9 @@ export default function ChatWidget() {
             <div style={{ display: 'flex', gap: '8px' }}>
               <button onClick={resetChat} title="New chat" style={{
                 background: 'transparent', border: `1px solid ${border}`,
-                borderRadius: '8px', padding: '6px 10px',
-                color: textMuted, fontSize: '0.75rem', cursor: 'pointer',
-              }}>🔄 New</button>
+                borderRadius: '4px', padding: '6px 10px',
+                color: textMuted, fontSize: '0.86rem', cursor: 'pointer',
+              }}>New</button>
               <button onClick={() => setIsOpen(false)} aria-label="Close chat" style={{
                 background: 'transparent', border: 'none',
                 color: textMuted, fontSize: '1.2rem', cursor: 'pointer', padding: '4px',
@@ -137,20 +134,20 @@ export default function ChatWidget() {
               <div style={{ textAlign: 'center', padding: '32px 8px', color: textMuted }}>
                 <div style={{
                   width: '56px', height: '56px', borderRadius: '50%',
-                  background: `${ac}`,
+                  background: 'var(--shelf)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '1.5rem', fontWeight: 700, color: '#fff',
+                  fontSize: '1.5rem', fontWeight: 700, color: 'var(--bg-primary)',
                   margin: '0 auto 16px',
                 }}>Z</div>
                 <div style={{ fontWeight: 700, fontSize: '1.05rem', color: text, marginBottom: '6px' }}>
                   Hi, I'm Zer0
                 </div>
-                <div style={{ fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '4px' }}>
-                  Zer0 is here to help
+                <div style={{ fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '4px' }}>
+                  Ask about a lab, a page or a problem
                 </div>
                 {/* Subtle hint, only when low */}
                 {remaining <= 3 && remaining > 0 && (
-                  <div style={{ fontSize: '0.7rem', opacity: 0.5, marginTop: '8px' }}>
+                  <div style={{ fontSize: '0.86rem', opacity: 0.5, marginTop: '8px' }}>
                     A few messages left this visit
                   </div>
                 )}
@@ -158,14 +155,13 @@ export default function ChatWidget() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '20px' }}>
                   {currentReplies.map((reply, i) => (
                     <button key={i} onClick={() => handleQuickReply(reply.text)} disabled={isLoading || isLimited} style={{
-                      background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-                      border: `1px solid ${border}`, borderRadius: '12px',
-                      padding: '10px 14px', color: text, fontSize: '0.85rem',
+                      background: 'var(--bg-secondary)',
+                      border: `1px solid ${border}`, borderRadius: '4px',
+                      padding: '10px 14px', color: text, fontSize: '0.9rem',
                       textAlign: 'left', cursor: 'pointer',
                       display: 'flex', alignItems: 'center', gap: '8px',
                     }}>
-                      <span>{reply.icon}</span><span>{reply.text}</span>
-                      <span style={{ marginLeft: 'auto', opacity: 0.4 }}>→</span>
+                      <span>{reply.text}</span>
                     </button>
                   ))}
                 </div>
@@ -179,15 +175,15 @@ export default function ChatWidget() {
                 {msg.role === 'assistant' && (
                   <div style={{
                     width: '28px', height: '28px', borderRadius: '50%',
-                    background: `${ac}`,
+                    background: 'var(--shelf)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '0.85rem', color: '#fff', flexShrink: 0, marginTop: '4px',
+                    fontSize: '0.9rem', color: 'var(--bg-primary)', flexShrink: 0, marginTop: '4px',
                   }}>Z</div>
                 )}
                 <div style={{
                   maxWidth: 'calc(100% - 40px)', padding: '10px 14px',
-                  borderRadius: msg.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-                  background: msg.role === 'user' ? `${ac}` : (isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'),
+                  borderRadius: 4,
+                  background: msg.role === 'user' ? `${ac}` : 'var(--bg-secondary)',
                   color: msg.role === 'user' ? '#fff' : text,
                   fontSize: '0.9rem', lineHeight: 1.6, wordBreak: 'break-word',
                 }}>
@@ -201,14 +197,6 @@ export default function ChatWidget() {
                     <div dangerouslySetInnerHTML={{ __html: formatMarkdown(msg.content) }} />
                   )}
                 </div>
-                {msg.role === 'user' && (
-                  <div style={{
-                    width: '28px', height: '28px', borderRadius: '50%',
-                    background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '0.85rem', flexShrink: 0, marginTop: '4px',
-                  }}>🧑</div>
-                )}
               </div>
             ))}
 
@@ -216,13 +204,13 @@ export default function ChatWidget() {
               <div style={{ display: 'flex', justifyContent: 'flex-start', gap: '8px' }}>
                 <div style={{
                   width: '28px', height: '28px', borderRadius: '50%',
-                  background: `${ac}`,
+                  background: 'var(--shelf)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '0.85rem', color: '#fff', flexShrink: 0,
+                  fontSize: '0.9rem', color: 'var(--bg-primary)', flexShrink: 0,
                 }}>Z</div>
                 <div style={{
-                  padding: '10px 14px', borderRadius: '16px',
-                  background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
+                  padding: '10px 14px', borderRadius: '4px',
+                  background: 'var(--bg-secondary)',
                   color: textMuted,
                 }}>
                   <div style={{ display: 'flex', gap: '4px' }}>
@@ -236,23 +224,22 @@ export default function ChatWidget() {
 
             {isLimited && (
               <div style={{
-                padding: '16px', borderRadius: '14px', textAlign: 'center',
-                background: isDark ? 'rgba(52,211,153,0.06)' : 'rgba(4,120,87,0.04)',
-                border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.12)'}`,
+                padding: '16px', borderRadius: '4px', textAlign: 'center',
+                background: 'var(--accent-light)',
+                border: `1px solid var(--border-strong)`,
               }}>
-                <div style={{ fontSize: '1.2rem', marginBottom: '6px' }}>✨</div>
                 <div style={{ fontWeight: 600, color: text, fontSize: '0.9rem', marginBottom: '4px' }}>
-                  Great chat!
+                  That is the limit for one chat
                 </div>
-                <div style={{ color: textMuted, fontSize: '0.85rem', marginBottom: '12px' }}>
-                  Start fresh to keep exploring
+                <div style={{ color: textMuted, fontSize: '0.9rem', marginBottom: '12px' }}>
+                  Start a new one to go on
                 </div>
                 <button onClick={resetChat} style={{
-                  background: `${ac}`,
-                  border: 'none', borderRadius: '10px',
-                  padding: '8px 20px', color: '#fff',
-                  fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer',
-                }}>🔄 New Chat</button>
+                  background: 'var(--shelf)',
+                  border: 'none', borderRadius: '4px',
+                  padding: '8px 20px', color: 'var(--bg-primary)',
+                  fontSize: '0.9rem', fontWeight: 600, cursor: 'pointer',
+                }}>New Chat</button>
               </div>
             )}
           </div>
@@ -271,11 +258,11 @@ export default function ChatWidget() {
               rows={1}
               style={{
                 flex: 1, resize: 'none',
-                border: `1px solid ${border}`, borderRadius: '14px',
+                border: `1px solid ${border}`, borderRadius: '4px',
                 padding: '12px 16px',
-                background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)',
+                background: 'var(--bg-secondary)',
                 color: text, fontSize: '0.9rem',
-                fontFamily: "'IBM Plex Sans', sans-serif",
+                fontFamily: 'inherit',
                 outline: 'none', maxHeight: '120px', lineHeight: 1.5,
               }}
             />
@@ -284,13 +271,13 @@ export default function ChatWidget() {
               style={{
                 width: '42px', height: '42px', borderRadius: '50%',
                 background: (!input.trim() || isLoading || isLimited)
-                  ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)')
+                  ? 'var(--bg-tertiary)'
                   : `${ac}`,
                 border: 'none', color: '#fff', fontSize: '1.1rem',
                 cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0,
               }}
-            >➤</button>
+            >↑</button>
           </form>
         </div>
       )}

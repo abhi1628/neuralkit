@@ -70,58 +70,57 @@ export default function RoadmapAssessment({ roadmap, onComplete }) {
 
     return (
       <div style={{
-        background: isDark ? 'rgba(52,211,153,0.05)' : 'rgba(4,120,87,0.04)',
-        border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.12)'}`,
-        borderRadius: '16px',
+        background: 'var(--accent-light)',
+        border: `1px solid var(--border-strong)`,
+        borderRadius: '4px',
         padding: '28px',
         textAlign: 'center',
         marginBottom: '32px'
       }}>
-        <div style={{ fontSize: '2.5rem', marginBottom: '12px' }}>🎯</div>
-        <h3 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontWeight: 700, fontSize: '1.2rem', color: isDark ? '#fff' : '#1a1a1a', marginBottom: '8px' }}>
+        <h3 style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '8px' }}>
           Your Personalized Path Ready
         </h3>
-        <p style={{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)', fontSize: '0.9rem', marginBottom: '20px' }}>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '20px' }}>
           Based on your experience, we've tailored this roadmap for you.
         </p>
         
         <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '20px' }}>
           <div style={{
-            background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
-            borderRadius: '12px',
+            background: 'var(--bg-tertiary)',
+            borderRadius: '4px',
             padding: '16px 24px',
             minWidth: '120px'
           }}>
-            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: ac, fontFamily: "'IBM Plex Sans',sans-serif" }}>
+            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: ac, fontFamily: 'inherit' }}>
               {skippedTopics.size}
             </div>
-            <div style={{ fontSize: '0.7rem', color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', fontFamily: "'IBM Plex Mono',monospace", marginTop: '4px' }}>
+            <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', fontFamily: 'inherit', marginTop: '4px' }}>
               Topics Skipped
             </div>
           </div>
           <div style={{
-            background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
-            borderRadius: '12px',
+            background: 'var(--bg-tertiary)',
+            borderRadius: '4px',
             padding: '16px 24px',
             minWidth: '120px'
           }}>
-            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#22c55e', fontFamily: "'IBM Plex Sans',sans-serif" }}>
+            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--success)', fontFamily: 'inherit' }}>
               {totalHoursSaved}h
             </div>
-            <div style={{ fontSize: '0.7rem', color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', fontFamily: "'IBM Plex Mono',monospace", marginTop: '4px' }}>
+            <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', fontFamily: 'inherit', marginTop: '4px' }}>
               Hours Saved
             </div>
           </div>
           <div style={{
-            background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
-            borderRadius: '12px',
+            background: 'var(--bg-tertiary)',
+            borderRadius: '4px',
             padding: '16px 24px',
             minWidth: '120px'
           }}>
-            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: isDark ? '#fff' : '#1a1a1a', fontFamily: "'IBM Plex Sans',sans-serif" }}>
+            <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--text-primary)', fontFamily: 'inherit' }}>
               {roadmap.estimatedHours - totalHoursSaved}h
             </div>
-            <div style={{ fontSize: '0.7rem', color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', fontFamily: "'IBM Plex Mono',monospace", marginTop: '4px' }}>
+            <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', fontFamily: 'inherit', marginTop: '4px' }}>
               Your Estimate
             </div>
           </div>
@@ -131,31 +130,31 @@ export default function RoadmapAssessment({ roadmap, onComplete }) {
           <button
             onClick={() => onComplete?.(Array.from(skippedTopics), totalHoursSaved)}
             style={{
-              background: `${ac}`,
+              background: 'var(--shelf)',
               border: 'none',
-              borderRadius: '10px',
+              borderRadius: '4px',
               padding: '12px 28px',
-              color: '#fff',
+              color: 'var(--bg-primary)',
               fontWeight: 700,
-              fontSize: '0.85rem',
+              fontSize: '0.9rem',
               cursor: 'pointer',
-              fontFamily: "'IBM Plex Mono',monospace"
+              fontFamily: 'inherit'
             }}
           >
-            View My Roadmap →
+            View My Roadmap
           </button>
           <button
             onClick={reset}
             style={{
               background: 'transparent',
               border: `1px solid ${ac}`,
-              borderRadius: '10px',
+              borderRadius: '4px',
               padding: '12px 24px',
               color: ac,
               fontWeight: 600,
-              fontSize: '0.85rem',
+              fontSize: '0.9rem',
               cursor: 'pointer',
-              fontFamily: "'IBM Plex Mono',monospace"
+              fontFamily: 'inherit'
             }}
           >
             Retake Assessment
@@ -169,32 +168,32 @@ export default function RoadmapAssessment({ roadmap, onComplete }) {
 
   return (
     <div style={{
-      background: isDark ? 'rgba(52,211,153,0.05)' : 'rgba(4,120,87,0.04)',
-      border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.12)'}`,
-      borderRadius: '16px',
+      background: 'var(--accent-light)',
+      border: `1px solid var(--border-strong)`,
+      borderRadius: '4px',
       padding: '28px',
       marginBottom: '32px'
     }}>
       {/* Progress bar */}
       <div style={{ marginBottom: '20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-          <span style={{ fontSize: '0.65rem', fontFamily: "'IBM Plex Mono',monospace", color: ac, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          <span style={{ fontSize: '0.82rem', fontFamily: 'inherit', color: ac, textTransform: 'none', letterSpacing: 0 }}>
             Skill Assessment
           </span>
-          <span style={{ fontSize: '0.65rem', fontFamily: "'IBM Plex Mono',monospace", color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }}>
+          <span style={{ fontSize: '0.82rem', fontFamily: 'inherit', color: 'var(--text-muted)' }}>
             {currentQ + 1} / {questions.length}
           </span>
         </div>
-        <div style={{ width: '100%', height: '4px', background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)', borderRadius: '2px', overflow: 'hidden' }}>
+        <div style={{ width: '100%', height: '4px', background: 'var(--bg-tertiary)', borderRadius: '2px', overflow: 'hidden' }}>
           <div style={{ width: `${progress}%`, height: '100%', background: ac, borderRadius: '2px', transition: 'width 0.3s ease' }}></div>
         </div>
       </div>
 
       <div style={{ marginBottom: '24px' }}>
-        <div style={{ fontSize: '0.75rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)', fontFamily: "'IBM Plex Mono',monospace", marginBottom: '12px' }}>
+        <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', fontFamily: 'inherit', marginBottom: '12px' }}>
           Question {currentQ + 1}
         </div>
-        <h3 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontWeight: 700, fontSize: '1.1rem', color: isDark ? '#fff' : '#1a1a1a', margin: 0, lineHeight: 1.5 }}>
+        <h3 style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)', margin: 0, lineHeight: 1.5 }}>
           {q.question}
         </h3>
       </div>
@@ -207,25 +206,22 @@ export default function RoadmapAssessment({ roadmap, onComplete }) {
             minWidth: '140px',
             background: isDark ? 'rgba(34,197,94,0.1)' : 'rgba(34,197,94,0.08)',
             border: `1px solid ${isDark ? 'rgba(34,197,94,0.3)' : 'rgba(34,197,94,0.25)'}`,
-            borderRadius: '12px',
+            borderRadius: '4px',
             padding: '16px 20px',
-            color: '#22c55e',
+            color: 'var(--success)',
             fontWeight: 700,
             fontSize: '0.9rem',
             cursor: 'pointer',
-            fontFamily: "'IBM Plex Sans',sans-serif",
+            fontFamily: 'inherit',
             transition: 'all 0.2s ease'
           }}
           onMouseEnter={e => {
             e.currentTarget.style.background = isDark ? 'rgba(34,197,94,0.2)' : 'rgba(34,197,94,0.15)';
-            e.currentTarget.style.transform = 'translateY(-2px)';
           }}
           onMouseLeave={e => {
             e.currentTarget.style.background = isDark ? 'rgba(34,197,94,0.1)' : 'rgba(34,197,94,0.08)';
-            e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
-          <div style={{ fontSize: '1.5rem', marginBottom: '4px' }}>✅</div>
           Yes, I know this
         </button>
         <button
@@ -233,27 +229,24 @@ export default function RoadmapAssessment({ roadmap, onComplete }) {
           style={{
             flex: 1,
             minWidth: '140px',
-            background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)',
-            border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
-            borderRadius: '12px',
+            background: 'var(--bg-secondary)',
+            border: `1px solid var(--border-medium)`,
+            borderRadius: '4px',
             padding: '16px 20px',
-            color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)',
+            color: 'var(--text-secondary)',
             fontWeight: 700,
             fontSize: '0.9rem',
             cursor: 'pointer',
-            fontFamily: "'IBM Plex Sans',sans-serif",
+            fontFamily: 'inherit',
             transition: 'all 0.2s ease'
           }}
           onMouseEnter={e => {
-            e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
-            e.currentTarget.style.transform = 'translateY(-2px)';
+            e.currentTarget.style.background = 'var(--bg-tertiary)';
           }}
           onMouseLeave={e => {
-            e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)';
-            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.background = 'var(--bg-secondary)';
           }}
         >
-          <div style={{ fontSize: '1.5rem', marginBottom: '4px' }}>📚</div>
           No, teach me
         </button>
       </div>
@@ -265,13 +258,13 @@ export default function RoadmapAssessment({ roadmap, onComplete }) {
             marginTop: '16px',
             background: 'transparent',
             border: 'none',
-            color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)',
-            fontSize: '0.75rem',
+            color: 'var(--text-muted)',
+            fontSize: '0.86rem',
             cursor: 'pointer',
-            fontFamily: "'IBM Plex Mono',monospace"
+            fontFamily: 'inherit'
           }}
         >
-          ← Back
+          Back
         </button>
       )}
     </div>

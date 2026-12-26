@@ -14,20 +14,20 @@ import { useTk, Card, Btn, Chip, Label, Field, Notice, Spinner, Notes } from './
 
 /* ═══════════════════ language config (unchanged content) ═══════════════════ */
 const LANG_CONFIG = {
-  english: { flag: '🇬🇧', nativeLabel: 'English', targetLang: null,
-    uploadHint: 'Upload your lab report — PDF, text, or CSV in any language', analyzeBtn: 'Explain My Report →', step3: 'AI writing plain-language explanations',
+  english: { nativeLabel: 'English', targetLang: null,
+    uploadHint: 'Upload your lab report — PDF, text, or CSV in any language', analyzeBtn: 'Explain My Report', step3: 'AI writing plain-language explanations',
     opinionNote: 'These results and suggestions are AI opinions based on standard reference ranges. They are not a substitute for professional medical judgment. Please consult your doctor before making any health decisions.' },
-  hindi: { flag: '🇮🇳', nativeLabel: 'हिंदी', targetLang: 'Hindi (Devanagari script)',
-    uploadHint: 'अपनी लैब रिपोर्ट अपलोड करें — किसी भी भाषा में PDF, टेक्स्ट या CSV', analyzeBtn: 'मेरी रिपोर्ट समझाएं →', step3: 'AI हिंदी में स्पष्टीकरण तैयार कर रहा है',
+  hindi: { nativeLabel: 'हिंदी', targetLang: 'Hindi (Devanagari script)',
+    uploadHint: 'अपनी लैब रिपोर्ट अपलोड करें — किसी भी भाषा में PDF, टेक्स्ट या CSV', analyzeBtn: 'मेरी रिपोर्ट समझाएं', step3: 'AI हिंदी में स्पष्टीकरण तैयार कर रहा है',
     opinionNote: 'ये परिणाम और सुझाव मानक संदर्भ सीमाओं पर आधारित AI की राय हैं। ये पेशेवर चिकित्सीय निर्णय का विकल्प नहीं हैं। कोई भी स्वास्थ्य निर्णय लेने से पहले अपने डॉक्टर से परामर्श करें।' },
-  spanish: { flag: '🇪🇸', nativeLabel: 'Español', targetLang: 'Spanish',
-    uploadHint: 'Suba su informe — PDF, texto o CSV en cualquier idioma', analyzeBtn: 'Explicar mi informe →', step3: 'IA escribiendo explicaciones en Español',
+  spanish: { nativeLabel: 'Español', targetLang: 'Spanish',
+    uploadHint: 'Suba su informe — PDF, texto o CSV en cualquier idioma', analyzeBtn: 'Explicar mi informe', step3: 'IA escribiendo explicaciones en Español',
     opinionNote: 'Estos resultados y sugerencias son opiniones de IA basadas en rangos de referencia estándar. No sustituyen el criterio médico profesional. Consulte a su médico antes de tomar decisiones de salud.' },
-  tamil: { flag: '🇮🇳', nativeLabel: 'தமிழ்', targetLang: 'Tamil (Tamil script)',
-    uploadHint: 'உங்கள் அறிக்கையை பதிவேற்றவும் — எந்த மொழியிலும் PDF, உரை அல்லது CSV', analyzeBtn: 'என் அறிக்கையை விளக்கு →', step3: 'AI தமிழில் விளக்கங்கள் தயாரிக்கிறது',
+  tamil: { nativeLabel: 'தமிழ்', targetLang: 'Tamil (Tamil script)',
+    uploadHint: 'உங்கள் அறிக்கையை பதிவேற்றவும் — எந்த மொழியிலும் PDF, உரை அல்லது CSV', analyzeBtn: 'என் அறிக்கையை விளக்கு', step3: 'AI தமிழில் விளக்கங்கள் தயாரிக்கிறது',
     opinionNote: 'இந்த முடிவுகளும் பரிந்துரைகளும் நிலையான குறிப்பு மதிப்புகளின் அடிப்படையிலான AI கருத்துகள். இவை மருத்துவ நிபுணரின் தீர்ப்பிற்கு மாற்றாகாது. எந்த உடல்நல முடிவும் எடுப்பதற்கு முன் உங்கள் மருத்துவரை அணுகவும்.' },
-  chinese: { flag: '🇨🇳', nativeLabel: '中文', targetLang: 'Simplified Chinese (Mandarin)',
-    uploadHint: '上传您的检验报告 — 支持任何语言的PDF、文本或CSV', analyzeBtn: '解释我的报告 →', step3: 'AI正在用中文撰写说明',
+  chinese: { nativeLabel: '中文', targetLang: 'Simplified Chinese (Mandarin)',
+    uploadHint: '上传您的检验报告 — 支持任何语言的PDF、文本或CSV', analyzeBtn: '解释我的报告', step3: 'AI正在用中文撰写说明',
     opinionNote: '这些结果和建议是基于标准参考范围的AI意见，不能替代专业医疗判断。在做出任何健康决定之前，请咨询您的医生。' },
 };
 
@@ -62,9 +62,9 @@ const escHtml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt
 function sevColor(tk, v) {
   const s = v.fuzzy.score;
   if (v.fuzzy.urgent) return tk.bad;
-  if (s >= 0.6) return '#fb923c';
+  if (s >= 0.6) return tk.bad;
   if (s >= 0.4) return tk.warn;
-  if (s >= 0.2) return '#84cc16';
+  if (s >= 0.2) return tk.d ? '#a3e635' : '#4d7c0f';
   if (s >= 0.1) return tk.info;
   return tk.good;
 }
@@ -79,8 +79,8 @@ function RangeBar({ tk, v }) {
   const bandL = lo != null ? pos(lo) : 0;
   const bandR = hi != null ? pos(hi) : 100;
   return (
-    <div aria-hidden style={{ position: 'relative', height: 8, borderRadius: 99, background: tk.line, margin: '10px 0 4px' }}>
-      <div style={{ position: 'absolute', left: `${bandL}%`, width: `${Math.max(2, bandR - bandL)}%`, top: 0, bottom: 0, background: `${tk.good}55`, borderRadius: 99 }} />
+    <div aria-hidden style={{ position: 'relative', height: 8, borderRadius: 4, background: tk.line, margin: '10px 0 4px' }}>
+      <div style={{ position: 'absolute', left: `${bandL}%`, width: `${Math.max(2, bandR - bandL)}%`, top: 0, bottom: 0, background: `${tk.good}55`, borderRadius: 4 }} />
       <div style={{ position: 'absolute', left: `calc(${pos(x)}% - 6px)`, top: -3, width: 12, height: 14, borderRadius: 4, background: sevColor(tk, v), border: `2px solid ${tk.d ? '#111' : '#fff'}` }} />
     </div>
   );
@@ -91,15 +91,15 @@ function ValueCard({ tk, v, open, onToggle, font }) {
   const reported = v.unit && (v.cUnit !== v.unit || String(v.cValue) !== String(v.value)) ? `${v.qual || ''}${v.value} ${v.unit}` : '';
   const abnormal = v.fuzzy.score >= 0.1;
   return (
-    <div style={{ border: `1px solid ${tk.line}`, borderLeft: `3px solid ${col}`, borderRadius: 12, padding: '12px 14px', background: tk.card }}>
+    <div style={{ border: `1px solid ${tk.line}`, borderLeft: `3px solid ${col}`, borderRadius: 4, padding: '12px 14px', background: tk.card }}>
       <button type="button" onClick={onToggle} aria-expanded={open} style={{ all: 'unset', cursor: 'pointer', display: 'block', width: '100%' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline', flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: tk.sans, fontWeight: 700, color: tk.text, fontSize: '0.95rem' }}>{v.label}</span>
-          <span style={{ fontFamily: tk.mono, color: col, fontSize: '0.95rem', fontWeight: 700 }}>{fmtVal(v)}</span>
+          <span style={{ fontFamily: 'inherit', fontWeight: 700, color: tk.text, fontSize: '0.95rem' }}>{v.label}</span>
+          <span style={{ fontFamily: 'inherit', color: col, fontSize: '0.95rem', fontWeight: 700 }}>{fmtVal(v)}</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 3, flexWrap: 'wrap' }}>
           <Chip tk={tk} color={col}>{v.fuzzy.direction === 'normal' ? '✓ ' : v.fuzzy.direction === 'low' ? '↓ ' : v.fuzzy.direction === 'high' ? '↑ ' : ''}{SEVERITY_TEXT[v.fuzzy.label] || 'Noted'}</Chip>
-          <span style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute }}>{fmtRef(v) ? `reference ${fmtRef(v)}` : 'no reference range'}</span>
+          <span style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>{fmtRef(v) ? `reference ${fmtRef(v)}` : 'no reference range'}</span>
         </div>
         <RangeBar tk={tk} v={v} />
       </button>
@@ -107,8 +107,8 @@ function ValueCard({ tk, v, open, onToggle, font }) {
         <div style={{ display: 'grid', gap: 8, marginTop: 8, fontFamily: font, fontSize: '0.86rem', lineHeight: 1.65, color: tk.sub }}>
           {v.meaning && <div><b style={{ color: tk.text }}>What it is. </b>{v.meaning}</div>}
           {(abnormal || v.significance) && <div><b style={{ color: tk.text }}>{abnormal ? 'What it may mean. ' : 'Result. '}</b>{v.significance}</div>}
-          {v.care_note && <div style={{ background: tk.acSoft, border: `1px solid ${tk.acLine}`, borderRadius: 10, padding: '8px 10px', color: tk.text }}>{v.care_note}</div>}
-          <div style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute }}>
+          {v.care_note && <div style={{ background: tk.acSoft, border: `1px solid ${tk.acLine}`, borderRadius: 4, padding: '8px 10px', color: tk.text }}>{v.care_note}</div>}
+          <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>
             {reported && <div>As printed on your report: {reported}</div>}
             {v.note && <div>{v.note}</div>}
             {v.assumption && <div>{v.assumption}</div>}
@@ -306,7 +306,7 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label="Language">
         {Object.entries(LANG_CONFIG).map(([k, c]) => (
           <button key={k} type="button" onClick={() => setLanguage(k)} aria-pressed={language === k} disabled={working} style={{
-            padding: '8px 12px', borderRadius: 999, cursor: 'pointer', fontFamily: tk.sans, fontSize: '0.84rem', color: language === k ? tk.ac : tk.sub,
+            padding: '8px 12px', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.9rem', color: language === k ? tk.ac : tk.sub,
             background: language === k ? tk.acSoft : 'transparent', border: `1px solid ${language === k ? tk.ac : tk.line}`,
           }}>{c.flag} {c.nativeLabel}</button>
         ))}
@@ -318,32 +318,32 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
           <div style={{ fontFamily: font, fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6 }}>{lang.uploadHint}</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <input ref={fileRef} type="file" accept=".pdf,.txt,.csv,application/pdf,text/plain,text/csv" style={{ display: 'none' }} onChange={handleFile} />
-            <Btn tk={tk} kind="ghost" onClick={() => fileRef.current?.click()} disabled={extracting}>{extracting ? <><Spinner /> Reading…</> : '📄 Upload report'}</Btn>
+            <Btn tk={tk} kind="ghost" onClick={() => fileRef.current?.click()} disabled={extracting}>{extracting ? <><Spinner /> Reading…</> : 'Upload report'}</Btn>
             <Btn tk={tk} kind="plain" onClick={loadSample}>Try a sample</Btn>
             {report && <Btn tk={tk} kind="plain" onClick={() => reset(true)}>Clear</Btn>}
           </div>
-          {fileName && <div style={{ fontFamily: tk.sans, fontSize: '0.78rem', color: tk.mute, wordBreak: 'break-word' }}>📎 {fileName}</div>}
+          {fileName && <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, wordBreak: 'break-word' }}>{fileName}</div>}
 
           <Field tk={tk} multiline rows={9} value={report} onChange={handleInput} placeholder={'…or paste your report here, e.g.\nHemoglobin   11.8   g/dL   13.0 - 17.0\nTSH   6.2   µIU/mL   0.4 - 4.5'} />
-          <div style={{ fontFamily: tk.mono, fontSize: '0.66rem', color: tk.mute, marginTop: -8 }}>{report.length.toLocaleString()} characters · no length limit that matters: long checkup reports are handled in full</div>
+          <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.mute, marginTop: -8 }}>{report.length.toLocaleString()} characters · no length limit that matters: long checkup reports are handled in full</div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(140px,1fr))', gap: 10 }}>
             <Field tk={tk} label="Age" type="number" value={age} onChange={(v) => { setAge(v); setAutoNote(''); }} placeholder="e.g. 45" />
             <label style={{ display: 'block' }}>
-              <div style={{ fontFamily: tk.mono, fontSize: '0.64rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: tk.mute, marginBottom: 5 }}>Sex</div>
-              <select value={sex} onChange={(e) => { setSex(e.target.value); setAutoNote(''); }} style={{ width: '100%', background: tk.input, border: `1px solid ${tk.inputLine}`, borderRadius: 10, padding: '11px 12px', color: tk.text, fontSize: '16px', fontFamily: tk.sans }}>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', letterSpacing: 0, textTransform: 'none', color: tk.mute, marginBottom: 5 }}>Sex</div>
+              <select value={sex} onChange={(e) => { setSex(e.target.value); setAutoNote(''); }} style={{ width: '100%', background: tk.input, border: `1px solid ${tk.inputLine}`, borderRadius: 4, padding: '11px 12px', color: tk.text, fontSize: '16px', fontFamily: 'inherit' }}>
                 <option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option>
               </select>
             </label>
           </div>
-          {sex === 'female' && <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontFamily: tk.sans, fontSize: '0.84rem', color: tk.sub, cursor: 'pointer' }}><input type="checkbox" checked={pregnant} onChange={(e) => setPregnant(e.target.checked)} /> I am currently pregnant</label>}
-          {autoNote && <div style={{ fontFamily: tk.sans, fontSize: '0.76rem', color: tk.info }}>{autoNote}</div>}
+          {sex === 'female' && <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, cursor: 'pointer' }}><input type="checkbox" checked={pregnant} onChange={(e) => setPregnant(e.target.checked)} /> I am currently pregnant</label>}
+          {autoNote && <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.info }}>{autoNote}</div>}
           {(isMinor || pregnant) && <Notice tk={tk} kind="info">{GUARD_NOTE}</Notice>}
 
           {error && <Notice tk={tk} kind="bad">{error}</Notice>}
           <Btn tk={tk} onClick={analyze} disabled={extracting || report.trim().length < 30} full>{lang.analyzeBtn}</Btn>
-          <div style={{ fontFamily: tk.sans, fontSize: '0.76rem', color: tk.mute, lineHeight: 1.55 }}>
-            🔒 Values are measured in your browser. Only test names, numbers and your age/sex go to our AI provider to write explanations — your name, phone and ID never do. ZeroAPI doesn’t store your report or results.
+          <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, lineHeight: 1.55 }}>
+            Values are measured in your browser. Only test names, numbers and your age/sex go to our AI provider to write explanations — your name, phone and ID never do. ZeroAPI doesn’t store your report or results.
           </div>
         </Card>
       )}
@@ -352,7 +352,7 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
       {steps.length > 0 && stage !== 'idle' && (
         <Card tk={tk} pad={12} style={{ display: 'grid', gap: 6 }}>
           {steps.map((s) => (
-            <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: tk.sans, fontSize: '0.82rem', color: s.status === 'fail' ? tk.warn : s.status === 'done' ? tk.good : tk.sub }}>
+            <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'inherit', fontSize: '0.9rem', color: s.status === 'fail' ? tk.warn : s.status === 'done' ? tk.good : tk.sub }}>
               {s.status === 'active' ? <Spinner size={13} /> : <span style={{ width: 13, textAlign: 'center' }}>{s.status === 'done' ? '✓' : '!'}</span>}
               <span>{s.label}</span>
             </div>
@@ -363,9 +363,9 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
       {/* results */}
       {stage === 'done' && en && view && (
         <div style={{ display: 'grid', gap: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 12, border: `1px solid ${badge.c}66`, background: `${badge.c}14` }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 4, border: `1px solid ${badge.c}66`, background: `${badge.c}14` }}>
             <span style={{ fontSize: '1.3rem' }} aria-hidden>{badge.i}</span>
-            <span style={{ fontFamily: tk.sans, fontWeight: 700, color: badge.c }}>{badge.l}</span>
+            <span style={{ fontFamily: 'inherit', fontWeight: 700, color: badge.c }}>{badge.l}</span>
           </div>
 
           {en.urgentAlert && <Notice tk={tk} kind="bad" title="Please act on this today">{view.urgentAlert || en.urgentAlert}</Notice>}
@@ -380,7 +380,7 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
           <div role="tablist" style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2 }}>
             {[['summary', 'Summary'], ['values', `Values (${values.length})`], ['flagged', `Flagged (${flagged.length})`], ['patterns', `Patterns (${view.patterns.length})`], ['questions', 'Questions']].map(([k, l]) => (
               <button key={k} role="tab" aria-selected={tab === k} type="button" onClick={() => setTab(k)} style={{
-                flex: '1 0 auto', padding: '10px 12px', cursor: 'pointer', fontFamily: tk.mono, fontSize: '0.72rem', borderRadius: 10, whiteSpace: 'nowrap',
+                flex: '1 0 auto', padding: '10px 12px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.86rem', borderRadius: 4, whiteSpace: 'nowrap',
                 background: tab === k ? tk.acSoft : 'transparent', color: tab === k ? tk.ac : tk.sub, border: `1px solid ${tab === k ? tk.ac : tk.line}`,
               }}>{l}</button>
             ))}
@@ -403,11 +403,11 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
                 </div>
               )}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 8 }}>
-                <Btn tk={tk} onClick={printSheet}>🖨 Doctor-ready summary</Btn>
-                <Btn tk={tk} kind="ghost" onClick={whatsapp}>💬 Share on WhatsApp</Btn>
+                <Btn tk={tk} onClick={printSheet}>Doctor-ready summary</Btn>
+                <Btn tk={tk} kind="ghost" onClick={whatsapp}>Share on WhatsApp</Btn>
                 <Btn tk={tk} kind="plain" onClick={copySummary}>{copied === 'copy' ? '✓ Copied' : '⧉ Copy summary'}</Btn>
               </div>
-              <div style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute }}>The doctor-ready summary opens your browser’s print dialog — choose “Save as PDF”. It supports every language. WhatsApp shares an English text summary only when you tap it.</div>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>The doctor-ready summary opens your browser’s print dialog — choose “Save as PDF”. It supports every language. WhatsApp shares an English text summary only when you tap it.</div>
             </Card>
           )}
 
@@ -416,18 +416,18 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
               {values.map((v) => <ValueCard key={v.idx} tk={tk} v={v} open={!!openIds[v.idx]} onToggle={() => toggle(v.idx)} font={font} />)}
               {local && (
                 <Card tk={tk} pad={12} style={{ display: 'grid', gap: 8 }}>
-                  <div style={{ fontFamily: tk.sans, fontSize: '0.8rem', color: tk.sub, lineHeight: 1.55 }}>
+                  <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.55 }}>
                     We read <b>{values.length}</b> values from your report.{local.unread.length ? ` ${local.unread.length} line(s) with numbers couldn’t be read as test results.` : ' Every numeric line was read.'}
                   </div>
                   {local.qualitative.length > 0 && (
-                    <div style={{ fontFamily: tk.sans, fontSize: '0.8rem', color: tk.sub }}>
+                    <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub }}>
                       <b style={{ color: tk.text }}>Text results (not scored): </b>{local.qualitative.map((q) => `${q.name}: ${q.text}`).join(' · ')}
                     </div>
                   )}
                   {local.unread.length > 0 && (
                     <>
-                      <button type="button" onClick={() => setShowUnread(!showUnread)} style={{ all: 'unset', cursor: 'pointer', color: tk.ac, fontFamily: tk.mono, fontSize: '0.72rem' }}>{showUnread ? '− Hide' : '+ Show'} lines we couldn’t read</button>
-                      {showUnread && <ul style={{ margin: 0, paddingLeft: 18, fontFamily: tk.mono, fontSize: '0.68rem', color: tk.mute, lineHeight: 1.6, wordBreak: 'break-word' }}>{local.unread.map((u, i) => <li key={i}>{u}</li>)}</ul>}
+                      <button type="button" onClick={() => setShowUnread(!showUnread)} style={{ all: 'unset', cursor: 'pointer', color: tk.ac, fontFamily: 'inherit', fontSize: '0.86rem' }}>{showUnread ? '− Hide' : '+ Show'} lines we couldn’t read</button>
+                      {showUnread && <ul style={{ margin: 0, paddingLeft: 18, fontFamily: 'inherit', fontSize: '0.82rem', color: tk.mute, lineHeight: 1.6, wordBreak: 'break-word' }}>{local.unread.map((u, i) => <li key={i}>{u}</li>)}</ul>}
                     </>
                   )}
                 </Card>
@@ -448,16 +448,16 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
               {view.patterns.map((p, i) => (
                 <Card key={i} tk={tk} style={{ display: 'grid', gap: 8 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-                    <span style={{ fontFamily: tk.sans, fontWeight: 700, color: tk.text }}>{p.name}</span>
+                    <span style={{ fontFamily: 'inherit', fontWeight: 700, color: tk.text }}>{p.name}</span>
                     <Chip tk={tk} color={p.urgency === 'soon' ? tk.warn : tk.info}>{p.urgency === 'soon' ? 'see a doctor soon' : 'routine follow-up'}</Chip>
                   </div>
-                  <div style={{ height: 6, borderRadius: 99, background: tk.line, overflow: 'hidden' }} aria-label={`Match strength ${Math.round(p.confidence * 100)}%`}><div style={{ height: '100%', width: `${Math.round(p.confidence * 100)}%`, background: tk.grad }} /></div>
+                  <div style={{ height: 6, borderRadius: 4, background: tk.line, overflow: 'hidden' }} aria-label={`Match strength ${Math.round(p.confidence * 100)}%`}><div style={{ height: '100%', width: `${Math.round(p.confidence * 100)}%`, background: tk.grad }} /></div>
                   <div style={{ fontFamily: font, fontSize: '0.88rem', color: tk.sub, lineHeight: 1.7 }}>{p.plain || p.clinical_note}</div>
-                  <div style={{ fontFamily: font, fontSize: '0.84rem', color: tk.sub, lineHeight: 1.65 }}><b style={{ color: tk.text }}>Next step. </b>{p.follow || 'Your doctor may suggest confirming tests and will weigh them with your symptoms and history.'}</div>
+                  <div style={{ fontFamily: font, fontSize: '0.9rem', color: tk.sub, lineHeight: 1.65 }}><b style={{ color: tk.text }}>Next step. </b>{p.follow || 'Your doctor may suggest confirming tests and will weigh them with your symptoms and history.'}</div>
                   {p.based_on?.length > 0 && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>{p.based_on.map((b) => <Chip key={b} tk={tk}>{b}</Chip>)}</div>}
                 </Card>
               ))}
-              <div style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute }}>Patterns are hints from combining results. They are not diagnoses.</div>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>Patterns are hints from combining results. They are not diagnoses.</div>
             </div>
           )}
 
@@ -471,7 +471,7 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
                 <Card tk={tk} style={{ display: 'grid', gap: 10 }}>
                   <Label tk={tk}>General habits that may help</Label>
                   {view.lifestyle.map((q, i) => <div key={i} style={{ fontFamily: font, fontSize: '0.9rem', color: tk.sub, lineHeight: 1.65 }}>• {q}</div>)}
-                  <div style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute }}>General wellness ideas only — not treatment. Don’t start or stop any medicine or supplement without your doctor.</div>
+                  <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>General wellness ideas only — not treatment. Don’t start or stop any medicine or supplement without your doctor.</div>
                 </Card>
               )}
             </div>
@@ -486,17 +486,16 @@ ${view.questions.length ? `<h2>Questions for the doctor</h2><ul>${view.questions
       {stage === 'idle' && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 10 }}>
           {[
-            ['📊', 'Reads real lab PDFs', 'Handles lakhs/cumm, mmol/L, one-sided ranges and report flags — converted before anything is judged.'],
-            ['⚖️', 'Calibrated severity', 'A 7-level scale. “Urgent” is reserved for values that genuinely need same-day care, like very high potassium.'],
-            ['🧩', 'Pattern hints', 'Combines related results (iron, sugar, thyroid, liver, kidney, lipids, vitamins) into hedged, non-diagnostic patterns.'],
-            ['🛡', 'AI that is checked', 'Explanations containing numbers that aren’t in your report are thrown out and replaced with rule-based text.'],
-            ['👶', 'Careful with children & pregnancy', 'Only your report’s own ranges are used, with no pattern guesses.'],
-            ['🌐', '5 languages', 'English, हिंदी, Español, தமிழ், 中文 — with numbers kept exactly.'],
-          ].map(([i, t, d]) => (
+            ['Reads real lab PDFs', 'Handles lakhs/cumm, mmol/L, one-sided ranges and report flags — converted before anything is judged.'],
+            ['Calibrated severity', 'A 7-level scale. “Urgent” is reserved for values that genuinely need same-day care, like very high potassium.'],
+            ['Pattern hints', 'Combines related results (iron, sugar, thyroid, liver, kidney, lipids, vitamins) into hedged, non-diagnostic patterns.'],
+            ['AI that is checked', 'Explanations containing numbers that aren’t in your report are thrown out and replaced with rule-based text.'],
+            ['Careful with children & pregnancy', 'Only your report’s own ranges are used, with no pattern guesses.'],
+            ['5 languages', 'English, हिंदी, Español, தமிழ், 中文 — with numbers kept exactly.'],
+          ].map(([t, d]) => (
             <Card key={t} tk={tk} pad={14}>
-              <div style={{ fontSize: '1.3rem' }} aria-hidden>{i}</div>
-              <div style={{ fontFamily: tk.sans, fontWeight: 700, color: tk.text, marginTop: 4, fontSize: '0.9rem' }}>{t}</div>
-              <div style={{ fontFamily: tk.sans, fontSize: '0.78rem', color: tk.mute, marginTop: 3, lineHeight: 1.5 }}>{d}</div>
+              <div style={{ fontFamily: 'inherit', fontWeight: 700, color: tk.text, marginTop: 4, fontSize: '0.9rem' }}>{t}</div>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 3, lineHeight: 1.5 }}>{d}</div>
             </Card>
           ))}
         </div>

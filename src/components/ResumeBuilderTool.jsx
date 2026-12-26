@@ -43,9 +43,9 @@ const STEPS = [
 ];
 
 const PROFILES = [
-  ['fresher', '🎓 Student / fresher', 'Education and projects lead; fits one page.'],
-  ['experienced', '💼 Working professional', 'Experience leads; up to two pages.'],
-  ['academic', '📚 Academic / researcher', 'Education and publications lead.'],
+  ['fresher', 'Student / fresher', 'Education and projects lead; fits one page.'],
+  ['experienced', 'Working professional', 'Experience leads; up to two pages.'],
+  ['academic', 'Academic / researcher', 'Education and publications lead.'],
 ];
 
 const hasContent = (d) => !!(d.name || d.email || d.techSkills || d.experience.some((e) => e.title || e.company) || d.projects.some((p) => p.name));
@@ -172,9 +172,9 @@ export default function ResumeBuilderTool() {
           {afterScore && <ScoreRing tk={tk} score={afterScore.overall} size={104} label="resume strength" />}
           <div style={{ flex: 1, minWidth: 200 }}>
             <Label tk={tk}>Your resume is ready</Label>
-            <div style={{ fontFamily: tk.sans, fontSize: '0.88rem', color: tk.sub, lineHeight: 1.6 }}>Preview it, edit any line, then download as PDF or Word.{data.target ? ` Tailored for ${data.target}.` : ''}</div>
+            <div style={{ fontFamily: 'inherit', fontSize: '0.88rem', color: tk.sub, lineHeight: 1.6 }}>Preview it, edit any line, then download as PDF or Word.{data.target ? ` Tailored for ${data.target}.` : ''}</div>
             {afterScore && afterScore.categories.flatMap((c) => c.notes).some((n) => n.type === 'warn' || n.type === 'bad') && (
-              <div style={{ fontFamily: tk.sans, fontSize: '0.78rem', color: tk.mute, marginTop: 6 }}>Tip: the Resume Analyzer can give a full line-by-line review.</div>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 6 }}>Tip: the Resume Analyzer can give a full line-by-line review.</div>
             )}
           </div>
         </Card>
@@ -183,7 +183,7 @@ export default function ResumeBuilderTool() {
         <ResumeWorkspace resume={resume} onChange={(r) => { setResume(r); setCl(normalizeResume(r)); }} model={TOOL_MODELS.coverLetter} role={data.target} jd={jd} sourceText={result?.sourceText} profile={profile} />
         <CoverLetterGenerator resumeData={cl || normalizeResume(resume)} jobDescription={jd} targetRole={data.target} />
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <Btn tk={tk} kind="plain" small onClick={() => setPhase('form')}>← Edit my answers</Btn>
+          <Btn tk={tk} kind="plain" small onClick={() => setPhase('form')}>Edit my answers</Btn>
           <Btn tk={tk} kind="plain" small onClick={startOver}>↺ Start a new resume</Btn>
         </div>
       </div>
@@ -193,16 +193,16 @@ export default function ResumeBuilderTool() {
   /* ═════════════ FORM ═════════════ */
   const cur = STEPS[step].id;
   const g2 = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 10 };
-  const box = { border: `1px solid ${tk.line}`, borderRadius: 12, padding: 12, display: 'grid', gap: 10 };
+  const box = { border: `1px solid ${tk.line}`, borderRadius: 4, padding: 12, display: 'grid', gap: 10 };
 
   return (
     <div ref={topRef} style={{ display: 'grid', gap: 14, scrollMarginTop: 80 }}>
       {/* progress */}
       <div role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-label="Resume builder progress">
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: tk.mono, fontSize: '0.68rem', color: tk.mute, marginBottom: 6 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'inherit', fontSize: '0.82rem', color: tk.mute, marginBottom: 6 }}>
           <span>Step {step + 1} of {STEPS.length}</span><span style={{ color: tk.ac }}>{STEPS[step].title}</span>
         </div>
-        <div style={{ height: 6, background: tk.line, borderRadius: 99, overflow: 'hidden' }}>
+        <div style={{ height: 6, background: tk.line, borderRadius: 4, overflow: 'hidden' }}>
           <div style={{ height: '100%', width: `${((step + 1) / STEPS.length) * 100}%`, background: tk.grad, transition: 'width .3s' }} />
         </div>
       </div>
@@ -225,11 +225,11 @@ export default function ResumeBuilderTool() {
               <div style={{ display: 'grid', gap: 8 }}>
                 {PROFILES.map(([k, l, d]) => (
                   <button key={k} type="button" onClick={() => setProfile(k)} aria-pressed={profile === k} style={{
-                    textAlign: 'left', padding: '12px 14px', borderRadius: 12, cursor: 'pointer', background: profile === k ? tk.acSoft : tk.soft,
+                    textAlign: 'left', padding: '12px 14px', borderRadius: 4, cursor: 'pointer', background: profile === k ? tk.acSoft : tk.soft,
                     border: `1px solid ${profile === k ? tk.ac : tk.line}`, color: tk.text,
                   }}>
-                    <div style={{ fontFamily: tk.sans, fontWeight: 700, fontSize: '0.92rem' }}>{l}</div>
-                    <div style={{ fontFamily: tk.sans, fontSize: '0.78rem', color: tk.mute, marginTop: 2 }}>{d}</div>
+                    <div style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: '0.92rem' }}>{l}</div>
+                    <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 2 }}>{d}</div>
                   </button>
                 ))}
               </div>
@@ -237,13 +237,13 @@ export default function ResumeBuilderTool() {
 
             <div style={{ borderTop: `1px solid ${tk.line}`, paddingTop: 14 }}>
               <Label tk={tk}>Already have a resume? Import it</Label>
-              <div style={{ fontFamily: tk.sans, fontSize: '0.84rem', color: tk.sub, lineHeight: 1.55, marginBottom: 10 }}>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.55, marginBottom: 10 }}>
                 Upload a PDF/Word file or paste your resume or LinkedIn “About / Experience” text. We’ll fill every step for you to review.
               </div>
               <div style={{ display: 'flex', gap: 8, marginBottom: 10 }} role="tablist">
                 {[['file', 'Upload file'], ['paste', 'Paste text']].map(([k, l]) => (
                   <button key={k} role="tab" aria-selected={importMode === k} type="button" onClick={() => setImportMode(k)} style={{
-                    flex: 1, padding: '9px', cursor: 'pointer', fontFamily: tk.mono, fontSize: '0.72rem', borderRadius: 10,
+                    flex: 1, padding: '9px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.86rem', borderRadius: 4,
                     background: importMode === k ? tk.acSoft : 'transparent', color: importMode === k ? tk.ac : tk.sub, border: `1px solid ${importMode === k ? tk.ac : tk.line}`,
                   }}>{l}</button>
                 ))}
@@ -251,7 +251,7 @@ export default function ResumeBuilderTool() {
               {importMode === 'file' ? (
                 <>
                   <input ref={fileRef} type="file" accept=".pdf,.docx,.txt" style={{ display: 'none' }} onChange={(e) => e.target.files?.[0] && runImport(e.target.files[0])} />
-                  <Btn tk={tk} kind="ghost" full disabled={importing} onClick={() => fileRef.current?.click()}>{importing ? <><Spinner /> Reading…</> : '📄 Choose PDF or Word file'}</Btn>
+                  <Btn tk={tk} kind="ghost" full disabled={importing} onClick={() => fileRef.current?.click()}>{importing ? <><Spinner /> Reading…</> : 'Choose PDF or Word file'}</Btn>
                 </>
               ) : (
                 <div style={{ display: 'grid', gap: 8 }}>
@@ -288,9 +288,9 @@ export default function ResumeBuilderTool() {
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {[['strong', 'Strong rewrite', 'Sharper, results-focused'], ['light', 'Light polish', 'Keep my own words']].map(([k, l, d]) => (
                   <button key={k} type="button" onClick={() => setPolish(k)} aria-pressed={polish === k} style={{
-                    flex: '1 1 160px', textAlign: 'left', padding: '10px 12px', borderRadius: 10, cursor: 'pointer', background: polish === k ? tk.acSoft : tk.soft,
+                    flex: '1 1 160px', textAlign: 'left', padding: '10px 12px', borderRadius: 4, cursor: 'pointer', background: polish === k ? tk.acSoft : tk.soft,
                     border: `1px solid ${polish === k ? tk.ac : tk.line}`, color: tk.text,
-                  }}><div style={{ fontFamily: tk.sans, fontWeight: 700, fontSize: '0.84rem' }}>{l}</div><div style={{ fontFamily: tk.sans, fontSize: '0.72rem', color: tk.mute }}>{d}</div></button>
+                  }}><div style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: '0.9rem' }}>{l}</div><div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>{d}</div></button>
                 ))}
               </div>
             </div>
@@ -334,7 +334,7 @@ export default function ResumeBuilderTool() {
                   <Field tk={tk} label="Start" value={e.startDate} onChange={(v) => patchList('experience', e.id, { startDate: v })} placeholder="Jun 2024" />
                   {!e.current && <Field tk={tk} label="End" value={e.endDate} onChange={(v) => patchList('experience', e.id, { endDate: v })} placeholder="Aug 2024" />}
                 </div>
-                <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontFamily: tk.sans, fontSize: '0.82rem', color: tk.sub, cursor: 'pointer' }}>
+                <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, cursor: 'pointer' }}>
                   <input type="checkbox" checked={e.current} onChange={(ev) => patchList('experience', e.id, { current: ev.target.checked })} /> I currently work here
                 </label>
                 <Field tk={tk} multiline rows={5} label="What you did — one line each" value={e.bullets} onChange={(v) => patchList('experience', e.id, { bullets: v })}
@@ -393,7 +393,7 @@ export default function ResumeBuilderTool() {
             {strength && (
               <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
                 <ScoreRing tk={tk} score={strength.det.overall} size={96} label="draft strength" />
-                <div style={{ flex: 1, minWidth: 200, fontFamily: tk.sans, fontSize: '0.84rem', color: tk.sub, lineHeight: 1.55 }}>
+                <div style={{ flex: 1, minWidth: 200, fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.55 }}>
                   Here’s how your answers score before AI touches them. The biggest wins:
                   <Notes tk={tk} notes={strength.det.categories.flatMap((c) => c.notes).filter((n) => n.type === 'bad' || n.type === 'warn').slice(0, 4)} />
                 </div>
@@ -407,16 +407,16 @@ export default function ResumeBuilderTool() {
         {error && <Notice tk={tk} kind="bad">{error}</Notice>}
 
         <div style={{ display: 'flex', gap: 8, justifyContent: 'space-between', flexWrap: 'wrap' }}>
-          <Btn tk={tk} kind="plain" onClick={back} disabled={step === 0 || phase === 'working'}>← Back</Btn>
+          <Btn tk={tk} kind="plain" onClick={back} disabled={step === 0 || phase === 'working'}>Back</Btn>
           {cur === 'review'
-            ? <Btn tk={tk} onClick={build} disabled={!canBuild || phase === 'working'} style={{ flex: 1 }}>{phase === 'working' ? <><Spinner /> Writing your resume…</> : '✨ Build my resume'}</Btn>
-            : <Btn tk={tk} onClick={next} style={{ flex: 1 }}>{cur === 'experience' && profile === 'fresher' && data.experience.length === 0 ? 'Skip →' : 'Next →'}</Btn>}
+            ? <Btn tk={tk} onClick={build} disabled={!canBuild || phase === 'working'} style={{ flex: 1 }}>{phase === 'working' ? <><Spinner /> Writing your resume…</> : 'Build my resume'}</Btn>
+            : <Btn tk={tk} onClick={next} style={{ flex: 1 }}>{cur === 'experience' && profile === 'fresher' && data.experience.length === 0 ? 'Skip' : 'Next'}</Btn>}
         </div>
       </Card>
 
       {hasContent(data) && (
         <div style={{ textAlign: 'center' }}>
-          <button type="button" onClick={startOver} style={{ background: 'none', border: 'none', color: tk.mute, fontFamily: tk.sans, fontSize: '0.76rem', cursor: 'pointer', textDecoration: 'underline' }}>Clear everything and start over</button>
+          <button type="button" onClick={startOver} style={{ background: 'none', border: 'none', color: tk.mute, fontFamily: 'inherit', fontSize: '0.86rem', cursor: 'pointer', textDecoration: 'underline' }}>Clear everything and start over</button>
         </div>
       )}
     </div>

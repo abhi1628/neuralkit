@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { CHALLENGE_CATEGORIES } from "../data/breakitChallenges";
 import PageFeedback from "../components/PageFeedback";
+import PageHead from "../components/PageHead";
 
 // Challenge content lives in src/data/breakitChallenges.js
 
@@ -21,12 +22,6 @@ function findNextChallenge(currentSlug) {
   const idx = all.findIndex(c => c.slug === currentSlug);
   return idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
 }
-
-const LEVEL_COLORS = {
-  beginner: { bg: "rgba(52,211,153,0.12)", border: "rgba(52,211,153,0.3)", text: "#34d399" },
-  intermediate: { bg: "rgba(251,191,36,0.12)", border: "rgba(251,191,36,0.3)", text: "#b45309" },
-  advanced: { bg: "rgba(248,113,113,0.12)", border: "rgba(248,113,113,0.3)", text: "#f87171" }
-};
 
 // ── BreakIt Challenge Page ────────────────────────────────────
 export default function BreakItChallenge({ theme }) {
@@ -52,17 +47,15 @@ export default function BreakItChallenge({ theme }) {
 
   if (!challenge) {
     return (
-      <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
-        <div style={{ fontSize: "3rem" }}>🐛</div>
-        <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "1.5rem", fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a" }}>Challenge not found</div>
-        <button onClick={() => navigate("/breakit")} style={{ background: "var(--accent)", border: "none", borderRadius: "10px", padding: "10px 24px", color: "var(--on-accent)", fontWeight: 700, cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace" }}>
-          ← All Challenges
+      <div style={{ minHeight: "100vh", background: "var(--bg-primary)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
+        <div style={{ fontFamily: 'inherit', fontSize: "1.5rem", fontWeight: 700, color: "var(--text-primary)" }}>Challenge not found</div>
+        <button onClick={() => navigate("/breakit")} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "var(--bg-primary)", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>
+          All Challenges
         </button>
       </div>
     );
   }
 
-  const lc = LEVEL_COLORS[challenge.level];
 
   function handleSolve() {
     if (!solved) {
@@ -93,88 +86,66 @@ export default function BreakItChallenge({ theme }) {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
-      <div style={{ maxWidth: "860px", margin: "0 auto", padding: "100px 24px 80px" }}>
-        <button onClick={() => navigate("/breakit")} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.07)", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "8px", color: isDark ? "#34d399" : "#047857", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "36px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
-          ← All Challenges
-        </button>
-
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px", flexWrap: "wrap" }}>
-          <span style={{ background: `${challenge.category.color}18`, border: `1px solid ${challenge.category.color}33`, borderRadius: "100px", padding: "4px 14px", fontSize: "0.68rem", fontFamily: "'IBM Plex Mono',monospace", color: challenge.category.color }}>
-            {challenge.category.icon} {challenge.category.name}
-          </span>
-          <span style={{ background: lc.bg, border: `1px solid ${lc.border}`, borderRadius: "100px", padding: "4px 14px", fontSize: "0.68rem", fontFamily: "'IBM Plex Mono',monospace", color: lc.text, textTransform: "uppercase" }}>
-            {challenge.level}
-          </span>
-          <span style={{ fontSize: "0.7rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", fontFamily: "'IBM Plex Mono',monospace" }}>
-            ⏱ {challenge.time}
-          </span>
-        </div>
-
-        <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(1.8rem,4vw,2.6rem)", fontWeight: 800, color: isDark ? "#fff" : "#1a1a1a", letterSpacing: "-0.03em", lineHeight: 1.15, marginBottom: "12px", textAlign: "left" }}>
-          {challenge.title}
-        </h1>
-        <p style={{ fontSize: "1.05rem", color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.6)", lineHeight: 1.7, textAlign: "left", marginBottom: "32px" }}>
-          {challenge.description}
-        </p>
-
+    <div style={{ minHeight: "100vh", background: "var(--bg-primary)", width: "100%" }}>
+      <PageHead back={[{ to: "/breakit", label: "BreakIt" }]} title={challenge.title} color="#6c9400" facts={[challenge.category.name, challenge.level, challenge.time]}>{challenge.description}</PageHead>
+      <div style={{ maxWidth: "800px", margin: "0 auto", padding: "36px 24px 80px" }}>
         {(solved || solvedToday) && (
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.25)", borderRadius: "100px", padding: "6px 16px", marginBottom: "24px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.72rem", color: "#34d399" }}>
-            🔥 {solvedToday ? "Solved today!" : "Solved!"} · Streak: {streak} days
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.25)", borderRadius: "4px", padding: "6px 16px", marginBottom: "24px", fontFamily: 'inherit', fontSize: "0.86rem", color: "var(--accent)" }}>
+            {solvedToday ? "Solved today!" : "Solved!"} · Streak: {streak} days
           </div>
         )}
 
         <div style={{ marginBottom: "32px" }}>
-          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: ac, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "12px" }}>
-            The Setup
+          <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: ac, letterSpacing: 0, textTransform: 'none', marginBottom: "12px" }}>
+            The situation
           </div>
-          <p style={{ fontSize: "0.95rem", color: isDark ? "rgba(255,255,255,0.7)" : "rgba(0,0,0,0.7)", lineHeight: 1.8, textAlign: "left", borderLeft: `3px solid ${ac}`, paddingLeft: "16px" }}>
+          <p style={{ fontSize: "0.95rem", color: "var(--text-secondary)", lineHeight: 1.8, textAlign: "left", borderLeft: `3px solid ${ac}`, paddingLeft: "16px" }}>
             {challenge.setup}
           </p>
         </div>
 
         <div style={{ marginBottom: "32px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px", flexWrap: "wrap", gap: "10px" }}>
-            <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "#f87171", letterSpacing: "0.15em", textTransform: "uppercase" }}>
-              Broken Code
+            <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: "var(--error)", letterSpacing: 0, textTransform: 'none' }}>
+              The broken program
             </div>
             <div style={{ display: "flex", gap: "8px" }}>
-              <button onClick={() => navigator.clipboard.writeText(challenge.brokenCode)} style={{ background: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.05)", border: `1px solid ${isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.15)"}`, borderRadius: "8px", padding: "6px 14px", color: isDark ? "rgba(255,255,255,0.6)" : "rgba(0,0,0,0.6)", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.72rem", cursor: "pointer" }}>
-                📋 Copy
+              <button onClick={() => navigator.clipboard.writeText(challenge.brokenCode)} style={{ background: "var(--bg-tertiary)", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "6px 14px", color: "var(--text-secondary)", fontFamily: 'inherit', fontSize: "0.86rem", cursor: "pointer" }}>
+                Copy
               </button>
-              <button onClick={openInPlayground} style={{ background: "var(--accent)", border: "none", borderRadius: "8px", padding: "6px 18px", color: "var(--on-accent)", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.72rem", fontWeight: 700, cursor: "pointer" }}>
+              <button onClick={openInPlayground} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "6px 18px", color: "var(--bg-primary)", fontFamily: 'inherit', fontSize: "0.86rem", fontWeight: 700, cursor: "pointer" }}>
                 ▶ Run in Playground
               </button>
             </div>
           </div>
-          <pre style={{ background: isDark ? "#0f1f1a" : "#0f1f1a", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "12px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
+          <pre tabIndex={0} style={{ background: "#0f1f1a", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
             <code>{challenge.brokenCode}</code>
           </pre>
         </div>
 
         <div style={{ marginBottom: "32px" }}>
-          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: ac, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "12px" }}>
+          <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: ac, letterSpacing: 0, textTransform: 'none', marginBottom: "12px" }}>
             Hints
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {challenge.hints.map((hint, i) => (
               <div key={i} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 {i < hintIndex ? (
-                  <div style={{ background: isDark ? "rgba(52,211,153,0.06)" : "rgba(4,120,87,0.06)", border: `1px solid ${ac}22`, borderRadius: "10px", padding: "14px 18px" }}>
-                    <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: ac, marginBottom: "6px" }}>
-                      HINT {i + 1} / {challenge.hints.length}
+                  <div style={{ background: isDark ? "rgba(52,211,153,0.06)" : "rgba(4,120,87,0.06)", border: `1px solid ${ac}22`, borderRadius: "4px", padding: "14px 18px" }}>
+                    <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: ac, marginBottom: "6px" }}>
+                      Hint {i + 1} / {challenge.hints.length}
                     </div>
-                    <div style={{ fontSize: "0.88rem", color: isDark ? "rgba(255,255,255,0.7)" : "rgba(0,0,0,0.7)", lineHeight: 1.6 }}>
+                    <div style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: 1.6 }}>
                       {hint}
                     </div>
                   </div>
                 ) : i === hintIndex ? (
-                  <button onClick={() => setHintIndex(i + 1)} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.08)", border: `1px dashed ${ac}44`, borderRadius: "10px", padding: "14px 18px", color: ac, fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", cursor: "pointer", textAlign: "left", width: "100%" }}>
-                    💡 Reveal Hint {i + 1} / {challenge.hints.length}
+                  <button onClick={() => setHintIndex(i + 1)} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.08)", border: `1px dashed ${ac}44`, borderRadius: "4px", padding: "14px 18px", color: ac, fontFamily: 'inherit', fontSize: "0.9rem", cursor: "pointer", textAlign: "left", width: "100%" }}>
+                    Show hint {i + 1} / {challenge.hints.length}
                   </button>
                 ) : (
-                  <div style={{ background: isDark ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.02)", border: `1px dashed ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.1)"}`, borderRadius: "10px", padding: "14px 18px", color: isDark ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.25)", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", textAlign: "left" }}>
-                    🔒 Hint {i + 1} locked
+                  <div style={{ background: "var(--bg-secondary)", border: `1px dashed var(--border-medium)`, borderRadius: "4px", padding: "14px 18px", color: "var(--text-muted)", fontFamily: 'inherit', fontSize: "0.9rem", textAlign: "left" }}>
+                    Hint {i + 1} locked
                   </div>
                 )}
               </div>
@@ -183,39 +154,39 @@ export default function BreakItChallenge({ theme }) {
         </div>
 
         <div style={{ marginBottom: "32px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
-          <button onClick={handleSolve} disabled={solved} style={{ background: solved ? "rgba(52,211,153,0.15)" : "var(--accent)", border: "none", borderRadius: "12px", padding: "14px 32px", color: solved ? "#34d399" : "#000", fontFamily: "'IBM Plex Mono',monospace", fontWeight: 700, fontSize: "0.9rem", cursor: solved ? "default" : "pointer", transition: "all 0.2s" }}>
-            {solved ? "✓ Bug Fixed!" : "🐛 I Found the Bug!"}
+          <button onClick={handleSolve} disabled={solved} style={{ background: solved ? "var(--accent-light)" : "var(--shelf)", border: "none", borderRadius: "4px", padding: "14px 32px", color: solved ? "var(--accent)" : "var(--bg-primary)", fontFamily: 'inherit', fontWeight: 700, fontSize: "0.9rem", cursor: solved ? "default" : "pointer", transition: "all 0.2s" }}>
+            {solved ? "Solved" : "I found the bug"}
           </button>
-          <button onClick={() => setShowSolution(!showSolution)} style={{ background: "transparent", border: `1px solid ${showSolution ? "#f87171" : ac}44`, borderRadius: "12px", padding: "14px 32px", color: showSolution ? "#f87171" : ac, fontFamily: "'IBM Plex Mono',monospace", fontWeight: 700, fontSize: "0.9rem", cursor: "pointer" }}>
-            {showSolution ? "Hide Solution" : "👀 Show Solution"}
+          <button onClick={() => setShowSolution(!showSolution)} style={{ background: "transparent", border: `1px solid ${showSolution ? "#f87171" : ac}44`, borderRadius: "4px", padding: "14px 32px", color: showSolution ? "var(--error)" : ac, fontFamily: 'inherit', fontWeight: 700, fontSize: "0.9rem", cursor: "pointer" }}>
+            {showSolution ? "Hide the solution" : "Show the solution"}
           </button>
         </div>
 
         {showSolution && (
           <div style={{ marginBottom: "32px" }}>
-            <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "#34d399", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "12px" }}>
-              The Fix
+            <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: "var(--accent)", letterSpacing: 0, textTransform: 'none', marginBottom: "12px" }}>
+              The repair
             </div>
-            <pre style={{ background: isDark ? "#0f1f1a" : "#0f1f1a", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "12px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left", marginBottom: "20px" }}>
+            <pre tabIndex={0} style={{ background: "#0f1f1a", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left", marginBottom: "20px" }}>
               <code>{challenge.solution}</code>
             </pre>
             
-            <div style={{ background: isDark ? "rgba(52,211,153,0.06)" : "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "12px", padding: "20px 24px" }}>
-              <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: "#34d399", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "12px" }}>
+            <div style={{ background: "var(--accent-light)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px", padding: "20px 24px" }}>
+              <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: "var(--accent)", letterSpacing: 0, textTransform: 'none', marginBottom: "12px" }}>
                 Explanation
               </div>
-              <div style={{ fontSize: "0.9rem", color: isDark ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.75)", lineHeight: 1.8, textAlign: "left", whiteSpace: "pre-line" }}>
+              <div style={{ fontSize: "0.9rem", color: "var(--text-secondary)", lineHeight: 1.8, textAlign: "left", whiteSpace: "pre-line" }}>
                 {challenge.explanation}
               </div>
             </div>
           </div>
         )}
 
-        <div style={{ marginBottom: "40px", background: isDark ? "rgba(52,211,153,0.04)" : "rgba(4,120,87,0.05)", border: `1px solid ${ac}22`, borderRadius: "14px", padding: "24px 28px", textAlign: "center" }}>
-  <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: ac, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "10px" }}>
+        <div style={{ marginBottom: "40px", background: isDark ? "rgba(52,211,153,0.04)" : "rgba(4,120,87,0.05)", border: `1px solid ${ac}22`, borderRadius: "4px", padding: "24px 28px", textAlign: "center" }}>
+  <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: ac, letterSpacing: 0, textTransform: 'none', marginBottom: "10px" }}>
     The Lesson
   </div>
-  <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontWeight: 700, fontSize: "1.1rem", color: isDark ? "#fff" : "#1a1a1a", lineHeight: 1.5, marginBottom: challenge.theorySlug ? "14px" : "0px" }}>
+  <div style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: "1.1rem", color: "var(--text-primary)", lineHeight: 1.5, marginBottom: challenge.theorySlug ? "14px" : "0px" }}>
     "{challenge.lesson}"
   </div>
 
@@ -223,32 +194,32 @@ export default function BreakItChallenge({ theme }) {
   {challenge.theorySlug && (
     <button 
       onClick={() => navigate(`/learn/${challenge.theorySlug}`)}
-      style={{ background: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)", border: `1px solid ${ac}44`, borderRadius: "8px", padding: "6px 16px", color: ac, fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.75rem", fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+      style={{ background: "var(--bg-secondary)", border: `1px solid ${ac}44`, borderRadius: "4px", padding: "6px 16px", color: ac, fontFamily: 'inherit', fontSize: "0.86rem", fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
       onMouseEnter={e => { e.currentTarget.style.background = `${ac}15`; }}
-      onMouseLeave={e => { e.currentTarget.style.background = isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)"; }}
+      onMouseLeave={e => { e.currentTarget.style.background = "var(--bg-secondary)"; }}
     >
-      📖 Read Complete Preparation & Theory Guide →
+      Read the article about it
     </button>
   )}
 </div>
 
         {/* No ad on challenge pages: they are short and interactive (buttons near the content). Ads stay on articles and tutorials. */}
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px", paddingTop: "32px", borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.08)"}` }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px", paddingTop: "32px", borderTop: `1px solid var(--border-medium)` }}>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
             {challenge.related.map(relSlug => {
               const rel = findChallenge(relSlug);
               if (!rel) return null;
               return (
-                <button key={relSlug} onClick={() => navigate(`/breakit/${relSlug}`)} style={{ background: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.1)"}`, borderRadius: "8px", padding: "8px 16px", color: isDark ? "rgba(255,255,255,0.6)" : "rgba(0,0,0,0.6)", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.72rem", cursor: "pointer" }}>
-                  {rel.title} →
+                <button key={relSlug} onClick={() => navigate(`/breakit/${relSlug}`)} style={{ background: "var(--bg-secondary)", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "8px 16px", color: "var(--text-secondary)", fontFamily: 'inherit', fontSize: "0.86rem", cursor: "pointer" }}>
+                  {rel.title}
                 </button>
               );
             })}
           </div>
           {nextChallenge && (
-            <button onClick={() => navigate(`/breakit/${nextChallenge.slug}`)} style={{ background: "var(--accent)", border: "none", borderRadius: "12px", padding: "12px 24px", color: "var(--on-accent)", fontFamily: "'IBM Plex Mono',monospace", fontWeight: 700, fontSize: "0.85rem", cursor: "pointer" }}>
-              Next Challenge: {nextChallenge.title} →
+            <button onClick={() => navigate(`/breakit/${nextChallenge.slug}`)} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "12px 24px", color: "var(--bg-primary)", fontFamily: 'inherit', fontWeight: 700, fontSize: "0.9rem", cursor: "pointer" }}>
+              Next: {nextChallenge.title}
             </button>
           )}
         </div>
@@ -256,15 +227,15 @@ export default function BreakItChallenge({ theme }) {
         <PageFeedback what="challenge" />
 
         <div style={{ marginTop: "40px", textAlign: "center" }}>
-          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "14px" }}>
-            Share This Challenge
+          <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: "var(--text-muted)", letterSpacing: 0, textTransform: 'none', marginBottom: "14px" }}>
+            Share this challenge
           </div>
           <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
             {[
               { label: "𝕏 Twitter", platform: "twitter", bg: "#1a1a1a", color: "#fff" },
-              { label: "💬 WhatsApp", platform: "whatsapp", bg: "#25d366", color: "#fff" },
-              { label: "💼 LinkedIn", platform: "linkedin", bg: "#0077b5", color: "#fff" },
-              { label: "🔗 Copy Link", platform: "copy", bg: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)", color: isDark ? "#fff" : "#1a1a1a" },
+              { label: "WhatsApp", platform: "whatsapp", bg: "#25d366", color: "#0b2a17" },
+              { label: "LinkedIn", platform: "linkedin", bg: "#0077b5", color: "#fff" },
+              { label: "Copy Link", platform: "copy", bg: "var(--bg-tertiary)", color: "var(--text-primary)" },
             ].map(btn => (
               <button key={btn.platform} onClick={() => {
                 const url = `https://zeroapi.in/breakit/${challenge.slug}`;
@@ -273,7 +244,7 @@ export default function BreakItChallenge({ theme }) {
                 else if (btn.platform === "whatsapp") window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
                 else if (btn.platform === "linkedin") window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank", "noopener,noreferrer");
                 else if (btn.platform === "copy") navigator.clipboard.writeText(url);
-              }} style={{ background: btn.bg, border: "none", borderRadius: "8px", padding: "9px 18px", color: btn.color, fontSize: "0.78rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", fontWeight: 500 }}>
+              }} style={{ background: btn.bg, border: "none", borderRadius: "4px", padding: "9px 18px", color: btn.color, fontSize: "0.86rem", cursor: "pointer", fontFamily: 'inherit', fontWeight: 500 }}>
                 {btn.label}
               </button>
             ))}

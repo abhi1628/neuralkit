@@ -15,12 +15,12 @@
 /* the form */
 .ed-form { display: grid; gap: 16px; margin: 26px 0 0; }
 .ed-form label, .ed-lab { font-weight: 600; font-size: 0.92rem; display: block; margin-bottom: 6px; }
-.ed-msg, .ed-prog { width: 100%; font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.65; padding: 14px 16px; border-radius: 8px; resize: vertical; tab-size: 4; }
+.ed-msg, .ed-prog { width: 100%; font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.65; padding: 14px 16px; border-radius: 4px; resize: vertical; tab-size: 4; }
 .ed-msg { min-height: 168px; background: var(--bg-code); color: #ffd9d2; border: 1px solid var(--bg-code); border-left: 5px solid #f0654f; }
 .ed-msg::placeholder { color: #9db3ab; }
 .ed-prog { min-height: 150px; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); }
 .ed-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.ed select, .ed input[type="search"] { font: inherit; font-size: 0.92rem; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); max-width: 100%; }
+.ed select, .ed input[type="search"] { font: inherit; font-size: 0.92rem; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--bg-secondary); color: var(--text-primary); max-width: 100%; }
 .ed details > summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; padding: 8px 0; color: var(--accent); }
 .ed details[open] > summary { margin-bottom: 6px; }
 .ed .btn { min-height: 44px; }
@@ -40,10 +40,10 @@
 .ed-other span { display: block; color: var(--text-secondary); font-size: 0.93rem; }
 
 /* code and output */
-.ed-code { margin: 0 0 18px; min-width: 0; border-radius: 8px; overflow: hidden; background: var(--bg-code); color: #e8f0ed; }
+.ed-code { margin: 0 0 18px; min-width: 0; border-radius: 4px; overflow: hidden; background: var(--bg-code); color: #e8f0ed; }
 .ed-code figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 10px 9px 16px; font-size: 0.88rem; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
 .ed-code.bad figcaption { color: #ffb4a8; } .ed-code.good figcaption { color: #7ee2b8; }
-.ed-code figcaption button { font: inherit; font-weight: 500; font-size: 0.84rem; color: #e8f0ed; background: transparent; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 6px; padding: 4px 11px; min-height: 32px; cursor: pointer; }
+.ed-code figcaption button { font: inherit; font-weight: 500; font-size: 0.84rem; color: #e8f0ed; background: transparent; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 4px; padding: 4px 11px; min-height: 32px; cursor: pointer; }
 .ed-code pre { margin: 0; padding: 12px 0; overflow-x: auto; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.7; }
 .ed-code pre > span { display: block; min-width: max-content; padding: 0 16px 0 0; white-space: pre; }
 .ed-code pre > span::before { content: attr(data-n); display: inline-block; width: 44px; padding-right: 14px; text-align: right; color: #8fa39b; user-select: none; }
@@ -53,7 +53,7 @@
 .ed .ed-code code { background: none; padding: 0; font-size: inherit; }
 
 /* repair it yourself */
-.ed-fix { border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-secondary); padding: 22px 24px 20px; margin: 40px 0 0; }
+.ed-fix { border: 1px solid var(--border-strong); border-radius: 4px; background: var(--bg-secondary); padding: 22px 24px 20px; margin: 40px 0 0; }
 .ed-fix h2 { margin-top: 0; }
 .ed-fix .ed-prog { background: var(--bg-primary); }
 .ed-fix .ed-row { margin: 12px 0 0; }
@@ -65,7 +65,7 @@
 
 /* the list */
 .ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
-.ed-tabs button { font: inherit; font-size: 0.9rem; min-height: 40px; padding: 6px 13px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary); cursor: pointer; }
+.ed-tabs button { font: inherit; font-size: 0.9rem; min-height: 40px; padding: 6px 13px; border-radius: 4px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary); cursor: pointer; }
 .ed-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .ed-list { list-style: none; padding: 0; margin: 0 0 28px; columns: 2; column-gap: 40px; }
 .ed-list li { break-inside: avoid; padding: 11px 0; border-top: 1px solid var(--border-medium); }

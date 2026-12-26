@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTheme } from '../ThemeContext';
 
-// Short node label: the part before a colon (e.g. "Tool calling: JSON schemas…" → "Tool calling");
+// Short node label: the part before a colon (e.g. "Tool calling: JSON schemas…" "Tool calling");
 // otherwise the whole name, which wrapLabel trims to two lines.
 function shortLabel(name) {
   const s = String(name).split(/\s[—–]\s/)[0].trim();
@@ -250,9 +250,9 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden', 
-        borderRadius: '16px', 
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.15)'}`,
-        background: isDark ? '#0f0f14' : '#f5f5f8'
+        borderRadius: '4px', 
+        border: `1px solid var(--border-medium)`,
+        background: isDark ? '#0b1412' : '#f7f9f8'
       }}
     >
       {/* Top Bar - Controls & Progress */}
@@ -266,12 +266,12 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
         padding: '10px 16px',
         background: isDark ? 'rgba(15,15,20,0.95)' : 'rgba(245,245,248,0.98)',
         backdropFilter: 'blur(10px)',
-        borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)'}`
+        borderBottom: `1px solid var(--border-medium)`
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <span style={{ 
-            fontSize: '0.65rem', 
-            fontFamily: "'IBM Plex Mono',monospace", 
+            fontSize: '0.82rem', 
+            fontFamily: 'inherit', 
             color: ac,
             fontWeight: 600
           }}>
@@ -280,7 +280,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
           <div style={{ 
             width: '100px', 
             height: '4px', 
-            background: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)', 
+            background: 'var(--bg-tertiary)', 
             borderRadius: '2px', 
             overflow: 'hidden' 
           }}>
@@ -296,9 +296,9 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
 
         {!compact && <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
           <span style={{ 
-            fontSize: '0.6rem', 
-            color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.5)', 
-            fontFamily: "'IBM Plex Mono',monospace", 
+            fontSize: '0.82rem', 
+            color: 'var(--text-secondary)', 
+            fontFamily: 'inherit', 
             marginRight: '4px' 
           }}>
             {Math.round(zoom * 100)}%
@@ -306,12 +306,12 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
           <button onClick={() => setZoom(z => Math.min(2.5, z * 1.2))} style={{ 
             width: '26px', 
             height: '26px', 
-            borderRadius: '6px', 
-            border: `1px solid ${isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)'}`, 
+            borderRadius: '4px', 
+            border: `1px solid var(--border-medium)`, 
             background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.9)', 
-            color: isDark ? '#fff' : '#1a1a1a', 
+            color: 'var(--text-primary)', 
             cursor: 'pointer', 
-            fontSize: '0.85rem',
+            fontSize: '0.9rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
@@ -319,12 +319,12 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
           <button onClick={() => setZoom(z => Math.max(0.3, z * 0.8))} style={{ 
             width: '26px', 
             height: '26px', 
-            borderRadius: '6px', 
-            border: `1px solid ${isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)'}`, 
+            borderRadius: '4px', 
+            border: `1px solid var(--border-medium)`, 
             background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.9)', 
-            color: isDark ? '#fff' : '#1a1a1a', 
+            color: 'var(--text-primary)', 
             cursor: 'pointer', 
-            fontSize: '0.85rem',
+            fontSize: '0.9rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
@@ -332,13 +332,13 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
           <button onClick={resetView} style={{ 
             width: '26px', 
             height: '26px', 
-            borderRadius: '6px', 
-            border: `1px solid ${isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)'}`, 
+            borderRadius: '4px', 
+            border: `1px solid var(--border-medium)`, 
             background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.9)', 
-            color: isDark ? '#fff' : '#1a1a1a', 
+            color: 'var(--text-primary)', 
             cursor: 'pointer', 
-            fontSize: '0.7rem',
-            fontFamily: "'IBM Plex Mono',monospace",
+            fontSize: '0.86rem',
+            fontFamily: 'inherit',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
@@ -414,14 +414,14 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
                         stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'} strokeWidth="1" />
                     )}
                     <text x="12" y={y} fill={ac} fontSize="11" fontFamily="'IBM Plex Mono', monospace" fontWeight="600">
-                      {`${phase.icon} ${short}${name ? ` · ${name.length > 34 ? `${name.slice(0, 33)}…` : name}` : ''}`}
+                      {`${short}${name ? ` · ${name.length > 34 ? `${name.slice(0, 33)}…` : name}` : ''}`}
                     </text>
                   </>
                 ) : (
                   <>
                     <text x="14" y={y + 4} fill={isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.6)'}
                       fontSize="12.5" fontFamily="'IBM Plex Mono', monospace" fontWeight="600">
-                      {`${phase.icon} ${short}`}
+                      {`${short}`}
                     </text>
                     {name && wrapLabel(name, 17, 2).map((line, li) => (
                       <text key={li} x="14" y={y + 21 + li * 13} fill={isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'}
@@ -565,7 +565,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
                   fontSize={completed ? '14' : locked ? '13' : '12'}
                   fontWeight={completed ? 'bold' : 'normal'}
                 >
-                  {completed ? '✓' : locked ? '🔒' : '○'}
+                  {completed ? '✓' : ''}
                 </text>
                 
                 {/* Label below node */}
@@ -593,14 +593,14 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
         <div style={{
           position: 'absolute', left: 0, right: 0, bottom: 0, height: '120px',
           display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '14px',
-          background: `linear-gradient(to bottom, rgba(0,0,0,0), ${isDark ? '#0f0f14' : '#f5f5f8'} 70%)`
+          background: `linear-gradient(to bottom, rgba(0,0,0,0), ${isDark ? '#0b1412' : '#f7f9f8'} 70%)`
         }}>
           <button
             type="button"
             onClick={() => setExpanded(true)}
             style={{
-              border: `1px solid ${ac}`, borderRadius: '8px', padding: '8px 16px', background: 'transparent',
-              color: ac, fontFamily: "'IBM Plex Mono',monospace", fontSize: '0.78rem', cursor: 'pointer'
+              border: `1px solid ${ac}`, borderRadius: '4px', padding: '8px 16px', background: 'transparent',
+              color: ac, fontFamily: 'inherit', fontSize: '0.86rem', cursor: 'pointer'
             }}
           >
             Show all {roadmap.phases.length} phases ↓
@@ -622,16 +622,16 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
         padding: '10px 14px',
         background: isDark ? 'rgba(15,15,20,0.95)' : 'rgba(245,245,248,0.98)',
         backdropFilter: 'blur(10px)',
-        borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)'}`
+        borderTop: `1px solid var(--border-medium)`
       }}>
         {/* Legend */}
         <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
           <span style={{ 
-            fontSize: '0.6rem', 
-            fontFamily: "'IBM Plex Mono',monospace", 
-            color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.55)', 
-            textTransform: 'uppercase', 
-            letterSpacing: '0.08em' 
+            fontSize: '0.82rem', 
+            fontFamily: 'inherit', 
+            color: 'var(--text-secondary)', 
+            textTransform: 'none', 
+            letterSpacing: 0 
           }}>
             Legend
           </span>
@@ -640,12 +640,12 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
               width: '10px', 
               height: '10px', 
               borderRadius: '50%', 
-              background: ac,
+              background: 'var(--shelf)',
               display: 'inline-block' 
             }}></span>
             <span style={{ 
-              fontSize: '0.72rem', 
-              color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)',
+              fontSize: '0.86rem', 
+              color: 'var(--text-secondary)',
               fontWeight: 500
             }}>Done</span>
           </div>
@@ -658,8 +658,8 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
               display: 'inline-block' 
             }}></span>
             <span style={{ 
-              fontSize: '0.72rem', 
-              color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)',
+              fontSize: '0.86rem', 
+              color: 'var(--text-secondary)',
               fontWeight: 500
             }}>Ready</span>
           </div>
@@ -668,12 +668,12 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
               width: '10px', 
               height: '10px', 
               borderRadius: '50%', 
-              background: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.3)',
+              background: 'var(--bg-tertiary)',
               display: 'inline-block' 
             }}></span>
             <span style={{ 
-              fontSize: '0.72rem', 
-              color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)',
+              fontSize: '0.86rem', 
+              color: 'var(--text-secondary)',
               fontWeight: 500
             }}>Locked</span>
           </div>
@@ -681,9 +681,9 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
 
         {/* Hint */}
         <span style={{ 
-          fontSize: '0.62rem', 
-          color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)', 
-          fontFamily: "'IBM Plex Mono',monospace" 
+          fontSize: '0.82rem', 
+          color: 'var(--text-muted)', 
+          fontFamily: 'inherit' 
         }}>
           {compact ? 'Tap a topic to jump to it' : 'Scroll to zoom · Drag to pan · Click nodes'}
         </span>
@@ -709,7 +709,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
             top: Math.max(50, top),
             background: isDark ? 'rgba(25,25,35,0.98)' : 'rgba(255,255,255,0.98)',
             border: `1px solid ${isDark ? 'rgba(52,211,153,0.3)' : 'rgba(4,120,87,0.25)'}`,
-            borderRadius: '12px',
+            borderRadius: '4px',
             padding: '14px 16px',
             width: `${tooltipWidth}px`,
             boxShadow: isDark ? '0 12px 40px rgba(0,0,0,0.5)' : '0 12px 40px rgba(0,0,0,0.15)',
@@ -718,30 +718,30 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
             pointerEvents: 'none'
           }}>
             <div style={{ 
-              fontFamily: "'IBM Plex Sans',sans-serif", 
+              fontFamily: 'inherit', 
               fontWeight: 700, 
               fontSize: '0.88rem', 
-              color: isDark ? '#fff' : '#1a1a1a', 
+              color: 'var(--text-primary)', 
               marginBottom: '3px',
               lineHeight: 1.3
             }}>
               {content.title.split('—')[0]}
             </div>
             <div style={{ 
-              fontSize: '0.68rem', 
+              fontSize: '0.82rem', 
               color: ac, 
-              fontFamily: "'IBM Plex Mono',monospace", 
+              fontFamily: 'inherit', 
               marginBottom: '10px' 
             }}>
               {content.phase}
             </div>
             
             <div style={{ 
-              fontSize: '0.75rem', 
-              color: isCompleted(hoveredNode) ? '#22c55e' : isUnlocked(hoveredNode) ? ac : isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', 
+              fontSize: '0.86rem', 
+              color: isCompleted(hoveredNode) ? 'var(--success)' : isUnlocked(hoveredNode) ? ac : 'var(--text-secondary)', 
               marginBottom: '10px', 
               fontWeight: 600, 
-              fontFamily: "'IBM Plex Mono',monospace" 
+              fontFamily: 'inherit' 
             }}>
               {content.status}
             </div>
@@ -749,30 +749,30 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
             {content.prereqs.length > 0 && content.prereqs[0].label !== 'None (foundation topic)' && (
               <div style={{ marginBottom: '6px' }}>
                 <div style={{ 
-                  fontSize: '0.62rem', 
-                  color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', 
+                  fontSize: '0.82rem', 
+                  color: 'var(--text-secondary)', 
                   fontWeight: 600,
                   marginBottom: '3px',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
+                  textTransform: 'none',
+                  letterSpacing: 0
                 }}>
                   Prerequisites
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                   {content.prereqs.slice(0, 3).map((p, i) => (
                     <span key={i} style={{
-                      fontSize: '0.68rem',
-                      color: p.completed ? '#22c55e' : isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)',
+                      fontSize: '0.82rem',
+                      color: p.completed ? 'var(--success)' : 'var(--text-secondary)',
                       background: p.completed ? (isDark ? 'rgba(34,197,94,0.12)' : 'rgba(34,197,94,0.1)') : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'),
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      fontFamily: "'IBM Plex Mono',monospace"
+                      fontFamily: 'inherit'
                     }}>
                       {p.completed ? '✓ ' : ''}{p.label}
                     </span>
                   ))}
                   {content.prereqs.length > 3 && (
-                    <span style={{ fontSize: '0.68rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }}>
+                    <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                       +{content.prereqs.length - 3}
                     </span>
                   )}
@@ -783,30 +783,30 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
             {content.unlocks.length > 0 && content.unlocks[0] !== 'End of path' && (
               <div>
                 <div style={{ 
-                  fontSize: '0.62rem', 
-                  color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', 
+                  fontSize: '0.82rem', 
+                  color: 'var(--text-secondary)', 
                   fontWeight: 600,
                   marginBottom: '3px',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
+                  textTransform: 'none',
+                  letterSpacing: 0
                 }}>
                   Unlocks
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                   {content.unlocks.slice(0, 3).map((u, i) => (
                     <span key={i} style={{
-                      fontSize: '0.68rem',
-                      color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)',
+                      fontSize: '0.82rem',
+                      color: 'var(--text-secondary)',
                       background: isDark ? 'rgba(52,211,153,0.1)' : 'rgba(4,120,87,0.08)',
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      fontFamily: "'IBM Plex Mono',monospace"
+                      fontFamily: 'inherit'
                     }}>
                       {u}
                     </span>
                   ))}
                   {content.unlocks.length > 3 && (
-                    <span style={{ fontSize: '0.68rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }}>
+                    <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                       +{content.unlocks.length - 3}
                     </span>
                   )}
@@ -816,12 +816,12 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
             
             <div style={{ 
               marginTop: '10px', 
-              fontSize: '0.62rem', 
+              fontSize: '0.82rem', 
               color: ac, 
-              fontFamily: "'IBM Plex Mono',monospace",
+              fontFamily: 'inherit',
               opacity: 0.8
             }}>
-              Click to view in list →
+              Click to view in list
             </div>
           </div>
         );

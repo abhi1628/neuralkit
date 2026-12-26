@@ -1,5 +1,5 @@
 // src/components/UploadTool.jsx
-// • "Analyze Resume"  → the new ResumeAnalyzer (structured, evidence-based)
+// • "Analyze Resume"  the new ResumeAnalyzer (structured, evidence-based)
 // • everything else   → Document Summarizer (this file), with fixes:
 //     – uses TOOL_MODELS (the old hard-coded Llama IDs are decommissioned and were silently remapped)
 //     – shared aiCall(): device-aware rate limiting, fail-fast 429s, reasoning-safe token budgets
@@ -190,19 +190,19 @@ function DocumentTool({ prompt, filename, icon, label }) {
       >
         <input ref={fileRef} type="file" accept=".pdf,.docx,.txt" style={{ display: 'none' }} onChange={handleFile} />
         <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}>{fileName ? icon : '⬆️'}</div>
-        <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.85rem', color: fileName ? ac : (isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.6)'), marginBottom: '6px', wordBreak: 'break-word' }}>
+        <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: fileName ? ac : 'var(--text-secondary)', marginBottom: '6px', wordBreak: 'break-word' }}>
           {extracting ? 'Extracting text...' : fileName || 'Click to upload PDF or Word file'}
         </div>
-        {!fileName && <div style={{ fontSize: '0.75rem', color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.4)' }}>Supports .pdf · .docx · .txt · Max ~40 pages for best results</div>}
+        {!fileName && <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>Supports .pdf · .docx · .txt · Max ~40 pages for best results</div>}
         {charCount > 0 && (
           <>
-            <div style={{ fontSize: '0.72rem', color: ac, marginTop: '6px', fontFamily: "'IBM Plex Mono', monospace" }}>
+            <div style={{ fontSize: '0.86rem', color: ac, marginTop: '6px', fontFamily: 'inherit' }}>
               {charCount.toLocaleString()} characters extracted
               {charCount >= WORD_LIMIT_UPLOAD ? ` · Large file: first ${(WORD_LIMIT_UPLOAD / 1000).toFixed(0)}K chars used` : ''}
             </div>
             {charCount >= 30000 && (
-              <div style={{ fontSize: '0.68rem', color: isDark ? '#febc2e' : '#b45309', marginTop: '4px', fontFamily: "'IBM Plex Mono', monospace" }}>
-                ⚠️ Large file: First {Math.round(WORD_LIMIT_UPLOAD / 1000)}K characters used. For best results, consider summarizing shorter sections.
+              <div style={{ fontSize: '0.82rem', color: isDark ? '#febc2e' : 'var(--warning)', marginTop: '4px', fontFamily: 'inherit' }}>
+                Large file: First {Math.round(WORD_LIMIT_UPLOAD / 1000)}K characters used. For best results, consider summarizing shorter sections.
               </div>
             )}
           </>
@@ -219,11 +219,11 @@ function DocumentTool({ prompt, filename, icon, label }) {
                   ? chunkProgress.finalizing ? 'Synthesizing final summary…' : `Processing sections… (${chunkProgress.completed}/${chunkProgress.total} done)`
                   : 'Analyzing…'}
               </>
-            ) : `→ ${label}`}
+            ) : `${label}`}
           </button>
           {chunkProgress && !chunkProgress.finalizing && (
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.68rem', color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.45)', textAlign: 'center', marginTop: '-10px' }}>
-              ⚡ Summarizing {chunkProgress.total} sections one by one, then combining them
+            <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '-10px' }}>
+              Summarizing {chunkProgress.total} sections one by one, then combining them
             </div>
           )}
         </>
@@ -231,7 +231,7 @@ function DocumentTool({ prompt, filename, icon, label }) {
 
       {error && (
         <div>
-          <div className="error-box" role="alert">⚠️ {error}</div>
+          <div className="error-box" role="alert">{error}</div>
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '10px' }}>
             <button onClick={handleClear} className="action-btn" style={{ color: ac, borderColor: ac }} aria-label="Clear and try again">↺ Clear</button>
           </div>
@@ -247,23 +247,23 @@ function DocumentTool({ prompt, filename, icon, label }) {
 
           {chunks.length > 0 && (
             <div style={{ marginTop: '28px' }}>
-              <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.68rem', color: ac, letterSpacing: '0.12em', marginBottom: '12px', textTransform: 'uppercase' }}>Ask a follow-up question (with citations)</div>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: ac, letterSpacing: 0, marginBottom: '12px', textTransform: 'none' }}>Ask a follow-up question (with citations)</div>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <input
                   type="text" value={followUpQuestion} onChange={(e) => setFollowUpQuestion(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && askFollowUp()}
                   placeholder="e.g., What methodology did they use? On which page?" aria-label="Follow-up question"
-                  style={{ flex: 1, minWidth: '200px', background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.15)'}`, borderRadius: '10px', padding: '12px 16px', color: isDark ? '#fff' : '#1a1a1a', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '16px', outline: 'none' }}
+                  style={{ flex: 1, minWidth: '200px', background: 'var(--bg-tertiary)', border: `1px solid var(--border-medium)`, borderRadius: '4px', padding: '12px 16px', color: 'var(--text-primary)', fontFamily: 'inherit', fontSize: '16px', outline: 'none' }}
                 />
                 <button
                   onClick={askFollowUp} disabled={qaLoading || !followUpQuestion.trim()}
-                  style={{ background: qaLoading || !followUpQuestion.trim() ? (isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)') : 'var(--accent)', border: 'none', borderRadius: '10px', padding: '12px 24px', color: qaLoading || !followUpQuestion.trim() ? (isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)') : '#000', fontWeight: 700, fontSize: '0.85rem', cursor: qaLoading || !followUpQuestion.trim() ? 'not-allowed' : 'pointer', fontFamily: "'IBM Plex Mono', monospace", display: 'flex', alignItems: 'center', gap: '8px' }}
+                  style={{ background: qaLoading || !followUpQuestion.trim() ? 'var(--bg-tertiary)' : 'var(--shelf)', border: 'none', borderRadius: '4px', padding: '12px 24px', color: qaLoading || !followUpQuestion.trim() ? 'var(--text-muted)' : 'var(--bg-primary)', fontWeight: 700, fontSize: '0.9rem', cursor: qaLoading || !followUpQuestion.trim() ? 'not-allowed' : 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: '8px' }}
                 >
-                  {qaLoading ? <><span className="spinner" style={{ width: '12px', height: '12px' }} />Searching...</> : 'Ask →'}
+                  {qaLoading ? <><span className="spinner" style={{ width: '12px', height: '12px' }} />Searching...</> : 'Ask'}
                 </button>
               </div>
               {qaAnswer && (
-                <div style={{ marginTop: '16px', background: isDark ? 'rgba(52,211,153,0.04)' : 'rgba(4,120,87,0.04)', border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.15)'}`, borderRadius: '12px', padding: '20px', fontSize: '0.85rem', lineHeight: 1.75, color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)' }}>
-                  <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.6rem', color: ac, marginBottom: '12px', letterSpacing: '0.1em' }}>ANSWER WITH CITATIONS</div>
+                <div style={{ marginTop: '16px', background: isDark ? 'rgba(52,211,153,0.04)' : 'rgba(4,120,87,0.04)', border: `1px solid ${isDark ? 'rgba(52,211,153,0.15)' : 'rgba(4,120,87,0.15)'}`, borderRadius: '4px', padding: '20px', fontSize: '0.9rem', lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                  <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: ac, marginBottom: '12px', letterSpacing: 0 }}>ANSWER WITH CITATIONS</div>
                   {qaAnswer.split('\n').map((line, i) => <div key={i} style={{ marginBottom: line.trim() === '' ? '12px' : '6px' }}>{line}</div>)}
                 </div>
               )}

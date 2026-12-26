@@ -82,13 +82,13 @@ function completionFor(lang) {
 
 function highlightFor(d) {
   return HighlightStyle.define([
-    { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.definitionKeyword, t.modifier], color: d ? '#c4a7ff' : '#047857', fontWeight: '600' },
+    { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.definitionKeyword, t.modifier], color: d ? '#c4a7ff' : 'var(--accent)', fontWeight: '600' },
     { tag: [t.typeName, t.className, t.namespace], color: d ? '#67e8f9' : '#0e7490' },
     { tag: [t.function(t.variableName), t.function(t.propertyName)], color: d ? '#93c5fd' : '#1d4ed8' },
     { tag: [t.standard(t.variableName), t.special(t.variableName)], color: d ? '#7dd3fc' : '#0369a1' },
     { tag: [t.string, t.special(t.string), t.character], color: d ? '#86efac' : '#15803d' },
     { tag: [t.number, t.bool, t.null, t.atom], color: d ? '#fdba74' : '#c2410c' },
-    { tag: [t.comment, t.lineComment, t.blockComment], color: d ? '#7b8294' : '#6b7280', fontStyle: 'italic' },
+    { tag: [t.comment, t.lineComment, t.blockComment], color: d ? '#97a3b3' : '#5b6472', fontStyle: 'italic' },
     { tag: [t.processingInstruction, t.meta], color: d ? '#f0abfc' : '#a21caf' },
     { tag: t.invalid, color: d ? '#ff6b6b' : '#dc2626' },
   ]);
@@ -113,13 +113,13 @@ function themeFor(tk, fontSize, minHeight = '280px', maxHeight = 'none') {
     '.cm-stepLine': { backgroundColor: d ? 'rgba(52,211,153,0.2)' : 'rgba(4,120,87,0.13)', boxShadow: `inset 3px 0 0 ${d ? '#34d399' : '#047857'}` },
     '.cm-errorLine': { backgroundColor: d ? 'rgba(255,107,107,0.14)' : 'rgba(220,38,38,0.08)', boxShadow: `inset 3px 0 0 ${tk.bad}` },
     '.cm-foldPlaceholder': { backgroundColor: tk.soft, border: `1px solid ${tk.line}`, color: tk.mute },
-    '.cm-tooltip': { backgroundColor: d ? '#13221e' : '#fff', border: `1px solid ${tk.line}`, borderRadius: '8px', overflow: 'hidden' },
+    '.cm-tooltip': { backgroundColor: d ? '#13221e' : '#fff', border: `1px solid ${tk.line}`, borderRadius: '4px', overflow: 'hidden' },
     '.cm-tooltip-autocomplete > ul': { fontFamily: tk.mono, fontSize: '0.85em', maxHeight: '14em' },
     '.cm-tooltip-autocomplete > ul > li[aria-selected]': { backgroundColor: d ? 'rgba(52,211,153,0.25)' : 'rgba(4,120,87,0.15)', color: tk.text },
     '.cm-panels': { backgroundColor: d ? '#13221e' : '#eef3f1', color: tk.text, borderTop: `1px solid ${tk.line}` },
     '.cm-panels input, .cm-panels button': { fontSize: '14px' },
-    '.cm-textfield': { backgroundColor: tk.editor, border: `1px solid ${tk.line}`, color: tk.text, borderRadius: '6px' },
-    '.cm-button': { backgroundImage: 'none', backgroundColor: tk.soft, border: `1px solid ${tk.line}`, color: tk.text, borderRadius: '6px' },
+    '.cm-textfield': { backgroundColor: tk.editor, border: `1px solid ${tk.line}`, color: tk.text, borderRadius: '4px' },
+    '.cm-button': { backgroundImage: 'none', backgroundColor: tk.soft, border: `1px solid ${tk.line}`, color: tk.text, borderRadius: '4px' },
     '.cm-searchMatch': { backgroundColor: d ? 'rgba(251,191,36,0.25)' : 'rgba(251,191,36,0.35)' },
   }, { dark: d });
 }
@@ -150,7 +150,7 @@ function KeyBar({ viewRef, tk }) {
           // keep focus (and the phone keyboard) in the editor
           onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()}
           onClick={() => press(k)}
-          style={{ flex: 'none', minWidth: 38, height: 38, borderRadius: 8, border: `1px solid ${tk.line}`, background: tk.d ? 'rgba(255,255,255,0.06)' : '#fff', color: tk.text, fontFamily: tk.mono, fontSize: 16, cursor: 'pointer', padding: '0 8px' }}>
+          style={{ flex: 'none', minWidth: 38, height: 38, borderRadius: 4, border: `1px solid ${tk.line}`, background: tk.d ? 'rgba(255,255,255,0.06)' : '#fff', color: tk.text, fontFamily: 'inherit', fontSize: 16, cursor: 'pointer', padding: '0 8px' }}>
           {k.label}
         </button>
       ))}
