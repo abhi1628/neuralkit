@@ -25,6 +25,7 @@ import { LAB_TOOLS, LAB_CARDS } from '../src/data/labTools.js';
 import { publishSyllabus } from './syllabus.js';
 import { publishTools } from './tools.js';
 import { PROGRAM_PAGES } from '../src/data/programPages.js';
+import { GROUPS, SITE_LINKS, TIMETABLE, anchor, allLinks } from '../src/data/siteGroups.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -90,11 +91,9 @@ function page({ urlPath, title, description, type = 'website', body, jsonLd, noi
   return html.replace('<div id="root"></div>', `<div id="root">${body}${FOOTER}</div>`);
 }
 
-// Same links as src/components/SiteFooter.jsx, so crawlers see About/Contact/Privacy on every page.
-const FOOTER = `<footer class="pr pr-foot"><nav>${[
-  ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'], ['/drive-day', 'Drive Day'], ['/errors', 'Error Doctor'],
-  ['/playground', 'Code Playground'], ['/lab-programs', 'All Labs'], ['/regwire/', 'Verilog Lab'], ['/busstop/', '8086 Lab'], ['/patchcord/', 'Networks Lab'], ['/probetip/', 'Circuits Lab'], ['/casetrail/', 'Process Mining Lab'], ['/rowcall/', 'SQL and DBMS Lab'], ['/pullthread/', 'Software Engineering Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
-].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
+// Same links as the menu and the footer of the app (src/data/siteGroups.js), so crawlers reach every group from every page.
+const groupLinks = (g) => g.cols.flatMap((c) => c.links).map((l) => `<a href="${esc(l.href || l.to)}">${esc(l.label)}</a>`).join(' · ');
+const FOOTER = `<footer class="pr pr-foot"><nav>${GROUPS.map((g) => `<p><strong>${esc(g.name)}:</strong> ${groupLinks(g)}</p>`).join('')}<p><a href="/">Home</a> · ${SITE_LINKS.map((l) => `<a href="${l.to}">${l.label}</a>`).join(' · ')}</p></nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
 /* ───────── reader feedback, written into the static pages ─────────
    Rules (thresholds, masking, ordering) live in src/lib/feedback.js. Reviews come from Supabase at build time
@@ -708,19 +707,21 @@ console.log(`✓ /roadmaps + ${RM.length} roadmaps`);
 fs.writeFileSync(path.join(DIST, 'app.html'), template.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, follow" />'));
 const latest = BLOG_POSTS.filter((p) => p?.slug).slice().sort((x, y) => (isoDate(y.date) || '').localeCompare(isoDate(x.date) || '')).slice(0, 8);
 const homeHtml = page({
-  urlPath: '/', title: 'ZeroAPI: Free Virtual Labs, AI Tools & Tutorials for Students',
-  description: 'Free virtual labs for circuits, Verilog, 8085, 8086 and networks, plus AI tools, tutorials and coding practice for engineering students. No signup, no installation.',
+  urlPath: '/', title: 'ZeroAPI: Free Virtual Labs, Tutorials & Placement Tests',
+  description: 'Free virtual labs for circuits, Verilog, 8086, networks, SQL and software engineering, plus tutorials and a campus placement mock test. No signup, no installation.',
   body: `<main class="pr">
-<h1>Free virtual labs and AI tools for engineering students</h1>
-<p class="lede">No signup, no API key, no paywall. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>
+<h1>The engineering lab that never closes</h1>
+<p class="lede">Free virtual labs, tutorials and placement tests for engineering students. Everything opens in the browser, without login. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>
 <h2 id="labs">Virtual labs</h2>
 <ul class="list">${LAB_TOOLS.map((t) => `<li><a href="/${t.id}/">${esc(t.name)}: ${esc(t.subject)}</a>${esc(t.desc)} ${esc(t.count)}.</li>`).join('')}</ul>
-<p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a>. Teaching a class? <a href="/probetip/for-teachers/">Pages for teachers</a></p>
-<h2>Drive Day</h2><p><a href="/drive-day">A free mock test for campus placement</a>: aptitude with a clock on every question, then coding with hidden tests. Afterwards you see which mistake you made.</p>
-<h2 id="tools">Free AI tools</h2>
+<p>Programs with output: <a href="/lab-programs/c">C</a>, <a href="/lab-programs/cpp">C++</a>, <a href="/lab-programs/java">Java</a>, <a href="/lab-programs/python">Python</a></p>
+<h2>Placement</h2><p><a href="/drive-day">A free mock test for campus placement</a>: aptitude with a clock on every question, then coding with hidden tests. Afterwards you see which mistake you made.</p>
+<h2 id="tools">Tools for study and placement</h2>
 <ul class="list">${TOOLS_LIST.map((t) => `<li><a href="/tools/${esc(t.slug)}">${esc(t.name)}</a>${esc(t.description)}</li>`).join('')}<li><a href="/errors">Error Doctor</a>Paste an error message and see its meaning, its causes and a repaired example.</li><li><a href="/playground">Code Playground</a>Run Python, C, C++, Java and JavaScript in the browser.</li></ul>
 <h2>Learn</h2>
 <ul class="list"><li><a href="/tutorials">Tutorials</a>Python from zero, OOP in C++, ML exam prep and ML maths.</li><li><a href="/breakit">BreakIt</a>Find and fix real-world bugs in short challenges.</li><li><a href="/roadmaps">Career roadmaps</a>Step-by-step paths for data, ML, DevOps and software roles.</li></ul>
+<h2 id="teachers">For teachers: labs by subject code</h2>
+${TIMETABLE.map((t) => `<p><a href="${t.page}">${esc(t.name)}</a>: ${t.cells.map(([c, n]) => `<a href="${t.page}#${anchor(c)}">${esc(c)} ${esc(n)}</a>`).join(', ')}</p>`).join('')}
 <h2>Latest articles</h2>
 <ul class="list">${latest.map((p) => `<li><a href="/learn/${esc(p.slug)}">${esc(p.title)}</a>${esc(p.excerpt)}</li>`).join('')}</ul>
 <p><a href="/learn">All articles →</a> · <a href="/about">About ZeroAPI</a></p>
@@ -735,6 +736,14 @@ write('/404', page({
   body: '<main class="pr"><h1>Page not found</h1><p>This page doesn’t exist, or it has moved.</p><p><a href="/learn">Browse all articles</a> · <a href="/">Go to ZeroAPI</a></p></main>',
 }));
 console.log('✓ 404.html');
+
+/* ───────── the menu and the timetable: every link must exist ───────── */
+{
+  const miss = allLinks().map((l) => l.href || l.to).filter((u) => { const f = path.join(DIST, ...u.split('#')[0].split('/').filter(Boolean)); return !['', '.html', '/index.html'].some((x) => fs.existsSync(f + x) && fs.statSync(f + x).isFile()); });
+  for (const t of TIMETABLE) { const html = fs.readFileSync(path.join(DIST, t.page, 'index.html'), 'utf-8'); for (const [c] of t.cells) if (!html.includes(`id="${anchor(c)}"`)) miss.push(`${t.page}#${anchor(c)}`); }
+  if (miss.length) throw new Error(`src/data/siteGroups.js has links that lead nowhere: ${miss.join(', ')}`);
+  console.log(`✓ menu: ${allLinks().length} links, timetable: ${TIMETABLE.reduce((n, t) => n + t.cells.length, 0)} subjects`);
+}
 
 /* ───────── sitemap.xml ───────── */
 const sitemapPath = path.join(DIST, 'sitemap.xml');

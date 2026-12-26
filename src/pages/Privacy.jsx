@@ -1,6 +1,5 @@
 // src/pages/Privacy.jsx
 // Plain-language privacy policy. The text lives in src/data/privacyContent.js.
-import { useNavigate } from "react-router-dom";
 import { UPDATED, CONTACT, SUMMARY, SECTIONS } from "../data/privacyContent";
 
 // turn bare https:// links in a sentence into real links
@@ -14,7 +13,6 @@ function Linked({ text }) {
 }
 
 export default function Privacy() {
-  const navigate = useNavigate();
   const text1 = "var(--text-primary, #0f1a17)";
   const text2 = "var(--text-secondary, #334155)";
   const text3 = "var(--text-muted, #5f6b76)";
@@ -22,10 +20,7 @@ export default function Privacy() {
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg-primary, #f7f9f8)", color: text1 }}>
-      <main style={{ maxWidth: "760px", margin: "0 auto", padding: "96px 24px 80px" }}>
-        <button onClick={() => navigate("/")} style={{ background: "none", border: "none", padding: 0, color: text3, fontSize: "0.88rem", cursor: "pointer", marginBottom: "32px" }}>
-          ← Back to ZeroAPI
-        </button>
+      <main style={{ maxWidth: "760px", margin: "0 auto", padding: "52px 24px 80px" }}>
 
         <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--accent, #047857)", marginBottom: "8px" }}>Legal</div>
         <h1 style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.15, margin: "0 0 8px" }}>Privacy Policy</h1>

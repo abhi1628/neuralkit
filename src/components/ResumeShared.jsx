@@ -21,7 +21,7 @@ export function useTk() {
     d,
     text: d ? '#ffffff' : '#1a1a1a',
     sub: d ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.68)',
-    mute: d ? 'rgba(255,255,255,0.42)' : 'rgba(0,0,0,0.48)',
+    mute: d ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)',
     line: d ? 'rgba(255,255,255,0.11)' : 'rgba(0,0,0,0.12)',
     soft: d ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.03)',
     card: d ? 'rgba(255,255,255,0.045)' : '#ffffff',

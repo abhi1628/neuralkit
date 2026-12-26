@@ -54,7 +54,7 @@ function tokens(d) {
     d,
     text: d ? '#ffffff' : '#1a1a1a',
     sub: d ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)',
-    mute: d ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.5)',
+    mute: d ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)',
     line: d ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)',
     soft: d ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.04)',
     panel: d ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.03)',
@@ -634,7 +634,7 @@ export default function CodePlayground() {
       {standalone && <BackButton />}
       <div className="section-head">
         <div className="section-kicker">Code playground</div>
-        <h2 className="section-title">Run code in the browser</h2>
+        <h1 className="section-title">Run code in the browser</h1>
         <p className="section-sub">Python, C, C++, Java, JavaScript and TypeScript. Python runs right in your browser, with numpy, pandas and charts. Add program input and test cases. When a program fails, you see the cause and a repaired example.</p>
       </div>
 

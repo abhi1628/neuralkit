@@ -4,7 +4,7 @@
 
 # ZeroAPI
 
-**Free AI tools, virtual labs, tutorials and debugging practice for engineering students and developers.**
+**Free virtual labs, tutorials and placement tests for engineering students and their teachers.**
 No signup. No API key. No paywall.
 
 [zeroapi.in](https://zeroapi.in) · [Tools](https://zeroapi.in/#tools) · [Labs](https://zeroapi.in/lab-programs) · [Articles](https://zeroapi.in/learn) · [Tutorials](https://zeroapi.in/tutorials) · [BreakIt](https://zeroapi.in/breakit) · [Roadmaps](https://zeroapi.in/roadmaps) · [Drive Day](https://zeroapi.in/drive-day) · [Error Doctor](https://zeroapi.in/errors) · [About](https://zeroapi.in/about)
@@ -19,7 +19,6 @@ ZeroAPI is a free learning platform built and run by **Prof. Abhishek Singh**, A
 Computer Science in Jabalpur, India. It brings together the things a computer science student or a
 junior developer needs in one place:
 
-- **AI tools** for studying, research, coding and job applications, which work in the browser with no account.
 - **Seven virtual labs** for Verilog, 8086 and 8085 assembly, computer networks, cyber security, electronics, process mining, SQL databases and software engineering, which run entirely in the browser.
 - **Lab programs** with code and real output for C, C++, Java and Python.
 - **Long-form articles** on interview preparation, AI engineering, systems and career topics.
@@ -27,10 +26,12 @@ junior developer needs in one place:
 - **BreakIt**: short "find the bug" challenges based on realistic production code.
 - **Career roadmaps**: step-by-step learning paths with topics and resources.
 - **Error Doctor**: paste an error message and see its meaning, its usual causes and a repaired example. It works with rules, not with AI.
+- **Drive Day**: a mock campus drive with an aptitude round and a coding round.
+- **AI helpers** for summaries, citations, code, question papers and resumes, with no account.
 - **A Code Playground** that runs Python, C, C++, Java, JavaScript and TypeScript in the browser.
 
 The name says the idea: *zero* setup. Students should not need an API key, a credit card or a login
-to use AI for learning. Every tool is free to use within fair-use limits.
+to learn. Every tool is free to use within fair-use limits.
 
 ---
 
@@ -57,7 +58,7 @@ TypeScript with custom input, compare against expected output, and share code by
 example from Error Doctor. The Playground uses no AI.
 Python also has a step-by-step visualizer and a **Viva** tab, which asks questions about the code you have just written.
 
-### 2. Virtual labs (6)
+### 2. Virtual labs (7)
 
 Each lab explains *why* something happened, can hide a fault for you to find, and works offline after the first visit.
 
@@ -233,6 +234,7 @@ neuralkit/
 │   └── js-worker.js          Runs the JavaScript examples of Error Doctor
 ├── scripts/
 │   ├── gen-post-index.mjs    Builds src/data/postIndex.js from src/posts (runs before dev/build)
+│   ├── gen-site-counts.mjs  Counts articles, chapters and errors for the homepage (runs before dev/build)
 │   ├── prerender.js          Writes static HTML for every page + sitemap.xml
 │   ├── tools.js              Titles, share images and code pages for the seven virtual labs
 │   ├── solvers.js            One page for each calculator in the virtual labs
@@ -244,11 +246,12 @@ neuralkit/
 │   └── retheme.mjs           One-off palette/font migration helper
 ├── src/
 │   ├── main.jsx              Entry: preloads the current page, then renders
-│   ├── App.jsx               Routes, homepage, tool panels, footer
+│   ├── App.jsx               Routes, homepage, footer
 │   ├── lazyPages.jsx         Code-split pages and tools
 │   ├── Blog.jsx              /learn list and article renderer
 │   ├── constants.js          Tool definitions, prompts, models
 │   ├── appStyles.js          Site-wide CSS variables (light and dark theme)
+│   ├── site.css              Menu, homepage and footer
 │   ├── components/           Tools, navbar, footer, chat, playground, …
 │   ├── pages/                About, Contact, Privacy, BreakIt, Roadmaps, Tutorials, Tool pages
 │   ├── posts/                Articles and tutorial chapters (one JS file each)
@@ -278,6 +281,8 @@ three places.
 **A question for Drive Day:** add a question maker to `src/data/drive/numerical.js` or `reasoning.js` (numbers, answer, and wrong values
 with the mistake behind each), and a second way to solve it in `scripts/check-drive.mjs`. Then run `node scripts/check-drive.mjs`.
 A coding problem goes into `src/data/drive/coding.js`. Then run `node scripts/check-coding.mjs --write`, which needs Python, Java and GCC.
+
+**The menu, the footer and the homepage lists** come from `src/data/siteGroups.js` (Labs, Learn, Placement, For teachers). The build stops if a link in it leads nowhere.
 
 **A new tool page:** add an entry to `src/data/toolPages.js` (slug, name, description, steps, FAQs).
 

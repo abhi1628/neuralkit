@@ -14,10 +14,7 @@ export default function TutorialList({ theme }) {
 
   return (
     <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
-      <div style={{ maxWidth: "860px", margin: "0 auto", padding: "32px 24px 100px" }}>
-        <button onClick={() => navigate("/")} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.07)", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "8px", color: isDark ? "#34d399" : "#047857", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "36px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
-          ← Back to ZeroAPI
-        </button>
+      <div style={{ maxWidth: "860px", margin: "0 auto", padding: "44px 24px 100px" }}>
 
         <div style={{ marginBottom: "48px" }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: isDark ? "rgba(16,185,129,0.1)" : "rgba(16,185,129,0.08)", border: `1px solid ${isDark ? "rgba(16,185,129,0.2)" : "rgba(16,185,129,0.18)"}`, borderRadius: "100px", padding: "5px 16px", marginBottom: "20px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "#10b981", letterSpacing: "0.15em" }}>

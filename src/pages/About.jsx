@@ -1,12 +1,9 @@
 // src/pages/About.jsx — the text lives in src/data/aboutContent.js
-import { useNavigate } from "react-router-dom";
 import { TITLE, INTRO, MISSION, CREDENTIALS, BOOK_URL, YOUTUBE_URL, EMAIL, LOCATION, BUSINESS } from "../data/aboutContent";
 
 export default function About() {
-  const navigate = useNavigate();
   const text1 = "var(--text-primary, #0f1a17)";
   const text2 = "var(--text-secondary, #334155)";
-  const text3 = "var(--text-muted, #5f6b76)";
   const accent = "var(--accent, #047857)";
   const line = "var(--border-medium, #dbe3df)";
   const p = { fontSize: "1rem", lineHeight: 1.8, color: text2, margin: "0 0 14px" };
@@ -15,10 +12,7 @@ export default function About() {
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg-primary, #f7f9f8)", color: text1 }}>
-      <main style={{ maxWidth: "760px", margin: "0 auto", padding: "96px 24px 80px" }}>
-        <button onClick={() => navigate("/")} style={{ background: "none", border: "none", padding: 0, color: text3, fontSize: "0.88rem", cursor: "pointer", marginBottom: "32px" }}>
-          ← Back to ZeroAPI
-        </button>
+      <main style={{ maxWidth: "760px", margin: "0 auto", padding: "52px 24px 80px" }}>
 
         <div style={{ fontSize: "0.8rem", fontWeight: 600, color: accent, marginBottom: "8px" }}>About</div>
         <h1 style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.15, margin: "0 0 24px" }}>{TITLE}</h1>
