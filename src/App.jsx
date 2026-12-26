@@ -1,112 +1,36 @@
 // src/App.jsx
-import { useState, useEffect, useCallback, Suspense } from 'react';
-import { Routes, Route, useNavigate, useLocation, Link } from 'react-router-dom';
+import { useState, useEffect, Suspense } from 'react';
+import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useTheme } from './ThemeContext';
-import { TOOLS } from './constants';
-import { fetchVisitorStats, trackEvent } from './utils';
+import { fetchVisitorStats } from './utils';
 import appStyles from './appStyles';
+import './site.css';
 
 // ── Pages and heavy tools are code-split (see lazyPages.jsx) ──
 import {
   BlogList, BlogPost, Privacy, Contact, About, BreakIt, BreakItChallenge, RoadmapList, RoadmapDetail,
-  TutorialList, TutorialSeries, TutorialPost, ErrorHub, ErrorPage, DriveDay, DriveTopic, ToolDetailView, CodePlayground, LabPrograms, MCQPanel, UploadTool,
-  ResumeBuilderTool, LabLens, RegexTool, CitationFormatter, AnalyticsDashboard,
+  TutorialList, TutorialSeries, TutorialPost, ErrorHub, ErrorPage, DriveDay, DriveTopic, ToolDetailView, CodePlayground, LabPrograms, AnalyticsDashboard,
 } from './lazyPages';
-import { UPLOAD_TOOLS } from './data/uploadTools';
-import { slugForCard } from './data/toolPages';
 import RouteTracker from './components/RouteTracker';
 import SiteFooter from './components/SiteFooter';
 
 import ErrorBoundary from './components/ErrorBoundary';
 import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import LabsSection from './components/LabsSection';
+import HomeTop from './components/HomeTop';
+import { PlacementLinks, LearnSection, TeachersSection } from './components/HomeGroups';
 import DriveDayBox from './components/DriveDayBox';
 import ErrorDoctorBox from './components/ErrorDoctorBox';
-import ToolCard from './components/ToolCard';
-import ToolPanel from './components/ToolPanel';
 import AskAuthor from './components/AskAuthor';
 import ChatWidget from './components/ChatWidget';
 import PageWrapper from './components/PageWrapper';
 import UserFeedback from './components/UserFeedback';
 
-// ── AI Tools section ──────────────────────────────────────────
-// UPLOAD_TOOLS now lives in ./data/uploadTools.js (shared with the /tools pages).
-
-function AIToolsSection({ activeTool, setActiveTool }) {
-  const ALL_TOOL_CARDS = [
-    ...TOOLS.map(t => ({ id: t.id, icon: t.icon, name: t.name, tagline: t.tagline })),
-    { id: 'summarizer-upload',  icon: '📄', name: 'Document Summarizer',        tagline: 'Upload PDF or Word — instant AI structured summary' },
-    { id: 'resume-upload',      icon: '📋', name: 'Resume Analyzer & Enhancer', tagline: 'Upload your resume — expert feedback, ATS score & AI-improved download' },
-    { id: 'resume-builder',     icon: '🏗️', name: 'Resume Builder',             tagline: 'Build a professional ATS-optimized resume from scratch — step by step' },
-    { id: 'lablens',            icon: '🔬', name: 'LabLens',                    tagline: 'Paste your lab report — AI + fuzzy logic explains every value in plain English' },
-    { id: 'regex-tool',         icon: '🔍', name: 'AI Regex Generator',         tagline: 'Describe in English → get regex + live tester with match highlighting' },
-    { id: 'citation-formatter', icon: '📖', name: 'Citation Formatter',         tagline: 'Paste a DOI, arXiv link, or raw text → get APA, MLA, IEEE, Chicago instantly' },
-  ];
-
-  const activeInfo = ALL_TOOL_CARDS[activeTool] || ALL_TOOL_CARDS[0];
-
-  const renderPanel = useCallback(() => {
-    if (activeTool === 0) return <ToolPanel tool={TOOLS[0]} />;
-    if (activeTool === 1) return <ToolPanel tool={TOOLS[1]} />;
-    if (activeTool === 2) return <MCQPanel  tool={TOOLS[2]} />;
-    if (activeTool === 3) return <UploadTool {...UPLOAD_TOOLS[0]} />;
-    if (activeTool === 4) return <UploadTool {...UPLOAD_TOOLS[1]} />;
-    if (activeTool === 5) return <ResumeBuilderTool />;
-    if (activeTool === 6) return <LabLens />;
-    if (activeTool === 7) return <RegexTool />;
-    if (activeTool === 8) return <CitationFormatter />;
-    return <ResumeBuilderTool />;
-  }, [activeTool]);
-
-  return (
-    <section id="tools" style={{ maxWidth: '1040px', margin: '0 auto', padding: '64px 32px 96px' }} className="tools-section">
-      <div className="section-head">
-        <div className="section-kicker">AI tools</div>
-        <h2 className="section-title">Pick a tool, paste your text, get a structured answer.</h2>
-        <p className="section-sub">Nine tools for coursework, research and placements. No login needed.</p>
-      </div>
-
-      {/* Tool selector grid */}
-      <div className="tool-row" style={{ display: 'flex', gap: '10px', marginBottom: '24px', flexWrap: 'wrap' }}>
-        {ALL_TOOL_CARDS.map((t, i) => (
-          <ToolCard
-            key={t.id}
-            icon={t.icon}
-            name={t.name}
-            tagline={t.tagline}
-            active={activeTool === i}
-            onClick={() => {
-              setActiveTool(i);
-              trackEvent('tool_selected', { tool_name: t.name });
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Active panel */}
-      <div className="tool-panel panel" style={{ padding: '32px' }}>
-        <div style={{ marginBottom: '24px', paddingBottom: '18px', borderBottom: '1px solid var(--border-subtle)' }}>
-          <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>{activeInfo.name}</div>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>{activeInfo.tagline}</div>
-          {slugForCard(activeInfo.id) && (
-            <Link to={`/tools/${slugForCard(activeInfo.id)}`} style={{ display: 'inline-block', marginTop: '8px', fontSize: '0.82rem', color: 'var(--accent)' }}>
-              Open this tool on its own page (shareable link) →
-            </Link>
-          )}
-        </div>
-        <Suspense fallback={<PanelLoading />}>{renderPanel()}</Suspense>
-      </div>
-    </section>
-  );
-}
-
 // ── Ask the Author section ────────────────────────────────────
 // Ask the Author and Feedback share one section: side by side on wide screens, stacked on phones.
 function AskAuthorSection() {
   return (
-    <section style={{ maxWidth: '1040px', margin: '0 auto', padding: '64px clamp(16px, 4vw, 32px)' }}>
+    <section style={{ maxWidth: '1240px', margin: '0 auto', padding: '72px clamp(16px, 4vw, 28px) 40px' }}>
       <div style={{ display: 'grid', gap: '24px', alignItems: 'start', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))' }}>
       <div className="panel" style={{ padding: 'clamp(18px, 5vw, 32px)', minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '22px' }}>
@@ -132,7 +56,7 @@ function AboutSection() {
   const navigate = useNavigate();
 
   return (
-    <section id="about" className="about-section" style={{ maxWidth: '1040px', margin: '0 auto', padding: '64px 32px 40px' }}>
+    <section id="about" className="about-section" style={{ maxWidth: '1240px', margin: '0 auto', padding: '56px clamp(16px, 4vw, 28px) 56px' }}>
       <div className="section-head">
         <div className="section-kicker">About</div>
         <h2 className="section-title">Who runs ZeroAPI</h2>
@@ -141,7 +65,7 @@ function AboutSection() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px 48px', alignItems: 'flex-start' }}>
       <div style={{ flex: '1 1 420px', minWidth: 0 }}>
       <p style={{ color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: '28px', fontSize: '0.98rem', maxWidth: '64ch' }}>
-        ZeroAPI is a free platform for developers, students, and researchers. No keys, no accounts, no paywalls — just AI tools and clear tutorials. Built by Prof. Abhishek Singh (M.Tech Data Science, M.Tech VLSI Design), CSE faculty at Baderia Global Institute of Engineering &amp; Management, Jabalpur.
+        ZeroAPI is a free platform for engineering students and their teachers. No keys, no accounts, no paywalls: virtual labs, tutorials and tools that open at once. Built by Prof. Abhishek Singh (M.Tech Data Science, M.Tech VLSI Design), CSE faculty at Baderia Global Institute of Engineering &amp; Management, Jabalpur.
       </p>
       <div className="about-buttons" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '36px' }}>
         <button className="btn btn-secondary btn-sm" onClick={() => window.open('https://www.youtube.com/@pyofpython9668', '_blank', 'noopener,noreferrer')}>
@@ -175,14 +99,12 @@ function AboutSection() {
 
 // ── Home page (AppInner) ──────────────────────────────────────
 function AppInner() {
-  const [activeTool,     setActiveTool]     = useState(0);
-  const [activeSection,  setActiveSection]  = useState('ai');
   const [visitorStats,   setVisitorStats]   = useState(null);
 
   useEffect(() => { fetchVisitorStats().then(setVisitorStats); }, []);
 
-  // Links like /#tools or /#playground from other pages: scroll to that section once it has rendered.
-  const { hash } = useLocation();
+  // Links like /#tools from other pages: scroll to that section once it has rendered.
+  const { hash, search } = useLocation();
   useEffect(() => {
     const id = decodeURIComponent(hash.slice(1));
     if (!id) return undefined;
@@ -197,30 +119,23 @@ function AppInner() {
     return () => clearInterval(timer);
   }, [hash]);
 
+  // The playground has a page of its own. Old links to /#playground go there with their code.
+  if (hash === '#playground') return <Navigate to={`/playground${search}`} replace />;
+
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', overflowX: 'hidden' }}>
 
-      <Navbar setActiveSection={setActiveSection} />
-      <HeroSection visitorStats={visitorStats} />
+      <Navbar fixed />
+      <main>
+      <HomeTop visitorStats={visitorStats} />
       <DriveDayBox />
-      <LabsSection />
+      <PlacementLinks />
+      <LearnSection />
       <ErrorDoctorBox />
-
-      {activeSection === 'ai'  && <AIToolsSection  activeTool={activeTool} setActiveTool={setActiveTool} />}
-      <Suspense fallback={<PanelLoading />}>
-        {activeSection === 'ai'  && <CodePlayground />}
-      </Suspense>
-
-      {activeSection === 'analytics' && (
-        <section id="analytics-section" style={{ maxWidth: '960px', margin: '0 auto', padding: '80px 32px' }}>
-          <div className="panel" style={{ padding: '32px' }}>
-            <Suspense fallback={<PanelLoading />}><AnalyticsDashboard /></Suspense>
-          </div>
-        </section>
-      )}
-
+      <TeachersSection />
       <AskAuthorSection />
       <AboutSection />
+      </main>
 
       <ChatWidget />
 
@@ -298,8 +213,4 @@ export default function App() {
 // Shown only while a page's code downloads after an in-app click (never on first load: main.jsx preloads it).
 function PageLoading() {
   return <div role="status" aria-live="polite" style={{ minHeight: '100vh', background: 'var(--bg-primary)' }} />;
-}
-
-function PanelLoading() {
-  return <div role="status" aria-live="polite" style={{ minHeight: '320px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>Loading tool…</div>;
 }

@@ -34,7 +34,7 @@ function toEntries(text) {
 
 function tokens(d) {
   return {
-    d, text: d ? '#ffffff' : '#1a1a1a', sub: d ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.72)', mute: d ? 'rgba(255,255,255,0.42)' : 'rgba(0,0,0,0.5)',
+    d, text: d ? '#ffffff' : '#1a1a1a', sub: d ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.72)', mute: d ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)',
     line: d ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)', soft: d ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.035)', card: d ? 'rgba(255,255,255,0.03)' : '#fff',
     input: d ? 'rgba(255,255,255,0.06)' : '#fff', inputLine: d ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.18)',
     ac: 'var(--accent)', acSoft: d ? 'rgba(52,211,153,0.13)' : 'rgba(4,120,87,0.08)', acLine: d ? 'rgba(52,211,153,0.42)' : 'rgba(4,120,87,0.36)',

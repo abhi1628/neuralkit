@@ -69,44 +69,9 @@ const appStyles = `
   .btn-secondary { background: transparent; color: var(--text-primary); border-color: var(--border-strong); }
   .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* ── Navbar ────────────────────────────────────────────── */
-  .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 12px 32px; display: flex; align-items: center; gap: 20px; background: transparent; border-bottom: 1px solid transparent; transition: background-color 0.3s ease, border-color 0.3s ease; }
-  .site-nav.is-scrolled { background: var(--nav-bg); border-bottom-color: var(--border-medium); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; background: none; border: none; color: var(--text-primary); }
-  .nav-links { display: flex; gap: 22px; align-items: center; margin-left: auto; }
-  .nav-link { background: none; border: none; padding: 4px 0; font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
-  .nav-link:hover { color: var(--accent); }
+  /* The menu, the homepage and the footer are in src/site.css */
   .icon-btn { background: transparent; border: 1px solid var(--border-medium); border-radius: 8px; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); flex-shrink: 0; }
   .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .hamburger-btn { display: none; margin-left: auto; }
-  .mobile-menu { position: fixed; inset: 0; padding: 72px 28px 28px; background: var(--bg-primary); z-index: 9999; display: flex; flex-direction: column; gap: 2px; animation: fadeUp 0.2s ease; isolation: isolate; overflow-y: auto; }
-  .mobile-link { background: transparent; border: none; border-bottom: 1px solid var(--border-subtle); padding: 14px 0; color: var(--text-primary); font-size: 1.05rem; font-weight: 500; text-align: left; cursor: pointer; }
-  .mobile-link:hover { color: var(--accent); }
-
-  /* ── Hero ──────────────────────────────────────────────── */
-  .hero-section { max-width: 1040px; margin: 0 auto; padding: 136px 32px 48px; }
-  .hero-title { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: var(--text-primary); max-width: 20ch; margin-bottom: 20px; animation: fadeUp 0.5s ease both; }
-  .hero-sub { font-size: 1.05rem; line-height: 1.65; color: var(--text-secondary); max-width: 60ch; margin-bottom: 28px; }
-  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
-  .hero-meta { margin-top: 16px; font-size: 0.8rem; color: var(--text-muted); }
-  .hero-map { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; border-top: 1px solid var(--border-medium); }
-  .labs-section { max-width: 1040px; margin: 0 auto; padding: 56px 32px 24px; }
-  .labs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 26px; }
-  @media (min-width: 901px) { .labs-grid .lab-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; } }
-  .lab-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid var(--border-medium); border-radius: 10px; overflow: hidden; background: var(--bg-secondary); transition: border-color 0.15s ease; }
-  .lab-card:hover { border-color: var(--accent); }
-  .lab-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--border-medium); }
-  .lab-card-body { display: grid; gap: 5px; padding: 15px 18px 17px; font-size: 0.93rem; line-height: 1.5; color: var(--text-secondary); }
-  .lab-card-body strong { font-size: 1.12rem; color: var(--text-primary); }
-  .lab-card-body small { font-size: 0.85rem; color: var(--text-muted); }
-  .labs-more { margin-top: 20px; font-size: 0.93rem; line-height: 1.7; color: var(--text-secondary); }
-  .labs-more a { color: var(--accent); text-decoration: underline; }
-  .hero-map-item { display: flex; flex-direction: column; justify-content: flex-start; text-align: left; background: none; border: none; padding: 20px 0 0; cursor: pointer; color: inherit; }
-  .hero-map-title { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 1rem; color: var(--text-primary); }
-  .hero-map-title span { color: var(--accent); transition: transform 0.2s ease; }
-  .hero-map-item:hover .hero-map-title { color: var(--accent); }
-  .hero-map-item:hover .hero-map-title span { transform: translateX(3px); }
-  .hero-map-desc { margin-top: 6px; font-size: 0.85rem; line-height: 1.55; color: var(--text-muted); }
 
   /* ── Section headings (shared) ─────────────────────────── */
   .section-head { margin-bottom: 28px; text-align: left; }
@@ -114,14 +79,6 @@ const appStyles = `
   .section-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; color: var(--text-primary); }
   .section-sub { margin-top: 8px; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); max-width: 62ch; }
   .panel { background: var(--bg-secondary); border: 1px solid var(--border-medium); border-radius: 12px; }
-
-  /* ── Tool cards ────────────────────────────────────────── */
-  .tool-card { display: flex; flex-direction: column; justify-content: flex-start; flex: 1 1 160px; min-width: 140px; background: var(--bg-secondary); border: 1px solid var(--border-medium); border-radius: 10px; padding: 14px 16px; cursor: pointer; text-align: left; color: inherit; }
-  .tool-card:hover { border-color: var(--accent); }
-  .tool-card.is-active { border-color: var(--accent); background: var(--accent-light); box-shadow: inset 0 0 0 1px var(--accent); }
-  .tool-card-name { font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: var(--text-primary); margin-bottom: 4px; word-break: break-word; }
-  .tool-card.is-active .tool-card-name { color: var(--accent); }
-  .tool-card-tagline { font-size: 0.75rem; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
   .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border-strong); border-top: 2px solid var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; }
 
@@ -178,25 +135,7 @@ const appStyles = `
   .tool-card-inactive { background: var(--bg-secondary) !important; border-color: var(--border-medium) !important; }
   .tool-card-inactive:hover { border-color: var(--accent) !important; }
 
-  /* Tighter link spacing on narrower desktops so all links fit on one line */
-  @media (max-width: 1300px) {
-    .nav-links { gap: 14px; }
-  }
-
-  /* Collapse the nav earlier so the links never wrap (was 768px) */
-  @media (max-width: 1100px) {
-    .nav-links { display: none !important; }
-    .hamburger-btn { display: flex !important; }
-  }
-
   @media (max-width: 768px) {
-    .site-nav { padding: 12px 16px; }
-    .hero-section { padding: 104px 16px 40px; }
-    .hero-map { grid-template-columns: 1fr; gap: 0; margin-top: 40px; }
-    .labs-section { padding: 40px 20px 12px; }
-    .labs-grid { grid-template-columns: 1fr; gap: 16px; }
-    .tools-section { padding: 56px 16px 72px !important; }
-    .tool-row { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
     .tool-panel { padding: 20px !important; }
     .mcq-grid { grid-template-columns: 1fr !important; }
     .mcq-question { font-size: 0.9rem !important; }

@@ -1,8 +1,11 @@
 // src/components/Navbar.jsx
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+// The menu of every page. Its four groups stand in src/data/siteGroups.js.
+import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import { Wordmark } from './Logo';
+import SiteLink from './SiteLink';
+import { GROUPS } from '../data/siteGroups';
 
 const YT_URL = 'https://www.youtube.com/@pyofpython9668';
 
@@ -37,107 +40,61 @@ function YouTubeIcon({ size = 22 }) {
   );
 }
 
-export default function Navbar({ setActiveSection }) {
-  const { theme, toggleTheme } = useTheme();
-  const navigate = useNavigate();
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const isDark = theme === 'dark';
+/** fixed: the bar stays at the top while scrolling (homepage). On other pages it scrolls away with the text. */
+export default function Navbar({ fixed = false }) {
+  const { theme, toggleTheme } = useTheme(), { pathname } = useLocation();
+  const [open, setOpen] = useState(null), [menu, setMenu] = useState(false), [solid, setSolid] = useState(false);
+  const box = useRef(null), isDark = theme === 'dark';
+
+  // Another page: everything closed. (Set during render, so no closed menu flashes.)
+  const [at, setAt] = useState(pathname);
+  if (at !== pathname) { setAt(pathname); setOpen(null); setMenu(false); }
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-      if (menuOpen && window.scrollY > 60) setMenuOpen(false);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [menuOpen]);
-
-  // A section that is still loading (Playground) is not on the page yet, so look again for up to 3 seconds
-  const scrollTo = (id, tries = 30) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-    else if (tries) setTimeout(() => scrollTo(id, tries - 1), 100);
-  };
-
-  // Helper to post view analytics for internal tab navigations
-  const trackSectionView = (sectionName) => {
-    fetch('/api/track-event', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'view', targetId: `section-${sectionName}` }),
-    }).catch(() => {});
-  };
-
-  const navLinks = [
-    { label: 'Drive Day',  action: () => { navigate('/drive-day'); trackSectionView('drive-day'); } },
-    { label: 'Labs',       action: () => { scrollTo('labs'); trackSectionView('labs'); } },
-    { label: 'AI Tools',   action: () => { setActiveSection?.('ai');  scrollTo('tools');    trackSectionView('ai-tools'); } },
-    { label: 'Learn',      action: () => { navigate('/learn');     trackSectionView('blog-list'); } },
-    { label: 'Tutorials',  action: () => { navigate('/tutorials'); trackSectionView('tutorials'); } },
-    { label: 'Roadmaps',   action: () => { navigate('/roadmaps');  trackSectionView('roadmaps'); } },
-    { label: 'BreakIt',    action: () => { navigate('/breakit');   trackSectionView('breakit-dashboard'); } },
-    { label: 'Errors',     action: () => { navigate('/errors');    trackSectionView('errors'); } },
-    { label: 'Playground', action: () => { setActiveSection?.('ai'); scrollTo('playground'); trackSectionView('playground'); } },
-    { label: 'All Labs', action: () => { navigate('/lab-programs'); trackSectionView('lab-programs'); } },
-    { label: 'About',      action: () => { scrollTo('about');      trackSectionView('about'); } },
-  ];
-
-  const openYouTube = () => window.open(YT_URL, '_blank', 'noopener,noreferrer');
+    if (!fixed) return undefined;
+    const f = () => setSolid(window.scrollY > 24);
+    f(); window.addEventListener('scroll', f, { passive: true });
+    return () => window.removeEventListener('scroll', f);
+  }, [fixed]);
+  useEffect(() => {
+    if (!open && !menu) return undefined;
+    const key = (e) => { if (e.key !== 'Escape') return; box.current?.querySelector('[aria-expanded="true"]')?.focus(); setOpen(null); setMenu(false); };
+    const out = (e) => { if (!box.current?.contains(e.target)) { setOpen(null); setMenu(false); } };
+    document.addEventListener('keydown', key); document.addEventListener('pointerdown', out);
+    return () => { document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', out); };
+  }, [open, menu]);
+  const close = () => { setOpen(null); setMenu(false); };
+  const here = (l) => l.to && (pathname === l.to || pathname.startsWith(`${l.to}/`));
+  const columns = (g) => g.cols.map((c) => (
+    <div key={c.name}>
+      <p className="zn-col">{c.name}</p>
+      <ul>{c.links.map((l) => <li key={l.label}><SiteLink link={l} onClick={close} aria-current={l.to === pathname ? 'page' : undefined}>{l.label}{l.note && <small>{l.note}</small>}</SiteLink></li>)}</ul>
+    </div>
+  ));
 
   return (
-    <>
-      <nav className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
-        <button type="button" className="logo" onClick={() => navigate('/')} aria-label="ZeroAPI home">
-          <Wordmark style={{ fontSize: '1.3rem' }} />
-        </button>
-
-        {/* Desktop nav links (hidden below 1100px — see appStyles.js) */}
-        <div className="nav-links">
-          {navLinks.map(({ label, action }) => (
-            <button key={label} type="button" className="nav-link" onClick={action}>{label}</button>
-          ))}
-          <button type="button" className="nav-link" onClick={openYouTube} title="YouTube: pyofpython" aria-label="YouTube: pyofpython" style={{ display: 'flex' }}>
-            <YouTubeIcon />
-          </button>
-          <button type="button" className="btn btn-primary btn-sm nav-try-btn" onClick={() => scrollTo('tools')}>
-            Open tools
-          </button>
-        </div>
-
-        {/* Hamburger */}
-        <button type="button" className="icon-btn hamburger-btn" onClick={() => setMenuOpen(o => !o)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
-          <MenuIcon open={menuOpen} />
-        </button>
-
-        {/* Theme toggle */}
-        <button type="button" className="icon-btn theme-toggle-btn" onClick={toggleTheme}
-          aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}>
-          {isDark ? <SunIcon /> : <MoonIcon />}
-        </button>
-      </nav>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="mobile-menu" onClick={e => { if (e.target === e.currentTarget) setMenuOpen(false); }}>
-          <button type="button" className="icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"
-            style={{ position: 'absolute', top: 14, right: 16 }}>
-            <MenuIcon open />
-          </button>
-          {navLinks.map(({ label, action }) => (
-            <button key={label} type="button" className="mobile-link" onClick={() => { setMenuOpen(false); action(); }}>
-              {label}
+    <header ref={box} className={`zn${fixed ? ' is-fixed' : ''}${solid || open || menu ? ' is-solid' : ''}`}>
+      <div className="zn-bar">
+        <Link to="/" className="zn-logo" aria-label="ZeroAPI home" onClick={close}><Wordmark style={{ fontSize: '1.35rem' }} /></Link>
+        <nav className="zn-groups" aria-label="Main">
+          {GROUPS.map((g) => (
+            <button key={g.id} type="button" className={g.cols.some((c) => c.links.some(here)) ? 'is-here' : ''} aria-expanded={open === g.id} aria-controls="zn-panel" onClick={() => setOpen(open === g.id ? null : g.id)}>
+              {g.name}<svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1.2 5 5.4 9 1.2" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>
             </button>
           ))}
-          <button type="button" className="mobile-link" onClick={openYouTube} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <YouTubeIcon size={22} /> YouTube: pyofpython
-          </button>
-          <button type="button" className="btn btn-primary" style={{ marginTop: 20 }} onClick={() => { setMenuOpen(false); scrollTo('tools'); }}>
-            Open tools
-          </button>
-        </div>
-      )}
-    </>
+        </nav>
+        <Link to="/about" className="zn-about" onClick={close}>About</Link>
+        <a href={YT_URL} target="_blank" rel="noopener noreferrer" className="zn-yt" aria-label="YouTube: pyofpython"><YouTubeIcon /></a>
+        <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}>{isDark ? <SunIcon /> : <MoonIcon />}</button>
+        <button type="button" className="icon-btn zn-burger" onClick={() => { setOpen(null); setMenu(!menu); }} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="zn-menu"><MenuIcon open={menu} /></button>
+      </div>
+      <div id="zn-panel" className="zn-panel" hidden={!open}>
+        {GROUPS.filter((g) => g.id === open).map((g) => <div key={g.id} className="zn-in"><p className="zn-say">{g.say}</p>{columns(g)}</div>)}
+      </div>
+      <nav id="zn-menu" className="zn-menu" aria-label="Menu" hidden={!menu}>
+        {GROUPS.map((g) => <details key={g.id} name="zn"><summary>{g.name}<span>{g.say}</span></summary><div className="zn-in">{columns(g)}</div></details>)}
+        <p className="zn-last"><Link to="/about" onClick={close}>About</Link><Link to="/contact" onClick={close}>Contact</Link><a href={YT_URL} target="_blank" rel="noopener noreferrer">YouTube</a></p>
+      </nav>
+    </header>
   );
 }

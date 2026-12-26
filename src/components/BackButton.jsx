@@ -6,6 +6,7 @@ export default function BackButton({ to = '/', children = '← Back to ZeroAPI',
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  if (to === '/') return null; // the menu is on every page now
   return (
     <button
       type="button"

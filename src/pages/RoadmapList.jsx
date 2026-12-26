@@ -16,30 +16,9 @@ export default function RoadmapList() {
       background: isDark ? '#0b1412' : '#ffffff', 
       color: isDark ? '#ffffff' : '#1a1a1a', 
       fontFamily: "'IBM Plex Sans', sans-serif", 
-      padding: '100px 32px 80px' 
+      padding: '52px clamp(16px, 4vw, 32px) 80px' 
     }}>
       <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-        {/* Back to ZeroAPI */}
-        <button 
-          onClick={() => navigate('/')} 
-          style={{ 
-            background: isDark ? 'rgba(52,211,153,0.1)' : 'rgba(4,120,87,0.07)', 
-            border: isDark ? '1px solid rgba(52,211,153,0.25)' : '1px solid rgba(4,120,87,0.2)', 
-            borderRadius: '8px', 
-            color: ac, 
-            fontSize: '0.82rem', 
-            cursor: 'pointer', 
-            fontFamily: "'IBM Plex Mono',monospace", 
-            marginBottom: '36px', 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '6px', 
-            padding: '8px 16px', 
-            fontWeight: 600 
-          }}
-        >
-          ← Back to ZeroAPI
-        </button> 
 
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
