@@ -19,19 +19,19 @@ export function useTk() {
   const d = theme === 'dark';
   return useMemo(() => ({
     d,
-    text: d ? '#ffffff' : '#1a1a1a',
-    sub: d ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.68)',
-    mute: d ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)',
-    line: d ? 'rgba(255,255,255,0.11)' : 'rgba(0,0,0,0.12)',
-    soft: d ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.03)',
-    card: d ? 'rgba(255,255,255,0.045)' : '#ffffff',
-    input: d ? 'rgba(255,255,255,0.06)' : '#ffffff',
-    inputLine: d ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.16)',
+    text: 'var(--text-primary)',
+    sub: 'var(--text-secondary)',
+    mute: 'var(--text-muted)',
+    line: 'var(--border-medium)',
+    soft: 'var(--bg-tertiary)',
+    card: 'var(--bg-secondary)',
+    input: 'var(--bg-secondary)',
+    inputLine: 'var(--border-strong)',
     ac: d ? '#34d399' : '#047857',
     acSoft: d ? 'rgba(52,211,153,0.14)' : 'rgba(4,120,87,0.08)',
     acLine: d ? 'rgba(52,211,153,0.4)' : 'rgba(4,120,87,0.35)',
-    grad: 'var(--accent)',
-    good: d ? '#34d399' : '#059669',
+    grad: 'var(--shelf)',
+    good: d ? '#34d399' : '#047857',
     warn: d ? '#fb923c' : '#b45309',
     bad: d ? '#f87171' : '#dc2626',
     info: d ? '#60a5fa' : '#2563eb',
@@ -49,21 +49,21 @@ export function Spinner({ size = 16 }) {
 }
 
 export function Label({ children, tk, style }) {
-  return <div style={{ fontFamily: tk.mono, fontSize: '0.66rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: tk.ac, marginBottom: 6, ...style }}>{children}</div>;
+  return <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', letterSpacing: 0, textTransform: 'none', color: tk.ac, marginBottom: 6, ...style }}>{children}</div>;
 }
 
 export function Card({ tk, children, style, pad = 16 }) {
-  return <div style={{ background: tk.card, border: `1px solid ${tk.line}`, borderRadius: 14, padding: pad, ...style }}>{children}</div>;
+  return <div style={{ background: tk.card, border: `1px solid ${tk.line}`, borderRadius: 4, padding: pad, ...style }}>{children}</div>;
 }
 
 export function Btn({ tk, children, onClick, disabled, kind = 'primary', small, style, title, full }) {
   const base = {
-    fontFamily: tk.mono, fontSize: small ? '0.7rem' : '0.78rem', letterSpacing: '0.04em', cursor: disabled ? 'not-allowed' : 'pointer',
-    borderRadius: 10, padding: small ? '7px 12px' : '12px 18px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+    fontFamily: 'inherit', fontSize: small ? '0.88rem' : '0.95rem', letterSpacing: 0, cursor: disabled ? 'not-allowed' : 'pointer',
+    borderRadius: 4, padding: small ? '7px 12px' : '12px 18px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
     opacity: disabled ? 0.55 : 1, minHeight: small ? 34 : 44, width: full ? '100%' : undefined, transition: 'opacity .15s',
   };
   const kinds = {
-    primary: { background: tk.grad, color: '#fff', border: 'none', fontWeight: 700 },
+    primary: { background: tk.grad, color: 'var(--bg-primary)', border: 'none', fontWeight: 700 },
     ghost: { background: 'transparent', color: tk.ac, border: `1px solid ${tk.acLine}` },
     plain: { background: tk.soft, color: tk.sub, border: `1px solid ${tk.line}` },
     danger: { background: 'transparent', color: tk.bad, border: `1px solid ${tk.bad}55` },
@@ -75,7 +75,7 @@ export function Chip({ tk, children, color, style, onClick, title }) {
   const c = color || tk.ac;
   return (
     <span onClick={onClick} title={title} style={{
-      fontFamily: tk.mono, fontSize: '0.68rem', padding: '3px 9px', borderRadius: 999, border: `1px solid ${c}55`, background: `${c}18`, color: c,
+      fontFamily: 'inherit', fontSize: '0.82rem', padding: '3px 9px', borderRadius: 4, border: `1px solid ${c}55`, background: `${c}18`, color: c,
       display: 'inline-block', cursor: onClick ? 'pointer' : 'default', ...style,
     }}>{children}</span>
   );
@@ -84,7 +84,7 @@ export function Chip({ tk, children, color, style, onClick, title }) {
 export function Notice({ tk, kind = 'info', title, children, style }) {
   const c = { info: tk.info, good: tk.good, warn: tk.warn, bad: tk.bad }[kind];
   return (
-    <div role={kind === 'bad' ? 'alert' : 'status'} style={{ border: `1px solid ${c}55`, background: `${c}12`, borderRadius: 12, padding: '10px 14px', color: tk.text, fontFamily: tk.sans, fontSize: '0.84rem', lineHeight: 1.55, ...style }}>
+    <div role={kind === 'bad' ? 'alert' : 'status'} style={{ border: `1px solid ${c}55`, background: `${c}12`, borderRadius: 4, padding: '10px 14px', color: tk.text, fontFamily: 'inherit', fontSize: '0.9rem', lineHeight: 1.55, ...style }}>
       {title && <div style={{ fontWeight: 700, color: c, marginBottom: 2 }}>{title}</div>}
       {children}
     </div>
@@ -92,26 +92,26 @@ export function Notice({ tk, kind = 'info', title, children, style }) {
 }
 
 const fieldStyle = (tk) => ({
-  width: '100%', background: tk.input, border: `1px solid ${tk.inputLine}`, borderRadius: 10, padding: '11px 12px', color: tk.text,
-  fontFamily: tk.sans, fontSize: '16px', outline: 'none', boxSizing: 'border-box', lineHeight: 1.5,
+  width: '100%', background: tk.input, border: `1px solid ${tk.inputLine}`, borderRadius: 4, padding: '11px 12px', color: tk.text,
+  fontFamily: 'inherit', fontSize: '16px', outline: 'none', boxSizing: 'border-box', lineHeight: 1.5,
 });
 
 export function Field({ tk, label, value, onChange, placeholder, type = 'text', multiline, rows = 3, style, hint, maxLength }) {
   return (
     <label style={{ display: 'block', ...style }}>
-      {label && <div style={{ fontFamily: tk.mono, fontSize: '0.64rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: tk.mute, marginBottom: 5 }}>{label}</div>}
+      {label && <div style={{ fontFamily: tk.mono, fontSize: '0.82rem', letterSpacing: 0, textTransform: 'none', color: tk.mute, marginBottom: 5 }}>{label}</div>}
       {multiline
         ? <textarea value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} rows={rows} maxLength={maxLength} style={{ ...fieldStyle(tk), resize: 'vertical' }} />
         : <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} maxLength={maxLength} style={fieldStyle(tk)} />}
-      {hint && <div style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute, marginTop: 4 }}>{hint}</div>}
+      {hint && <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 4 }}>{hint}</div>}
     </label>
   );
 }
 
 export function PrivacyLine({ tk, children }) {
   return (
-    <div style={{ fontFamily: tk.sans, fontSize: '0.76rem', color: tk.mute, lineHeight: 1.5 }}>
-      🔒 {children || 'Your resume is sent to our AI provider to generate results. ZeroAPI does not store it.'}
+    <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, lineHeight: 1.5 }}>
+      {children || 'Your resume is sent to our AI provider to generate results. ZeroAPI does not store it.'}
     </div>
   );
 }
@@ -128,8 +128,8 @@ export function ScoreRing({ tk, score, size = 132, label }) {
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={col} strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - score / 100)} style={{ transition: 'stroke-dashoffset .8s ease' }} />
       </svg>
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontFamily: tk.mono, fontWeight: 700, fontSize: size * 0.3, color: col, lineHeight: 1 }}>{score}</div>
-        <div style={{ fontFamily: tk.sans, fontSize: '0.72rem', color: tk.sub, marginTop: 3 }}>{label || scoreLabel(score)}</div>
+        <div style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: size * 0.3, color: col, lineHeight: 1 }}>{score}</div>
+        <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.sub, marginTop: 3 }}>{label || scoreLabel(score)}</div>
       </div>
     </div>
   );
@@ -140,13 +140,13 @@ export function Bar({ tk, label, score, weight, children }) {
   return (
     <div style={{ marginBottom: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 5 }}>
-        <span style={{ fontFamily: tk.sans, fontWeight: 600, fontSize: '0.88rem', color: tk.text }}>{label}</span>
-        <span style={{ fontFamily: tk.mono, fontSize: '0.78rem', color: col }}>{score}<span style={{ color: tk.mute }}>/100</span></span>
+        <span style={{ fontFamily: 'inherit', fontWeight: 600, fontSize: '0.88rem', color: tk.text }}>{label}</span>
+        <span style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: col }}>{score}<span style={{ color: tk.mute }}>/100</span></span>
       </div>
-      <div style={{ height: 7, borderRadius: 99, background: tk.line, overflow: 'hidden' }}>
-        <div style={{ height: '100%', width: `${score}%`, background: col, borderRadius: 99, transition: 'width .7s ease' }} />
+      <div style={{ height: 7, borderRadius: 4, background: tk.line, overflow: 'hidden' }}>
+        <div style={{ height: '100%', width: `${score}%`, background: col, borderRadius: 4, transition: 'width .7s ease' }} />
       </div>
-      {weight != null && <div style={{ fontFamily: tk.sans, fontSize: '0.68rem', color: tk.mute, marginTop: 3 }}>counts for {weight}% of the overall score</div>}
+      {weight != null && <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.mute, marginTop: 3 }}>counts for {weight}% of the overall score</div>}
       {children}
     </div>
   );
@@ -158,7 +158,7 @@ export function Notes({ tk, notes }) {
   return (
     <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: 0, display: 'grid', gap: 5 }}>
       {notes.map((n, i) => (
-        <li key={i} style={{ display: 'flex', gap: 8, fontFamily: tk.sans, fontSize: '0.82rem', color: tk.sub, lineHeight: 1.5 }}>
+        <li key={i} style={{ display: 'flex', gap: 8, fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.5 }}>
           <span aria-hidden style={{ color: color[n.type], fontWeight: 700, width: 14, flex: 'none', textAlign: 'center' }}>{icon[n.type]}</span>
           <span>{n.text}</span>
         </li>
@@ -194,7 +194,7 @@ export function ResumePreview({ resume, template, order, highlight }) {
   }, [measure]);
 
   return (
-    <div ref={wrapRef} style={{ width: '100%', overflow: 'hidden', borderRadius: 10, border: `1px solid ${tk.line}`, background: tk.d ? '#2a2a33' : '#e9e9ef', padding: 0 }}>
+    <div ref={wrapRef} style={{ width: '100%', overflow: 'hidden', borderRadius: 4, border: `1px solid ${tk.line}`, background: tk.d ? '#2a2a33' : '#e9e9ef', padding: 0 }}>
       <style>{css}</style>
       <div style={{ height: h, position: 'relative' }}>
         <div ref={paperRef} className="rz-paper" style={{ transform: `scale(${scale})`, transformOrigin: 'top left', position: 'absolute', top: 0, left: 0, boxShadow: '0 4px 24px rgba(0,0,0,0.25)' }} dangerouslySetInnerHTML={{ __html: html }} />
@@ -208,7 +208,7 @@ function ListEditor({ tk, label, items, onChange, placeholder, onImprove, improv
   const set = (i, v) => onChange(items.map((x, k) => (k === i ? v : x)));
   return (
     <div style={{ display: 'grid', gap: 8 }}>
-      {label && <div style={{ fontFamily: tk.mono, fontSize: '0.64rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: tk.mute }}>{label}</div>}
+      {label && <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', letterSpacing: 0, textTransform: 'none', color: tk.mute }}>{label}</div>}
       {items.map((it, i) => (
         <div key={i} style={{ display: 'grid', gap: 6 }}>
           <textarea
@@ -218,7 +218,7 @@ function ListEditor({ tk, label, items, onChange, placeholder, onImprove, improv
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {onImprove && (
               <Btn tk={tk} kind="ghost" small onClick={() => onImprove(i, it)} disabled={!!improvingKey || it.trim().length < 8}>
-                {improvingKey === `${keyPrefix}:${i}` ? <><Spinner size={12} /> Improving</> : '✨ Improve'}
+                {improvingKey === `${keyPrefix}:${i}` ? <><Spinner size={12} /> Improving</> : 'Improve'}
               </Btn>
             )}
             <Btn tk={tk} kind="danger" small onClick={() => onChange(items.filter((_, k) => k !== i))}>Remove</Btn>
@@ -263,9 +263,9 @@ function shapeResume(raw) {
 function EditorSection({ tk, title, count, isOpen, onToggle, children }) {
   return (
     <Card tk={tk} pad={0} style={{ overflow: 'hidden' }}>
-      <button type="button" onClick={onToggle} aria-expanded={isOpen} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '13px 16px', background: 'transparent', border: 'none', color: tk.text, cursor: 'pointer', fontFamily: tk.sans, fontWeight: 700, fontSize: '0.92rem' }}>
+      <button type="button" onClick={onToggle} aria-expanded={isOpen} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '13px 16px', background: 'transparent', border: 'none', color: tk.text, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: '0.92rem' }}>
         <span>{title}{count != null && <span style={{ color: tk.mute, fontWeight: 400 }}>  ({count})</span>}</span>
-        <span style={{ color: tk.ac, fontFamily: tk.mono }}>{isOpen ? '−' : '+'}</span>
+        <span style={{ color: tk.ac, fontFamily: 'inherit' }}>{isOpen ? '−' : '+'}</span>
       </button>
       {isOpen && <div style={{ padding: '2px 16px 16px', display: 'grid', gap: 12 }}>{children}</div>}
     </Card>
@@ -293,7 +293,7 @@ export function ResumeEditor({ resume, onChange, model, role, jd }) {
   };
 
   const g2 = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 10 };
-  const box = { border: `1px solid ${tk.line}`, borderRadius: 12, padding: 12, display: 'grid', gap: 10 };
+  const box = { border: `1px solid ${tk.line}`, borderRadius: 4, padding: 12, display: 'grid', gap: 10 };
 
   return (
     <div style={{ display: 'grid', gap: 10 }}>
@@ -313,7 +313,7 @@ export function ResumeEditor({ resume, onChange, model, role, jd }) {
 
       {sec('summary', 'Summary', <>
         <Field tk={tk} multiline rows={4} value={r.summary} onChange={(v) => up((x) => { x.summary = v; })} placeholder="2–3 sentences: who you are, what you do best, what you want next." />
-        <div><Btn tk={tk} kind="ghost" small disabled={!!busy || r.summary.trim().length < 20} onClick={() => improve('summary', r.summary, '', (t) => up((x) => { x.summary = t; }), 'summary')}>{busy === 'summary' ? <><Spinner size={12} /> Improving</> : '✨ Improve summary'}</Btn></div>
+        <div><Btn tk={tk} kind="ghost" small disabled={!!busy || r.summary.trim().length < 20} onClick={() => improve('summary', r.summary, '', (t) => up((x) => { x.summary = t; }), 'summary')}>{busy === 'summary' ? <><Spinner size={12} /> Improving</> : 'Improve summary'}</Btn></div>
       </>)}
 
       {sec('experience', 'Experience', <>
@@ -454,17 +454,17 @@ export function ExportBar({ resume, template, onTemplate, order, onePage, onOneP
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(130px,1fr))', gap: 8 }}>
           {TEMPLATE_KEYS.map((k) => (
             <button key={k} type="button" onClick={() => onTemplate(k)} aria-pressed={template === k} style={{
-              textAlign: 'left', padding: '9px 11px', borderRadius: 10, cursor: 'pointer', background: template === k ? tk.acSoft : tk.soft,
+              textAlign: 'left', padding: '9px 11px', borderRadius: 4, cursor: 'pointer', background: template === k ? tk.acSoft : tk.soft,
               border: `1px solid ${template === k ? tk.ac : tk.line}`, color: tk.text,
             }}>
-              <div style={{ fontFamily: tk.sans, fontWeight: 700, fontSize: '0.84rem' }}>{TEMPLATES[k].label}</div>
-              <div style={{ fontFamily: tk.sans, fontSize: '0.7rem', color: tk.mute, marginTop: 2 }}>{TEMPLATES[k].hint}</div>
+              <div style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: '0.9rem' }}>{TEMPLATES[k].label}</div>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 2 }}>{TEMPLATES[k].hint}</div>
             </button>
           ))}
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontFamily: tk.sans, fontSize: '0.8rem', color: tk.sub }}>
+      <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub }}>
         <label style={{ display: 'flex', gap: 7, alignItems: 'center', cursor: 'pointer' }}>
           <input type="checkbox" checked={!!onePage} onChange={(e) => onOnePage(e.target.checked)} /> Shrink to fit one page
         </label>
@@ -480,9 +480,9 @@ export function ExportBar({ resume, template, onTemplate, order, onePage, onOneP
         <Btn tk={tk} onClick={pdf} disabled={!!busy}>{busy === 'pdf' ? <><Spinner /> Building</> : '⬇ Download PDF'}</Btn>
         <Btn tk={tk} kind="ghost" onClick={docx} disabled={!!busy}>{busy === 'docx' ? <><Spinner /> Building</> : '⬇ Word (.docx)'}</Btn>
         <Btn tk={tk} kind="plain" onClick={copy}>⧉ Copy as text</Btn>
-        <Btn tk={tk} kind="plain" onClick={() => printResume(r, { template, order })}>🖨 Print / Save as PDF</Btn>
+        <Btn tk={tk} kind="plain" onClick={() => printResume(r, { template, order })}>Print / Save as PDF</Btn>
       </div>
-      <div aria-live="polite" style={{ minHeight: 18, fontFamily: tk.sans, fontSize: '0.78rem', color: tk.good }}>{msg}</div>
+      <div aria-live="polite" style={{ minHeight: 18, fontFamily: 'inherit', fontSize: '0.86rem', color: tk.good }}>{msg}</div>
     </Card>
   );
 }
@@ -510,9 +510,9 @@ export function ResumeWorkspace({ resume, onChange, model, role, jd, sourceText,
     <div style={{ display: 'grid', gap: 14 }}>
       {grounding && !grounding.clean && <GroundingNotice tk={tk} grounding={grounding} />}
       <div role="tablist" style={{ display: 'flex', gap: 8 }}>
-        {[['preview', '👁 Preview'], ['edit', '✎ Edit']].map(([k, l]) => (
+        {[['preview', 'Preview'], ['edit', 'Edit']].map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} type="button" onClick={() => setTab(k)} style={{
-            flex: 1, padding: '10px', cursor: 'pointer', fontFamily: tk.mono, fontSize: '0.76rem', borderRadius: 10,
+            flex: 1, padding: '10px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.86rem', borderRadius: 4,
             background: tab === k ? tk.acSoft : 'transparent', color: tab === k ? tk.ac : tk.sub, border: `1px solid ${tab === k ? tk.ac : tk.line}`,
           }}>{l}</button>
         ))}
@@ -544,20 +544,20 @@ export function WhatChanged({ changes, droppedChanges }) {
   if (!changes?.length) return null;
   return (
     <Card tk={tk} pad={0} style={{ overflow: 'hidden' }}>
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', padding: '13px 16px', background: 'transparent', border: 'none', color: tk.text, cursor: 'pointer', fontFamily: tk.sans, fontWeight: 700, fontSize: '0.9rem' }}>
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', padding: '13px 16px', background: 'transparent', border: 'none', color: tk.text, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: '0.9rem' }}>
         <span>What changed <span style={{ color: tk.mute, fontWeight: 400 }}>({changes.length} rewrites)</span></span>
-        <span style={{ color: tk.ac, fontFamily: tk.mono }}>{open ? '−' : '+'}</span>
+        <span style={{ color: tk.ac, fontFamily: 'inherit' }}>{open ? '−' : '+'}</span>
       </button>
       {open && (
         <div style={{ padding: '0 16px 16px', display: 'grid', gap: 12 }}>
           {changes.map((c, i) => (
             <div key={i} style={{ borderLeft: `3px solid ${tk.acLine}`, paddingLeft: 12 }}>
-              <div style={{ fontFamily: tk.sans, fontSize: '0.82rem', color: tk.mute, textDecoration: 'line-through', lineHeight: 1.5 }}>{c.before}</div>
-              <div style={{ fontFamily: tk.sans, fontSize: '0.86rem', color: tk.text, marginTop: 4, lineHeight: 1.5 }}>{c.after}</div>
-              {c.reason && <div style={{ fontFamily: tk.mono, fontSize: '0.66rem', color: tk.ac, marginTop: 4 }}>{c.reason}</div>}
+              <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.mute, textDecoration: 'line-through', lineHeight: 1.5 }}>{c.before}</div>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.text, marginTop: 4, lineHeight: 1.5 }}>{c.after}</div>
+              {c.reason && <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.ac, marginTop: 4 }}>{c.reason}</div>}
             </div>
           ))}
-          <div style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute }}>
+          <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>
             Every “before” line is checked against your original text{droppedChanges ? ` (${droppedChanges} unverifiable item${droppedChanges > 1 ? 's' : ''} hidden)` : ''}.
           </div>
         </div>

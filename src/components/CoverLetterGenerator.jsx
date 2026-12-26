@@ -149,11 +149,11 @@ export default function CoverLetterGenerator({ resumeData, jobDescription = '', 
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
       {items.map(([k, l, d]) => (
         <button key={k} type="button" aria-pressed={value === k} onClick={() => set(k)} style={{
-          flex: '1 1 110px', textAlign: 'left', padding: '9px 11px', borderRadius: 10, cursor: 'pointer', background: value === k ? tk.acSoft : tk.soft,
+          flex: '1 1 110px', textAlign: 'left', padding: '9px 11px', borderRadius: 4, cursor: 'pointer', background: value === k ? tk.acSoft : tk.soft,
           border: `1px solid ${value === k ? tk.ac : tk.line}`, color: tk.text,
         }}>
-          <div style={{ fontFamily: tk.sans, fontWeight: 700, fontSize: '0.82rem' }}>{l}</div>
-          <div style={{ fontFamily: tk.sans, fontSize: '0.7rem', color: tk.mute }}>{d}</div>
+          <div style={{ fontFamily: 'inherit', fontWeight: 700, fontSize: '0.9rem' }}>{l}</div>
+          <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>{d}</div>
         </button>
       ))}
     </div>
@@ -163,7 +163,7 @@ export default function CoverLetterGenerator({ resumeData, jobDescription = '', 
     <Card tk={tk} style={{ display: 'grid', gap: 14 }}>
       <div>
         <Label tk={tk}>Cover letter</Label>
-        <div style={{ fontFamily: tk.sans, fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6 }}>
+        <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6 }}>
           A short letter built from your resume’s real evidence. We add your name, date and address block ourselves, so nothing gets invented.
         </div>
       </div>
@@ -177,7 +177,7 @@ export default function CoverLetterGenerator({ resumeData, jobDescription = '', 
       </div>
 
       <div>
-        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} style={{ background: 'none', border: 'none', color: tk.ac, fontFamily: tk.mono, fontSize: '0.74rem', cursor: 'pointer', padding: 0 }}>
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} style={{ background: 'none', border: 'none', color: tk.ac, fontFamily: 'inherit', fontSize: '0.86rem', cursor: 'pointer', padding: 0 }}>
           {open ? '− Fewer options' : '+ Job description, tone & length'}
         </button>
         {open && (
@@ -192,7 +192,7 @@ export default function CoverLetterGenerator({ resumeData, jobDescription = '', 
 
       {error && <Notice tk={tk} kind="bad">{error}</Notice>}
       <Btn tk={tk} onClick={generate} disabled={!!busy || !hasResume} full>
-        {busy === 'gen' ? <><Spinner /> Writing your letter…</> : paras.length ? '↻ Write it again' : '✉ Write my cover letter'}
+        {busy === 'gen' ? <><Spinner /> Writing your letter…</> : paras.length ? '↻ Write it again' : 'Write my cover letter'}
       </Btn>
 
       {paras.length > 0 && (
@@ -204,9 +204,9 @@ export default function CoverLetterGenerator({ resumeData, jobDescription = '', 
             </Notice>
           )}
 
-          <div style={{ background: '#fff', color: '#222', borderRadius: 12, border: `1px solid ${tk.line}`, padding: '18px 16px', fontFamily: "'Helvetica Neue',Helvetica,Arial,sans-serif", lineHeight: 1.6, fontSize: '0.92rem' }}>
+          <div style={{ background: '#fff', color: '#222', borderRadius: 4, border: `1px solid ${tk.line}`, padding: '18px 16px', fontFamily: "'Helvetica Neue',Helvetica,Arial,sans-serif", lineHeight: 1.6, fontSize: '0.92rem' }}>
             <div style={{ fontWeight: 700, fontSize: '1.15rem', color: '#141414' }}>{letter.name}</div>
-            <div style={{ color: '#666', fontSize: '0.8rem', borderBottom: '1px solid #ddd', paddingBottom: 8, marginBottom: 12, wordBreak: 'break-word' }}>{letter.contactLine}</div>
+            <div style={{ color: '#666', fontSize: '0.9rem', borderBottom: '1px solid #ddd', paddingBottom: 8, marginBottom: 12, wordBreak: 'break-word' }}>{letter.contactLine}</div>
             <div>{letter.date}</div>
             <div style={{ margin: '10px 0' }}>{letter.recipientLines.map((l, i) => <div key={i}>{l}</div>)}</div>
             {letter.subject && <div style={{ fontWeight: 700, marginBottom: 10 }}>{letter.subject}</div>}
@@ -216,7 +216,7 @@ export default function CoverLetterGenerator({ resumeData, jobDescription = '', 
                 <textarea
                   value={p} onChange={(e) => setParas(paras.map((x, k) => (k === i ? e.target.value : x)))}
                   rows={Math.max(3, Math.ceil(p.length / 52))} aria-label={`Paragraph ${i + 1}`}
-                  style={{ width: '100%', boxSizing: 'border-box', border: '1px dashed #cbd5e1', borderRadius: 8, padding: '8px 10px', fontFamily: 'inherit', fontSize: '16px', lineHeight: 1.6, color: '#222', background: '#fafafa', resize: 'vertical' }}
+                  style={{ width: '100%', boxSizing: 'border-box', border: '1px dashed #cbd5e1', borderRadius: 4, padding: '8px 10px', fontFamily: 'inherit', fontSize: '16px', lineHeight: 1.6, color: '#222', background: '#fafafa', resize: 'vertical' }}
                 />
                 <button type="button" onClick={() => setParas(paras.filter((_, k) => k !== i))} aria-label={`Delete paragraph ${i + 1}`} style={{ position: 'absolute', top: 4, right: 6, border: 'none', background: 'transparent', color: '#94a3b8', cursor: 'pointer', fontSize: '1rem' }}>×</button>
               </div>
@@ -225,7 +225,7 @@ export default function CoverLetterGenerator({ resumeData, jobDescription = '', 
             <div style={{ fontWeight: 700, marginTop: 8 }}>{letter.signoff}</div>
           </div>
 
-          <div style={{ fontFamily: tk.sans, fontSize: '0.76rem', color: tk.mute }}>
+          <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>
             {words} words{jdTerms ? ` · echoes ${jdTerms.matched.length} of ${jdTerms.total} key job terms` : ''} · tap a paragraph to edit it
           </div>
 
@@ -247,7 +247,7 @@ export default function CoverLetterGenerator({ resumeData, jobDescription = '', 
             <Btn tk={tk} kind="ghost" onClick={docx} disabled={!!busy}>{busy === 'docx' ? <><Spinner /> Building</> : '⬇ Word (.docx)'}</Btn>
             <Btn tk={tk} kind="plain" onClick={async () => flash((await copyTo(fullText)) ? 'Letter copied.' : 'Copy failed.')}>⧉ Copy text</Btn>
           </div>
-          <div aria-live="polite" style={{ minHeight: 16, fontFamily: tk.sans, fontSize: '0.78rem', color: tk.good }}>{msg}</div>
+          <div aria-live="polite" style={{ minHeight: 16, fontFamily: 'inherit', fontSize: '0.86rem', color: tk.good }}>{msg}</div>
         </div>
       )}
     </Card>

@@ -5,25 +5,12 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { TILES, IN_SUBJECT } from '../data/catalog';
 import { SUBJECTS } from '../data/subjects';
 import LabPeek from './LabPeek';
-import LabArt from './LabArt';
-import { trackEvent } from '../utils';
+import Tile, { Go } from './Tile';
+import { inApp } from '../lib/siteUi';
 
 const KINDS = [['labs', 'Labs'], ['practise', 'Practise'], ['read', 'Read'], ['tools', 'Tools']];
 const FEW = 8;
-const isNew = (d) => d && Date.now() - new Date(d) < 14 * 864e5;
-const inApp = (u) => /^\/(learn|tutorials|roadmaps|errors|breakit|playground|drive-day|lab-programs|tools)(\/|$)/.test(u);
-const Go = ({ u, children, ...rest }) => (inApp(u) ? <Link to={u} {...rest}>{children}</Link> : <a href={u} {...rest}>{children}</a>);
 const ERRORISH = /error|exception|traceback|fatal|undefined|segmentation|warning|expected|cannot|not found|denied|invalid|unterminated|ora-\d|\n/i;
-
-function Tile({ t }) {
-  const color = t.bg || (SUBJECTS.find((s) => t.s[0] === s.id) || {}).color || '#047857';
-  return (
-    <li><Go u={t.u} className={`tile k-${t.k}`} style={{ '--bg': color, '--ink': t.ink }} onClick={() => t.k !== 'read' && trackEvent('tool_selected', { tool_name: t.t })}>
-      <span className="tile-top">{t.k === 'labs' ? <LabArt id={t.id} /> : <span aria-hidden="true">{t.w}</span>}{isNew(t.d) && <em>New</em>}</span>
-      <strong>{t.t}</strong>{t.a && <small>{t.a}</small>}<span className="q">{t.q}</span>
-    </Go></li>
-  );
-}
 
 let pagesOnce; // all pages of the site, loaded when the search box or a subject needs them
 const loadPages = () => (pagesOnce ||= fetch('/search.json').then((r) => (r.ok ? r.json() : [])).catch(() => { pagesOnce = null; return []; }));

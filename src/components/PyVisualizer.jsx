@@ -97,9 +97,9 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
     return { vars, objs };
   }, [step, prev]);
 
-  const mono = { fontFamily: tk.mono };
+  const mono = { fontFamily: 'inherit' };
   const btn = (disabled) => ({
-    ...mono, fontSize: '0.75rem', minHeight: 36, minWidth: 40, padding: '6px 10px', borderRadius: 8, cursor: disabled ? 'default' : 'pointer',
+    ...mono, fontSize: '0.86rem', minHeight: 36, minWidth: 40, padding: '6px 10px', borderRadius: 4, cursor: disabled ? 'default' : 'pointer',
     border: `1px solid ${tk.line}`, background: tk.d ? 'rgba(255,255,255,0.05)' : '#fff', color: disabled ? tk.mute : tk.text, opacity: disabled ? 0.5 : 1,
   });
 
@@ -113,13 +113,13 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
         <button type="button" onMouseEnter={() => setHoverRef(x)} onMouseLeave={() => setHoverRef(0)} onFocus={() => setHoverRef(x)} onBlur={() => setHoverRef(0)}
           onClick={() => document.getElementById(`viz-obj-${x}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })}
           title="Points to this object (shown under Objects)"
-          style={{ ...mono, fontSize: '0.72rem', padding: '1px 7px', borderRadius: 999, cursor: 'pointer', border: `1px solid ${tk.ac}`, background: on ? tk.ac : tk.acSoft, color: on ? tk.onAc : tk.ac }}>
-          → {objName(o)} #{x}
+          style={{ ...mono, fontSize: '0.86rem', padding: '1px 7px', borderRadius: 4, cursor: 'pointer', border: `1px solid ${tk.ac}`, background: on ? tk.ac : tk.acSoft, color: on ? tk.onAc : tk.ac }}>
+          {objName(o)} #{x}
         </button>
       );
     }
     const color = k === 's' ? (tk.d ? '#a5d6a7' : '#15803d') : k === 'f' ? tk.mute : tk.text;
-    return <span style={{ ...mono, fontSize: '0.78rem', color, fontStyle: k === 'f' ? 'italic' : 'normal', wordBreak: 'break-word' }}>{x}</span>;
+    return <span style={{ ...mono, fontSize: '0.86rem', color, fontStyle: k === 'f' ? 'italic' : 'normal', wordBreak: 'break-word' }}>{x}</span>;
   };
 
   const ObjectBox = ({ id, o }) => {
@@ -127,36 +127,36 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
     const isNew = changed.objs.has(id);
     const cell = { padding: '4px 8px', borderRight: `1px solid ${tk.line}`, minWidth: 28, textAlign: 'center' };
     return (
-      <div id={`viz-obj-${id}`} style={{ border: `1px solid ${on ? tk.ac : isNew ? tk.ac : tk.line}`, boxShadow: on ? `0 0 0 2px ${tk.acSoft}` : 'none', borderRadius: 10, padding: '8px 10px', background: tk.d ? 'rgba(255,255,255,0.03)' : '#fff', scrollMarginTop: 90 }}
+      <div id={`viz-obj-${id}`} style={{ border: `1px solid ${on ? tk.ac : isNew ? tk.ac : tk.line}`, boxShadow: on ? `0 0 0 2px ${tk.acSoft}` : 'none', borderRadius: 4, padding: '8px 10px', background: tk.d ? 'rgba(255,255,255,0.03)' : '#fff', scrollMarginTop: 90 }}
         onMouseEnter={() => setHoverRef(id)} onMouseLeave={() => setHoverRef(0)}>
-        <div style={{ ...mono, fontSize: '0.66rem', color: tk.mute, marginBottom: 6 }}>
+        <div style={{ ...mono, fontSize: '0.82rem', color: tk.mute, marginBottom: 6 }}>
           #{id} · {objName(o)}{o?.t === 'list' || o?.t === 'tuple' || o?.t === 'set' ? ` · ${plural(o.i.length + o.more, 'item')}` : o?.t === 'dict' ? ` · ${plural(o.k.length + o.more, 'key')}` : ''}
           {isNew && prev ? <span style={{ color: tk.ac }}> · changed</span> : null}
         </div>
-        {!o && <span style={{ color: tk.mute, fontSize: '0.75rem' }}>…</span>}
+        {!o && <span style={{ color: tk.mute, fontSize: '0.86rem' }}>…</span>}
         {o && (o.t === 'list' || o.t === 'tuple' || o.t === 'set') && (
-          o.i.length === 0 ? <span style={{ ...mono, fontSize: '0.75rem', color: tk.mute }}>empty</span> : (
-            <div style={{ display: 'flex', overflowX: 'auto', border: `1px solid ${tk.line}`, borderRadius: 6, width: 'fit-content', maxWidth: '100%' }}>
+          o.i.length === 0 ? <span style={{ ...mono, fontSize: '0.86rem', color: tk.mute }}>empty</span> : (
+            <div style={{ display: 'flex', overflowX: 'auto', border: `1px solid ${tk.line}`, borderRadius: 4, width: 'fit-content', maxWidth: '100%' }}>
               {o.i.map((v, i) => (
                 <div key={i} style={{ ...cell, borderRight: i === o.i.length - 1 && !o.more ? 'none' : cell.borderRight }}>
-                  {o.t !== 'set' && <div style={{ ...mono, fontSize: '0.58rem', color: tk.mute }}>{i}</div>}
+                  {o.t !== 'set' && <div style={{ ...mono, fontSize: '0.82rem', color: tk.mute }}>{i}</div>}
                   <Value v={v} />
                 </div>
               ))}
-              {o.more > 0 && <div style={{ ...cell, borderRight: 'none', ...mono, fontSize: '0.7rem', color: tk.mute, alignSelf: 'center' }}>+{o.more}</div>}
+              {o.more > 0 && <div style={{ ...cell, borderRight: 'none', ...mono, fontSize: '0.86rem', color: tk.mute, alignSelf: 'center' }}>+{o.more}</div>}
             </div>
           )
         )}
         {o && (o.t === 'dict' || o.t === 'obj') && (
-          o.k.length === 0 ? <span style={{ ...mono, fontSize: '0.75rem', color: tk.mute }}>{o.t === 'dict' ? 'empty' : 'no attributes'}</span> : (
+          o.k.length === 0 ? <span style={{ ...mono, fontSize: '0.86rem', color: tk.mute }}>{o.t === 'dict' ? 'empty' : 'no attributes'}</span> : (
             <div style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', gap: '3px 10px', alignItems: 'center' }}>
               {o.k.map(([kv, vv], i) => (
                 <div key={i} style={{ display: 'contents' }}>
-                  <span style={{ textAlign: 'right' }}>{o.t === 'obj' ? <span style={{ ...mono, fontSize: '0.76rem', color: tk.sub }}>.{kv[1]}</span> : <Value v={kv} />}</span>
+                  <span style={{ textAlign: 'right' }}>{o.t === 'obj' ? <span style={{ ...mono, fontSize: '0.86rem', color: tk.sub }}>.{kv[1]}</span> : <Value v={kv} />}</span>
                   <span><Value v={vv} /></span>
                 </div>
               ))}
-              {o.more > 0 && <span style={{ ...mono, fontSize: '0.7rem', color: tk.mute, gridColumn: '1 / -1' }}>+{o.more} more</span>}
+              {o.more > 0 && <span style={{ ...mono, fontSize: '0.86rem', color: tk.mute, gridColumn: '1 / -1' }}>+{o.more} more</span>}
             </div>
           )
         )}
@@ -165,7 +165,7 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
   };
 
   if (!browserPythonSupported()) {
-    return <p style={{ margin: 0, color: tk.sub, fontSize: '0.85rem' }}>The visualiser runs Python in your browser, and this browser can't do that. Try a recent Chrome, Edge, Firefox or Safari.</p>;
+    return <p style={{ margin: 0, color: tk.sub, fontSize: '0.9rem' }}>The visualiser runs Python in your browser, and this browser can't do that. Try a recent Chrome, Edge, Firefox or Safari.</p>;
   }
 
   if (!trace || busy) {
@@ -174,12 +174,12 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
         <p style={{ margin: 0, color: tk.sub, fontSize: '0.86rem', lineHeight: 1.6 }}>
           Watch your program run one line at a time: which line runs next, the value of every variable, and how lists, dicts and objects change. Programs that use <code>input()</code> read from the Input tab.
         </p>
-        <button type="button" onClick={start} disabled={busy} style={{ ...btn(busy), background: tk.grad || tk.ac, color: tk.onAc, border: 'none', fontWeight: 600, padding: '9px 16px', fontFamily: "'IBM Plex Sans', sans-serif", fontSize: '0.85rem', opacity: 1 }}>
+        <button type="button" onClick={start} disabled={busy} style={{ ...btn(busy), background: tk.grad || tk.ac, color: tk.onAc, border: 'none', fontWeight: 600, padding: '9px 16px', fontFamily: 'inherit', fontSize: '0.9rem', opacity: 1 }}>
           {busy ? 'Preparing…' : '▶ Step through my code'}
         </button>
-        {busy && status && <div role="status" style={{ ...mono, fontSize: '0.72rem', color: tk.mute }}>{status}</div>}
-        {failure && <div style={{ color: tk.bad, fontSize: '0.82rem' }}>{failure}</div>}
-        <p style={{ margin: 0, color: tk.mute, fontSize: '0.74rem' }}>Records up to {MAX_STEPS} steps. Python only.</p>
+        {busy && status && <div role="status" style={{ ...mono, fontSize: '0.86rem', color: tk.mute }}>{status}</div>}
+        {failure && <div style={{ color: tk.bad, fontSize: '0.9rem' }}>{failure}</div>}
+        <p style={{ margin: 0, color: tk.mute, fontSize: '0.86rem' }}>Records up to {MAX_STEPS} steps. Python only.</p>
       </div>
     );
   }
@@ -192,29 +192,29 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
   return (
     <div ref={boxRef} tabIndex={-1} onKeyDown={onKey} style={{ display: 'grid', gap: 12, outline: 'none' }} aria-label="Step-by-step visualiser">
       {stale && (
-        <div style={{ fontSize: '0.8rem', color: tk.info, background: `${tk.info}14`, border: `1px solid ${tk.info}44`, borderRadius: 10, padding: '8px 12px', display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div style={{ fontSize: '0.9rem', color: tk.info, background: `${tk.info}14`, border: `1px solid ${tk.info}44`, borderRadius: 4, padding: '8px 12px', display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           The code has changed since these steps were recorded.
           <button type="button" onClick={start} style={{ ...btn(false), minHeight: 30 }}>Record again</button>
         </div>
       )}
 
       {steps.length === 0 ? (
-        <div style={{ color: tk.bad, fontSize: '0.84rem', ...mono, whiteSpace: 'pre-wrap' }}>{trace.error || 'Nothing ran.'}</div>
+        <div style={{ color: tk.bad, fontSize: '0.9rem', ...mono, whiteSpace: 'pre-wrap' }}>{trace.error || 'Nothing ran.'}</div>
       ) : (
         <>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-            <button type="button" style={btn(idx === 0)} disabled={idx === 0} onClick={() => go(0)} aria-label="First step">⏮</button>
+            <button type="button" style={btn(idx === 0)} disabled={idx === 0} onClick={() => go(0)} aria-label="First step">First</button>
             <button type="button" style={btn(idx === 0)} disabled={idx === 0} onClick={() => go(idx - 1)} aria-label="Previous step">◀ Back</button>
             <button type="button" style={{ ...btn(isLast), ...(isLast ? {} : { background: tk.acSoft, borderColor: tk.ac, color: tk.ac, fontWeight: 600 }) }} disabled={isLast} onClick={() => go(idx + 1)} aria-label="Next step">Next ▶</button>
-            <button type="button" style={btn(isLast)} disabled={isLast} onClick={() => go(last)} aria-label="Last step">⏭</button>
-            <span style={{ ...mono, fontSize: '0.72rem', color: tk.mute, marginLeft: 'auto' }}>Step {idx + 1} of {steps.length}{trace.limit ? '+' : ''}</span>
+            <button type="button" style={btn(isLast)} disabled={isLast} onClick={() => go(last)} aria-label="Last step">Last</button>
+            <span style={{ ...mono, fontSize: '0.86rem', color: tk.mute, marginLeft: 'auto' }}>Step {idx + 1} of {steps.length}{trace.limit ? '+' : ''}</span>
           </div>
           <input type="range" min={0} max={last} value={idx} onChange={(e) => go(Number(e.target.value))} aria-label="Step" style={{ width: '100%', accentColor: tk.ac }} />
 
           <div style={{ fontSize: '0.86rem', fontWeight: 600, color: step.ev === 'exception' ? tk.bad : tk.text }}>{describe(step, isLast, trace)}</div>
 
           {compact && (
-            <pre style={{ margin: 0, ...mono, fontSize: '0.76rem', lineHeight: 1.6, background: tk.editor, border: `1px solid ${tk.line}`, borderRadius: 8, padding: '6px 0', overflowX: 'auto' }}>
+            <pre style={{ margin: 0, ...mono, fontSize: '0.86rem', lineHeight: 1.6, background: tk.editor, border: `1px solid ${tk.line}`, borderRadius: 4, padding: '6px 0', overflowX: 'auto' }}>
               {[step.line - 1, step.line, step.line + 1].filter((n) => n >= 1 && n <= codeLines.length).map((n) => (
                 <div key={n} style={{ padding: '0 10px', background: n === step.line ? tk.acSoft : 'transparent', boxShadow: n === step.line ? `inset 3px 0 0 ${tk.ac}` : 'none', color: n === step.line ? tk.text : tk.mute }}>
                   {String(n).padStart(3, ' ')}  {codeLines[n - 1]}
@@ -224,32 +224,32 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
           )}
 
           <div>
-            <div style={{ ...mono, fontSize: '0.62rem', color: tk.ac, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 6 }}>Variables</div>
+            <div style={{ ...mono, fontSize: '0.82rem', color: tk.ac, letterSpacing: 0, textTransform: 'none', marginBottom: 6 }}>Variables</div>
             <div style={{ display: 'grid', gap: 8 }}>
               {step.stack.map((fr, fi) => {
                 const current = fi === step.stack.length - 1;
                 return (
-                  <div key={fi} style={{ border: `1px solid ${current ? tk.ac : tk.line}`, borderRadius: 10, padding: '8px 10px', background: current ? tk.acSoft : 'transparent' }}>
-                    <div style={{ ...mono, fontSize: '0.7rem', color: current ? tk.ac : tk.sub, marginBottom: fr.vars.length || fr.ret ? 6 : 0 }}>
+                  <div key={fi} style={{ border: `1px solid ${current ? tk.ac : tk.line}`, borderRadius: 4, padding: '8px 10px', background: current ? tk.acSoft : 'transparent' }}>
+                    <div style={{ ...mono, fontSize: '0.86rem', color: current ? tk.ac : tk.sub, marginBottom: fr.vars.length || fr.ret ? 6 : 0 }}>
                       {fr.name === 'Global frame' ? 'Global' : `${fr.name}()`}{current ? '' : ` · waiting at line ${fr.line}`}
                     </div>
-                    {fr.vars.length === 0 && !fr.ret && <span style={{ fontSize: '0.74rem', color: tk.mute }}>no variables yet</span>}
+                    {fr.vars.length === 0 && !fr.ret && <span style={{ fontSize: '0.86rem', color: tk.mute }}>no variables yet</span>}
                     <div style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', gap: '4px 12px', alignItems: 'center' }}>
                       {fr.vars.map(([k, v]) => {
                         const ch = changed.vars.has(`${fi}:${k}`) && prev;
                         return (
                           <div key={k} style={{ display: 'contents' }}>
-                            <span style={{ ...mono, fontSize: '0.78rem', color: tk.text, textAlign: 'right', fontWeight: ch ? 700 : 400 }}>{k}</span>
+                            <span style={{ ...mono, fontSize: '0.86rem', color: tk.text, textAlign: 'right', fontWeight: ch ? 700 : 400 }}>{k}</span>
                             <span style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
                               <Value v={v} />
-                              {ch ? <span style={{ ...mono, fontSize: '0.6rem', color: tk.ac }}>changed</span> : null}
+                              {ch ? <span style={{ ...mono, fontSize: '0.82rem', color: tk.ac }}>changed</span> : null}
                             </span>
                           </div>
                         );
                       })}
                       {fr.ret && (
                         <div style={{ display: 'contents' }}>
-                          <span style={{ ...mono, fontSize: '0.74rem', color: tk.ac, textAlign: 'right' }}>returns</span>
+                          <span style={{ ...mono, fontSize: '0.86rem', color: tk.ac, textAlign: 'right' }}>returns</span>
                           <span><Value v={fr.ret} /></span>
                         </div>
                       )}
@@ -262,7 +262,7 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
 
           {Object.keys(step.heap).length > 0 && (
             <div>
-              <div style={{ ...mono, fontSize: '0.62rem', color: tk.ac, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 6 }}>Objects</div>
+              <div style={{ ...mono, fontSize: '0.82rem', color: tk.ac, letterSpacing: 0, textTransform: 'none', marginBottom: 6 }}>Objects</div>
               <div style={{ display: 'grid', gap: 8 }}>
                 {Object.entries(step.heap).map(([id, o]) => <ObjectBox key={id} id={Number(id)} o={o} />)}
               </div>
@@ -270,17 +270,17 @@ export default function PyVisualizer({ code, stdin, tk, onStepLine, compact, jum
           )}
 
           <div>
-            <div style={{ ...mono, fontSize: '0.62rem', color: tk.ac, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 6 }}>Output so far</div>
-            <pre style={{ margin: 0, ...mono, fontSize: '0.76rem', lineHeight: 1.6, whiteSpace: 'pre-wrap', wordBreak: 'break-word', background: tk.editor, border: `1px solid ${tk.line}`, borderRadius: 8, padding: '8px 10px', minHeight: 36, color: outAll ? tk.text : tk.mute }}>{outAll || '(nothing printed yet)'}</pre>
+            <div style={{ ...mono, fontSize: '0.82rem', color: tk.ac, letterSpacing: 0, textTransform: 'none', marginBottom: 6 }}>Output so far</div>
+            <pre style={{ margin: 0, ...mono, fontSize: '0.86rem', lineHeight: 1.6, whiteSpace: 'pre-wrap', wordBreak: 'break-word', background: tk.editor, border: `1px solid ${tk.line}`, borderRadius: 4, padding: '8px 10px', minHeight: 36, color: outAll ? tk.text : tk.mute }}>{outAll || '(nothing printed yet)'}</pre>
           </div>
 
           {isLast && trace.error && (
-            <div style={{ color: tk.bad, fontSize: '0.82rem', ...mono, whiteSpace: 'pre-wrap', border: `1px solid ${tk.bad}55`, borderRadius: 8, padding: '8px 10px' }}>{trace.error}</div>
+            <div style={{ color: tk.bad, fontSize: '0.9rem', ...mono, whiteSpace: 'pre-wrap', border: `1px solid ${tk.bad}55`, borderRadius: 4, padding: '8px 10px' }}>{trace.error}</div>
           )}
           {isLast && trace.limit && (
-            <div style={{ color: tk.info, fontSize: '0.8rem' }}>Recording stopped after {MAX_STEPS} steps. For long loops, try a smaller input.</div>
+            <div style={{ color: tk.info, fontSize: '0.9rem' }}>Recording stopped after {MAX_STEPS} steps. For long loops, try a smaller input.</div>
           )}
-          <p style={{ margin: 0, fontSize: '0.72rem', color: tk.mute }}>Tip: use ← and → keys to step. Tap a <span style={{ color: tk.ac }}>→ #</span> chip to jump to that object.</p>
+          <p style={{ margin: 0, fontSize: '0.86rem', color: tk.mute }}>Tip: use ← and → keys to step. Tap a <span style={{ color: tk.ac }}>#</span> chip to jump to that object.</p>
         </>
       )}
     </div>

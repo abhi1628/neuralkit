@@ -286,6 +286,8 @@ A coding problem goes into `src/data/drive/coding.js`. Then run `node scripts/ch
 
 **The editor on the homepage** shares its programs with the Playground (one per language, kept in the browser); both run code through `src/lib/runProgram.js`. The Ask box may recommend every tile of the homepage and what stands in `src/data/authorKnowledge.js`. Extra search words of a lab stand in `src/data/subjects.js` (`x`).
 
+**The look of a page:** start it with `src/components/PageHead.jsx`, show lists as tiles (`src/components/Tile.jsx`), and use the colours and classes of `src/site.css` and `src/appStyles.js`. No fixed greys, no pill badges, and the typewriter font only for code.
+
 **The menu and the footer** come from `src/data/siteGroups.js` (Labs, Learn, Placement, For teachers). The build stops if a link in the menu or on the homepage leads nowhere.
 
 **A new tool page:** add an entry to `src/data/toolPages.js` (slug, name, description, steps, FAQs).

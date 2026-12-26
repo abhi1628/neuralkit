@@ -1,50 +1,25 @@
-// src/pages/About.jsx — the text lives in src/data/aboutContent.js
-import { TITLE, INTRO, MISSION, CREDENTIALS, BOOK_URL, YOUTUBE_URL, EMAIL, LOCATION, BUSINESS } from "../data/aboutContent";
+// src/pages/About.jsx: the text lives in src/data/aboutContent.js
+import { TITLE, INTRO, MISSION, CREDENTIALS, BOOK_URL, YOUTUBE_URL, EMAIL, LOCATION, BUSINESS } from '../data/aboutContent';
+import PageHead from '../components/PageHead';
 
 export default function About() {
-  const text1 = "var(--text-primary, #0f1a17)";
-  const text2 = "var(--text-secondary, #334155)";
-  const accent = "var(--accent, #047857)";
-  const line = "var(--border-medium, #dbe3df)";
-  const p = { fontSize: "1rem", lineHeight: 1.8, color: text2, margin: "0 0 14px" };
-  const h2 = { fontSize: "1.25rem", fontWeight: 600, color: text1, margin: "36px 0 12px" };
-  const btn = { display: "inline-flex", alignItems: "center", gap: "8px", padding: "11px 20px", borderRadius: "8px", fontSize: "0.92rem", fontWeight: 600, textDecoration: "none" };
-
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg-primary, #f7f9f8)", color: text1 }}>
-      <main style={{ maxWidth: "760px", margin: "0 auto", padding: "52px 24px 80px" }}>
-
-        <div style={{ fontSize: "0.8rem", fontWeight: 600, color: accent, marginBottom: "8px" }}>About</div>
-        <h1 style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.15, margin: "0 0 24px" }}>{TITLE}</h1>
-
-        {INTRO.map((t) => <p key={t} style={p}>{t}</p>)}
-
-        <h2 style={h2}>Why ZeroAPI exists</h2>
-        {MISSION.map((t) => <p key={t} style={p}>{t}</p>)}
-
-        <h2 style={h2}>Credentials</h2>
-        <ul style={{ margin: 0, paddingLeft: "20px", display: "grid", gap: "8px" }}>
-          {CREDENTIALS.map((c) => <li key={c} style={{ fontSize: "1rem", lineHeight: 1.6, color: text2 }}>{c}</li>)}
-        </ul>
-
-        <h2 style={h2}>Contact</h2>
-        <p style={p}>Email: <a href={`mailto:${EMAIL}`} style={{ color: accent }}>{EMAIL}</a><br />Location: {LOCATION}</p>
-
-        <section style={{ marginTop: "28px", padding: "20px 22px", border: `1px solid ${line}`, borderRadius: "12px", background: "var(--bg-secondary, #fff)" }}>
-          <h2 style={{ ...h2, margin: "0 0 10px", fontSize: "1.05rem" }}>Business registration</h2>
-          <p style={{ ...p, margin: "0 0 6px" }}>ZeroAPI is operated by <strong style={{ color: text1 }}>{BUSINESS.name}</strong>.</p>
-          <p style={{ ...p, margin: "0 0 10px", overflowWrap: "anywhere" }}>Udyam Registration No.: <strong style={{ color: text1 }}>{BUSINESS.udyam}</strong></p>
-          <a href={BUSINESS.verifyUrl} target="_blank" rel="noopener noreferrer" style={{ color: accent, fontSize: "0.9rem" }}>Verify on the official Udyam portal ↗</a>
-        </section>
-
-        <div style={{ marginTop: "32px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
-          <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: accent, color: "var(--on-accent, #fff)" }}>See the book on Amazon</a>
-          <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" style={{ ...btn, border: `1px solid ${line}`, color: text1 }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#ff0000" /><polygon points="9.5,7.5 9.5,16.5 17,12" fill="#fff" /></svg>
-            pyofpython on YouTube
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="pg">
+      <PageHead title={TITLE}>{INTRO[0]}</PageHead>
+      <div className="pg-in prose">
+        {INTRO.slice(1).map((t) => <p key={t}>{t}</p>)}
+        <h2>Why ZeroAPI exists</h2>
+        {MISSION.map((t) => <p key={t}>{t}</p>)}
+        <h2>In short</h2>
+        <ul>{CREDENTIALS.map((c) => <li key={c}>{c}</li>)}</ul>
+        <dl className="facts">
+          <dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
+          <dt>Place</dt><dd>{LOCATION}</dd>
+          <dt>Book</dt><dd><a href={BOOK_URL} target="_blank" rel="noopener noreferrer">Agentic AI Systems, on Amazon</a></dd>
+          <dt>Videos</dt><dd><a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">pyofpython on YouTube</a></dd>
+          <dt>Business</dt><dd>Operated by {BUSINESS.name}, Udyam registration {BUSINESS.udyam}. <a href={BUSINESS.verifyUrl} target="_blank" rel="noopener noreferrer">Verify on the Udyam portal</a></dd>
+        </dl>
+      </div>
+    </main>
   );
 }

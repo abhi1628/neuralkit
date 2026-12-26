@@ -98,7 +98,7 @@ export default function MCQPanel({ tool }) {
 
   const pill = (active, onClick, label, key) => (
     <button key={key || label} type="button" onClick={onClick} aria-pressed={active} style={{
-      fontFamily: tk.mono, fontSize: '0.72rem', padding: '7px 12px', borderRadius: 999, cursor: 'pointer',
+      fontFamily: 'inherit', fontSize: '0.86rem', padding: '7px 12px', borderRadius: 4, cursor: 'pointer',
       background: active ? tk.acSoft : tk.soft, color: active ? tk.ac : tk.sub, border: `1px solid ${active ? tk.ac : tk.line}`,
     }}>{label}</button>
   );
@@ -108,7 +108,7 @@ export default function MCQPanel({ tool }) {
     if (q.type === 'code' && parts.length > 1) {
       return (<>
         <div>{parts[0]}</div>
-        <pre style={{ margin: '8px 0 0', padding: 10, borderRadius: 8, background: tk.soft, border: `1px solid ${tk.line}`, fontFamily: 'monospace', fontSize: '0.8rem', overflowX: 'auto', whiteSpace: 'pre', color: tk.text }}>{parts.slice(1).join('\n')}</pre>
+        <pre style={{ margin: '8px 0 0', padding: 10, borderRadius: 4, background: tk.soft, border: `1px solid ${tk.line}`, fontFamily: 'monospace', fontSize: '0.9rem', overflowX: 'auto', whiteSpace: 'pre', color: tk.text }}>{parts.slice(1).join('\n')}</pre>
       </>);
     }
     return <div style={{ whiteSpace: 'pre-wrap' }}>{q.q}</div>;
@@ -125,21 +125,21 @@ export default function MCQPanel({ tool }) {
         <textarea
           value={input} onChange={(e) => setInput(e.target.value)} rows={6} aria-label="Topic or notes"
           placeholder={mode === 'notes' ? 'Paste your notes or chapter text. Every question will be based only on this text, with a quote to prove it.' : (tool?.placeholder || 'e.g. Transformer architecture in deep learning')}
-          style={{ width: '100%', boxSizing: 'border-box', background: tk.input, border: `1px solid ${over ? tk.bad : tk.inputLine}`, borderRadius: 10, padding: '11px 12px', color: tk.text, fontFamily: tk.sans, fontSize: 16, lineHeight: 1.5, resize: 'vertical', outline: 'none' }}
+          style={{ width: '100%', boxSizing: 'border-box', background: tk.input, border: `1px solid ${over ? tk.bad : tk.inputLine}`, borderRadius: 4, padding: '11px 12px', color: tk.text, fontFamily: 'inherit', fontSize: 16, lineHeight: 1.5, resize: 'vertical', outline: 'none' }}
         />
-        <div style={{ fontFamily: tk.mono, fontSize: '0.68rem', color: over ? tk.bad : tk.mute }}>{words.toLocaleString()} / {WORD_LIMIT.toLocaleString()} words</div>
+        <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: over ? tk.bad : tk.mute }}>{words.toLocaleString()} / {WORD_LIMIT.toLocaleString()} words</div>
 
         <div style={{ display: 'grid', gap: 10 }}>
           <div>
-            <div style={{ fontFamily: tk.mono, fontSize: '0.64rem', color: tk.mute, textTransform: 'uppercase', marginBottom: 5 }}>Questions</div>
+            <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.mute, textTransform: 'none', marginBottom: 5 }}>Questions</div>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>{[5, 10, 15, 20].map((n) => pill(count === n, () => setCount(n), String(n), `c${n}`))}</div>
           </div>
           <div>
-            <div style={{ fontFamily: tk.mono, fontSize: '0.64rem', color: tk.mute, textTransform: 'uppercase', marginBottom: 5 }}>Difficulty</div>
+            <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.mute, textTransform: 'none', marginBottom: 5 }}>Difficulty</div>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>{Object.entries(DIFFICULTY).map(([k, v]) => pill(difficulty === k, () => setDifficulty(k), v, `d${k}`))}</div>
           </div>
           <div>
-            <div style={{ fontFamily: tk.mono, fontSize: '0.64rem', color: tk.mute, textTransform: 'uppercase', marginBottom: 5 }}>Types (pick any)</div>
+            <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.mute, textTransform: 'none', marginBottom: 5 }}>Types (pick any)</div>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>{Object.entries(TYPES).map(([k, v]) => pill(types.includes(k), () => toggleType(k), v.label, `t${k}`))}</div>
           </div>
         </div>
@@ -148,7 +148,7 @@ export default function MCQPanel({ tool }) {
         <Btn tk={tk} full disabled={phase === 'working' || !input.trim() || over} onClick={() => generate(false)}>
           {phase === 'working' ? <><Spinner /> {stage || 'Working…'}</> : over ? 'Over word limit — trim input' : `Generate ${count} questions`}
         </Btn>
-        {phase === 'working' && <div style={{ fontFamily: tk.sans, fontSize: '0.78rem', color: tk.mute }}>Takes 15–40 seconds — each answer is checked by a second pass.</div>}
+        {phase === 'working' && <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>Takes 15–40 seconds — each answer is checked by a second pass.</div>}
       </Card>
 
       {questions.length > 0 && (
@@ -176,7 +176,7 @@ export default function MCQPanel({ tool }) {
             {view === 'review' && (
               <>
                 <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Quiz title (optional) — used in exports" aria-label="Quiz title" maxLength={80}
-                  style={{ width: '100%', boxSizing: 'border-box', background: tk.input, border: `1px solid ${tk.inputLine}`, borderRadius: 10, padding: '10px 12px', color: tk.text, fontFamily: tk.sans, fontSize: 16, outline: 'none' }} />
+                  style={{ width: '100%', boxSizing: 'border-box', background: tk.input, border: `1px solid ${tk.inputLine}`, borderRadius: 4, padding: '10px 12px', color: tk.text, fontFamily: 'inherit', fontSize: 16, outline: 'none' }} />
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <Btn tk={tk} small onClick={() => dl('paper')} title="Question paper without answers">Paper (Word)</Btn>
                   <Btn tk={tk} small kind="ghost" onClick={() => dl('key')} title="Answers and explanations">Answer key (Word)</Btn>
@@ -186,29 +186,29 @@ export default function MCQPanel({ tool }) {
                   <Btn tk={tk} small kind="plain" onClick={() => copyAll(true)}>Copy with answers</Btn>
                   <Btn tk={tk} small kind="plain" onClick={() => copyAll(false)}>Copy questions only</Btn>
                 </div>
-                {note && <div role="status" style={{ fontFamily: tk.mono, fontSize: '0.72rem', color: tk.good }}>{note}</div>}
+                {note && <div role="status" style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.good }}>{note}</div>}
 
                 {questions.map((q, i) => (
                   <div key={i} style={{ borderTop: `1px solid ${tk.line}`, paddingTop: 12, display: 'grid', gap: 6 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                       <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-                        <span style={{ fontFamily: tk.mono, fontSize: '0.66rem', color: tk.ac, letterSpacing: '0.1em' }}>QUESTION {i + 1}</span>
+                        <span style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.ac, letterSpacing: 0 }}>QUESTION {i + 1}</span>
                         <Chip tk={tk} color={tk.mute}>{TYPES[q.type]?.label || 'Concept'}</Chip>
                         {q.checked === false && <Chip tk={tk} color={tk.warn} title="The second check did not run for this question">unchecked</Chip>}
                       </div>
-                      <button type="button" onClick={() => removeQ(i)} aria-label={`Remove question ${i + 1}`} style={{ background: 'none', border: 'none', color: tk.mute, cursor: 'pointer', fontSize: '0.78rem' }}>✕ remove</button>
+                      <button type="button" onClick={() => removeQ(i)} aria-label={`Remove question ${i + 1}`} style={{ background: 'none', border: 'none', color: tk.mute, cursor: 'pointer', fontSize: '0.86rem' }}>✕ remove</button>
                     </div>
-                    <div style={{ fontFamily: tk.sans, fontSize: '0.92rem', color: tk.text, lineHeight: 1.55 }}>{renderStem(q)}</div>
+                    <div style={{ fontFamily: 'inherit', fontSize: '0.92rem', color: tk.text, lineHeight: 1.55 }}>{renderStem(q)}</div>
                     <div style={{ display: 'grid', gap: 4 }}>
                       {q.options.map((o, j) => (
-                        <div key={j} style={{ fontFamily: tk.sans, fontSize: '0.86rem', padding: '7px 10px', borderRadius: 8, lineHeight: 1.45,
+                        <div key={j} style={{ fontFamily: 'inherit', fontSize: '0.86rem', padding: '7px 10px', borderRadius: 4, lineHeight: 1.45,
                           background: j === q.answer ? `${tk.good}18` : tk.soft, border: `1px solid ${j === q.answer ? tk.good + '66' : tk.line}`, color: tk.text }}>
                           <b>{LETTERS[j]})</b> {o}{j === q.answer && <span style={{ color: tk.good }}> ✓</span>}
                         </div>
                       ))}
                     </div>
-                    <div style={{ fontFamily: tk.sans, fontSize: '0.82rem', color: tk.sub, lineHeight: 1.55 }}><b>Why:</b> {q.explanation}</div>
-                    {mode === 'notes' && q.evidence && <div style={{ fontFamily: tk.sans, fontSize: '0.76rem', color: tk.mute, borderLeft: `3px solid ${tk.acLine}`, paddingLeft: 8 }}>From your notes: “{q.evidence}”</div>}
+                    <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.55 }}><b>Why:</b> {q.explanation}</div>
+                    {mode === 'notes' && q.evidence && <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, borderLeft: `3px solid ${tk.acLine}`, paddingLeft: 8 }}>From your notes: “{q.evidence}”</div>}
                   </div>
                 ))}
 
@@ -223,15 +223,15 @@ export default function MCQPanel({ tool }) {
               <>
                 {questions.map((q, i) => (
                   <fieldset key={i} style={{ border: 'none', borderTop: `1px solid ${tk.line}`, margin: 0, padding: '12px 0 0', display: 'grid', gap: 6 }}>
-                    <legend style={{ fontFamily: tk.mono, fontSize: '0.66rem', color: tk.ac, letterSpacing: '0.1em', padding: 0 }}>QUESTION {i + 1}</legend>
-                    <div style={{ fontFamily: tk.sans, fontSize: '0.92rem', color: tk.text, lineHeight: 1.55 }}>{renderStem(q)}</div>
+                    <legend style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.ac, letterSpacing: 0, padding: 0 }}>QUESTION {i + 1}</legend>
+                    <div style={{ fontFamily: 'inherit', fontSize: '0.92rem', color: tk.text, lineHeight: 1.55 }}>{renderStem(q)}</div>
                     {q.options.map((o, j) => {
                       const sel = picks[i] === j;
                       const show = submitted;
                       const right = show && j === q.answer;
                       const wrong = show && sel && j !== q.answer;
                       return (
-                        <label key={j} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontFamily: tk.sans, fontSize: '0.86rem', padding: '8px 10px', borderRadius: 8, cursor: submitted ? 'default' : 'pointer', lineHeight: 1.45, color: tk.text,
+                        <label key={j} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontFamily: 'inherit', fontSize: '0.86rem', padding: '8px 10px', borderRadius: 4, cursor: submitted ? 'default' : 'pointer', lineHeight: 1.45, color: tk.text,
                           background: right ? `${tk.good}18` : wrong ? `${tk.bad}14` : sel ? tk.acSoft : tk.soft,
                           border: `1px solid ${right ? tk.good + '66' : wrong ? tk.bad + '66' : sel ? tk.ac : tk.line}` }}>
                           <input type="radio" name={`q${i}`} checked={sel} disabled={submitted} onChange={() => setPicks((p) => ({ ...p, [i]: j }))} style={{ marginTop: 3 }} />
@@ -239,7 +239,7 @@ export default function MCQPanel({ tool }) {
                         </label>
                       );
                     })}
-                    {submitted && picks[i] !== q.answer && <div style={{ fontFamily: tk.sans, fontSize: '0.82rem', color: tk.sub, lineHeight: 1.55 }}><b>Why:</b> {q.explanation}</div>}
+                    {submitted && picks[i] !== q.answer && <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.55 }}><b>Why:</b> {q.explanation}</div>}
                   </fieldset>
                 ))}
                 {!submitted ? (

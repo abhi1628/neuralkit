@@ -53,7 +53,7 @@ export default function DriveDay() {
   );
   if (run) return (
     <div className="dd"><div className="dd-in">
-      <div className="dd-row dd-back"><button type="button" className="btn btn-secondary btn-sm" onClick={leave}>← Drive Day</button></div>
+      <div className="dd-row dd-back"><button type="button" className="btn btn-secondary btn-sm" onClick={leave}>Drive Day</button></div>
       <h1 className="dd-sr">Your result</h1>
       {fail && <p className="dd-no" role="alert">{fail}</p>}
       {mods ? <mods.Report c={c} qs={qs} ps={ps} run={run} name={name} onAgain={again} onNew={again} /> : <p className="dd-soft">Loading your result…</p>}

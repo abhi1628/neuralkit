@@ -152,9 +152,9 @@ export default function ResumeAnalyzer() {
   const inputCard = (
     <Card tk={tk} style={{ display: 'grid', gap: 14 }}>
       <div style={{ display: 'flex', gap: 8 }} role="tablist">
-        {[['upload', '📄 Upload file'], ['paste', '✎ Paste text']].map(([k, l]) => (
+        {[['upload', 'Upload file'], ['paste', 'Paste text']].map(([k, l]) => (
           <button key={k} role="tab" aria-selected={mode === k} type="button" disabled={busy} onClick={() => setMode(k)} style={{
-            flex: 1, padding: '10px', cursor: 'pointer', fontFamily: tk.mono, fontSize: '0.74rem', borderRadius: 10,
+            flex: 1, padding: '10px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.86rem', borderRadius: 4,
             background: mode === k ? tk.acSoft : 'transparent', color: mode === k ? tk.ac : tk.sub, border: `1px solid ${mode === k ? tk.ac : tk.line}`,
           }}>{l}</button>
         ))}
@@ -169,14 +169,13 @@ export default function ResumeAnalyzer() {
           role="button" tabIndex={0}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileRef.current?.click(); } }}
           style={{
-            border: `2px dashed ${drag ? tk.ac : tk.inputLine}`, background: drag ? tk.acSoft : tk.soft, borderRadius: 14, padding: '26px 16px',
+            border: `2px dashed ${drag ? tk.ac : tk.inputLine}`, background: drag ? tk.acSoft : tk.soft, borderRadius: 4, padding: '26px 16px',
             textAlign: 'center', cursor: busy ? 'default' : 'pointer', transition: 'all .15s',
           }}
         >
           <input ref={fileRef} type="file" accept=".pdf,.docx,.txt,application/pdf" style={{ display: 'none' }} onChange={(e) => pickFile(e.target.files?.[0])} />
-          <div style={{ fontSize: '1.7rem' }}>{file ? '✅' : '📄'}</div>
-          <div style={{ fontFamily: tk.sans, fontWeight: 700, color: tk.text, marginTop: 6, wordBreak: 'break-word' }}>{file ? file.name : 'Tap to choose your resume'}</div>
-          <div style={{ fontFamily: tk.sans, fontSize: '0.78rem', color: tk.mute, marginTop: 4 }}>{file ? `${(file.size / 1024).toFixed(0)} KB · tap to change` : 'PDF or Word (.docx) · up to 8 MB'}</div>
+          <div style={{ fontFamily: 'inherit', fontWeight: 700, color: tk.text, marginTop: 6, wordBreak: 'break-word' }}>{file ? file.name : 'Tap to choose your resume'}</div>
+          <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 4 }}>{file ? `${(file.size / 1024).toFixed(0)} KB · tap to change` : 'PDF or Word (.docx) · up to 8 MB'}</div>
         </div>
       ) : (
         <Field tk={tk} multiline rows={9} value={pasted} onChange={setPasted} placeholder="Paste your resume text here…" />
@@ -185,7 +184,7 @@ export default function ResumeAnalyzer() {
       <Field tk={tk} label="Target role (optional)" value={role} onChange={setRole} placeholder="e.g. Software Engineer, Data Analyst" maxLength={120} />
 
       <div>
-        <button type="button" onClick={() => setShowJd(!showJd)} aria-expanded={showJd} style={{ background: 'none', border: 'none', color: tk.ac, fontFamily: tk.mono, fontSize: '0.74rem', cursor: 'pointer', padding: 0 }}>
+        <button type="button" onClick={() => setShowJd(!showJd)} aria-expanded={showJd} style={{ background: 'none', border: 'none', color: tk.ac, fontFamily: 'inherit', fontSize: '0.86rem', cursor: 'pointer', padding: 0 }}>
           {showJd ? '− Hide job description' : '+ Add a job description to get a match score'}
         </button>
         {showJd && <div style={{ marginTop: 8 }}><Field tk={tk} multiline rows={6} value={jd} onChange={setJd} placeholder="Paste the job posting. We’ll show which keywords you cover and which are missing." hint="Only add keywords you can honestly back up." /></div>}
@@ -211,8 +210,8 @@ export default function ResumeAnalyzer() {
             <div style={{ flex: 1, minWidth: 220 }}>
               <Label tk={tk}>{fileInfo?.name || 'Resume'} {fileInfo?.pages > 1 ? `· ${fileInfo.pages} pages` : ''}</Label>
               {llm?.verdict
-                ? <div style={{ fontFamily: tk.sans, fontSize: '0.95rem', color: tk.text, lineHeight: 1.6 }}>{llm.verdict}</div>
-                : <div style={{ fontFamily: tk.sans, fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6, display: 'flex', alignItems: 'center', gap: 8 }}>
+                ? <div style={{ fontFamily: 'inherit', fontSize: '0.95rem', color: tk.text, lineHeight: 1.6 }}>{llm.verdict}</div>
+                : <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6, display: 'flex', alignItems: 'center', gap: 8 }}>
                   {stage === 'analyzing' ? <><Spinner size={14} /> Instant ATS checks done. The AI review is on its way…</> : 'ATS checks complete.'}
                 </div>}
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
@@ -239,7 +238,7 @@ export default function ResumeAnalyzer() {
                 <Notes tk={tk} notes={c.notes} />
               </Bar>
             ))}
-            <div style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute, lineHeight: 1.5 }}>
+            <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, lineHeight: 1.5 }}>
               These scores are measured from your text with fixed rules, so the same resume always scores the same.{llm?.quality != null ? ' The AI’s content-quality rating counts for 20% of the total.' : ''}
             </div>
           </Card>
@@ -249,15 +248,15 @@ export default function ResumeAnalyzer() {
             <Card tk={tk}>
               <Label tk={tk}>Job description match · {jdMatch.score}%</Label>
               {jdMatch.matched.length > 0 && <div style={{ marginBottom: 10 }}>
-                <div style={{ fontFamily: tk.sans, fontSize: '0.8rem', color: tk.sub, marginBottom: 6 }}>You already cover</div>
+                <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, marginBottom: 6 }}>You already cover</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{jdMatch.matched.slice(0, 16).map((m) => <Chip key={m.term} tk={tk} color={tk.good}>{m.term}</Chip>)}</div>
               </div>}
               {jdMatch.missing.length > 0 && <div>
-                <div style={{ fontFamily: tk.sans, fontSize: '0.8rem', color: tk.sub, marginBottom: 6 }}>Not found in your resume — add only what you truly have</div>
+                <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, marginBottom: 6 }}>Not found in your resume — add only what you truly have</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{jdMatch.missing.map((m) => <Chip key={m.term} tk={tk} color={tk.warn}>{m.term}</Chip>)}</div>
               </div>}
               {llm?.jdFit && (llm.jdFit.summary || llm.jdFit.tips.length > 0) && (
-                <div style={{ marginTop: 12, fontFamily: tk.sans, fontSize: '0.86rem', color: tk.sub, lineHeight: 1.6 }}>
+                <div style={{ marginTop: 12, fontFamily: 'inherit', fontSize: '0.86rem', color: tk.sub, lineHeight: 1.6 }}>
                   {llm.jdFit.summary && <div>{llm.jdFit.summary}</div>}
                   {llm.jdFit.tips.length > 0 && <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>{llm.jdFit.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>}
                 </div>
@@ -272,8 +271,8 @@ export default function ResumeAnalyzer() {
               <div style={{ display: 'grid', gap: 12 }}>
                 {llm.strengths.map((s, i) => (
                   <div key={i} style={{ borderLeft: `3px solid ${tk.good}`, paddingLeft: 12 }}>
-                    <div style={{ fontFamily: tk.sans, fontSize: '0.9rem', color: tk.text }}>{s.point}</div>
-                    {s.quote && <div style={{ fontFamily: tk.sans, fontSize: '0.78rem', color: tk.mute, marginTop: 3, fontStyle: 'italic' }}>“{s.quote}”</div>}
+                    <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.text }}>{s.point}</div>
+                    {s.quote && <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 3, fontStyle: 'italic' }}>“{s.quote}”</div>}
                   </div>
                 ))}
               </div>
@@ -288,8 +287,8 @@ export default function ResumeAnalyzer() {
                 {llm.issues.map((it, i) => <IssueCard key={i} tk={tk} issue={it} />)}
               </div>
               {llm.dropped > 0 && (
-                <div style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute, marginTop: 12, lineHeight: 1.5 }}>
-                  🛡 We hid {llm.dropped} AI comment{llm.dropped > 1 ? 's' : ''} because they quoted text that isn’t in your resume. Every fix above points to your actual words.
+                <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 12, lineHeight: 1.5 }}>
+                  We hid {llm.dropped} AI comment{llm.dropped > 1 ? 's' : ''} because they quoted text that isn’t in your resume. Every fix above points to your actual words.
                 </div>
               )}
             </Card>
@@ -304,7 +303,7 @@ export default function ResumeAnalyzer() {
               {llm.keywordSuggestions.length > 0 && <div>
                 <Label tk={tk}>Skills often expected for your target roles</Label>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{llm.keywordSuggestions.map((s) => <Chip key={s} tk={tk} color={tk.info}>{s}</Chip>)}</div>
-                <div style={{ fontFamily: tk.sans, fontSize: '0.74rem', color: tk.mute, marginTop: 6 }}>Suggestions only — list a skill only if you can discuss it in an interview.</div>
+                <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute, marginTop: 6 }}>Suggestions only — list a skill only if you can discuss it in an interview.</div>
               </div>}
             </Card>
           )}
@@ -313,11 +312,11 @@ export default function ResumeAnalyzer() {
           {stage === 'done' && (
             <Card tk={tk} style={{ display: 'grid', gap: 10 }}>
               <Label tk={tk}>Next step</Label>
-              <div style={{ fontFamily: tk.sans, fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6 }}>
+              <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.sub, lineHeight: 1.6 }}>
                 Build a cleaner version that applies these fixes and flags numbers and tools to check, then edit it line by line and download it as PDF or Word.
               </div>
-              {!builderOpen && <Btn tk={tk} onClick={() => setBuilderOpen(true)} disabled={!result} full>✨ Build my improved resume</Btn>}
-              {!result && <div style={{ fontFamily: tk.sans, fontSize: '0.78rem', color: tk.mute }}>Available once the AI review finishes.</div>}
+              {!builderOpen && <Btn tk={tk} onClick={() => setBuilderOpen(true)} disabled={!result} full>Build my improved resume</Btn>}
+              {!result && <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.mute }}>Available once the AI review finishes.</div>}
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <Btn tk={tk} kind="plain" small onClick={copyReport} disabled={!result}>{copied ? '✓ Copied' : '⧉ Copy report'}</Btn>
                 <Btn tk={tk} kind="plain" small onClick={reset}>↺ Analyze another resume</Btn>
@@ -349,18 +348,18 @@ function IssueCard({ tk, issue }) {
   const [copied, setCopied] = useState(false);
   const c = sevColor(tk, issue.severity);
   return (
-    <div style={{ border: `1px solid ${tk.line}`, borderLeft: `3px solid ${c}`, borderRadius: 12, padding: '12px 14px', display: 'grid', gap: 8 }}>
+    <div style={{ border: `1px solid ${tk.line}`, borderLeft: `3px solid ${c}`, borderRadius: 4, padding: '12px 14px', display: 'grid', gap: 8 }}>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
         <Chip tk={tk} color={c}>{issue.severity}</Chip>
-        <span style={{ fontFamily: tk.mono, fontSize: '0.68rem', color: tk.mute, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{issue.section}</span>
+        <span style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.mute, textTransform: 'none', letterSpacing: 0 }}>{issue.section}</span>
       </div>
-      {issue.quote && <div style={{ fontFamily: tk.sans, fontSize: '0.8rem', color: tk.mute, fontStyle: 'italic', lineHeight: 1.5 }}>“{issue.quote}”</div>}
-      <div style={{ fontFamily: tk.sans, fontSize: '0.9rem', color: tk.text, lineHeight: 1.55, fontWeight: 600 }}>{issue.problem}</div>
-      {issue.fix && <div style={{ fontFamily: tk.sans, fontSize: '0.86rem', color: tk.sub, lineHeight: 1.55 }}>{issue.fix}</div>}
+      {issue.quote && <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.mute, fontStyle: 'italic', lineHeight: 1.5 }}>“{issue.quote}”</div>}
+      <div style={{ fontFamily: 'inherit', fontSize: '0.9rem', color: tk.text, lineHeight: 1.55, fontWeight: 600 }}>{issue.problem}</div>
+      {issue.fix && <div style={{ fontFamily: 'inherit', fontSize: '0.86rem', color: tk.sub, lineHeight: 1.55 }}>{issue.fix}</div>}
       {issue.rewrite && (
-        <div style={{ background: tk.acSoft, border: `1px solid ${tk.acLine}`, borderRadius: 10, padding: '10px 12px' }}>
-          <div style={{ fontFamily: tk.mono, fontSize: '0.62rem', color: tk.ac, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 4 }}>Suggested rewrite</div>
-          <div style={{ fontFamily: tk.sans, fontSize: '0.88rem', color: tk.text, lineHeight: 1.55 }}>{issue.rewrite}</div>
+        <div style={{ background: tk.acSoft, border: `1px solid ${tk.acLine}`, borderRadius: 4, padding: '10px 12px' }}>
+          <div style={{ fontFamily: 'inherit', fontSize: '0.82rem', color: tk.ac, letterSpacing: 0, textTransform: 'none', marginBottom: 4 }}>Suggested rewrite</div>
+          <div style={{ fontFamily: 'inherit', fontSize: '0.88rem', color: tk.text, lineHeight: 1.55 }}>{issue.rewrite}</div>
           <div style={{ marginTop: 8 }}>
             <Btn tk={tk} kind="ghost" small onClick={async () => { setCopied(await copyTo(issue.rewrite)); setTimeout(() => setCopied(false), 1800); }}>{copied ? '✓ Copied' : '⧉ Copy'}</Btn>
           </div>

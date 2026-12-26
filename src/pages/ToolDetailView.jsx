@@ -5,7 +5,10 @@
 // same text into static HTML so search engines can read it without running JavaScript.
 import { useEffect, Suspense } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import BackButton from '../components/BackButton';
+import { TILES } from '../data/catalog';
+import { SUBJECTS } from '../data/subjects';
+import { colorOf } from '../lib/siteUi';
+import PageHead from '../components/PageHead';
 import { TOOLS } from '../constants';
 import { TOOL_PAGES, getToolPage } from '../data/toolPages';
 import { UPLOAD_TOOLS_BY_KEY } from '../data/uploadTools';
@@ -49,15 +52,14 @@ function ToolBody({ page }) {
 const S = {
   wrap: { minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)', padding: '96px 20px 80px' },
   inner: { maxWidth: '960px', margin: '0 auto' },
-  crumb: { fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '18px' },
   h1: { fontSize: 'clamp(1.6rem, 3.6vw, 2.2rem)', lineHeight: 1.2, letterSpacing: '-0.02em', margin: '0 0 10px' },
   lede: { fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: '68ch', margin: '0 0 28px' },
-  panel: { background: 'var(--bg-secondary)', border: '1px solid var(--border-medium)', borderRadius: '12px', padding: 'clamp(18px, 3vw, 32px)' },
-  article: { marginTop: '56px', borderTop: '1px solid var(--border-medium)', paddingTop: '36px', lineHeight: 1.75, color: 'var(--text-secondary)', maxWidth: '72ch' },
+  panel: {},
+  article: { marginTop: '52px', borderTop: '1px solid var(--border-medium)', paddingTop: '36px', lineHeight: 1.75, color: 'var(--text-secondary)', maxWidth: '72ch' },
   h2: { fontSize: '1.25rem', color: 'var(--text-primary)', margin: '32px 0 12px' },
   q: { fontWeight: 600, color: 'var(--text-primary)', margin: '18px 0 4px' },
   related: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px' },
-  chip: { fontSize: '0.85rem', padding: '6px 12px', border: '1px solid var(--border-medium)', borderRadius: '999px', color: 'var(--text-primary)', textDecoration: 'none' },
+  chip: { fontSize: '0.9rem', padding: '6px 12px', border: '1px solid var(--border-medium)', borderRadius: '4px', color: 'var(--text-primary)', textDecoration: 'none' },
 };
 
 export default function ToolDetailView() {
@@ -96,15 +98,9 @@ export default function ToolDetailView() {
   const others = TOOL_PAGES.filter((t) => t.slug !== page.slug);
 
   return (
-    <div style={S.wrap}>
-      <div style={S.inner}>
-        <BackButton to="/#tools" style={{ marginBottom: 20 }}>← All Tools</BackButton>
-        <nav style={S.crumb} aria-label="Breadcrumb">
-          <Link to="/" style={{ color: 'var(--accent)' }}>ZeroAPI</Link> / <Link to="/#tools" style={{ color: 'var(--accent)' }}>Tools</Link> / {page.name}
-        </nav>
-        <h1 style={S.h1}>{page.name}</h1>
-        <p style={S.lede}>{page.intro}</p>
-
+    <div className="pg">
+      <PageHead back={[{ to: '/', label: 'ZeroAPI' }, { to: '/#tools', label: 'Tools' }]} title={page.name} color={colorOf(TILES.find((t) => t.u === `/tools/${page.slug}`)?.s, SUBJECTS)}>{page.intro}</PageHead>
+      <div className="pg-in tool-page">
         <div style={S.panel}>
           <Suspense fallback={<div role="status" style={{ minHeight: '320px', color: 'var(--text-muted)' }}>Loading tool…</div>}>
             <ToolBody page={page} />

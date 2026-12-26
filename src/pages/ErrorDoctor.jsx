@@ -114,7 +114,7 @@ export function ErrorPage() {
   const DB = [['mysql', 'MySQL'], ['pg', 'PostgreSQL'], ['sqlite', 'SQLite']].filter(([k]) => r.db?.[k]), marked = e.noRun ? 0 : r.line;
   return (
     <div className="ed"><div className="ed-in">
-      <BackButton to="/errors" style={{ marginBottom: 24 }}>← Error Doctor</BackButton>
+      <BackButton to="/errors" style={{ marginBottom: 24 }}>Error Doctor</BackButton>
       <p className="ed-crumb">{LANG_NAME[e.lang]}</p>
       <h1 style={{ fontSize: 'clamp(1.45rem, 3.4vw, 2.1rem)', overflowWrap: 'anywhere' }}>{e.title}</h1>
       <p className="ed-lede"><Text>{e.short}</Text></p>

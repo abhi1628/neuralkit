@@ -1,8 +1,13 @@
 import { useState, useEffect, useRef, Fragment } from "react";
+import { TILES } from './data/catalog';
+import { SUBJECTS } from './data/subjects';
+import { colorOf } from './lib/siteUi';
+import PageHead from './components/PageHead';
+import Tile from './components/Tile';
 import { useParams, useNavigate, Link } from "react-router-dom";
 import CodeBlock from "./components/CodeBlock";
 import ArticleSubscribe from "./components/ArticleSubscribe";
-import ChannelBanner from "./components/ChannelBanner";
+import GoOn from './components/GoOn';
 import AdSlot from "./components/AdSlot";
 
 
@@ -23,17 +28,17 @@ export function preloadPost(slug) {
 // ── renderContent (unchanged) ─────────────────────────────────
 function renderContent(block, i, theme) {
   const isDark = theme === "dark";
-  const text   = isDark ? "rgba(255,255,255,0.82)" : "rgba(0,0,0,0.8)";
-  const muted  = isDark ? "rgba(255,255,255,0.5)"  : "rgba(0,0,0,0.5)";
+  const text   = "var(--text-secondary)";
+  const muted  = "var(--text-secondary)";
   const ac = isDark ? "#34d399" : "#047857";
-  const border = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
+  const border = "var(--border-medium)";
 
   switch (block.type) {
     // Generic table: { type: "table", headers: [...], rows: [[...], ...] }
     case "table":
       return (
-        <div key={i} style={{ margin: "24px 0", overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.85rem" }}>
+        <div key={i} tabIndex={0} style={{ margin: "24px 0", overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
             {Array.isArray(block.headers) && (
               <thead>
                 <tr>{block.headers.map((h, k) => (
@@ -54,8 +59,8 @@ function renderContent(block, i, theme) {
 
     case "versions-table":
       return (
-        <div key={i} style={{ margin: "24px 0", overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.75rem" }}>
+        <div key={i} tabIndex={0} style={{ margin: "24px 0", overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: 'inherit', fontSize: "0.86rem" }}>
             <thead>
               <tr>
                 {(block.headers || ["Version","Released","Status","Key Highlights"]).map(h => (
@@ -65,11 +70,11 @@ function renderContent(block, i, theme) {
             </thead>
             <tbody>
               {block.rows.map((row, j) => (
-                <tr key={j} style={{ background: j % 2 === 0 ? "transparent" : (isDark ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.02)") }}>
+                <tr key={j} style={{ background: j % 2 === 0 ? "transparent" : "var(--bg-secondary)" }}>
                   <td style={{ padding: "10px 14px", color: ac, fontWeight: 700, borderBottom: `1px solid ${border}`, whiteSpace: "nowrap" }}>{row.version}</td>
                   <td style={{ padding: "10px 14px", color: text, borderBottom: `1px solid ${border}`, whiteSpace: "nowrap" }}>{row.released}</td>
                   <td style={{ padding: "10px 14px", borderBottom: `1px solid ${border}`, whiteSpace: "nowrap" }}>
-                    <span style={{ background: row.status.includes("Current") ? "rgba(52,211,153,0.12)" : row.status.includes("Active") ? "rgba(52,211,153,0.08)" : "rgba(255,255,255,0.05)", border: `1px solid ${row.status.includes("Current") ? "rgba(52,211,153,0.3)" : row.status.includes("Active") ? `${ac}33` : "rgba(255,255,255,0.1)"}`, borderRadius: "100px", padding: "2px 10px", fontSize: "0.68rem", color: row.status.includes("Current") ? "#34d399" : row.status.includes("Active") ? ac : muted }}>{row.status}</span>
+                    <span style={{ background: row.status.includes("Current") ? "rgba(52,211,153,0.12)" : row.status.includes("Active") ? "rgba(52,211,153,0.08)" : "rgba(255,255,255,0.05)", border: `1px solid ${row.status.includes("Current") ? "rgba(52,211,153,0.3)" : row.status.includes("Active") ? `${ac}33` : "rgba(255,255,255,0.1)"}`, borderRadius: "4px", padding: "2px 10px", fontSize: "0.82rem", color: row.status.includes("Current") ? "var(--accent)" : row.status.includes("Active") ? ac : muted }}>{row.status}</span>
                   </td>
                   <td style={{ padding: "10px 14px", color: text, borderBottom: `1px solid ${border}`, lineHeight: 1.5 }}>{row.highlight}</td>
                 </tr>
@@ -85,15 +90,15 @@ function renderContent(block, i, theme) {
     case "code-compare":
       return (
         <div key={i} style={{ margin: "24px 0" }}>
-          {block.label && <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: ac, letterSpacing: "0.08em", marginBottom: "8px", textTransform: "uppercase" }}>{block.label}</div>}
+          {block.label && <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: ac, letterSpacing: 0, marginBottom: "8px", textTransform: 'none' }}>{block.label}</div>}
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <div style={{ minWidth: 0 }}>
-              <div style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "8px 8px 0 0", padding: "7px 14px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "#f87171" }}>✗ {block.before.version}</div>
-              <pre style={{ background: isDark ? "#0f1f1a" : "#0f1f1a", border: "1px solid rgba(248,113,113,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.73rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.before.code}</code></pre>
+              <div style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px 4px 0 0", padding: "7px 14px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", color: "var(--error)" }}>✗ {block.before.version}</div>
+              <pre tabIndex={0} style={{ background: "#0f1f1a", border: "1px solid rgba(248,113,113,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.before.code}</code></pre>
             </div>
             <div style={{ minWidth: 0 }}>
-              <div style={{ background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "8px 8px 0 0", padding: "7px 14px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: "#34d399" }}>✓ {block.after.version}</div>
-              <pre style={{ background: isDark ? "#0f1f1a" : "#0f1f1a", border: "1px solid rgba(52,211,153,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.73rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.after.code}</code></pre>
+              <div style={{ background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px 4px 0 0", padding: "7px 14px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", color: "var(--accent)" }}>✓ {block.after.version}</div>
+              <pre tabIndex={0} style={{ background: "#0f1f1a", border: "1px solid rgba(52,211,153,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.after.code}</code></pre>
             </div>
           </div>
         </div>
@@ -103,12 +108,12 @@ function renderContent(block, i, theme) {
       return (
         <div key={i} style={{ margin: "24px 0", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: "14px" }}>
           {block.items.map((item, j) => (
-            <div key={j} style={{ background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)", border: `1px solid ${border}`, borderRadius: "12px", padding: "18px" }}>
-              <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.72rem", color: ac, fontWeight: 700, marginBottom: "12px" }}>{item.version}</div>
+            <div key={j} style={{ background: "var(--bg-secondary)", border: `1px solid ${border}`, borderRadius: "4px", padding: "18px" }}>
+              <div style={{ fontFamily: 'inherit', fontSize: "0.86rem", color: ac, fontWeight: 700, marginBottom: "12px" }}>{item.version}</div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 {item.points.map((pt, k) => (
-                  <div key={k} style={{ display: "flex", gap: "8px", fontSize: "0.82rem", color: text, lineHeight: 1.5 }}>
-                    <span style={{ color: ac, flexShrink: 0 }}>→</span>{pt}
+                  <div key={k} style={{ display: "flex", gap: "8px", fontSize: "0.9rem", color: text, lineHeight: 1.5 }}>
+                    <span style={{ color: ac, flexShrink: 0 }}></span>{pt}
                   </div>
                 ))}
               </div>
@@ -121,14 +126,14 @@ function renderContent(block, i, theme) {
       return <p key={i} style={{ fontSize: "1.05rem", color: text, lineHeight: 1.85, fontWeight: 400, marginBottom: "28px", borderLeft: `3px solid ${ac}`, paddingLeft: "18px", textAlign: "left" }}>{block.text}</p>;
 
     case "h2":
-      return <h2 key={i} style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(1.2rem,2.5vw,1.5rem)", fontWeight: 800, color: isDark ? "#fff" : "#1a1a1a", marginTop: "44px", marginBottom: "14px", letterSpacing: "-0.02em", textAlign: "left" }}>{block.text}</h2>;
+      return <h2 key={i} style={{ fontFamily: 'inherit', fontSize: "clamp(1.2rem,2.5vw,1.5rem)", fontWeight: 800, color: "var(--text-primary)", marginTop: "44px", marginBottom: "14px", letterSpacing: "-0.02em", textAlign: "left" }}>{block.text}</h2>;
 
     case "p":
       return <p key={i} style={{ fontSize: "0.95rem", color: text, lineHeight: 1.85, marginBottom: "18px", textAlign: "left" }}>{block.text}</p>;
 
     case "callout":
       return (
-        <div key={i} style={{ background: isDark ? "rgba(52,211,153,0.06)" : "rgba(4,120,87,0.06)", borderLeft: `3px solid ${calloutColor(block.icon, ac)}`, borderRadius: "0 12px 12px 0", padding: "16px 20px", margin: "28px 0" }}>
+        <div key={i} style={{ background: isDark ? "rgba(52,211,153,0.06)" : "rgba(4,120,87,0.06)", borderLeft: `3px solid ${calloutColor(block.icon, ac)}`, borderRadius: "0 4px 4px 0", padding: "16px 20px", margin: "28px 0" }}>
           <p style={{ fontSize: "0.92rem", color: text, lineHeight: 1.75, margin: 0 }}>{block.text}</p>
         </div>
       );
@@ -138,11 +143,11 @@ function renderContent(block, i, theme) {
         <div key={i} style={{ margin: "24px 0", display: "flex", flexDirection: "column", gap: "10px" }}>
           {block.items.map((item, j) => (
             <div key={j} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-              <div style={{ background: isDark ? "rgba(52,211,153,0.06)" : "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "8px", padding: "10px 14px", fontSize: "0.82rem", color: text, lineHeight: 1.6 }}>
-                <span style={{ color: "#34d399", fontWeight: 700 }}>✓ </span>{item.do}
+              <div style={{ background: "var(--accent-light)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
+                <span style={{ color: "var(--accent)", fontWeight: 700 }}>✓ </span>{item.do}
               </div>
-              <div style={{ background: isDark ? "rgba(248,113,113,0.06)" : "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "8px", padding: "10px 14px", fontSize: "0.82rem", color: text, lineHeight: 1.6 }}>
-                <span style={{ color: "#f87171", fontWeight: 700 }}>✗ </span>{item.dont}
+              <div style={{ background: isDark ? "rgba(248,113,113,0.06)" : "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px", padding: "10px 14px", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
+                <span style={{ color: "var(--error)", fontWeight: 700 }}>✗ </span>{item.dont}
               </div>
             </div>
           ))}
@@ -154,10 +159,10 @@ function renderContent(block, i, theme) {
         <div key={i} style={{ margin: "24px 0", display: "flex", flexDirection: "column", gap: "14px" }}>
           {block.items.map((step, j) => (
             <div key={j} style={{ display: "flex", gap: "16px", alignItems: "flex-start" }}>
-              <div style={{ background: ac, color: "#000", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.75rem", fontWeight: 700, width: "28px", height: "28px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>{step.num}</div>
+              <div style={{ background: 'var(--shelf)', color: 'var(--bg-primary)', fontFamily: 'inherit', fontSize: "0.86rem", fontWeight: 700, width: "28px", height: "28px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "2px" }}>{step.num}</div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: "0.92rem", color: isDark ? "#fff" : "#1a1a1a", marginBottom: "4px" }}>{step.title}</div>
-                <div style={{ fontSize: "0.85rem", color: text, lineHeight: 1.7 }}>{step.text}</div>
+                <div style={{ fontWeight: 700, fontSize: "0.92rem", color: "var(--text-primary)", marginBottom: "4px" }}>{step.title}</div>
+                <div style={{ fontSize: "0.9rem", color: text, lineHeight: 1.7 }}>{step.text}</div>
               </div>
             </div>
           ))}
@@ -168,9 +173,9 @@ function renderContent(block, i, theme) {
       return (
         <div key={i} style={{ margin: "24px 0", display: "flex", flexDirection: "column", gap: "12px" }}>
           {block.items.map((item, j) => (
-            <div key={j} style={{ background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)", border: `1px solid ${border}`, borderRadius: "10px", padding: "14px 18px" }}>
-              <div style={{ fontWeight: 700, fontSize: "0.88rem", color: ac, marginBottom: "5px", fontFamily: "'IBM Plex Mono',monospace" }}>{item.title}</div>
-              <div style={{ fontSize: "0.84rem", color: text, lineHeight: 1.7 }}>{item.desc}</div>
+            <div key={j} style={{ background: "var(--bg-secondary)", border: `1px solid ${border}`, borderRadius: "4px", padding: "14px 18px" }}>
+              <div style={{ fontWeight: 700, fontSize: "0.88rem", color: ac, marginBottom: "5px", fontFamily: 'inherit' }}>{item.title}</div>
+              <div style={{ fontSize: "0.9rem", color: text, lineHeight: 1.7 }}>{item.desc}</div>
             </div>
           ))}
         </div>
@@ -178,14 +183,14 @@ function renderContent(block, i, theme) {
 
     case "example-box":
       return (
-        <div key={i} style={{ margin: "20px 0", borderRadius: "12px", overflow: "hidden", border: `1px solid ${border}` }}>
+        <div key={i} style={{ margin: "20px 0", borderRadius: "4px", overflow: "hidden", border: `1px solid ${border}` }}>
           <div style={{ background: "rgba(248,113,113,0.08)", padding: "12px 16px", borderBottom: `1px solid ${border}` }}>
-            <div style={{ fontSize: "0.65rem", fontFamily: "'IBM Plex Mono',monospace", color: "#f87171", marginBottom: "6px", letterSpacing: "0.1em" }}>✗ WEAK</div>
-            <div style={{ fontSize: "0.84rem", color: text, lineHeight: 1.65, textAlign: "left" }}>{block.bad}</div>
+            <div style={{ fontSize: "0.82rem", fontFamily: 'inherit', color: "var(--error)", marginBottom: "6px", letterSpacing: 0 }}>✗ WEAK</div>
+            <div style={{ fontSize: "0.9rem", color: text, lineHeight: 1.65, textAlign: "left" }}>{block.bad}</div>
           </div>
           <div style={{ background: "rgba(52,211,153,0.06)", padding: "12px 16px" }}>
-            <div style={{ fontSize: "0.65rem", fontFamily: "'IBM Plex Mono',monospace", color: "#34d399", marginBottom: "6px", letterSpacing: "0.1em" }}>✓ STRONG</div>
-            <div style={{ fontSize: "0.84rem", color: text, lineHeight: 1.65, textAlign: "left" }}>{block.good}</div>
+            <div style={{ fontSize: "0.82rem", fontFamily: 'inherit', color: "var(--accent)", marginBottom: "6px", letterSpacing: 0 }}>✓ STRONG</div>
+            <div style={{ fontSize: "0.9rem", color: text, lineHeight: 1.65, textAlign: "left" }}>{block.good}</div>
           </div>
         </div>
       );
@@ -194,11 +199,11 @@ function renderContent(block, i, theme) {
       return (
         <div key={i} style={{ margin: "24px 0", display: "flex", flexDirection: "column", gap: "12px" }}>
           {block.items.map((item, j) => (
-            <div key={j} style={{ display: "flex", gap: "14px", alignItems: "flex-start", background: "rgba(248,113,113,0.04)", border: "1px solid rgba(248,113,113,0.15)", borderRadius: "10px", padding: "14px 16px" }}>
-              <span style={{ color: "#f87171", fontSize: "1rem", flexShrink: 0, marginTop: "1px" }}>✗</span>
+            <div key={j} style={{ display: "flex", gap: "14px", alignItems: "flex-start", background: "rgba(248,113,113,0.04)", border: "1px solid rgba(248,113,113,0.15)", borderRadius: "4px", padding: "14px 16px" }}>
+              <span style={{ color: "var(--error)", fontSize: "1rem", flexShrink: 0, marginTop: "1px" }}>✗</span>
               <div>
-                <div style={{ fontWeight: 700, fontSize: "0.88rem", color: isDark ? "#fff" : "#1a1a1a", marginBottom: "4px" }}>{item.title}</div>
-                <div style={{ fontSize: "0.83rem", color: text, lineHeight: 1.7 }}>{item.text}</div>
+                <div style={{ fontWeight: 700, fontSize: "0.88rem", color: "var(--text-primary)", marginBottom: "4px" }}>{item.title}</div>
+                <div style={{ fontSize: "0.9rem", color: text, lineHeight: 1.7 }}>{item.text}</div>
               </div>
             </div>
           ))}
@@ -207,10 +212,10 @@ function renderContent(block, i, theme) {
 
     case "checklist":
       return (
-        <div key={i} style={{ margin: "24px 0", background: isDark ? "rgba(52,211,153,0.03)" : "rgba(4,120,87,0.04)", border: `1px solid ${ac}22`, borderRadius: "14px", padding: "20px 22px" }}>
+        <div key={i} style={{ margin: "24px 0", background: isDark ? "rgba(52,211,153,0.03)" : "rgba(4,120,87,0.04)", border: `1px solid ${ac}22`, borderRadius: "4px", padding: "20px 22px" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {block.items.map((item, j) => (
-              <div key={j} style={{ display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "0.85rem", color: text, lineHeight: 1.6 }}>
+              <div key={j} style={{ display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "0.9rem", color: text, lineHeight: 1.6 }}>
                 <span aria-hidden="true" style={{ width: 14, height: 14, marginTop: 4, border: `1.5px solid ${ac}`, borderRadius: 3, flexShrink: 0 }} />{checklistText(item)}
               </div>
             ))}
@@ -221,137 +226,14 @@ function renderContent(block, i, theme) {
     case "cta":
       return (
         <div key={i} style={{ margin: "32px 0", textAlign: "center" }}>
-          <a href={block.href} style={{ display: "inline-block", background: "var(--accent)", color: "var(--on-accent)", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "12px", textDecoration: "none", fontFamily: "'IBM Plex Mono',monospace" }}>{block.text}</a>
-          {block.note && <div style={{ marginTop: "10px", fontSize: "0.75rem", color: muted, fontFamily: "'IBM Plex Mono',monospace" }}>{block.note}</div>}
+          <a href={block.href} style={{ display: "inline-block", background: "var(--shelf)", color: "var(--bg-primary)", fontWeight: 700, fontSize: "0.95rem", padding: "14px 32px", borderRadius: "4px", textDecoration: "none", fontFamily: 'inherit' }}>{block.text}</a>
+          {block.note && <div style={{ marginTop: "10px", fontSize: "0.86rem", color: muted, fontFamily: 'inherit' }}>{block.note}</div>}
         </div>
       );
 
     default:
       return null;
   }
-}
-
-// ── ArticleToolCTA — dynamic per-article tool promotion ───────
-//
-// Mapping logic:
-//   Each slug is matched to the most relevant ZeroAPI tool.
-//   Falls back to the All Tools CTA if no specific match.
-//
-const TOOL_CTA_MAP = {
-  "cloud-security-iam-ssrf-cors": "code",
-  "concurrency-bugs-race-deadlock-leaks": "code",
-  "cpp-memory-shift-lookup-bugs": "code",
-  "docker-kubernetes-production-mistakes": "code",
-  "network-code-timeouts-and-hangs": "code",
-  "resilience-caching-retries-rate-limits": "code",
-  // ── Resume / Career ──────────────────────────────────────────
-  "ats-resume-2026":                      "resume",
-  "git-github-first-job":                 "resume",
-  "fullstack-roadmap-2026":               "resume",
-  "cisco-ideathon-2026":                  "resume",
-  "30-data-science-interview-questions-2026-faang": "mock",
-  "50-python-interview-questions-2026":   "mock",
-  "system-design-interview-patterns":     "mock",
-
-  // ── Python / Coding ──────────────────────────────────────────
-  "python-312-313-314-differences":       "code",
-  "ai-coding-assistants-2026":            "code",
-  "how-agentic-ai-actually-works-simple-python": "code",
-  "agentic-ai-roadmap-from-zero-to-production":  "code",
-  "model-swapping-ai-engineering-2026":   "code",
-  "cuda-gpu-programming-deep-dive":       "code",
-
-  // ── Networking / Systems / C++ ───────────────────────────────
-
-  // ── Security / DevOps / Cloud ────────────────────────────────
-
-  // ── SQL / Data ───────────────────────────────────────────────
-  "sql-window-functions-ctes-2026":       "research",
-};
-
-const CTA_CONFIGS = {
-  resume: {
-    emoji: "📋",
-    title: "Try Our Free Resume Tools",
-    desc: "Analyze your resume for ATS score, get expert feedback, and build a better version — free, no signup needed.",
-    buttons: [
-      { label: "Resume Analyzer →", href: "/#tools", primary: true },
-      { label: "Resume Builder →",  href: "/#tools", primary: false },
-    ],
-  },
-  mock: {
-    emoji: "🎤",
-    title: "Practise Before Your Interview",
-    desc: "Timed SQL interview questions with the reason behind each answer, and a viva on your own Python program. No AI, no signup.",
-    buttons: [
-      { label: "SQL interview questions →", href: "/rowcall/#interview", primary: true },
-      { label: "Code Playground →", href: "/playground", primary: false },
-    ],
-  },
-  code: {
-    emoji: "⚡",
-    title: "Stuck on Code? Try the Free Code Explainer",
-    desc: "Paste any snippet — Python, C++, JavaScript, SQL — and get a plain-English explanation instantly. No signup.",
-    buttons: [
-      { label: "Code Explainer →",   href: "/#tools", primary: true },
-      { label: "Code Playground →",  href: "/#tools", primary: false },
-    ],
-  },
-  research: {
-    emoji: "🔬",
-    title: "Summarize Any Research Paper — Free",
-    desc: "Paste an abstract or full paper and get a structured summary with key findings, methodology, and gaps — instantly.",
-    buttons: [
-      { label: "Research Summarizer →", href: "/#tools", primary: true },
-      { label: "MCQ Generator →",       href: "/#tools", primary: false },
-    ],
-  },
-  all: {
-    emoji: "🛠️",
-    title: "All ZeroAPI Tools — Free, No Signup",
-    desc: "MCQ Generator, Code Explainer, Resume Analyzer, Research Summarizer — everything free, zero API key.",
-    buttons: [
-      { label: "Explore All Tools →", href: "/#tools", primary: true },
-      { label: "Learn More →",        href: "/learn",  primary: false },
-    ],
-  },
-};
-
-function ArticleToolCTA({ slug, theme }) {
-  const isDark = theme === "dark";
-  const ac     = isDark ? "#34d399" : "#047857";
-
-  const toolKey = TOOL_CTA_MAP[slug] || "all";
-  const cfg     = CTA_CONFIGS[toolKey];
-
-  return (
-    <div style={{ marginTop: "40px", background: isDark ? "rgba(52,211,153,0.04)" : "rgba(4,120,87,0.05)", border: "1px solid rgba(52,211,153,0.15)", borderRadius: "16px", padding: "28px 32px" }}>
-      <div style={{ display: "flex", alignItems: "flex-start", gap: "16px" }}>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontWeight: 700, fontSize: "1.05rem", color: isDark ? "#fff" : "#1a1a1a", marginBottom: "6px", textAlign: "left" }}>{cfg.title}</div>
-          <p style={{ fontSize: "0.85rem", color: isDark ? "rgba(255,255,255,0.55)" : "rgba(0,0,0,0.6)", marginBottom: "16px", lineHeight: 1.6, textAlign: "left" }}>{cfg.desc}</p>
-          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            {cfg.buttons.map((btn, i) => (
-              <a key={i} href={btn.href}
-                style={{
-                  background:    btn.primary ? "var(--accent)" : "transparent",
-                  border:        btn.primary ? "none" : "1px solid rgba(52,211,153,0.3)",
-                  color:         btn.primary ? "var(--on-accent)" : ac,
-                  fontWeight:    btn.primary ? 700 : 500,
-                  fontSize:      "0.82rem",
-                  padding:       "9px 20px",
-                  borderRadius:  "8px",
-                  textDecoration:"none",
-                  fontFamily:    "'IBM Plex Mono',monospace",
-                }}>
-                {btn.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 // ── BlogComments component ────────────────────────────────────
@@ -465,38 +347,38 @@ function BlogComments({ slug, theme }) {
 
   // ── Shared styles ───────────────────────────────────────────
   const card = {
-    background: isDark ? "rgba(255,255,255,0.03)" : "#fff",
-    border: `1px solid ${isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.09)"}`,
-    borderRadius: "14px",
+    background: "var(--bg-secondary)",
+    border: `1px solid var(--border-medium)`,
+    borderRadius: "4px",
     padding: "18px 20px",
   };
 
   const inputStyle = {
     width: "100%",
     boxSizing: "border-box",
-    background: isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.04)",
-    border: `1px solid ${isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.12)"}`,
-    borderRadius: "10px",
+    background: "var(--bg-secondary)",
+    border: `1px solid var(--border-medium)`,
+    borderRadius: "4px",
     padding: "10px 14px",
-    color: isDark ? "#fff" : "#1a1a1a",
-    fontFamily: "'IBM Plex Sans', sans-serif",
+    color: "var(--text-primary)",
+    fontFamily: 'inherit',
     fontSize: "0.88rem",
     outline: "none",
   };
 
   const labelStyle = {
-    fontFamily: "'IBM Plex Mono',monospace",
-    fontSize: "0.62rem",
-    color: isDark ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.45)",
-    letterSpacing: "0.1em",
-    textTransform: "uppercase",
+    fontFamily: 'inherit',
+    fontSize: "0.82rem",
+    color: "var(--text-muted)",
+    letterSpacing: 0,
+    textTransform: 'none',
     marginBottom: "7px",
     display: "block",
   };
 
-  const textPrimary   = isDark ? "#fff"                      : "#1a1a1a";
-  const textSecondary = isDark ? "rgba(255,255,255,0.6)"     : "rgba(0,0,0,0.6)";
-  const textMuted     = isDark ? "rgba(255,255,255,0.35)"    : "rgba(0,0,0,0.4)";
+  const textPrimary   = "var(--text-primary)";
+  const textSecondary = "var(--text-secondary)";
+  const textMuted     = "var(--text-muted)";
   const divider       = isDark ? "rgba(255,255,255,0.06)"    : "rgba(0,0,0,0.07)";
 
   return (
@@ -504,12 +386,12 @@ function BlogComments({ slug, theme }) {
 
       {/* ── Section header ── */}
       <div style={{ borderTop: `1px solid ${divider}`, paddingTop: "40px", marginBottom: "32px" }}>
-        <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: ac, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "6px" }}>Reactions</div>
+        <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: ac, letterSpacing: 0, textTransform: 'none', marginBottom: "6px" }}>Reactions</div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
-          <h3 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "1.3rem", fontWeight: 800, color: textPrimary, letterSpacing: "-0.02em", margin: 0 }}>
+          <h3 style={{ fontFamily: 'inherit', fontSize: "1.3rem", fontWeight: 800, color: textPrimary, letterSpacing: "-0.02em", margin: 0 }}>
             Likes & Comments
           </h3>
-          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: textMuted }}>
+          <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: textMuted }}>
             {loading ? "Loading..." : `${comments.length} comment${comments.length !== 1 ? "s" : ""}`}
           </div>
         </div>
@@ -517,8 +399,8 @@ function BlogComments({ slug, theme }) {
 
       {/* ── API error notice ── */}
       {apiError && (
-        <div style={{ background: isDark ? "rgba(251,191,36,0.08)" : "rgba(180,83,9,0.06)", border: `1px solid ${isDark ? "rgba(251,191,36,0.2)" : "rgba(180,83,9,0.15)"}`, borderRadius: "10px", padding: "10px 16px", marginBottom: "20px", fontSize: "0.75rem", color: isDark ? "#fb923c" : "#b45309", fontFamily: "'IBM Plex Mono',monospace" }}>
-          ⚠ {apiError}
+        <div style={{ background: "var(--bg-secondary)", border: `1px solid ${isDark ? "rgba(251,191,36,0.2)" : "rgba(180,83,9,0.15)"}`, borderRadius: "4px", padding: "10px 16px", marginBottom: "20px", fontSize: "0.86rem", color: isDark ? "#fb923c" : "var(--warning)", fontFamily: 'inherit' }}>
+          {apiError}
         </div>
       )}
 
@@ -533,11 +415,11 @@ function BlogComments({ slug, theme }) {
             gap: "10px",
             background: liked
               ? (isDark ? "rgba(239,68,68,0.15)" : "rgba(239,68,68,0.08)")
-              : (isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.04)"),
+              : "var(--bg-secondary)",
             border: `1px solid ${liked
               ? "rgba(239,68,68,0.4)"
               : (isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.12)")}`,
-            borderRadius: "100px",
+            borderRadius: "4px",
             padding: "10px 22px",
             cursor: liked ? "default" : "pointer",
             transition: "all 0.25s",
@@ -546,29 +428,21 @@ function BlogComments({ slug, theme }) {
           aria-label={liked ? "Already liked" : "Like this article"}
         >
           <span style={{
-            fontSize: "1.3rem",
-            transition: "transform 0.3s",
-            display: "inline-block",
-            transform: likeAnim ? "scale(1.4)" : "scale(1)",
-          }}>
-            {liked ? "❤️" : "🤍"}
-          </span>
-          <span style={{
-            fontFamily: "'IBM Plex Mono',monospace",
-            fontSize: "0.82rem",
+            fontFamily: 'inherit',
+            fontSize: "0.9rem",
             fontWeight: 700,
-            color: liked ? "#ef4444" : textSecondary,
+            color: liked ? "var(--error)" : textSecondary,
           }}>
             {likeCount} {likeCount === 1 ? "like" : "likes"}
           </span>
           {!liked && (
-            <span style={{ fontSize: "0.72rem", color: textMuted, fontFamily: "'IBM Plex Mono',monospace" }}>
+            <span style={{ fontSize: "0.86rem", color: textMuted, fontFamily: 'inherit' }}>
               · tap to like
             </span>
           )}
         </button>
         {liked && (
-          <div style={{ marginTop: "8px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: isDark ? "rgba(239,68,68,0.7)" : "#dc2626" }}>
+          <div style={{ marginTop: "8px", fontFamily: 'inherit', fontSize: "0.82rem", color: isDark ? "rgba(239,68,68,0.7)" : "#dc2626" }}>
             ✓ You liked this article
           </div>
         )}
@@ -576,17 +450,16 @@ function BlogComments({ slug, theme }) {
 
       {/* ── Comment form ── */}
       <div style={{ ...card, marginBottom: "28px" }} ref={formRef}>
-        <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: ac, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "18px" }}>
-          💬 Leave a Comment
+        <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: ac, letterSpacing: 0, textTransform: 'none', marginBottom: "18px" }}>
+          Leave a Comment
         </div>
 
         {success ? (
           <div style={{ textAlign: "center", padding: "20px 0" }}>
-            <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}>🎉</div>
-            <div style={{ color: "#34d399", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", fontWeight: 700 }}>
+            <div style={{ color: "var(--accent)", fontFamily: 'inherit', fontSize: "0.9rem", fontWeight: 700 }}>
               Comment posted!
             </div>
-            <div style={{ color: textMuted, fontSize: "0.78rem", marginTop: "4px" }}>
+            <div style={{ color: textMuted, fontSize: "0.86rem", marginTop: "4px" }}>
               Thanks for sharing your thoughts.
             </div>
           </div>
@@ -619,18 +492,18 @@ function BlogComments({ slug, theme }) {
               />
               <div style={{ display: "flex", justifyContent: "space-between", marginTop: "4px" }}>
                 {commentErr
-                  ? <span style={{ color: "#ef4444", fontSize: "0.72rem", fontFamily: "'IBM Plex Mono',monospace" }}>⚠ {commentErr}</span>
+                  ? <span style={{ color: "var(--error)", fontSize: "0.86rem", fontFamily: 'inherit' }}>{commentErr}</span>
                   : <span />
                 }
-                <span style={{ fontSize: "0.65rem", color: message.length > 450 ? "#f97316" : textMuted, fontFamily: "'IBM Plex Mono',monospace" }}>
+                <span style={{ fontSize: "0.82rem", color: message.length > 450 ? "#f97316" : textMuted, fontFamily: 'inherit' }}>
                   {message.length}/500
                 </span>
               </div>
             </div>
 
             {/* Privacy notice */}
-            <div style={{ background: isDark ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.03)", border: `1px solid ${isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.07)"}`, borderRadius: "8px", padding: "10px 14px", fontSize: "0.72rem", color: textMuted, fontFamily: "'IBM Plex Mono',monospace", lineHeight: 1.6 }}>
-              🔒 Your name is masked publicly (A***). No account needed.
+            <div style={{ background: "var(--bg-secondary)", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "10px 14px", fontSize: "0.86rem", color: textMuted, fontFamily: 'inherit', lineHeight: 1.6 }}>
+              Your name is masked publicly (A***). No account needed.
             </div>
 
             <button
@@ -639,17 +512,17 @@ function BlogComments({ slug, theme }) {
               style={{
                 alignSelf: "flex-start",
                 background: submitting || !message.trim()
-                  ? (isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)")
-                  : "var(--accent)",
+                  ? "var(--bg-tertiary)"
+                  : "var(--shelf)",
                 border: "none",
-                borderRadius: "10px",
+                borderRadius: "4px",
                 padding: "10px 24px",
                 color: submitting || !message.trim()
-                  ? (isDark ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.3)")
-                  : "#000",
-                fontFamily: "'IBM Plex Mono',monospace",
+                  ? "var(--text-muted)"
+                  : "var(--bg-primary)",
+                fontFamily: 'inherit',
                 fontWeight: 700,
-                fontSize: "0.82rem",
+                fontSize: "0.9rem",
                 cursor: submitting || !message.trim() ? "not-allowed" : "pointer",
                 display: "flex",
                 alignItems: "center",
@@ -659,7 +532,7 @@ function BlogComments({ slug, theme }) {
             >
               {submitting
                 ? <><span style={{ display: "inline-block", width: "12px", height: "12px", border: "2px solid rgba(0,0,0,0.2)", borderTop: "2px solid #000", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />Posting...</>
-                : "Post Comment →"
+                : "Post Comment"
               }
             </button>
           </form>
@@ -668,31 +541,24 @@ function BlogComments({ slug, theme }) {
 
       {/* ── Comments list ── */}
       {loading ? (
-        <div style={{ textAlign: "center", padding: "32px", color: textMuted, fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.78rem" }}>
+        <div style={{ textAlign: "center", padding: "32px", color: textMuted, fontFamily: 'inherit', fontSize: "0.86rem" }}>
           Loading comments...
         </div>
-      ) : comments.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "36px 20px", border: `1px dashed ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.1)"}`, borderRadius: "14px" }}>
-          <div style={{ fontSize: "2rem", marginBottom: "10px" }}>💬</div>
-          <div style={{ color: textMuted, fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.78rem" }}>
-            No comments yet. Be the first!
-          </div>
-        </div>
-      ) : (
+      ) : comments.length === 0 ? null : (
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           {comments.map((c, i) => (
             <div key={c.id || i} style={card}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "10px", flexWrap: "wrap", gap: "6px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                   {/* Avatar */}
-                  <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: `${ac}20`, border: `1px solid ${ac}33`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.75rem", fontWeight: 700, color: ac, flexShrink: 0 }}>
+                  <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: `${ac}20`, border: `1px solid ${ac}33`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: 'inherit', fontSize: "0.86rem", fontWeight: 700, color: ac, flexShrink: 0 }}>
                     {(c.name === "Anonymous" ? "A" : c.name.charAt(0)).toUpperCase()}
                   </div>
                   <span style={{ fontWeight: 600, fontSize: "0.88rem", color: textPrimary }}>
                     {c.name || "Anonymous"}
                   </span>
                 </div>
-                <span style={{ fontSize: "0.65rem", color: textMuted, fontFamily: "'IBM Plex Mono',monospace", whiteSpace: "nowrap" }}>
+                <span style={{ fontSize: "0.82rem", color: textMuted, fontFamily: 'inherit', whiteSpace: "nowrap" }}>
                   {new Date(c.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 </span>
               </div>
@@ -708,48 +574,22 @@ function BlogComments({ slug, theme }) {
 }
 
 // ── Blog List Page ────────────────────────────────────────────
-export function BlogList({ theme }) {
-  const navigate = useNavigate();
-  const isDark = theme === "dark";
-  const ac = isDark ? "#34d399" : "#047857";
-
+const ARTICLES = TILES.filter((t) => t.art);
+export function BlogList() {
+  const [subject, setSubject] = useState('');
   useEffect(() => { window.scrollTo(0, 0); }, []);
-
+  const list = ARTICLES.filter((t) => !subject || t.s.includes(subject)), facts = (t) => { const p = POST_INDEX.find((x) => `/learn/${x.slug}` === t.u); return p && `${p.date}, ${p.readTime.replace(' read', '')}`; };
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
-      <div style={{ maxWidth: "860px", margin: "0 auto", padding: "44px 24px 100px" }}>
-
-        <div style={{ marginBottom: "48px" }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: isDark ? "rgba(52,211,153,0.1)" : "rgba(4,120,87,0.08)", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.18)"}`, borderRadius: "100px", padding: "5px 16px", marginBottom: "20px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: isDark ? "#34d399" : "#047857", letterSpacing: "0.15em" }}>
-            LEARN
-          </div>
-          <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(2rem,5vw,3rem)", fontWeight: 800, color: isDark ? "#f1f5f9" : "#0f1a17", letterSpacing: "-0.03em", marginBottom: "12px", lineHeight: 1.1, textAlign: "left" }}>Guides & Tutorials</h1>
-          <p style={{ color: isDark ? "rgba(241,245,249,0.55)" : "#475569", fontSize: "1rem", fontWeight: 300, textAlign: "left" }}>Practical guides for developers, students, and job seekers. New articles every week.</p>
+    <main className="pg">
+      <PageHead title="Articles" wide>One question each, answered with code you can run. Newest first.</PageHead>
+      <div className="pg-in pg-wide">
+        <div className="hd-kinds" role="group" aria-label="Subject">
+          <button type="button" aria-pressed={!subject} onClick={() => setSubject('')}>All <small>{ARTICLES.length}</small></button>
+          {SUBJECTS.map((s) => { const n = ARTICLES.filter((t) => t.s.includes(s.id)).length; return n ? <button key={s.id} type="button" aria-pressed={subject === s.id} onClick={() => setSubject(s.id)}>{s.name} <small>{n}</small></button> : null; })}
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          {POST_INDEX.map(post => (
-            <article key={post.slug} onClick={() => navigate(`/learn/${post.slug}`)}
-              style={{ background: isDark ? "rgba(255,255,255,0.025)" : "#fff", border: `1px solid ${isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.1)"}`, borderRadius: "16px", padding: "28px", cursor: "pointer", transition: "all 0.2s", display: "flex", gap: "20px", alignItems: "flex-start" }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = `${ac}44`; e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 32px rgba(0,0,0,0.2)"; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.1)"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
-                  <span style={{ background: `${post.categoryColor}18`, border: `1px solid ${post.categoryColor}33`, borderRadius: "100px", padding: "3px 12px", fontSize: "0.65rem", fontFamily: "'IBM Plex Mono',monospace", color: post.categoryColor, whiteSpace: "nowrap" }}>{post.category}</span>
-                  <span style={{ fontSize: "0.68rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", fontFamily: "'IBM Plex Mono',monospace", whiteSpace: "nowrap" }}>{post.date} · {post.readTime}</span>
-                </div>
-                <h2 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(1rem,2vw,1.25rem)", fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a", marginBottom: "8px", letterSpacing: "-0.02em", lineHeight: 1.3, textAlign: "left" }}>{post.title}</h2>
-                <p style={{ fontSize: "0.85rem", color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.6)", lineHeight: 1.65, margin: 0, textAlign: "left" }}>{post.excerpt}</p>
-                <div style={{ marginTop: "12px", display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                  {post.tags.map(tag => <span key={tag} style={{ fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.35)", fontFamily: "'IBM Plex Mono',monospace" }}>#{tag}</span>)}
-                </div>
-              </div>
-              <span style={{ color: ac, fontSize: "1.1rem", flexShrink: 0, alignSelf: "center", opacity: 0.7 }}>→</span>
-            </article>
-          ))}
-        </div>
+        <section><ul className="tiles">{list.map((t) => <Tile key={t.u} t={t} foot={facts(t)} />)}</ul></section>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -758,10 +598,9 @@ export function BlogPost({ theme }) {
   const { slug }   = useParams();
   const navigate   = useNavigate();
   const isDark     = theme === "dark";
-  const ac         = isDark ? "#34d399" : "#047857";
   const meta       = POST_INDEX.find(p => p.slug === slug) || null;
   const [post, setPost] = useState(() => loadedPosts.get(slug) || null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(false), [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -775,7 +614,7 @@ export function BlogPost({ theme }) {
     return () => { cancelled = true; };
   }, [slug, meta]);
 
-  // ── ✅ NEW CORE TELEMETRY TRACKING LINK LAYER ──
+  // ── NEW CORE TELEMETRY TRACKING LINK LAYER ──
   useEffect(() => {
     if (!post || !slug) return;
 
@@ -793,15 +632,14 @@ export function BlogPost({ theme }) {
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
 
   if (meta && !post && !failed) {
-    return <div role="status" aria-live="polite" style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8" }} />;
+    return <div role="status" aria-live="polite" style={{ minHeight: "100vh", background: "var(--bg-primary)" }} />;
   }
 
   if (!post) {
     return (
-      <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
-        <div style={{ fontSize: "3rem" }}>📭</div>
-        <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "1.5rem", fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a" }}>Article not found</div>
-        <button onClick={() => navigate("/learn")} style={{ background: "var(--accent)", border: "none", borderRadius: "10px", padding: "10px 24px", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace" }}>← Back to Learn</button>
+      <div style={{ minHeight: "100vh", background: "var(--bg-primary)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "16px" }}>
+        <div style={{ fontFamily: 'inherit', fontSize: "1.5rem", fontWeight: 700, color: "var(--text-primary)" }}>Article not found</div>
+        <button onClick={() => navigate("/learn")} style={{ background: "var(--shelf)", border: "none", borderRadius: "4px", padding: "10px 24px", color: "var(--bg-primary)", fontWeight: 700, cursor: "pointer", fontFamily: 'inherit' }}>Back to Learn</button>
       </div>
     );
   }
@@ -816,25 +654,9 @@ export function BlogPost({ theme }) {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: isDark ? "#0b1412" : "#f7f9f8", width: "100%" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-primary)", width: "100%" }}>
 
-      {/* ── Article Header ── */}
-      <div style={{ background: isDark ? "rgba(255,255,255,0.018)" : "rgba(0,0,0,0.02)", borderBottom: `1px solid ${isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.08)"}` }}>
-        <div style={{ maxWidth: "800px", margin: "0 auto", padding: "72px 24px 40px" }}>
-          <button onClick={() => navigate("/learn")} style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.07)", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "8px", color: isDark ? "#34d399" : "#047857", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", marginBottom: "32px", display: "flex", alignItems: "center", gap: "6px", padding: "8px 16px", fontWeight: 600 }}>
-            ← All Articles
-          </button>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px", flexWrap: "wrap" }}>
-            <span style={{ background: `${post.categoryColor}18`, border: `1px solid ${post.categoryColor}33`, borderRadius: "100px", padding: "4px 14px", fontSize: "0.68rem", fontFamily: "'IBM Plex Mono',monospace", color: post.categoryColor }}>{post.category}</span>
-            <span style={{ fontSize: "0.7rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", fontFamily: "'IBM Plex Mono',monospace" }}>{post.date} · {post.readTime} · By <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} style={{ color: "inherit", textDecoration: "underline" }}>Prof. Abhishek Singh</a></span>
-          </div>
-          <h1 style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "clamp(1.6rem,4vw,2.5rem)", fontWeight: 800, color: isDark ? "#fff" : "#1a1a1a", letterSpacing: "-0.03em", lineHeight: 1.15, marginBottom: "16px", textAlign: "left" }}>{post.title}</h1>
-          <p style={{ fontSize: "1.05rem", color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.6)", lineHeight: 1.7, textAlign: "left", maxWidth: "680px" }}>{post.excerpt}</p>
-          <div style={{ display: "flex", gap: "10px", marginTop: "16px", flexWrap: "wrap" }}>
-            {post.tags.map(tag => <span key={tag} style={{ fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.35)", fontFamily: "'IBM Plex Mono',monospace" }}>#{tag}</span>)}
-          </div>
-        </div>
-      </div>
+      <PageHead back={[{ to: '/learn', label: 'Articles' }]} title={post.title} color={colorOf(TILES.find((t) => t.u === `/learn/${post.slug}`)?.s, SUBJECTS)} facts={[post.date, post.readTime, <>By <Link to="/about">Prof. Abhishek Singh</Link></>]}>{post.excerpt}</PageHead>
 
       {/* ── Article Body ── */}
       <div style={{ maxWidth: "800px", margin: "0 auto", padding: "48px 24px 80px", textAlign: "left" }}>
@@ -846,60 +668,20 @@ export function BlogPost({ theme }) {
           </Fragment>
         ))}
 
-        {/* About the author — who wrote this and why they can be trusted on the topic */}
-        <div style={{ marginTop: "48px", display: "flex", gap: "14px", alignItems: "flex-start", padding: "18px 20px", borderRadius: "12px", border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`, background: isDark ? "rgba(255,255,255,0.02)" : "#fff" }}>
-          <div aria-hidden="true" style={{ width: 44, height: 44, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "0.95rem", background: isDark ? "rgba(52,211,153,0.12)" : "rgba(4,120,87,0.08)", color: isDark ? "#34d399" : "#047857" }}>AS</div>
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", letterSpacing: "0.12em", textTransform: "uppercase", color: isDark ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.45)", marginBottom: 4 }}>Written by</div>
-            <div style={{ fontWeight: 700, color: isDark ? "#fff" : "#1a1a1a", fontSize: "0.98rem" }}>Prof. Abhishek Singh</div>
-            <p style={{ margin: "4px 0 8px", fontSize: "0.86rem", lineHeight: 1.65, color: isDark ? "rgba(255,255,255,0.6)" : "rgba(0,0,0,0.65)" }}>
-              CSE faculty at Baderia Global Institute of Engineering &amp; Management, Jabalpur, with M.Tech degrees in Data Science and VLSI Design. He builds ZeroAPI and writes these guides from what his students ask in class.
-            </p>
-            <a href="/about" onClick={(e) => { e.preventDefault(); navigate("/about"); }} style={{ fontSize: "0.82rem", color: isDark ? "#34d399" : "#047857" }}>More about the author →</a>
-          </div>
-        </div>
+        <p className="by-line">Written by <Link to="/about">Prof. Abhishek Singh</Link>, who teaches computer science in Jabalpur and answers here what his students ask in class. He also explains code on <a href="https://www.youtube.com/@pyofpython9668" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
 
         {/* one ad after the article, before Share / tools / comments */}
         <AdSlot placement="endOfArticle" />
 
-        {/* Share */}
-        <div style={{ marginTop: "64px", paddingTop: "32px", borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}` }}>
-          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "14px" }}>Share This Article</div>
-          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            {[
-              { label: "𝕏 Twitter",   platform: "twitter",  bg: "#1a1a1a",                                              color: "#fff"                        },
-              { label: "💬 WhatsApp", platform: "whatsapp", bg: "#25d366",                                              color: "#fff"                        },
-              { label: "💼 LinkedIn", platform: "linkedin", bg: "#0077b5",                                              color: "#fff"                        },
-              { label: "🔗 Copy Link",platform: "copy",     bg: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)", color: isDark ? "#fff" : "#1a1a1a"  },
-            ].map(btn => (
-              <button key={btn.platform} onClick={() => shareText(btn.platform)}
-                style={{ background: btn.bg, border: "none", borderRadius: "8px", padding: "9px 18px", color: btn.color, fontSize: "0.78rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", fontWeight: 500 }}>
-                {btn.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <p className="share-line"><span>Share:</span>{[["whatsapp", "WhatsApp"], ["linkedin", "LinkedIn"], ["twitter", "X"], ["copy", "Copy the link"]].map(([k, l]) => <button key={k} type="button" onClick={() => { shareText(k); if (k === "copy") { setCopied(true); setTimeout(() => setCopied(false), 1600); } }}>{k === "copy" && copied ? "Copied" : l}</button>)}</p>
 
-        {/* Related tools CTA — dynamic per article */}
-        <ArticleToolCTA slug={post.slug} theme={theme} />
+        <GoOn u={`/learn/${post.slug}`} />
 
-        {/* ── The author's YouTube channel ── */}
-        <ChannelBanner slug={post.slug} theme={theme} />
-      
         {/* ── Subscribe ── */}
         <ArticleSubscribe theme={theme} postSlug={post.slug} />
 
         {/* ── Likes & Comments ── */}
         <BlogComments slug={post.slug} theme={theme} />
-
-
-        {/* Back button */}
-        <div style={{ marginTop: "40px" }}>
-          <button onClick={() => navigate("/learn")}
-            style={{ background: isDark ? "rgba(52,211,153,0.08)" : "rgba(4,120,87,0.07)", border: `1px solid ${isDark ? "rgba(52,211,153,0.2)" : "rgba(4,120,87,0.2)"}`, borderRadius: "8px", padding: "10px 22px", color: isDark ? "#34d399" : "#047857", fontSize: "0.82rem", cursor: "pointer", fontFamily: "'IBM Plex Mono',monospace", fontWeight: 600 }}>
-            ← More Articles
-          </button>
-        </div>
       </div>
     </div>
   );

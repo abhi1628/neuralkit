@@ -3,7 +3,6 @@ import { useState } from "react";
 
 export default function ArticleSubscribe({ theme, postSlug }) {
   const isDark = theme === "dark";
-  const ac     = isDark ? "#34d399" : "#047857";
 
   const [email,   setEmail]   = useState("");
   const [status,  setStatus]  = useState("idle"); // idle | loading | success | duplicate | error
@@ -64,31 +63,31 @@ export default function ArticleSubscribe({ theme, postSlug }) {
       ? "rgba(52,211,153,0.04)"
       : "rgba(4,120,87,0.04)",
     border: `1px solid ${isDark ? "rgba(52,211,153,0.15)" : "rgba(4,120,87,0.15)"}`,
-    borderRadius: "16px",
+    borderRadius: "4px",
     padding: "28px 32px",
   };
 
   const labelStyle = {
-    fontFamily: "'IBM Plex Mono',monospace",
-    fontSize: "0.62rem",
-    color: isDark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.4)",
-    letterSpacing: "0.12em",
-    textTransform: "uppercase",
+    fontFamily: 'inherit',
+    fontSize: "0.82rem",
+    color: "var(--text-muted)",
+    letterSpacing: 0,
+    textTransform: 'none',
     marginBottom: "14px",
   };
 
   const headingStyle = {
-    fontFamily: "'IBM Plex Sans',sans-serif",
+    fontFamily: 'inherit',
     fontWeight: 700,
     fontSize: "1.05rem",
-    color: isDark ? "#fff" : "#1a1a1a",
+    color: "var(--text-primary)",
     marginBottom: "6px",
     textAlign: "left",
   };
 
   const subtitleStyle = {
-    fontSize: "0.85rem",
-    color: isDark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.55)",
+    fontSize: "0.9rem",
+    color: "var(--text-secondary)",
     marginBottom: "18px",
     lineHeight: 1.6,
     textAlign: "left",
@@ -102,7 +101,7 @@ export default function ArticleSubscribe({ theme, postSlug }) {
 
   const inputStyle = {
     flex: "1 1 220px",
-    background: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.05)",
+    background: "var(--bg-tertiary)",
     border: `1px solid ${
       status === "error"
         ? "rgba(248,113,113,0.5)"
@@ -110,11 +109,11 @@ export default function ArticleSubscribe({ theme, postSlug }) {
         ? "rgba(255,255,255,0.1)"
         : "rgba(0,0,0,0.12)"
     }`,
-    borderRadius: "8px",
+    borderRadius: "4px",
     padding: "10px 14px",
-    color: isDark ? "#fff" : "#1a1a1a",
+    color: "var(--text-primary)",
     fontSize: "0.88rem",
-    fontFamily: "'IBM Plex Sans',sans-serif",
+    fontFamily: 'inherit',
     outline: "none",
     minWidth: 0,
   };
@@ -123,14 +122,14 @@ export default function ArticleSubscribe({ theme, postSlug }) {
     background:
       status === "loading"
         ? isDark ? "rgba(52,211,153,0.3)" : "rgba(4,120,87,0.3)"
-        : "var(--accent)",
+        : "var(--shelf)",
     border: "none",
-    borderRadius: "8px",
+    borderRadius: "4px",
     padding: "10px 22px",
-    color: "#fff",
+    color: "var(--bg-primary)",
     fontWeight: 700,
-    fontSize: "0.82rem",
-    fontFamily: "'IBM Plex Mono',monospace",
+    fontSize: "0.9rem",
+    fontFamily: 'inherit',
     cursor: status === "loading" ? "not-allowed" : "pointer",
     whiteSpace: "nowrap",
     flexShrink: 0,
@@ -142,11 +141,10 @@ export default function ArticleSubscribe({ theme, postSlug }) {
     return (
       <div style={containerStyle}>
         <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-          <div style={{ fontSize: "1.8rem", lineHeight: 1, flexShrink: 0 }}>✅</div>
           <div>
             <div style={headingStyle}>You're in!</div>
             <p style={{ ...subtitleStyle, marginBottom: 0 }}>
-              New articles, Python tutorials, and AI deep-dives — straight to your inbox. No spam, ever.
+              New articles come to your inbox. No spam.
             </p>
           </div>
         </div>
@@ -158,7 +156,6 @@ export default function ArticleSubscribe({ theme, postSlug }) {
     return (
       <div style={containerStyle}>
         <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-          <div style={{ fontSize: "1.8rem", lineHeight: 1, flexShrink: 0 }}>👋</div>
           <div>
             <div style={headingStyle}>Already subscribed!</div>
             <p style={{ ...subtitleStyle, marginBottom: 0 }}>
@@ -173,21 +170,11 @@ export default function ArticleSubscribe({ theme, postSlug }) {
   return (
     <div style={containerStyle}>
       <div style={{ display: "flex", alignItems: "flex-start", gap: "16px" }}>
-        <div
-          style={{
-            fontSize: "1.5rem",
-            lineHeight: 1,
-            flexShrink: 0,
-            marginTop: "2px",
-          }}
-        >
-          📬
-        </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={labelStyle}>Newsletter</div>
           <div style={headingStyle}>Enjoyed this article?</div>
           <p style={subtitleStyle}>
-            Get new deep-dives on AI, Python, and engineering — delivered free. No API key, no signup friction.
+            New articles by email, free.
           </p>
 
           <div style={rowStyle}>
@@ -206,26 +193,26 @@ export default function ArticleSubscribe({ theme, postSlug }) {
               disabled={status === "loading"}
               style={btnStyle}
             >
-              {status === "loading" ? "Subscribing…" : "Subscribe →"}
+              {status === "loading" ? "Subscribing…" : "Subscribe"}
             </button>
           </div>
 
           {status === "error" && errMsg && (
             <div style={{
               marginTop: "10px",
-              fontSize: "0.78rem",
-              color: "#f87171",
-              fontFamily: "'IBM Plex Mono',monospace",
+              fontSize: "0.86rem",
+              color: "var(--error)",
+              fontFamily: 'inherit',
             }}>
-              ⚠ {errMsg}
+              {errMsg}
             </div>
           )}
 
           <div style={{
             marginTop: "10px",
-            fontSize: "0.72rem",
-            color: isDark ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.35)",
-            fontFamily: "'IBM Plex Mono',monospace",
+            fontSize: "0.86rem",
+            color: "var(--text-muted)",
+            fontFamily: 'inherit',
           }}>
             No spam. Unsubscribe any time.
           </div>

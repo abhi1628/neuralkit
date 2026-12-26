@@ -7,9 +7,9 @@ import { parseMarkdown, inlineParts } from '../lib/markdown';
 const S = {
   wrap: { display: 'flex', flexDirection: 'column', gap: '12px', color: 'var(--text-primary)', fontSize: '0.92rem', lineHeight: 1.75, textAlign: 'left' },
   heading: { fontWeight: 700, color: 'var(--accent)', marginTop: '6px' },
-  code: { margin: 0, padding: '12px 14px', background: 'var(--bg-tertiary)', border: '1px solid var(--border-medium)', borderRadius: '8px', fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.82rem', lineHeight: 1.6, overflowX: 'auto', whiteSpace: 'pre' },
+  code: { margin: 0, padding: '12px 14px', background: 'var(--bg-tertiary)', border: '1px solid var(--border-medium)', borderRadius: '4px', fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.9rem', lineHeight: 1.6, overflowX: 'auto', whiteSpace: 'pre' },
   inlineCode: { fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.86em', background: 'var(--bg-tertiary)', padding: '1px 5px', borderRadius: '4px' },
-  table: { borderCollapse: 'collapse', width: '100%', fontSize: '0.84rem' },
+  table: { borderCollapse: 'collapse', width: '100%', fontSize: '0.9rem' },
   th: { textAlign: 'left', padding: '7px 10px', borderBottom: '2px solid var(--border-medium)', fontWeight: 600, whiteSpace: 'nowrap' },
   td: { padding: '6px 10px', borderBottom: '1px solid var(--border-subtle)', verticalAlign: 'top' },
 };

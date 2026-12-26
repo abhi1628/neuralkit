@@ -22,11 +22,11 @@ export default function Privacy() {
     <div style={{ minHeight: "100vh", background: "var(--bg-primary, #f7f9f8)", color: text1 }}>
       <main style={{ maxWidth: "760px", margin: "0 auto", padding: "52px 24px 80px" }}>
 
-        <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--accent, #047857)", marginBottom: "8px" }}>Legal</div>
+        <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--accent, #047857)", marginBottom: "8px" }}>Legal</div>
         <h1 style={{ fontSize: "clamp(2rem, 5vw, 2.6rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.15, margin: "0 0 8px" }}>Privacy Policy</h1>
         <p style={{ fontSize: "0.88rem", color: text3, margin: "0 0 32px" }}>Last updated: {UPDATED}</p>
 
-        <section aria-label="Summary" style={{ background: "var(--bg-secondary, #fff)", border: `1px solid ${line}`, borderRadius: "12px", padding: "20px 24px", marginBottom: "36px" }}>
+        <section aria-label="Summary" style={{ background: "var(--bg-secondary, #fff)", border: `1px solid ${line}`, borderRadius: "4px", padding: "20px 24px", marginBottom: "36px" }}>
           <h2 style={{ fontSize: "1rem", fontWeight: 600, margin: "0 0 12px" }}>In short</h2>
           <ul style={{ margin: 0, paddingLeft: "20px", display: "grid", gap: "8px" }}>
             {SUMMARY.map((s) => <li key={s} style={{ fontSize: "0.92rem", lineHeight: 1.6, color: text2 }}>{s}</li>)}

@@ -20,14 +20,14 @@ import MarkdownView from './MarkdownView';
 const S = {
   modes: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' },
   mode: (on) => ({
-    padding: '7px 12px', borderRadius: '999px', fontSize: '0.82rem', cursor: 'pointer',
+    padding: '7px 12px', borderRadius: '4px', fontSize: '0.9rem', cursor: 'pointer',
     border: `1px solid ${on ? 'var(--accent)' : 'var(--border-medium)'}`,
     background: on ? 'var(--accent-light)' : 'transparent',
     color: on ? 'var(--accent)' : 'var(--text-secondary)', fontWeight: on ? 600 : 400,
   }),
   playground: {
-    display: 'inline-block', marginTop: '12px', fontSize: '0.85rem', color: 'var(--accent)',
-    border: '1px solid var(--border-medium)', borderRadius: '8px', padding: '7px 12px', textDecoration: 'none',
+    display: 'inline-block', marginTop: '12px', fontSize: '0.9rem', color: 'var(--accent)',
+    border: '1px solid var(--border-medium)', borderRadius: '4px', padding: '7px 12px', textDecoration: 'none',
   },
 };
 
@@ -111,7 +111,7 @@ export default function ToolPanel({ tool }) {
         />
         <WordCounter text={input} limit={WORD_LIMIT} />
         {playHref && (
-          <a href={playHref} style={S.playground}>Run this code in the Playground →</a>
+          <a href={playHref} style={S.playground}>Run this code in the Playground</a>
         )}
       </div>
       <button
@@ -120,9 +120,9 @@ export default function ToolPanel({ tool }) {
         className={`run-btn ${loading || !input.trim() || isOverLimit ? 'run-btn-disabled' : ''}`}
         aria-label={tool.cta}
       >
-        {loading ? <><span className="spinner" />Working…</> : isOverLimit ? 'Over word limit — trim input' : `→ ${mode && mode.id !== modes[0]?.id ? mode.label : tool.cta}`}
+        {loading ? <><span className="spinner" />Working…</> : isOverLimit ? 'Over word limit — trim input' : `${mode && mode.id !== modes[0]?.id ? mode.label : tool.cta}`}
       </button>
-      {error  && <div className="error-box" role="alert">⚠ {error}</div>}
+      {error  && <div className="error-box" role="alert">{error}</div>}
       {output && (
         <div ref={outputRef}>
           <div className="output-panel">

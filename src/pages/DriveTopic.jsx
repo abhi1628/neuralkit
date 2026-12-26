@@ -14,7 +14,7 @@ import '../components/errorDoctor.css';
 import '../components/drive/drive.css';
 
 const head = (title, description, url) => { document.title = title; document.querySelector('meta[name="description"]')?.setAttribute('content', description); document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://zeroapi.in${url}`); };
-const Back = () => <BackButton to="/drive-day" style={{ marginBottom: 28 }}>← Drive Day</BackButton>;
+const Back = () => <BackButton to="/drive-day" style={{ marginBottom: 28 }}>Drive Day</BackButton>;
 
 function Coding() {
   useEffect(() => head('30 Coding Problems for Campus Placement, with Solutions | ZeroAPI', 'Thirty coding problems of campus level with the idea, the usual trap, and solutions in Python, Java and C++. Solve each one in the browser against hidden tests.', '/drive-day/coding'), []);
