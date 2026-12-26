@@ -6,7 +6,7 @@ export const GROUPS = [
     { name: 'Virtual labs', links: [
       { href: '/probetip/', label: 'Circuits and electronics', note: 'ProbeTip' },
       { href: '/regwire/', label: 'Verilog and VHDL', note: 'RegWire' },
-      { href: '/busstop/', label: '8085 and 8086', note: 'BusStop' },
+      { href: '/busstop/', label: '8086, 8085 and 8051', note: 'BusStop' },
       { href: '/patchcord/', label: 'Networks and security', note: 'PatchCord' },
       { href: '/rowcall/', label: 'SQL and DBMS', note: 'RowCall' },
       { href: '/lockstep/', label: 'Operating systems', note: 'LockStep' },
@@ -52,7 +52,7 @@ export const GROUPS = [
     { name: 'A lab for your class', links: [
       { href: '/probetip/for-teachers/', label: 'Circuits' },
       { href: '/regwire/for-teachers/', label: 'Verilog and VHDL' },
-      { href: '/busstop/for-teachers/', label: '8085 and 8086' },
+      { href: '/busstop/for-teachers/', label: '8086, 8085 and 8051' },
       { href: '/patchcord/for-teachers/', label: 'Networks' },
       { href: '/rowcall/for-teachers/', label: 'SQL and DBMS' },
       { href: '/lockstep/for-teachers/', label: 'Operating systems' },

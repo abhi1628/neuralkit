@@ -1190,5 +1190,675 @@ export const programs = [
   ],
   "press": "RST 7.5",
   "code": "; Each press of RST 7.5 adds 1 to the lamps\n      ORG 003CH       ; RST 7.5 always comes here\n      JMP PRESS\n\n      ORG 2000H\nSTART: LXI SP, 3000H\n      MVI A, 80H\n      OUT 83H         ; port A is an output\n      MVI B, 00H      ; the count\n      MVI A, 0BH      ; 0000 1011: RST 7.5 is allowed, 6.5 and 5.5 are not\n      SIM\n      EI              ; allow interrupts\nWAIT: HLT             ; sleep until an interrupt comes\n      JMP WAIT\n\nPRESS: INR B          ; one more press\n      MOV A, B\n      OUT 80H         ; show it\n      EI              ; allow the next one\n      RET\n      END START\n"
+ },
+ {
+  "id": "x51-first",
+  "group": "8051 programs",
+  "name": "8051: your first program",
+  "cpu": "8051",
+  "note": "A gets 5, then 3 is added, and A becomes 8. Press Step and watch A.",
+  "try": "Remove the # from MOV A, #5. Now A gets the byte at RAM address 05H, and not the number 5.",
+  "viva": [
+   "What does the # mean in MOV A, #5?",
+   "It says that 5 is the number itself. Without #, the 5 would be an address in RAM."
+  ],
+  "expect": "A=8",
+  "code": "; The smallest useful 8051 program: 5 + 3\n      ORG 0000H       ; the 8051 always starts at address 0\n      MOV A, #5       ; put the number 5 in A\n      ADD A, #3       ; A = A + 3\nHERE: SJMP HERE       ; stop: jump to yourself for ever\n      END\n"
+ },
+ {
+  "id": "x51-modes",
+  "group": "8051 programs",
+  "name": "8051: five ways to say where the data is",
+  "cpu": "8051",
+  "note": "The same number 25H reaches A in five different ways.",
+  "try": "Change R0 to point to 41H and put another number there first.",
+  "viva": [
+   "Which registers can be used as pointers to internal RAM?",
+   "Only R0 and R1, written @R0 and @R1. DPTR points to program memory and external memory."
+  ],
+  "expect": "A=37",
+  "code": "; Five addressing modes, one after another\n      ORG 0000H\n      MOV A, #25H     ; immediate: the number is in the instruction\n      MOV 40H, A      ; direct: 40H is an address in RAM\n      CLR A\n      MOV A, 40H      ; direct again, now reading\n      MOV R3, A\n      CLR A\n      MOV A, R3       ; register: from R3\n      MOV R0, #40H    ; R0 holds an address\n      CLR A\n      MOV A, @R0      ; register indirect: the byte R0 points to\n      MOV DPTR, #TAB  ; DPTR = address of the table\n      CLR A\n      MOVC A, @A+DPTR ; indexed: a byte from program memory\nHERE: SJMP HERE\n\nTAB:  DB 25H\n      END\n"
+ },
+ {
+  "id": "x51-add",
+  "group": "8051 programs",
+  "name": "8051: add two numbers, with the carry",
+  "cpu": "8051",
+  "note": "The sum of two bytes can need 9 bits. The carry goes into the second byte of the answer.",
+  "try": "Click CY after ADD and read why it is 1.",
+  "viva": [
+   "How do you keep the carry in RAM?",
+   "Clear A and write ADDC A, #0 or RLC A. Both bring the carry into A, and then MOV stores it."
+  ],
+  "ram": "NUM1=200 NUM2=100",
+  "in": "NUM1=0..255 NUM2=0..255",
+  "out": "SUML SUMH",
+  "expect": "SUML=44 SUMH=1",
+  "code": "; SUMH SUML = NUM1 + NUM2. The two numbers are already in RAM.\nNUM1  DATA 30H        ; names for places in internal RAM\nNUM2  DATA 31H\nSUML  DATA 32H\nSUMH  DATA 33H\n\n      ORG 0000H\n      MOV A, NUM1     ; A = first number\n      ADD A, NUM2     ; A = A + second number\n      MOV SUML, A     ; low byte of the sum\n      CLR A           ; A = 0, and CY stays as it is\n      ADDC A, #0      ; A = 0 + 0 + carry\n      MOV SUMH, A     ; high byte of the sum\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-sub",
+  "group": "8051 programs",
+  "name": "8051: subtract, and find the difference",
+  "cpu": "8051",
+  "note": "The 8051 has only SUBB, which also subtracts the carry. So the carry must be cleared first.",
+  "try": "Delete CLR C and put SETB C in its place. The answer is wrong by 1.",
+  "viva": [
+   "Why is CLR C written before SUBB?",
+   "SUBB computes A - number - CY. An old carry of 1 would make the answer 1 too small."
+  ],
+  "ram": "NUM1=30 NUM2=75",
+  "in": "NUM1=0..255 NUM2=0..255",
+  "out": "DIFF",
+  "expect": "DIFF=45",
+  "code": "; DIFF = the distance between NUM1 and NUM2, never negative\nNUM1  DATA 30H\nNUM2  DATA 31H\nDIFF  DATA 32H\n\n      ORG 0000H\n      MOV A, NUM1\n      CLR C           ; SUBB also subtracts CY, so clear it\n      SUBB A, NUM2    ; A = NUM1 - NUM2\n      JNC SAVE        ; no borrow? then A is the answer\n      CPL A           ; it was negative: flip all bits\n      INC A           ; and add 1 (two's complement)\nSAVE: MOV DIFF, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-add16",
+  "group": "8051 programs",
+  "name": "8051: add two 16-bit numbers",
+  "cpu": "8051",
+  "note": "ADD does the low bytes and ADDC the high bytes, so the carry travels between them.",
+  "try": "Use ADD for the high bytes too, and try 00FFH + 0001H.",
+  "viva": [
+   "What is the difference between ADD and ADDC?",
+   "ADDC also adds the carry flag. It is used for every byte after the first one."
+  ],
+  "ram": "XL=210 XH=4 YL=100 YH=1",
+  "in": "XL=0..255 XH=0..255 YL=0..255 YH=0..255",
+  "out": "ZL ZH CARRY",
+  "expect": "ZL=54 ZH=6 CARRY=0",
+  "code": "; CARRY ZH ZL = XH XL + YH YL\nXL    DATA 30H\nXH    DATA 31H\nYL    DATA 32H\nYH    DATA 33H\nZL    DATA 34H\nZH    DATA 35H\nCARRY DATA 36H\n\n      ORG 0000H\n      MOV A, XL\n      ADD A, YL       ; low bytes first\n      MOV ZL, A\n      MOV A, XH\n      ADDC A, YH      ; high bytes, with the carry of the low ones\n      MOV ZH, A\n      CLR A\n      RLC A           ; bring the last carry into A\n      MOV CARRY, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-muldiv",
+  "group": "8051 programs",
+  "name": "8051: multiply and divide",
+  "cpu": "8051",
+  "note": "MUL AB and DIV AB are single instructions, but they always use A and B.",
+  "try": "Divide by 0 and look at the OV flag.",
+  "viva": [
+   "Where is the product after MUL AB?",
+   "The low byte is in A and the high byte in B. OV is 1 if the product is more than 255."
+  ],
+  "ram": "X=200 Y=7",
+  "in": "X=0..255 Y=1..255",
+  "out": "PLOW PHIGH QUO REM",
+  "expect": "PLOW=120 PHIGH=5 QUO=28 REM=4",
+  "code": "; X * Y in two bytes, and X / Y with its remainder\nX     DATA 30H\nY     DATA 31H\nPLOW  DATA 32H\nPHIGH DATA 33H\nQUO   DATA 34H\nREM   DATA 35H\n\n      ORG 0000H\n      MOV A, X\n      MOV B, Y\n      MUL AB          ; B A = A x B\n      MOV PLOW, A\n      MOV PHIGH, B\n      MOV A, X\n      MOV B, Y\n      DIV AB          ; A = quotient, B = remainder\n      MOV QUO, A\n      MOV REM, B\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-bcd",
+  "group": "8051 programs",
+  "name": "8051: decimal addition with DA A",
+  "cpu": "8051",
+  "note": "48 + 35 = 83 in decimal digits. ADD gives 7DH, and DA A turns it into 83H.",
+  "try": "Leave out DA A and compare the answers.",
+  "viva": [
+   "When does DA A work correctly?",
+   "Only straight after ADD or ADDC with two BCD numbers."
+  ],
+  "ram": "NUM1=72 NUM2=53",
+  "out": "SUM",
+  "expect": "SUM=131",
+  "code": "; Each byte holds two decimal digits: 48H means 48\nNUM1  DATA 30H        ; 48H\nNUM2  DATA 31H        ; 35H\nSUM   DATA 32H\n\n      ORG 0000H\n      MOV A, NUM1\n      ADD A, NUM2     ; a binary addition: 7DH\n      DA A            ; corrected to decimal digits: 83H\n      MOV SUM, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-digits",
+  "group": "8051 programs",
+  "name": "8051: split a byte into decimal digits",
+  "cpu": "8051",
+  "note": "Dividing by 100 and then by 10 gives hundreds, tens and ones.",
+  "try": "Divide by 16 instead of 10 to get the hex digits.",
+  "viva": [
+   "Why is DIV AB useful for a display?",
+   "Its remainder is the last decimal digit, so two divisions give the three digits of a byte."
+  ],
+  "ram": "NUM=237",
+  "in": "NUM=0..255",
+  "out": "HUND TENS ONES",
+  "expect": "HUND=2 TENS=3 ONES=7",
+  "code": "; NUM = 237 becomes 2, 3 and 7\nNUM   DATA 30H\nHUND  DATA 31H\nTENS  DATA 32H\nONES  DATA 33H\n\n      ORG 0000H\n      MOV A, NUM\n      MOV B, #100\n      DIV AB          ; A = hundreds, B = the rest\n      MOV HUND, A\n      MOV A, B\n      MOV B, #10\n      DIV AB          ; A = tens, B = ones\n      MOV TENS, A\n      MOV ONES, B\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-logic",
+  "group": "8051 programs",
+  "name": "8051: AND, OR and XOR with a mask",
+  "cpu": "8051",
+  "note": "ANL clears bits, ORL sets bits and XRL turns bits round.",
+  "try": "Change the masks so that only bit 7 is touched.",
+  "viva": [
+   "Which instruction makes some bits 0 and leaves the others alone?",
+   "ANL with a mask that has 0 in those places."
+  ],
+  "ram": "X=182",
+  "in": "X=0..255",
+  "out": "LOW4 HIGHON FLIP",
+  "expect": "LOW4=6 HIGHON=246 FLIP=73",
+  "code": "; X = 10110110\nX      DATA 30H\nLOW4   DATA 31H\nHIGHON DATA 32H\nFLIP   DATA 33H\n\n      ORG 0000H\n      MOV A, X\n      ANL A, #0FH     ; keep only bits 0 to 3\n      MOV LOW4, A\n      MOV A, X\n      ORL A, #0F0H    ; make bits 4 to 7 all 1\n      MOV HIGHON, A\n      MOV A, X\n      XRL A, #0FFH    ; turn every bit round\n      MOV FLIP, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-ones",
+  "group": "8051 programs",
+  "name": "8051: count the 1 bits in a byte",
+  "cpu": "8051",
+  "note": "RLC pushes the bits out into CY one by one, and each 1 is counted.",
+  "try": "Count the zeros by changing JNC to JC.",
+  "viva": [
+   "How often must the loop run?",
+   "Eight times, once for each bit. DJNZ R2 counts the rounds."
+  ],
+  "ram": "NUM=182",
+  "in": "NUM=0..255",
+  "out": "ONES",
+  "expect": "ONES=5",
+  "code": "; How many bits of NUM are 1?\nNUM   DATA 30H\nONES  DATA 31H\n\n      ORG 0000H\n      MOV R2, #8      ; eight bits to look at\n      MOV R3, #0      ; counts the ones\n      MOV A, NUM\nNEXT: RLC A           ; the top bit moves into CY\n      JNC SKIP        ; it was 0\n      INC R3          ; it was 1: count it\nSKIP: DJNZ R2, NEXT   ; R2 = R2 - 1, and again until it is 0\n      MOV ONES, R3\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-bits",
+  "group": "8051 programs",
+  "name": "8051: work with single bits",
+  "cpu": "8051",
+  "note": "The 8051 can set, clear, test and combine single bits. RAM 20H to 2FH has 128 of them.",
+  "try": "Click bit names in RAM 20H and see how the byte changes with them.",
+  "viva": [
+   "Which part of internal RAM is bit-addressable?",
+   "20H to 2FH, which gives the bit addresses 00H to 7FH."
+  ],
+  "ram": "INPUT=3",
+  "in": "INPUT=0..255",
+  "out": "ANSWER",
+  "expect": "ANSWER=1",
+  "code": "; Y = A AND B AND NOT C, with one instruction for each gate\nINPUT  DATA 20H       ; bit 0 is A, bit 1 is B, bit 2 is C\nANSWER DATA 30H\nA0     BIT INPUT.0\nB0     BIT INPUT.1\nC0     BIT INPUT.2\n\n      ORG 0000H\n      MOV C, A0       ; CY = A\n      ANL C, B0       ; CY = A AND B\n      ANL C, /C0      ; CY = A AND B AND NOT C\n      CLR A\n      RLC A           ; the carry becomes bit 0 of A\n      MOV ANSWER, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-larger",
+  "group": "8051 programs",
+  "name": "8051: which number is larger?",
+  "cpu": "8051",
+  "note": "CJNE compares two numbers. It jumps if they differ, and sets CY if the first is smaller.",
+  "try": "Find the smaller number by changing JNC to JC.",
+  "viva": [
+   "What does CJNE do to the carry flag?",
+   "CY becomes 1 if the first number is smaller than the second, and 0 otherwise."
+  ],
+  "ram": "NUM1=45 NUM2=73",
+  "in": "NUM1=0..255 NUM2=0..255",
+  "out": "BIG",
+  "expect": "BIG=73",
+  "code": "; BIG = the larger of the two numbers\nNUM1  DATA 30H\nNUM2  DATA 31H\nBIG   DATA 32H\n\n      ORG 0000H\n      MOV A, NUM1\n      CJNE A, NUM2, DIFF ; compare, and jump if they differ\nDIFF: JNC SAVE        ; CY = 0: A is not smaller, so keep it\n      MOV A, NUM2     ; A was smaller: take the other one\nSAVE: MOV BIG, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-sum",
+  "group": "8051 programs",
+  "name": "8051: add a list of numbers",
+  "cpu": "8051",
+  "note": "R0 walks through the list, and the carries are counted in a second byte.",
+  "try": "Put your own five numbers into RAM in the Memory tab and run it again.",
+  "viva": [
+   "Why is @R0 used and not 30H?",
+   "The address must change in every round. R0 can be increased with INC R0, but an address inside an instruction can't."
+  ],
+  "ram": "N1=90 N2=80 N3=70 N4=60 N5=50",
+  "in": "N1=0..255 N2=0..255 N3=0..255 N4=0..255 N5=0..255",
+  "out": "SUML SUMH",
+  "expect": "SUML=94 SUMH=1",
+  "code": "; Adds the five bytes at 40H to 44H\nN1    DATA 40H\nN2    DATA 41H\nN3    DATA 42H\nN4    DATA 43H\nN5    DATA 44H\nSUML  DATA 50H\nSUMH  DATA 51H\n\n      ORG 0000H\n      MOV R0, #40H    ; R0 points to the first number\n      MOV R2, #5      ; five numbers\n      CLR A\n      MOV SUMH, A     ; counts the carries\nNEXT: ADD A, @R0      ; add the number R0 points to\n      JNC SKIP\n      INC SUMH        ; the sum went past 255\nSKIP: INC R0          ; point to the next number\n      DJNZ R2, NEXT\n      MOV SUML, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-largest",
+  "group": "8051 programs",
+  "name": "8051: the largest number in a list",
+  "cpu": "8051",
+  "note": "A holds the best number so far. Each number is compared with it.",
+  "try": "Find the smallest number with one change.",
+  "viva": [
+   "How is a list compared when CJNE can't take A and @R0?",
+   "The byte is first copied to RAM or B, and then CJNE A, address, label is used."
+  ],
+  "ram": "N1=34 N2=190 N3=12 N4=201 N5=77 N6=8",
+  "in": "N1=0..255 N2=0..255 N3=0..255 N4=0..255 N5=0..255 N6=0..255",
+  "out": "BIG",
+  "expect": "BIG=201",
+  "code": "; The largest of the six bytes at 40H to 45H\nN1    DATA 40H\nN2    DATA 41H\nN3    DATA 42H\nN4    DATA 43H\nN5    DATA 44H\nN6    DATA 45H\nBIG   DATA 50H\n\n      ORG 0000H\n      MOV R0, #40H    ; R0 points to the list\n      MOV R2, #6      ; six numbers\n      CLR A           ; the largest so far\nNEXT: MOV B, @R0      ; B = the next number\n      CJNE A, B, DIFF ; compare A with it\nDIFF: JNC KEEP        ; A is not smaller: keep it\n      MOV A, B        ; a new largest number\nKEEP: INC R0\n      DJNZ R2, NEXT\n      MOV BIG, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-block",
+  "group": "8051 programs",
+  "name": "8051: copy a table from program memory to RAM",
+  "cpu": "8051",
+  "note": "MOVC reads the table with DPTR, and @R0 writes it into RAM.",
+  "try": "Make the table longer. Which line must also change?",
+  "viva": [
+   "Why can't the program write into the table?",
+   "It is in program memory, which the 8051 can only read. Values that change belong in RAM."
+  ],
+  "out": "PLACE",
+  "expect": "PLACE=17",
+  "code": "; Copies five bytes from the table to RAM 40H to 44H\nPLACE DATA 40H\n\n      ORG 0000H\n      MOV DPTR, #TAB  ; DPTR points to the table\n      MOV R0, #40H    ; R0 points to RAM\n      MOV R2, #5      ; five bytes\nNEXT: CLR A\n      MOVC A, @A+DPTR ; A = byte from program memory\n      MOV @R0, A      ; store it in RAM\n      INC DPTR\n      INC R0\n      DJNZ R2, NEXT\nSTOP: SJMP STOP\n\nTAB:  DB 11H, 22H, 33H, 44H, 55H\n      END\n"
+ },
+ {
+  "id": "x51-external",
+  "group": "8051 programs",
+  "name": "8051: external memory with MOVX",
+  "cpu": "8051",
+  "note": "Ten bytes from external memory at 2000H are copied to 3000H.",
+  "try": "Watch the bus map. DPTR gives the address for every MOVX.",
+  "viva": [
+   "Which instruction reaches external data memory?",
+   "MOVX, with DPTR for a 16-bit address or with R0 or R1 for an 8-bit address."
+  ],
+  "out": "LAST",
+  "expect": "LAST=9",
+  "code": "; Fills 2000H to 2009H with 0 to 9, then copies them to 3000H\nLAST  XDATA 3009H\n\n      ORG 0000H\n      MOV DPTR, #2000H\n      CLR A\nFILL: MOVX @DPTR, A   ; write to external memory\n      INC DPTR\n      INC A\n      CJNE A, #10, FILL\n\n      MOV R7, #0      ; the low byte of both addresses\nCOPY: MOV DPH, #20H   ; from 20xxH\n      MOV DPL, R7\n      MOVX A, @DPTR\n      MOV DPH, #30H   ; to 30xxH\n      MOVX @DPTR, A\n      INC R7\n      CJNE R7, #10, COPY\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-sort",
+  "group": "8051 programs",
+  "name": "8051: sort a list in ascending order",
+  "cpu": "8051",
+  "note": "Neighbours in the wrong order change places with XCH. After five rounds the list is in order.",
+  "try": "Sort in descending order by changing JC to JNC.",
+  "viva": [
+   "What is this method called?",
+   "Bubble sort. The largest number moves to the end in every round."
+  ],
+  "ram": "N1=90 N2=12 N3=200 N4=45 N5=3 N6=120",
+  "in": "N1=0..255 N2=0..255 N3=0..255 N4=0..255 N5=0..255 N6=0..255",
+  "out": "N1 N2 N3 N4 N5 N6",
+  "expect": "N1=3 N2=12 N3=45 N4=90 N5=120 N6=200",
+  "code": "; Sorts the six bytes at 40H to 45H\nN1    DATA 40H\nN2    DATA 41H\nN3    DATA 42H\nN4    DATA 43H\nN5    DATA 44H\nN6    DATA 45H\n\n      ORG 0000H\n      MOV R3, #5      ; five rounds for six numbers\nLOOP: MOV R0, #40H    ; start of the list\n      MOV R2, #5      ; five pairs of neighbours\nPAIR: MOV A, @R0      ; A = left number\n      INC R0\n      MOV B, @R0      ; B = right number\n      CJNE A, B, DIFF\nDIFF: JC GOOD         ; left is smaller: nothing to do\n      XCH A, @R0      ; the left number goes to the right place\n      DEC R0\n      MOV @R0, A      ; and the right number to the left place\n      INC R0\nGOOD: DJNZ R2, PAIR\n      DJNZ R3, LOOP\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-stack",
+  "group": "8051 programs",
+  "name": "8051: PUSH, POP and the stack",
+  "cpu": "8051",
+  "note": "The stack begins at 08H and grows upwards. The two values come back in the opposite order.",
+  "try": "Move the stack with MOV SP, #5FH as the first line, and look at the Stack tab.",
+  "viva": [
+   "Which address is used by the first PUSH after a reset?",
+   "08H. SP starts at 07H, and PUSH adds 1 before it stores."
+  ],
+  "ram": "X=17 Y=99",
+  "in": "X=0..255 Y=0..255",
+  "out": "X Y",
+  "expect": "X=99 Y=17",
+  "code": "; X and Y change places with the help of the stack\nX     DATA 30H\nY     DATA 31H\n\n      ORG 0000H\n      PUSH X          ; SP = SP + 1, then store\n      PUSH Y\n      POP X           ; the last one in is the first one out\n      POP Y\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-banks",
+  "group": "8051 programs",
+  "name": "8051: four banks of registers",
+  "cpu": "8051",
+  "note": "RS1 and RS0 choose which eight bytes of RAM are called R0 to R7.",
+  "try": "Choose bank 3 with MOV PSW, #18H. Where is R0 now?",
+  "viva": [
+   "Why are there four register banks?",
+   "A subroutine or an interrupt can switch to its own bank and leave the registers of the main program untouched."
+  ],
+  "out": "SEEN",
+  "expect": "SEEN=22",
+  "code": "; R0 of bank 0 and R0 of bank 1 are different places\nSEEN  DATA 30H\n\n      ORG 0000H\n      MOV R0, #11     ; bank 0: this is RAM 00H\n      SETB RS0        ; choose bank 1\n      MOV R0, #22     ; now R0 is RAM 08H\n      CLR RS0         ; back to bank 0\n      MOV A, 08H      ; look at the other R0 by its address\n      MOV SEEN, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-call",
+  "group": "8051 programs",
+  "name": "8051: a subroutine with LCALL and RET",
+  "cpu": "8051",
+  "note": "SQUARE is used twice. The stack remembers where to go back to.",
+  "try": "Step into the subroutine and open the Stack tab.",
+  "viva": [
+   "How many bytes does LCALL put on the stack?",
+   "Two: the return address, low byte first."
+  ],
+  "ram": "X=7 Y=12",
+  "in": "X=0..15 Y=0..15",
+  "out": "SX SY",
+  "expect": "SX=49 SY=144",
+  "code": "; SX = X squared, SY = Y squared\nX     DATA 30H\nY     DATA 31H\nSX    DATA 32H\nSY    DATA 33H\n\n      ORG 0000H\n      MOV SP, #5FH    ; move the stack away from the registers\n      MOV A, X\n      LCALL SQUARE\n      MOV SX, A\n      MOV A, Y\n      LCALL SQUARE\n      MOV SY, A\nSTOP: SJMP STOP\n\n; A = A x A. Answers up to 255.\nSQUARE:\n      MOV B, A\n      MUL AB\n      RET\n      END\n"
+ },
+ {
+  "id": "x51-table",
+  "group": "8051 programs",
+  "name": "8051: squares from a look-up table",
+  "cpu": "8051",
+  "note": "The answer isn't computed. It is read from a table in program memory.",
+  "try": "Make a table of cubes for 0 to 6.",
+  "viva": [
+   "What does MOVC A, @A+DPTR do?",
+   "It adds A to DPTR and reads that byte from program memory into A."
+  ],
+  "ram": "X=9",
+  "in": "X=0..15",
+  "out": "SQ",
+  "expect": "SQ=81",
+  "code": "; SQ = X squared, for X from 0 to 15\nX     DATA 30H\nSQ    DATA 31H\n\n      ORG 0000H\n      MOV DPTR, #TAB  ; start of the table\n      MOV A, X        ; which entry?\n      MOVC A, @A+DPTR ; read it\n      MOV SQ, A\nSTOP: SJMP STOP\n\nTAB:  DB 0, 1, 4, 9, 16, 25, 36, 49\n      DB 64, 81, 100, 121, 144, 169, 196, 225\n      END\n"
+ },
+ {
+  "id": "x51-ascii",
+  "group": "8051 programs",
+  "name": "8051: packed BCD to two ASCII letters",
+  "cpu": "8051",
+  "note": "29H becomes the letters 2 and 9, ready for a display or the serial port.",
+  "try": "Turn two ASCII letters back into one BCD byte with SWAP and ORL.",
+  "viva": [
+   "Why is 30H added to a digit?",
+   "The ASCII codes of the digits 0 to 9 are 30H to 39H."
+  ],
+  "ram": "BCD=41",
+  "out": "HI LO",
+  "expect": "HI=50 LO=57",
+  "code": "; BCD = 29H gives HI = '2' and LO = '9'\nBCD   DATA 30H\nHI    DATA 31H\nLO    DATA 32H\n\n      ORG 0000H\n      MOV A, BCD\n      ANL A, #0FH     ; the right digit\n      ORL A, #30H     ; make it ASCII\n      MOV LO, A\n      MOV A, BCD\n      SWAP A          ; the left digit comes to the right\n      ANL A, #0FH\n      ORL A, #30H\n      MOV HI, A\nSTOP: SJMP STOP\n      END\n"
+ },
+ {
+  "id": "x51-blink",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: blink the lamps on P1",
+  "cpu": "8051",
+  "note": "Press Run. The program never ends, so it runs live at the real speed of the chip.",
+  "try": "Change 5 to 10 in the delay. The lamps blink half as fast.",
+  "viva": [
+   "How long is one machine cycle at 12 MHz?",
+   "12 clock periods, which is 1 microsecond."
+  ],
+  "ports": "90",
+  "code": "; All eight lamps on P1 change every half second\n      ORG 0000H\n      MOV A, #55H     ; 01010101: every second lamp\nAGAIN: MOV P1, A\n      LCALL HALF\n      CPL A           ; the other lamps\n      SJMP AGAIN\n\n; about half a second at 12 MHz: 5 x 200 x 250 x 2 microseconds\nHALF: MOV R5, #5\nH1:   MOV R6, #200\nH2:   MOV R7, #250\nH3:   DJNZ R7, H3     ; 2 microseconds each\n      DJNZ R6, H2\n      DJNZ R5, H1\n      RET\n      END\n"
+ },
+ {
+  "id": "x51-running",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: a running light",
+  "cpu": "8051",
+  "note": "RL A moves the single lit lamp one place to the left.",
+  "try": "Use RR A and start with 80H.",
+  "viva": [
+   "What is the difference between RL and RLC?",
+   "RL turns the 8 bits of A in a circle. RLC puts CY into the circle, so 9 bits turn."
+  ],
+  "ports": "90",
+  "code": "; One lamp runs from P1.0 to P1.7 and starts again\n      ORG 0000H\n      MOV A, #01H     ; only lamp 0\nAGAIN: MOV P1, A\n      LCALL WAIT\n      RL A            ; the next lamp\n      SJMP AGAIN\n\nWAIT: MOV R6, #200    ; about 0.1 second\nW1:   MOV R7, #250\nW2:   DJNZ R7, W2\n      DJNZ R6, W1\n      RET\n      END\n"
+ },
+ {
+  "id": "x51-switch",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: read switches, switch lamps",
+  "cpu": "8051",
+  "note": "The switches on P1 decide which lamps on P2 are lit. Press Run, then click the switches.",
+  "try": "Make the lamps show the opposite of the switches with CPL A.",
+  "viva": [
+   "What must be done before a port is used as an input?",
+   "Write 1s to it. A 0 in the latch would pull the pin low for ever."
+  ],
+  "press": "1",
+  "ports": "A0",
+  "in": "P1=0..255",
+  "code": "; P2 always shows the switches on P1\n      ORG 0000H\n      MOV P1, #0FFH   ; 1s make P1 an input\nAGAIN: MOV A, P1      ; read the switches\n      MOV P2, A       ; show them\n      SJMP AGAIN\n      END\n"
+ },
+ {
+  "id": "x51-seven",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: count on a 7-segment display",
+  "cpu": "8051",
+  "note": "A table turns each digit into its segments. The display on P1 counts from 0 to 9.",
+  "try": "Let it count down.",
+  "viva": [
+   "What is the pattern for 7 on a common cathode display?",
+   "Segments a, b and c, so 00000111B or 07H."
+  ],
+  "dev": "seg",
+  "ports": "90",
+  "code": "; Segments a to g on P1.0 to P1.6, a 1 lights a segment\n      ORG 0000H\n      MOV DPTR, #SEG\nSTART: MOV R2, #0     ; the digit\nSHOW: MOV A, R2\n      MOVC A, @A+DPTR ; its pattern\n      MOV P1, A\n      LCALL HALF\n      INC R2\n      CJNE R2, #10, SHOW\n      SJMP START\n\nHALF: MOV R5, #5\nH1:   MOV R6, #200\nH2:   MOV R7, #250\nH3:   DJNZ R7, H3\n      DJNZ R6, H2\n      DJNZ R5, H1\n      RET\n\nSEG:  DB 3FH, 06H, 5BH, 4FH, 66H, 6DH, 7DH, 07H, 7FH, 6FH\n      END\n"
+ },
+ {
+  "id": "x51-four",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: four digits on one port",
+  "cpu": "8051",
+  "note": "Only one digit is on at a time, but they change so fast that the eye sees 2026.",
+  "try": "Make DELAY much longer, or choose the 1/100 speed, and watch the digits take turns.",
+  "viva": [
+   "Why are the displays multiplexed?",
+   "Four digits need 32 lines on their own. Shared segments and four select lines need only 12."
+  ],
+  "dev": "seg4",
+  "ports": "90",
+  "code": "; Segments on P1, and P2.0 to P2.3 choose the digit\n      ORG 0000H\n      MOV DPTR, #SEG\nAGAIN: MOV R0, #40H   ; the four digits are in RAM 40H to 43H\n      MOV 40H, #2\n      MOV 41H, #0\n      MOV 42H, #2\n      MOV 43H, #6\n      MOV R3, #01H    ; select the leftmost digit\nNEXT: MOV P2, #0      ; all digits off while the pattern changes\n      MOV A, @R0\n      MOVC A, @A+DPTR\n      MOV P1, A\n      MOV A, R3\n      MOV P2, A       ; this digit on\n      LCALL DELAY\n      RL A\n      MOV R3, A\n      INC R0\n      CJNE R0, #44H, NEXT\n      SJMP AGAIN\n\nDELAY: MOV R6, #10    ; 5 milliseconds\nD1:   MOV R7, #250\nD2:   DJNZ R7, D2\n      DJNZ R6, D1\n      RET\n\nSEG:  DB 3FH, 06H, 5BH, 4FH, 66H, 6DH, 7DH, 07H, 7FH, 6FH\n      END\n"
+ },
+ {
+  "id": "x51-timer",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: a square wave with timer 0",
+  "cpu": "8051",
+  "note": "Timer 0 counts 500 microseconds, then P1.0 changes. Look at the frequency below the pins.",
+  "try": "Make it 2 kHz. The timer must then count 250.",
+  "viva": [
+   "Which value is loaded to count 500 in mode 1?",
+   "65536 - 500 = 65036, which is FE0CH."
+  ],
+  "dev": "scope",
+  "ports": "90",
+  "code": "; About 1 kHz on P1.0. Mode 1 is a 16-bit timer.\n      ORG 0000H\n      MOV TMOD, #01H  ; timer 0 in mode 1\nAGAIN: MOV TH0, #0FEH ; 65536 - 500 = FE0CH\n      MOV TL0, #0CH\n      SETB TR0        ; start\nWAIT: JNB TF0, WAIT   ; until it overflows\n      CLR TR0         ; stop\n      CLR TF0\n      CPL P1.0        ; the other half of the wave\n      SJMP AGAIN\n      END\n"
+ },
+ {
+  "id": "x51-reload",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: exact timing with automatic reload",
+  "cpu": "8051",
+  "note": "In mode 2, TL0 is filled again from TH0 by the hardware, so no time is lost.",
+  "try": "Compare the frequency with the mode 1 program. Which one is exact?",
+  "viva": [
+   "Which timer mode reloads itself?",
+   "Mode 2. It has only 8 bits, so it counts at most 256."
+  ],
+  "dev": "scope",
+  "ports": "90",
+  "code": "; Exactly 2 kHz on P1.0: a change every 250 microseconds\n      ORG 0000H\n      MOV TMOD, #02H  ; timer 0 in mode 2\n      MOV TH0, #6     ; 256 - 250\n      MOV TL0, #6\n      SETB TR0\nWAIT: JBC TF0, FLIP   ; overflow? clear TF0 and go\n      SJMP WAIT\nFLIP: CPL P1.0\n      SJMP WAIT\n      END\n"
+ },
+ {
+  "id": "x51-second",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: seconds with a timer interrupt",
+  "cpu": "8051",
+  "note": "Timer 0 interrupts every 50 ms. After 20 of them, one second is over.",
+  "try": "Click IE in the timers part and see which bits allow this interrupt.",
+  "viva": [
+   "Why is one second not possible with one timer overflow?",
+   "At 12 MHz a 16-bit timer counts at most 65536 microseconds, so the program counts overflows."
+  ],
+  "dev": "seg",
+  "ports": "90",
+  "code": "; The display counts seconds. The main program does nothing.\n      ORG 0000H\n      LJMP MAIN\n      ORG 000BH       ; timer 0 interrupts come here\n      LJMP TICK\n\n      ORG 0030H\nMAIN: MOV SP, #5FH\n      MOV DPTR, #SEG\n      MOV R2, #0      ; seconds\n      MOV R3, #20     ; 20 x 50 ms\n      MOV P1, #3FH    ; show 0\n      MOV TMOD, #01H\n      MOV TH0, #3CH   ; 65536 - 50000 = 3CB0H\n      MOV TL0, #0B0H\n      MOV IE, #82H    ; EA and ET0\n      SETB TR0\nHERE: SJMP HERE       ; the interrupt does all the work\n\nTICK: MOV TH0, #3CH   ; start the next 50 ms\n      MOV TL0, #0B0H\n      DJNZ R3, BACK\n      MOV R3, #20     ; one second is over\n      INC R2\n      CJNE R2, #10, SHOW\n      MOV R2, #0\nSHOW: MOV A, R2\n      MOVC A, @A+DPTR\n      MOV P1, A\nBACK: RETI\n\nSEG:  DB 3FH, 06H, 5BH, 4FH, 66H, 6DH, 7DH, 07H, 7FH, 6FH\n      END\n"
+ },
+ {
+  "id": "x51-counter",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: count pulses on pin T0",
+  "cpu": "8051",
+  "note": "Timer 0 as a counter. Press Run, then the Pulse button, or choose a pulse generator.",
+  "try": "Choose 100 pulses in a second and watch P1 count.",
+  "viva": [
+   "Which bit turns a timer into a counter?",
+   "C/T in TMOD. It is bit 2 for timer 0 and bit 6 for timer 1."
+  ],
+  "press": "1",
+  "code": "; P1 shows how many pulses came on T0 (P3.4)\n      ORG 0000H\n      MOV TMOD, #06H  ; counter 0, mode 2\n      MOV TH0, #0\n      MOV TL0, #0\n      SETB P3.4       ; T0 is an input\n      SETB TR0\nSHOW: MOV A, TL0      ; read the count\n      MOV P1, A\n      SJMP SHOW\n      END\n"
+ },
+ {
+  "id": "x51-pwm",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: dim a lamp with PWM",
+  "cpu": "8051",
+  "note": "P1.0 is on for a quarter of each period of 0.2 milliseconds. The duty cycle is shown below the pins.",
+  "try": "Change ONTIME to 75.",
+  "viva": [
+   "What is the duty cycle?",
+   "The part of each period in which the signal is 1, given in percent."
+  ],
+  "dev": "scope",
+  "ports": "90",
+  "code": "; A 25 percent duty cycle on P1.0\nONTIME EQU 25\n\n      ORG 0000H\nAGAIN: SETB P1.0\n      MOV R7, #ONTIME\nON:   DJNZ R7, ON\n      CLR P1.0\n      MOV R7, #100-ONTIME\nOFF:  DJNZ R7, OFF\n      SJMP AGAIN\n      END\n"
+ },
+ {
+  "id": "x51-ext",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: count key presses with INT0",
+  "cpu": "8051",
+  "note": "Press Run, then the INT0 button. Each press calls the routine at 0003H.",
+  "try": "Remove SETB IT0. Now a low level calls it, and not the moment of pressing.",
+  "viva": [
+   "Where does the 8051 go when INT0 comes?",
+   "To address 0003H. Every interrupt has its own fixed address, 8 bytes apart."
+  ],
+  "press": "1",
+  "code": "; P1 counts the presses of the button on INT0 (P3.2)\n      ORG 0000H\n      LJMP MAIN\n      ORG 0003H       ; INT0 comes here\n      INC A\n      MOV P1, A\n      RETI\n\n      ORG 0030H\nMAIN: CLR A\n      MOV P1, A       ; all lamps off\n      SETB IT0        ; react to the edge\n      MOV IE, #81H    ; EA and EX0\nHERE: SJMP HERE\n      END\n"
+ },
+ {
+  "id": "x51-priority",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: an interrupt inside an interrupt",
+  "cpu": "8051",
+  "note": "INT0 has a long routine. INT1 has high priority, so it can interrupt that routine.",
+  "try": "Remove MOV IP. Press INT0 and then INT1 at once: now INT1 has to wait.",
+  "viva": [
+   "Which register gives an interrupt high priority?",
+   "IP. A high interrupt can stop a low one, but never the other way round."
+  ],
+  "press": "1",
+  "code": "; INT0 lights P1 for about a second. INT1 turns P2.0 round.\n      ORG 0000H\n      LJMP MAIN\n      ORG 0003H\n      LJMP LONG\n      ORG 0013H       ; INT1 comes here\n      CPL P2.0\n      RETI\n\n      ORG 0030H\nMAIN: MOV SP, #5FH\n      MOV P1, #0\n      MOV P2, #0\n      SETB IT0\n      SETB IT1\n      MOV IP, #04H    ; PX1: INT1 is more important\n      MOV IE, #85H    ; EA, EX1 and EX0\nHERE: SJMP HERE\n\nLONG: MOV P1, #0FFH\n      MOV R5, #10\nL1:   MOV R6, #200\nL2:   MOV R7, #250\nL3:   DJNZ R7, L3\n      DJNZ R6, L2\n      DJNZ R5, L1\n      MOV P1, #0\n      RETI\n      END\n"
+ },
+ {
+  "id": "x51-send",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: send HELLO through the serial port",
+  "cpu": "8051",
+  "note": "Each letter goes into SBUF, and TI says when it has left. Look at the serial window.",
+  "try": "Choose the 12 MHz crystal in the Ports tab and read what happens to the baud rate.",
+  "viva": [
+   "Which value of TH1 gives 9600 baud?",
+   "FDH (-3) with a crystal of 11.0592 MHz, because 28800 / 3 = 9600."
+  ],
+  "mhz": "11.0592",
+  "screen": "HELLO",
+  "code": "; 9600 baud, 8 data bits, 1 stop bit\n      ORG 0000H\n      MOV TMOD, #20H  ; timer 1 in mode 2 makes the baud rate\n      MOV TH1, #0FDH  ; 9600 baud at 11.0592 MHz\n      MOV SCON, #50H  ; serial mode 1, receiver on\n      SETB TR1\n      MOV DPTR, #TEXT\nNEXT: CLR A\n      MOVC A, @A+DPTR ; the next letter\n      JZ STOP         ; 0 marks the end\n      MOV SBUF, A     ; send it\nWAIT: JNB TI, WAIT    ; until it has gone\n      CLR TI\n      INC DPTR\n      SJMP NEXT\nSTOP: SJMP STOP\n\nTEXT: DB 'HELLO', 0\n      END\n"
+ },
+ {
+  "id": "x51-echo",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: receive a letter and send it back",
+  "cpu": "8051",
+  "note": "Press Run and type in the serial window. Small letters come back as capitals.",
+  "try": "Send every letter twice.",
+  "viva": [
+   "What does RI = 1 mean?",
+   "A whole byte has arrived in SBUF. The program must clear RI itself."
+  ],
+  "mhz": "11.0592",
+  "press": "1",
+  "code": "; Waits for a letter, makes it a capital and sends it back\n      ORG 0000H\n      MOV TMOD, #20H\n      MOV TH1, #0FDH  ; 9600 baud\n      MOV SCON, #50H\n      SETB TR1\nWAIT: JNB RI, WAIT    ; until a letter has come\n      MOV A, SBUF\n      CLR RI\n      CJNE A, #'a', CMP1\nCMP1: JC SEND         ; before 'a': not a small letter\n      CJNE A, #'z'+1, CMP2\nCMP2: JNC SEND        ; after 'z'\n      ANL A, #0DFH    ; bit 5 to 0 makes it a capital\nSEND: MOV SBUF, A\nOUT1: JNB TI, OUT1\n      CLR TI\n      SJMP WAIT\n      END\n"
+ },
+ {
+  "id": "x51-lcd",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: write on a 16 x 2 LCD",
+  "cpu": "8051",
+  "note": "Commands go in with RS = 0 and letters with RS = 1. A pulse on E makes the display read P1.",
+  "try": "Write your own name in the second line.",
+  "viva": [
+   "What does the command 0C0H do?",
+   "It moves the cursor to the start of the second line."
+  ],
+  "dev": "lcd",
+  "code": "; Data on P1, RS = P2.0, RW = P2.1, E = P2.2\nRS    BIT P2.0\nRW    BIT P2.1\nE     BIT P2.2\n\n      ORG 0000H\n      MOV SP, #5FH\n      MOV A, #38H     ; 8 bits, 2 lines\n      LCALL CMD\n      MOV A, #0CH     ; display on, no cursor\n      LCALL CMD\n      MOV A, #01H     ; clear the display\n      LCALL CMD\n      MOV DPTR, #MSG1\n      LCALL TEXT\n      MOV A, #0C0H    ; second line\n      LCALL CMD\n      MOV DPTR, #MSG2\n      LCALL TEXT\nSTOP: SJMP STOP\n\nTEXT: CLR A           ; writes the text DPTR points to\n      MOVC A, @A+DPTR\n      JZ TDONE\n      LCALL PUT\n      INC DPTR\n      SJMP TEXT\nTDONE: RET\n\nCMD:  CLR RS          ; A is a command\n      SJMP OUT1\nPUT:  SETB RS         ; A is a letter\nOUT1: CLR RW          ; write\n      MOV P1, A\n      SETB E          ; the pulse on E\n      NOP\n      CLR E\n      MOV R6, #8      ; 2 ms, enough for every command\nD1:   MOV R7, #125\nD2:   DJNZ R7, D2\n      DJNZ R6, D1\n      RET\n\nMSG1: DB '8051 IN BUSSTOP', 0\nMSG2: DB 'HELLO, STUDENT!', 0\n      END\n"
+ },
+ {
+  "id": "x51-keypad",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: read a 4 x 4 keypad",
+  "cpu": "8051",
+  "note": "One row at a time gets a 0. The pressed key pulls its column low, and P2 shows the key.",
+  "try": "Press Run, then hold a key. Step through with a key held to see the rows change.",
+  "viva": [
+   "Why does the program look at the rows one by one?",
+   "All keys of a column share one pin. Only the row that is 0 can pull it low, so the row tells the key."
+  ],
+  "dev": "keypad",
+  "press": "1",
+  "code": "; Rows on P1.0 to P1.3, columns on P1.4 to P1.7, display on P2\n      ORG 0000H\n      MOV DPTR, #SEG\n      MOV P2, #0\nSCAN: MOV R2, #0      ; key number of the first key in this row\n      MOV R3, #0FEH   ; row 0 gets the 0\nROW:  MOV P1, R3\n      MOV A, P1       ; read the columns\n      ANL A, #0F0H\n      CJNE A, #0F0H, FOUND\n      MOV A, R2       ; nothing here: 4 keys further\n      ADD A, #4\n      MOV R2, A\n      MOV A, R3\n      RL A            ; the 0 moves to the next row\n      MOV R3, A\n      CJNE R2, #16, ROW\n      SJMP SCAN\n\nFOUND: SWAP A         ; columns are now bits 0 to 3\nCOL:  RRC A\n      JNC SHOW        ; the 0 is the pressed column\n      INC R2\n      SJMP COL\nSHOW: MOV A, R2\n      MOVC A, @A+DPTR\n      MOV P2, A\n      SJMP SCAN\n\nSEG:  DB 3FH, 06H, 5BH, 4FH, 66H, 6DH, 7DH, 07H\n      DB 7FH, 6FH, 77H, 7CH, 39H, 5EH, 79H, 71H\n      END\n"
+ },
+ {
+  "id": "x51-stepper",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: turn a stepper motor",
+  "cpu": "8051",
+  "note": "Four patterns after each other turn the motor. Each full step is 1.8 degrees.",
+  "try": "Turn it the other way with RL A.",
+  "viva": [
+   "How many full steps make one turn?",
+   "360 / 1.8 = 200 steps."
+  ],
+  "dev": "motor",
+  "ports": "90",
+  "code": "; The four coils are on P1.0 to P1.3\n      ORG 0000H\n      MOV A, #33H     ; 0011 0011: two coils on\nAGAIN: MOV P1, A\n      LCALL WAIT\n      RR A            ; the next pattern\n      SJMP AGAIN\n\nWAIT: MOV R6, #40     ; 20 milliseconds\nW1:   MOV R7, #250\nW2:   DJNZ R7, W2\n      DJNZ R6, W1\n      RET\n      END\n"
+ },
+ {
+  "id": "x51-triangle",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: a triangular wave with a DAC",
+  "cpu": "8051",
+  "note": "P1 feeds a digital to analog converter. Counting up and down draws a triangle.",
+  "try": "Make a sawtooth by removing the part that counts down.",
+  "viva": [
+   "What is the output of an 8-bit DAC with 5 V for the input 80H?",
+   "128 / 256 x 5 V = 2.5 V."
+  ],
+  "dev": "dac",
+  "ports": "90",
+  "code": "; Counts from 0 to 255 and back to 0\n      ORG 0000H\n      CLR A\nUP:   MOV P1, A\n      INC A\n      CJNE A, #0FFH, UP\nDOWN: MOV P1, A\n      DJNZ ACC, DOWN\n      SJMP UP\n      END\n"
+ },
+ {
+  "id": "x51-sine",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: a sine wave from a table",
+  "cpu": "8051",
+  "note": "Sixteen values from a table go to the DAC again and again.",
+  "try": "Slow it down with a delay after MOV P1, A. What happens to the frequency?",
+  "viva": [
+   "How would the wave become smoother?",
+   "With more values in the table for each period."
+  ],
+  "dev": "dac",
+  "ports": "90",
+  "code": "; value = 128 + 127 x sin(angle), for every 22.5 degrees\n      ORG 0000H\n      MOV DPTR, #TAB\nSTART: MOV R2, #0\nNEXT: MOV A, R2\n      MOVC A, @A+DPTR\n      MOV P1, A\n      INC R2\n      CJNE R2, #16, NEXT\n      SJMP START\n\nTAB:  DB 128, 177, 218, 245, 255, 245, 218, 177\n      DB 128, 79, 38, 11, 1, 11, 38, 79\n      END\n"
+ },
+ {
+  "id": "x51-adc",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: a thermometer with the ADC0804",
+  "cpu": "8051",
+  "note": "Move the temperature slider while it runs. A fan on P3.7 starts above 40 degrees.",
+  "try": "Change the limit to 30 degrees.",
+  "viva": [
+   "How does the program know that the conversion is finished?",
+   "INTR of the ADC goes low. The program waits for it on P2.7."
+  ],
+  "dev": "adc",
+  "press": "1",
+  "code": "; ADC0804: data on P1, RD = P2.5, WR = P2.6, INTR = P2.7\n; An LM35 gives one step for each degree. P0 shows the number.\nLIMIT EQU 40\n\n      ORG 0000H\n      MOV P1, #0FFH   ; P1 is an input\n      SETB P2.7       ; and INTR too\nAGAIN: SETB P2.5\n      CLR P2.6\n      SETB P2.6       ; a pulse on WR starts the conversion\nWAIT: JB P2.7, WAIT   ; until INTR is low\n      CLR P2.5        ; RD = 0: the number appears on P1\n      MOV A, P1\n      SETB P2.5\n      MOV P0, A       ; show it\n      CJNE A, #LIMIT+1, TEST\nTEST: JC COOL         ; CY = 1: not above the limit\n      SETB P3.7       ; fan on\n      SJMP AGAIN\nCOOL: CLR P3.7        ; fan off\n      SJMP AGAIN\n      END\n"
+ },
+ {
+  "id": "x51-traffic",
+  "group": "8051 timers, serial port and devices",
+  "name": "8051: traffic lights",
+  "cpu": "8051",
+  "note": "Red, green and yellow come from a table with a time for each. The lamps are on P1.",
+  "try": "Choose 10 times the real speed, or make green longer.",
+  "viva": [
+   "Why are pattern and time kept in a table?",
+   "The program stays the same when the lights or the times change. Only the table is edited."
+  ],
+  "dev": "traffic",
+  "ports": "90",
+  "code": "; Road A: red P1.0, yellow P1.1, green P1.2. Road B: P1.4, P1.5, P1.6\n      ORG 0000H\n      MOV SP, #5FH\nSTART: MOV DPTR, #PLAN\nNEXT: CLR A\n      MOVC A, @A+DPTR ; the lamps\n      JZ START        ; 0 marks the end of the plan\n      MOV P1, A\n      INC DPTR\n      CLR A\n      MOVC A, @A+DPTR ; the time in half seconds\n      MOV R4, A\n      INC DPTR\nSTAY: LCALL HALF\n      DJNZ R4, STAY\n      SJMP NEXT\n\nHALF: MOV R5, #5\nH1:   MOV R6, #200\nH2:   MOV R7, #250\nH3:   DJNZ R7, H3\n      DJNZ R6, H2\n      DJNZ R5, H1\n      RET\n\nPLAN: DB 01000001B, 8 ; A red, B green, 4 seconds\n      DB 00100001B, 2 ; A red, B yellow, 1 second\n      DB 00010100B, 8 ; A green, B red\n      DB 00010010B, 2 ; A yellow, B red\n      DB 0\n      END\n"
  }
 ];

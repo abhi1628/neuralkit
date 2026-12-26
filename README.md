@@ -19,7 +19,7 @@ ZeroAPI is a free learning platform built and run by **Prof. Abhishek Singh**, A
 Computer Science in Jabalpur, India. It brings together the things a computer science student or a
 junior developer needs in one place:
 
-- **Nine virtual labs** for Verilog, 8086 and 8085 assembly, computer networks, cyber security, electronics, process mining, SQL databases, operating systems, theory of computation and software engineering, which run entirely in the browser.
+- **Nine virtual labs** for Verilog, 8086, 8085 and 8051 assembly, computer networks, cyber security, electronics, process mining, SQL databases, operating systems, theory of computation and software engineering, which run entirely in the browser.
 - **Lab programs** with code and real output for C, C++, Java and Python.
 - **Long-form articles** on interview preparation, AI engineering, systems and career topics.
 - **Structured tutorials**: multi-part courses with full text, code and exercises.
@@ -65,7 +65,7 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | Lab | What it does | Inside |
 |---|---|---|
 | [RegWire](https://zeroapi.in/regwire/) | Editor and simulator for Verilog, SystemVerilog and VHDL, also mixed. Click any signal to see why it has its value. Generates testbenches, watches assertions | 111 programs in three languages, 8 bug hunts, 19 chapters |
-| [BusStop](https://zeroapi.in/busstop/) | 8086 and 8085 assembly and computer organization. Watch every value travel on the bus | 80 experiments (27 for the 8085, with an 8255), 17 calculators with steps, 18 chapters |
+| [BusStop](https://zeroapi.in/busstop/) | 8086, 8085 and 8051 assembly and computer organization. Watch every value travel on the bus, or run an 8051 live with an LCD, keypad, ADC and motors | 123 experiments (27 for the 8085, 43 for the 8051), 17 calculators with steps, 21 chapters |
 | [PatchCord](https://zeroapi.in/patchcord/) | Computer networks and network security with Cisco IOS-style commands. Follow each packet and see why a ping failed | 86 experiments (22 on security, all inside the simulation), 35 calculators with steps, 27 chapters |
 | [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope (trackers, trigger, slow motion), Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is. Turn the circuit into a single-sided PCB: draw the copper, simulate the board as drawn, print it 1:1 | 213 experiments, 56 calculators with steps (signals, control, machines, communication), 33 chapters. Real parts by number with their datasheet limits, and sensors |
 | [CaseTrail](https://zeroapi.in/casetrail/) | Process mining. Open a CSV, XES or OCEL file and see the process as a map, find delays and skipped steps, ask questions in plain words, check cases against a BPMN diagram, build a dashboard | 37 exercises with checked answers, 6 hunts, 12 algorithms by hand, 22 chapters, one real log. Checked against PM4Py |
@@ -84,7 +84,7 @@ PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademark
 ### 3. Lab programs ([/lab-programs](https://zeroapi.in/lab-programs))
 
 48 programs with aim, code, sample input and real output: C (13), C++ (12), Java (11) and Python (12).
-33 more pages list the complete code of the Verilog, 8086 and 8085 programs, the network configurations and the SQL queries with their results, topic by topic. Four more show finished software projects from SRS to test report.
+39 more pages list the complete code of the Verilog, VHDL, 8086, 8085 and 8051 programs, the network configurations and the SQL queries with their results, topic by topic. Four more show finished software projects from SRS to test report.
 
 **169 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
 [computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), [databases](https://zeroapi.in/rowcall/solve/) (24), [operating systems](https://zeroapi.in/lockstep/solve/) (46), [theory of computation](https://zeroapi.in/tapehead/solve/) (43), and [software engineering](https://zeroapi.in/pullthread/solve/) (25).
@@ -227,7 +227,7 @@ neuralkit/
 │   └── subscribe.js          Email subscriptions (Supabase)
 ├── public/                   Static files: favicon, logo, og-image, ads.txt, robots.txt, images/
 │   ├── regwire/              Verilog, SystemVerilog and VHDL lab
-│   ├── busstop/              8086, 8085 and computer organization lab
+│   ├── busstop/              8086, 8085, 8051 and computer organization lab
 │   ├── patchcord/            Computer networks lab
 │   ├── probetip/             Circuits, signals and control lab
 │   ├── casetrail/            Process mining lab

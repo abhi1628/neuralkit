@@ -95,7 +95,7 @@ export async function publishSyllabus(dist) {
 /* ───────── the line above each lab in the tools ───────── */
 const SUBJECT = {
   probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements', 'Communication': 'Communication Systems', 'Power electronics': 'Power Electronics' },
-  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' }, casetrail: 'Process mining', rowcall: 'Database Management Systems', pullthread: 'Software Engineering', lockstep: 'Operating Systems', tapehead: 'Theory of Computation',
+  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '8051 programs': 'Microcontrollers', '8051 timers, serial port and devices': 'Microcontrollers', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' }, casetrail: 'Process mining', rowcall: 'Database Management Systems', pullthread: 'Software Engineering', lockstep: 'Operating Systems', tapehead: 'Theory of Computation',
 };
 // The topic of each ProbeTip lab. Labs that are not listed show the name of their group.
 const TOPIC = Object.fromEntries(Object.entries({
