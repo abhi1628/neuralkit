@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/gen-post-index.mjs && node scripts/gen-site-counts.mjs",
+    "predev": "node scripts/gen-post-index.mjs && node scripts/gen-catalog.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/gen-post-index.mjs && node scripts/gen-site-counts.mjs",
+    "prebuild": "node scripts/gen-post-index.mjs && node scripts/gen-catalog.mjs",
     "build": "vite build && vite build --ssr src/prerender-data.js --outDir dist-ssr --emptyOutDir && node scripts/prerender.js",
     "lint": "eslint .",
     "preview": "vite preview"

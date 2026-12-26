@@ -17,10 +17,7 @@ import SiteFooter from './components/SiteFooter';
 import ErrorBoundary from './components/ErrorBoundary';
 import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/Navbar';
-import HomeTop from './components/HomeTop';
-import { PlacementLinks, LearnSection, TeachersSection } from './components/HomeGroups';
-import DriveDayBox from './components/DriveDayBox';
-import ErrorDoctorBox from './components/ErrorDoctorBox';
+import HomeDirectory from './components/HomeDirectory';
 import AskAuthor from './components/AskAuthor';
 import ChatWidget from './components/ChatWidget';
 import PageWrapper from './components/PageWrapper';
@@ -127,12 +124,7 @@ function AppInner() {
 
       <Navbar fixed />
       <main>
-      <HomeTop visitorStats={visitorStats} />
-      <DriveDayBox />
-      <PlacementLinks />
-      <LearnSection />
-      <ErrorDoctorBox />
-      <TeachersSection />
+      <HomeDirectory visitorStats={visitorStats} />
       <AskAuthorSection />
       <AboutSection />
       </main>

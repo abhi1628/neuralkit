@@ -1,0 +1,50 @@
+// src/data/subjects.js: the subjects on the homepage, and the pages that are not articles, tutorials or labs.
+// scripts/gen-catalog.mjs reads this before every build and writes src/data/catalog.js.
+// An article joins a subject when its category or one of its tags is in `tags`. Nothing has to be added here for a new article.
+export const SUBJECTS = [
+  { id: 'circuits', name: 'Circuits', color: '#ffc800', tags: ['circuits', 'electronics', 'electrical', 'analog', 'arduino'] },
+  { id: 'digital', name: 'Digital and Verilog', color: '#1b559e', tags: ['verilog', 'vlsi', 'fpga', 'digital electronics', 'hdl'] },
+  { id: 'processors', name: 'Processors', color: '#c4161c', tags: ['8086', '8085', 'assembly', 'computer organization', 'microprocessor', 'gpu architecture', 'cuda', 'gpu programming'] },
+  { id: 'networks', name: 'Networks and security', color: '#f26a1b', tags: ['networking', 'sockets', 'cisco', 'cloud security', 'security', 'cyber security'] },
+  { id: 'databases', name: 'Databases', color: '#14503c', tags: ['sql', 'database', 'postgresql', 'dbms', 'mongodb'] },
+  { id: 'software', name: 'Software engineering', color: '#00798c', tags: ['system design', 'testing', 'uml', 'git', 'devops', 'docker', 'kubernetes', 'full stack', 'infrastructure', 'software engineering'] },
+  { id: 'programming', name: 'C, C++, Java, Python', color: '#6c9400', tags: ['python', 'c++', 'c', 'java', 'javascript', 'node.js', 'data structures', 'algorithms', 'oop', 'concurrency'] },
+  { id: 'data', name: 'AI and data', color: '#a3005a', tags: ['ai', 'ai engineering', 'machine learning', 'data science', 'data analysis', 'llm', 'agentic ai', 'process mining', 'pandas'] },
+  { id: 'placement', name: 'Placement', color: '#8a5200', tags: ['interview prep', 'interview', 'career', 'resume', 'job search', 'hackathon'] },
+];
+
+// The labs in the order of the subjects. `ask` is the question the lab answers, `since` shows "New" for two weeks.
+export const LABS = {
+  probetip: { s: ['circuits'], bg: '#ffc800', ink: '#1b1a12', ask: 'Why is this wire at 3 volts?' },
+  regwire: { s: ['digital'], bg: '#1b559e', ink: '#ffffff', ask: 'Which line of my code lit this lamp?' },
+  busstop: { s: ['processors'], bg: '#c4161c', ink: '#ffffff', ask: 'What travels on the bus when I add?' },
+  patchcord: { s: ['networks'], bg: '#f26a1b', ink: '#1b1208', ask: 'Why did my ping fail?' },
+  rowcall: { s: ['databases', 'placement'], bg: '#14503c', ink: '#ffffff', ask: 'Why is this row missing?', since: '2026-12-24' },
+  pullthread: { s: ['software'], bg: '#00798c', ink: '#ffffff', ask: 'What breaks when a rule changes?', since: '2026-12-26' },
+  casetrail: { s: ['data'], bg: '#a3005a', ink: '#ffffff', ask: 'Where do orders get stuck?' },
+};
+
+// k: practise, read or tools. w: the word on the tile. q: one line. {errors} and {bugs} are counted by the script.
+export const PAGES = [
+  { k: 'practise', u: '/breakit', t: 'BreakIt', w: '{bugs} bugs', q: 'Broken programs. You find out why.', s: ['programming', 'data', 'databases', 'software', 'networks', 'placement'] },
+  { k: 'practise', u: '/lab-programs/c', t: 'C lab programs', w: 'C', q: 'Code, input and the real output', s: ['programming'] },
+  { k: 'practise', u: '/lab-programs/cpp', t: 'C++ lab programs', w: 'C++', q: 'Classes, files, templates, with output', s: ['programming'] },
+  { k: 'practise', u: '/lab-programs/java', t: 'Java lab programs', w: 'Java', q: 'Threads, files, collections, with output', s: ['programming'] },
+  { k: 'practise', u: '/lab-programs/python', t: 'Python lab programs', w: 'Python', q: 'Run each one and change it', s: ['programming', 'data'] },
+  { k: 'practise', u: '/drive-day', t: 'Drive Day', w: '60 seconds', q: 'A campus test: aptitude, then coding', s: ['placement', 'programming'] },
+  { k: 'practise', u: '/rowcall/#interview', t: 'SQL interview questions', w: 'JOIN', q: 'With the usual mistake, and what they ask next', s: ['databases', 'placement'] },
+  { k: 'tools', u: '/errors', t: 'Error Doctor', w: '{errors} errors', q: 'Paste a message and see the cause', s: ['programming', 'databases', 'digital', 'processors', 'networks'] },
+  { k: 'tools', u: '/playground', t: 'Code Playground', w: 'Run', q: 'Python, C, C++, Java, JavaScript', s: ['programming', 'data'] },
+];
+// The tool pages come from toolPages.js. Here: a short name, the word on the tile, one line and the subjects.
+export const TOOLS = {
+  'code-explainer': ['Code explainer', 'for (;;)', 'Step by step, with a dry run', ['programming', 'databases']],
+  'regex-generator': ['Regex generator', '^\\d{4}$', 'Describe it, then test it', ['programming']],
+  'mcq-generator': ['MCQ generator', 'A B C D', 'A question paper from your notes', []],
+  'research-summarizer': ['Research summarizer', 'Abstract', 'A paper in five points', ['data']],
+  'document-summarizer': ['Document summarizer', 'PDF', 'PDF and Word files', []],
+  'citation-generator': ['Citation generator', '[1] IEEE', 'APA, MLA, IEEE, Chicago', []],
+  'resume-analyzer': ['Resume analyzer', 'ATS', 'What a recruiter sees, and what to repair', ['placement']],
+  'resume-builder': ['Resume builder', 'CV', 'One column, no watermark', ['placement']],
+  lablens: ['LabLens', 'Hb 13.5', 'A blood report in plain words', []],
+};

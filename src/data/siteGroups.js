@@ -1,4 +1,4 @@
-// src/data/siteGroups.js: the four groups of the site. The menu, the footer, the homepage and the static HTML
+// src/data/siteGroups.js: the four groups of the site. The menu, the footer and the static HTML
 // (scripts/prerender.js) all read this file, so a new page is added here once.
 // href = a plain folder in public/, to = a page of the app.
 export const GROUPS = [
@@ -44,16 +44,9 @@ export const GROUPS = [
       { to: '/tools/resume-analyzer', label: 'Resume analyzer' },
       { to: '/tools/resume-builder', label: 'Resume builder' },
       { href: '/rowcall/#interview', label: 'SQL interview questions' },
-      { to: '/roadmaps/sde', label: 'Software engineer roadmap' },
     ] },
   ] },
-  { id: 'teachers', name: 'For teachers', say: 'Labs matched to a syllabus', cols: [
-    { name: 'Your subject', links: [
-      { href: '/rgpv-labs/', label: 'RGPV, Bhopal' },
-      { href: '/ioe-labs/', label: 'IOE, Nepal' },
-      { to: '/tools/mcq-generator', label: 'MCQ generator' },
-      { to: '/contact', label: 'Ask for a lab' },
-    ] },
+  { id: 'teachers', name: 'For teachers', say: 'Labs for your class, at any university', cols: [
     { name: 'A lab for your class', links: [
       { href: '/probetip/for-teachers/', label: 'Circuits' },
       { href: '/regwire/for-teachers/', label: 'Verilog' },
@@ -63,25 +56,13 @@ export const GROUPS = [
       { href: '/pullthread/for-teachers/', label: 'Software engineering' },
       { href: '/casetrail/for-teachers/', label: 'Process mining' },
     ] },
+    { name: 'For the course', links: [
+      { to: '/tools/mcq-generator', label: 'MCQ generator' },
+      { to: '/contact', label: 'Ask for a lab' },
+      { href: '/ioe-labs/', label: 'Syllabus: IOE, Nepal' },
+      { href: '/rgpv-labs/', label: 'Syllabus: RGPV, Bhopal' },
+    ] },
   ] },
 ];
 export const SITE_LINKS = [{ to: '/about', label: 'About' }, { to: '/contact', label: 'Contact' }, { to: '/privacy', label: 'Privacy Policy' }];
 export const allLinks = () => [...GROUPS.flatMap((g) => g.cols.flatMap((c) => c.links)), ...SITE_LINKS];
-
-// The files on the shelf of the homepage: colour of the lab, colour of the text on it, and the word on the spine.
-export const SHELF = [
-  { id: 'probetip', word: 'Circuits', bg: '#ffc800', ink: '#1b1a12', h: 100 },
-  { id: 'regwire', word: 'Verilog', bg: '#1b559e', ink: '#ffffff', h: 93 },
-  { id: 'busstop', word: '8085 and 8086', bg: '#c4161c', ink: '#ffffff', h: 97 },
-  { id: 'patchcord', word: 'Networks', bg: '#f26a1b', ink: '#1b1208', h: 90 },
-  { id: 'rowcall', word: 'SQL and DBMS', bg: '#14503c', ink: '#ffffff', h: 100 },
-  { id: 'pullthread', word: 'Software engineering', bg: '#00798c', ink: '#ffffff', h: 95 },
-  { id: 'casetrail', word: 'Process mining', bg: '#a3005a', ink: '#ffffff', h: 91 },
-];
-
-// The timetable: subject code, short name, lab. The codes are also anchors on the syllabus pages. The build checks them.
-export const TIMETABLE = [
-  { id: 'rgpv', name: 'RGPV, Bhopal', page: '/rgpv-labs/', cells: [['BT104', 'Basic electrical', 'probetip'], ['CS304', 'Digital systems', 'regwire'], ['CS403', 'Software engineering', 'pullthread'], ['CS502', 'DBMS', 'rowcall'], ['EC303', 'Digital system design', 'regwire'], ['EC304', 'Electronic devices', 'probetip'], ['EC305', 'Network analysis', 'probetip'], ['EC302', 'Measurements', 'probetip'], ['EC402', 'Signals and systems', 'probetip'], ['EC403', 'Analog communication', 'probetip'], ['EC404', 'Control system', 'probetip'], ['EC405', 'Analog circuits', 'probetip']] },
-  { id: 'ioe', name: 'IOE, Nepal', page: '/ioe-labs/', cells: [['ENCT 301', 'DBMS', 'rowcall'], ['ENCT 303', 'Computer organization', 'busstop'], ['ENCT 304', 'Computer networks', 'patchcord'], ['ENCT 352', 'Software engineering', 'pullthread'], ['ENEX 152', 'Digital logic', 'regwire'], ['ENEX 201', 'Microprocessors', 'busstop'], ['ENEX 352', 'Telecom and networks', 'patchcord'], ['ENEX 101', 'Basic electrical', 'probetip'], ['ENEX 151', 'Devices and circuits', 'probetip'], ['ENEE 154', 'Circuits and machines', 'probetip'], ['ENEX 202', 'Advanced electronics', 'probetip'], ['ENEE 204', 'Control system', 'probetip'], ['ENEX 252', 'Instrumentation', 'probetip'], ['ENEX 255', 'Signals and systems', 'probetip'], ['ENEX 301', 'Filter design', 'probetip'], ['ENEX 351', 'Communication', 'probetip']] },
-];
-export const anchor = (code) => code.toLowerCase().replace(' ', '');
