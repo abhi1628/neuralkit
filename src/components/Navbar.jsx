@@ -83,6 +83,7 @@ export default function Navbar({ fixed = false }) {
             </button>
           ))}
         </nav>
+        <Link to="/playground" className="zn-play" onClick={close} aria-current={pathname === '/playground' ? 'page' : undefined}>Playground</Link>
         <Link to="/about" className="zn-about" onClick={close}>About</Link>
         <a href={YT_URL} target="_blank" rel="noopener noreferrer" className="zn-yt" aria-label="YouTube: pyofpython"><YouTubeIcon /></a>
         <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}>{isDark ? <SunIcon /> : <MoonIcon />}</button>

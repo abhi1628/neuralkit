@@ -90,4 +90,5 @@ export function preloadForPath(pathname) {
   return Promise.race([Promise.allSettled(jobs), new Promise((r) => setTimeout(r, 4000))]);
 }
 
+export const HomeCode = lazyPage(() => import('./components/HomeCode'));
 export const AnalyticsDashboard = lazyPage(() => import('./components/SiteStats'));

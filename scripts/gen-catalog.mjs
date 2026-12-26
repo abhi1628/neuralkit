@@ -14,7 +14,7 @@ const tagged = (words) => { const have = words.filter(Boolean).map((w) => w.toLo
 const day = (d) => { const t = new Date(`${d} UTC`); return Number.isNaN(+t) ? undefined : t.toISOString().slice(0, 10); };
 const tiles = [], add = (t) => tiles.push(JSON.parse(JSON.stringify(t)));
 
-for (const [id, x] of Object.entries(LABS)) { const l = LAB_TOOLS.find((t) => t.id === id); add({ k: 'labs', id, u: `/${id}/`, t: l.name, a: l.subject, q: x.ask, n: l.count, s: x.s, bg: x.bg, ink: x.ink, d: x.since }); }
+for (const [id, x] of Object.entries(LABS)) { const l = LAB_TOOLS.find((t) => t.id === id); add({ k: 'labs', id, u: `/${id}/`, t: l.name, a: l.subject, q: x.ask, n: l.count, s: x.s, bg: x.bg, ink: x.ink, d: x.since, x: x.x }); }
 for (const l of LAB_TOOLS) if (!LABS[l.id]) throw new Error(`${l.id} is in labTools.js but has no entry in src/data/subjects.js`);
 
 const slugs = (o, s = new Set()) => { if (o && typeof o === 'object') { if (typeof o.slug === 'string' && o.brokenCode) s.add(o.slug); Object.values(o).forEach((v) => slugs(v, s)); } return s; };

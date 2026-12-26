@@ -34,12 +34,12 @@ function find(q, pages) {
   const need = words.length > 4 ? Math.ceil(words.length * 0.6) : words.length; // a pasted message rarely matches word for word
   const score = (title, more) => { const a = title.toLowerCase(), b = more.toLowerCase(); let hit = 0, pts = 0; for (const w of words) { const start = new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u'), any = w.length > 4; if (start.test(a)) { hit++; pts += 3; } else if ((any && a.includes(w)) || start.test(b) || (any && b.includes(w))) { hit++; pts += 1; } } return hit >= need ? pts + (a.startsWith(words[0]) ? 1 : 0) : 0; };
   const out = new Map();
-  for (const t of TILES) { const p = score(t.t, `${t.a || ''} ${t.q} ${t.w || ''}`); if (p) out.set(t.u, { u: t.u, t: t.t, n: t.a || t.q, p: p + (t.k === 'labs' ? 2 : 1) }); }
+  for (const t of TILES) { const p = score(t.t, `${t.a || ''} ${t.q} ${t.w || ''} ${t.x || ''}`); if (p) out.set(t.u, { u: t.u, t: t.t, n: t.a || t.q, p: p + (t.k === 'labs' ? 2 : 1) }); }
   for (const [t, u, n, d] of pages) { const p = score(t, `${n} ${u} ${d}`); if (p && !out.has(u)) out.set(u, { u, t, n, p }); }
   return [...out.values()].sort((a, b) => b.p - a.p).slice(0, 24);
 }
 
-export default function HomeDirectory({ visitorStats }) {
+export default function HomeDirectory({ visitorStats, onAsk, children }) {
   const [params] = useSearchParams(), navigate = useNavigate();
   const subject = SUBJECTS.find((s) => s.id === params.get('subject')), kind = KINDS.find(([k]) => k === params.get('show'))?.[0];
   const [q, setQ] = useState(''), [pages, setPages] = useState([]), [open, setOpen] = useState({}), [pasted, setPasted] = useState('');
@@ -48,6 +48,7 @@ export default function HomeDirectory({ visitorStats }) {
 
   const inSubject = subject ? TILES.filter((t) => t.s.includes(subject.id)) : TILES;
   const results = useMemo(() => find(q, pages), [q, pages]);
+  const askable = !results.length || q.trim().split(/\s+/).length > 2; // a sentence, or nothing found
   const errorText = ERRORISH.test(pasted || q);
   const doctor = () => navigate('/errors', { state: { text: pasted || q } });
   const lab = subject && TILES.find((t) => t.k === 'labs' && t.s[0] === subject.id);
@@ -77,13 +78,15 @@ export default function HomeDirectory({ visitorStats }) {
         {!q.trim() && <LabPeek />}
       </section>
 
+      {!q.trim() && children}
+
       <div className="hd-w hd-body">
         {q.trim() ? (
           <section className="hd-found" aria-labelledby="hd-f">
             <h2 id="hd-f" aria-live="polite">{!results.length && !pages.length && !errorText ? 'Searching' : results.length ? `${results.length === 24 ? 'Best 24' : results.length} ${results.length === 1 ? 'result' : 'results'} for “${q.trim().slice(0, 60)}”` : `Nothing found for “${q.trim().slice(0, 60)}”`}</h2>
             {errorText && <button type="button" className="btn btn-primary" onClick={doctor}>Explain this error in Error Doctor</button>}
             <ul>{results.map((r) => <li key={r.u}><Go u={r.u}><strong>{r.t}</strong><span>{r.n}</span></Go></li>)}</ul>
-            {!results.length && !errorText && pages.length > 0 && <p>Try one word, for example “deadlock”. Or <Link to="/contact">tell me what is missing</Link>.</p>}
+            {askable && !errorText && (pages.length > 0) && <p>{results.length ? 'Not what you meant?' : 'No page has these words.'} <button type="button" className="hd-more" onClick={() => { onAsk(q.trim()); setQ(''); }}>Ask the AI this question</button></p>}
           </section>
         ) : (
           <>
