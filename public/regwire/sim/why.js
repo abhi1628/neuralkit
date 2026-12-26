@@ -5,7 +5,7 @@ const base = g => g.alias || g;
 const RST = /^(n?a?rst|n?reset|clr|clear|init|por)|(rst|reset|clear)(_?[nb]i?)?$/i;
 export const isReset = n => RST.test(n);
 export const text = (sim, e) => { const s = sim.files?.[e?.file]; return s ? s.slice(e.pos, e.end).replace(/\s+/g, ' ').trim() : ''; };
-export function show(g, v, el) { if (g.enums && !v.b) { const e = g.enums.find(q => q[1] === v.a); if (e) return e[0]; } if (g.w === 1) return fmt(v, 1).toUpperCase(); if (v.b === 0n) return g.w <= 4 ? v.a.toString(2).padStart(g.w, '0') + ` (${v.a})` : g.kind === 'integer' || g.kind === 'int' || g.s ? fmt(v, g.w, true, 'sdec') : `${v.a}`; const m = (1n << BigInt(g.w)) - 1n; return v.b === m && v.a === m ? 'X' : v.b === m && !v.a ? 'Z' : fmt(v, g.w, false, g.w > 16 ? 'hex' : 'bin'); }
+export function show(g, v, el) { if (g.enums && !v.b) { const e = g.enums.find(q => q[1] === v.a); if (e) return e[0]; } if (g.ty === 'boolean') return v.a ? 'true' : 'false'; if (g.num && !v.b) return fmt(v, g.w, g.s, g.s ? 'sdec' : 'dec'); if (g.w === 1) return fmt(v, 1).toUpperCase(); if (v.b === 0n) return g.w <= 4 ? v.a.toString(2).padStart(g.w, '0') + ` (${v.a})` : g.kind === 'integer' || g.kind === 'int' || g.s ? fmt(v, g.w, true, 'sdec') : `${v.a}`; const m = (1n << BigInt(g.w)) - 1n; return v.b === m && v.a === m ? 'X' : v.b === m && !v.a ? 'Z' : fmt(v, g.w, false, g.w > 16 ? 'hex' : 'bin'); }
 const nm = (g, el) => g.name + (el != null ? `[${el}]` : '');
 
 function entry(g, seq, t) { // last change and last attempt at or before a moment
@@ -17,8 +17,8 @@ function uniq(sim, c) { const m = new Map(); for (const [g, el] of c?.reads || [
 
 function condSay(sim, c) {
   const rs = uniq(sim, c).filter(r => r.v).map(r => ({ ...r, s: `${nm(r.g, r.el)} was ${show(r.g, r.v)}` })); const why = rs.length ? rs.map(r => r.s).join(', ') : '';
-  if (c.k === 'if') return { it: c.it, code: `if (${text(sim, c.it.c)})`, say: c.unk ? `The test was unknown, so Verilog took the "else" side` : c.took ? 'The test was true' : 'The test was false, so it went to "else"', why, reads: rs, unk: c.unk };
-  const l = c.item; return { it: c.it, code: `${c.it.kind} (${text(sim, c.it.e)})`, say: !l ? 'No choice matched' : l.def ? 'No other choice matched, so it used "default"' : `It matched ${l.vals.map(v => text(sim, v)).join(', ')}`, why, reads: rs, line: l?.line };
+  if (c.k === 'if') return { it: c.it, code: c.it.vh ? `if ${text(sim, c.it.c)}` : `if (${text(sim, c.it.c)})`, say: c.unk ? `The test was unknown, so ${c.it.vh ? 'VHDL' : 'Verilog'} took the "else" side` : c.took ? 'The test was true' : 'The test was false, so it went to "else"', why, reads: rs, unk: c.unk };
+  const l = c.item; return { it: c.it, code: c.it.vh ? `case ${text(sim, c.it.e)}` : `${c.it.kind} (${text(sim, c.it.e)})`, say: !l ? 'No choice matched' : l.def ? `No other choice matched, so it used "${c.it.vh ? 'others' : 'default'}"` : `It matched ${l.vals.map(v => text(sim, v)).join(', ')}`, why, reads: rs, line: l?.line };
 }
 export function explain(sim, g, t, at = null, el) { // at = exact moment inside a time step, used when following a value back
   if (el != null) { const a = entryEl(g, at, el), v = valueAt(g, at, el), r = { g, v, name: nm(g, el), shown: show(g, v), t, since: a ? a.t : 0, unknown: v.b !== 0n }; if (r.unknown) return { ...r, ...trace(sim, g, at, el) }; return a?.c ? { ...r, cause: describe(sim, a.c, base(g)) } : { ...r, start: true }; }
@@ -63,13 +63,13 @@ function resetOf(sim, G) { // a line that gives a fixed value, and the reset tha
 function rootSelf(sim, g, c) {
   const G = base(g), z = resetOf(sim, G), n = g.name, at = c?.it ? { line: c.it.line, file: c.it.file } : {};
   if (z) return { kind: 'self', say: `${n} is worked out from its own old value, and it never had a first one. ${z.r.name} hasn't been used yet.`, fix: `Turn ${z.r.name} on${/n$|_b$/i.test(z.r.name) ? ' (set it to 0)' : ''}, give one clock pulse, then turn it off.`, line: z.w.line, file: z.w.file };
-  return { kind: 'self', say: `${n} is worked out from its own old value, and it never had a first one.`, fix: `Add a reset, for example: if (rst) ${n} <= 0; else ...`, ...at };
+  return { kind: 'self', say: `${n} is worked out from its own old value, and it never had a first one.`, fix: c?.it?.vh ? `Add a reset, or a starting value: signal ${n} : ... := (others => '0');` : `Add a reset, for example: if (rst) ${n} <= 0; else ...`, ...at };
 }
 function rootNone(sim, g, el, z) {
   const G = base(g), n = nm(g, el);
-  if (!isVar(G.kind)) { if (!G.drv.length) return { kind: 'open', say: G.dir === 'input' ? `Nothing is connected to the input ${n}.` : `Nothing drives the wire ${n}.`, fix: G.dir === 'input' ? 'Connect it where the module is used.' : `Add an "assign ${g.name} = ...;", or connect it to a module's output. Check the spelling too.`, line: G.line, file: G.file }; return { say: `${n} has no value yet.`, fix: '' }; }
+  if (!isVar(G.kind)) { if (!G.drv.length) return { kind: 'open', say: G.dir === 'input' ? `Nothing is connected to the input ${n}.` : `Nothing drives the wire ${n}.`, fix: G.dir === 'input' ? 'Connect it where the module is used.' : G.scope?.root?.().def?.vh ? `Add "${g.name} <= ...;", or connect it to an output. Check the spelling too.` : `Add an "assign ${g.name} = ...;", or connect it to a module's output. Check the spelling too.`, line: G.line, file: G.file }; return { say: `${n} has no value yet.`, fix: '' }; }
   if (!G.writers.length) return { kind: 'never', say: `No line in the code ever gives ${n} a value.`, fix: 'Assign it, or check the spelling of the name.', line: G.line, file: G.file };
-  const r = resetOf(sim, G), w = G.writers[0]; if (el != null) return { kind: 'mem', say: `${n} is being read, but nothing has been written there yet.`, fix: 'Write to that address first, or fill the memory in an initial block.', line: w.line, file: w.file };
+  const r = resetOf(sim, G), w = G.writers[0]; if (el != null) return { kind: 'mem', say: `${n} is being read, but nothing has been written there yet.`, fix: 'Write to that address first, or fill the memory at the start.', line: w.line, file: w.file };
   if (r) return { kind: 'notyet', say: `${n} has no value yet, because ${r.r.name} hasn't been used.`, fix: `Turn ${r.r.name} on${/n$|_b$/i.test(r.r.name) ? ' (set it to 0)' : ''}, give one clock pulse, then turn it off.`, line: r.w.line, file: r.w.file };
-  return { kind: 'notyet', say: `${n} has no value yet. Line ${w.line} would give it one, but it hasn't run.`, fix: 'A reg starts as X until something is written to it. Give a clock pulse, or add a reset.', line: w.line, file: w.file };
+  return { kind: 'notyet', say: `${n} has no value yet. Line ${w.line} would give it one, but it hasn't run.`, fix: `A ${w.vh ? 'signal' : 'reg'} starts as X${w.vh ? ' (VHDL says U)' : ''} until something is written to it. Give a clock pulse, or add a reset.`, line: w.line, file: w.file };
 }

@@ -64,7 +64,7 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 
 | Lab | What it does | Inside |
 |---|---|---|
-| [RegWire](https://zeroapi.in/regwire/) | Verilog editor and simulator. Click any signal to see why it has its value. Generates testbenches | 60 experiments, 8 bug hunts, 12 chapters |
+| [RegWire](https://zeroapi.in/regwire/) | Editor and simulator for Verilog, SystemVerilog and VHDL, also mixed. Click any signal to see why it has its value. Generates testbenches, watches assertions | 111 programs in three languages, 8 bug hunts, 19 chapters |
 | [BusStop](https://zeroapi.in/busstop/) | 8086 and 8085 assembly and computer organization. Watch every value travel on the bus | 80 experiments (27 for the 8085, with an 8255), 17 calculators with steps, 18 chapters |
 | [PatchCord](https://zeroapi.in/patchcord/) | Computer networks and network security with Cisco IOS-style commands. Follow each packet and see why a ping failed | 86 experiments (22 on security, all inside the simulation), 35 calculators with steps, 27 chapters |
 | [ProbeTip](https://zeroapi.in/probetip/) | Circuit simulator with multimeter, oscilloscope (trackers, trigger, slow motion), Bode plotter, curve tracer and logic analyser. Touch a wire to see why its voltage is what it is. Turn the circuit into a single-sided PCB: draw the copper, simulate the board as drawn, print it 1:1 | 213 experiments, 56 calculators with steps (signals, control, machines, communication), 33 chapters. Real parts by number with their datasheet limits, and sensors |
@@ -75,7 +75,7 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | [PullThread](https://zeroapi.in/pullthread/) | Software engineering. Requirements, use cases, UML, DFD, Java code and tests in one linked project. Pull one requirement and see what it moves, find contradictions between the parts, compare sequence diagrams with what really ran | 40 exercises that are checked, 25 calculators with steps, a flow graph and mutation lab, a sprint game, 4 case studies, 34 chapters |
 
 BusStop, PatchCord, ProbeTip, RowCall, PullThread, LockStep and TapeHead also print a lab record. TapeHead's conversions were tested against each other with random machines. LockStep's C was compared with gcc on Linux, its shell with sh. PatchCord's simulator was compared with
-real Linux network stacks, and ProbeTip's with ngspice.
+real Linux network stacks, and ProbeTip's with ngspice. RegWire's VHDL programs print the same as GHDL.
 
 CaseTrail is independent and not connected with Celonis or any other maker of process mining software.
 RowCall is independent and not connected with SQLite, PostgreSQL, Oracle, MySQL or Microsoft.
@@ -226,7 +226,7 @@ neuralkit/
 │   ├── feedback.js           Feedback wall (Supabase)
 │   └── subscribe.js          Email subscriptions (Supabase)
 ├── public/                   Static files: favicon, logo, og-image, ads.txt, robots.txt, images/
-│   ├── regwire/              Verilog lab
+│   ├── regwire/              Verilog, SystemVerilog and VHDL lab
 │   ├── busstop/              8086, 8085 and computer organization lab
 │   ├── patchcord/            Computer networks lab
 │   ├── probetip/             Circuits, signals and control lab

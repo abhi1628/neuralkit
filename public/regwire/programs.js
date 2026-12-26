@@ -852,5 +852,756 @@ export const examples = [
   "note": "Set a to 1 and leave b at 0. lamp becomes X. Why?",
   "design": "module lamp (\n  input  a, b,\n  output lamp_on\n);\n  assign lamp_on = a;\n  assign lamp_on = b;\nendmodule\n",
   "testbench": ""
+ },
+ {
+  "id": "v-hello",
+  "group": "VHDL: gates and logic",
+  "name": "Hello, VHDL",
+  "same": "hello",
+  "note": "This one has no switches. Press \"Run testbench\" to see what it prints.",
+  "try": "Report the numbers 1 to 5 with a for loop. A number becomes text with integer'image(i).",
+  "viva": [
+   "Why does the process end with \"wait;\"?",
+   "Without it the process would start again from the top, for ever. \"wait;\" stops it for good."
+  ],
+  "lang": "vhdl",
+  "design": "-- The smallest useful VHDL program: it only prints text.\n-- \"entity\" is the outside of a box, \"architecture\" is what is inside.\nentity hello is\nend entity hello;\n\narchitecture sim of hello is\nbegin\n\n  process\n  begin\n    report \"Hello, VHDL!\";                          -- print a line\n    report \"The time is \" & time'image(now);        -- & joins text\n    wait for 10 ns;                                 -- time moves on\n    report \"Now it is \" & time'image(now);\n    wait;                                           -- stop here for ever\n  end process;\n\nend architecture sim;\n",
+  "testbench": ""
+ },
+ {
+  "id": "v-gates",
+  "group": "VHDL: gates and logic",
+  "name": "All the basic gates in VHDL",
+  "same": "gates",
+  "note": "The same seven gates as in Verilog. VHDL writes them as words.",
+  "try": "Take the brackets out of a line with two different gates and read the message.",
+  "viva": [
+   "Why does VHDL refuse \"a and b or c\"?",
+   "\"and\" and \"or\" have the same rank in VHDL. You must say with brackets which comes first."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity gates is\n  port (\n    a, b : in  std_logic;\n    y_not, y_and, y_or, y_xor, y_nand, y_nor, y_xnor : out std_logic\n  );                                  -- no ; after the last port\nend entity gates;\n\narchitecture dataflow of gates is\nbegin\n  -- Seven permanent connections. Their order doesn't matter.\n  y_not  <= not a;\n  y_and  <= a and b;\n  y_or   <= a or b;\n  y_xor  <= a xor b;\n  y_nand <= a nand b;\n  y_nor  <= a nor b;\n  y_xnor <= a xnor b;\nend architecture dataflow;\n",
+  "testbench": "-- Made from the ports of gates. It tries all 4 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a      : std_logic := '0';\n  signal b      : std_logic := '0';\n  signal y_not  : std_logic;\n  signal y_and  : std_logic;\n  signal y_or   : std_logic;\n  signal y_xor  : std_logic;\n  signal y_nand : std_logic;\n  signal y_nor  : std_logic;\n  signal y_xnor : std_logic;\nbegin\n\n  dut : entity work.gates\n    port map (a => a, b => b, y_not => y_not, y_and => y_and, y_or => y_or, y_xor => y_xor, y_nand => y_nand, y_nor => y_nor, y_xnor => y_xnor);\n\n  process\n    variable v : unsigned(1 downto 0);\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  y_not=\" & to_string(y_not) & \"  y_and=\" & to_string(y_and) & \"  y_or=\" & to_string(y_or) & \"  y_xor=\" & to_string(y_xor) & \"  y_nand=\" & to_string(y_nand) & \"  y_nor=\" & to_string(y_nor) & \"  y_xnor=\" & to_string(y_xnor);\n    end procedure;\n  begin\n    for i in 0 to 3 loop\n      v := to_unsigned(i, 2);             -- the inputs are the bits of i\n      a <= v(1);\n      b <= v(0);\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-shared-bus",
+  "group": "VHDL: gates and logic",
+  "name": "Four values on a shared wire",
+  "note": "Turn on enable_a and enable_b together with different data. The wire becomes X.",
+  "try": "Give y a third sender.",
+  "viva": [
+   "Why does std_logic allow two drivers when most types don't?",
+   "It is a \"resolved\" type: a table says what comes out when drivers meet. 'Z' gives way, and '0' against '1' is 'X'."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity shared_bus is\n  port (\n    data_a, enable_a : in  std_logic;\n    data_b, enable_b : in  std_logic;\n    y                : out std_logic\n  );\nend entity shared_bus;\n\narchitecture rtl of shared_bus is\nbegin\n  -- 'Z' means \"I let go of the wire\". Capital Z: '0', '1', 'Z' are characters.\n  y <= data_a when enable_a = '1' else 'Z';\n  y <= data_b when enable_b = '1' else 'Z';\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of shared_bus. It tries all 16 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal data_a   : std_logic := '0';\n  signal enable_a : std_logic := '0';\n  signal data_b   : std_logic := '0';\n  signal enable_b : std_logic := '0';\n  signal y        : std_logic;\nbegin\n\n  dut : entity work.shared_bus\n    port map (data_a => data_a, enable_a => enable_a, data_b => data_b, enable_b => enable_b, y => y);\n\n  process\n    variable v : unsigned(3 downto 0);\n    procedure show is\n    begin\n      report \"data_a=\" & to_string(data_a) & \"  enable_a=\" & to_string(enable_a) & \"  data_b=\" & to_string(data_b) & \"  enable_b=\" & to_string(enable_b) & \"  y=\" & to_string(y);\n    end procedure;\n  begin\n    for i in 0 to 15 loop\n      v := to_unsigned(i, 4);             -- the inputs are the bits of i\n      data_a <= v(3);\n      enable_a <= v(2);\n      data_b <= v(1);\n      enable_b <= v(0);\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-types",
+  "group": "VHDL: gates and logic",
+  "name": "std_logic_vector, unsigned and signed",
+  "note": "Set a and b to 1111. The same bits are 15 as unsigned and −1 as signed.",
+  "try": "Write a_bigger <= '1' when a > b without unsigned(...) around and compare 1000 with 0111 as signed numbers.",
+  "viva": [
+   "Why can't you add two std_logic_vectors?",
+   "They are only rows of bits. VHDL wants to know whether they are unsigned or signed numbers, and numeric_std gives + a meaning for those."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity types is\n  port (\n    a, b         : in  std_logic_vector(3 downto 0);\n    sum          : out std_logic_vector(3 downto 0);\n    sum5         : out std_logic_vector(4 downto 0);   -- with the carry\n    u_bigger     : out std_logic;                      -- a > b as unsigned\n    s_bigger     : out std_logic                       -- a > b as signed\n  );\nend entity types;\n\narchitecture rtl of types is\nbegin\n  -- bits -> number -> add -> bits. The result is as wide as the wider input.\n  sum  <= std_logic_vector(unsigned(a) + unsigned(b));\n\n  -- To keep the carry, make the inputs one bit wider first.\n  sum5 <= std_logic_vector(resize(unsigned(a), 5) + resize(unsigned(b), 5));\n\n  u_bigger <= '1' when unsigned(a) > unsigned(b) else '0';\n  s_bigger <= '1' when signed(a)   > signed(b)   else '0';\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of types. It tries 20 mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a        : std_logic_vector(3 downto 0) := (others => '0');\n  signal b        : std_logic_vector(3 downto 0) := (others => '0');\n  signal sum      : std_logic_vector(3 downto 0);\n  signal sum5     : std_logic_vector(4 downto 0);\n  signal u_bigger : std_logic;\n  signal s_bigger : std_logic;\nbegin\n\n  dut : entity work.types\n    port map (a => a, b => b, sum => sum, sum5 => sum5, u_bigger => u_bigger, s_bigger => s_bigger);\n\n  process\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  sum=\" & to_string(sum) & \"  sum5=\" & to_string(sum5) & \"  u_bigger=\" & to_string(u_bigger) & \"  s_bigger=\" & to_string(s_bigger);\n    end procedure;\n  begin\n    a <= \"0111\"; b <= \"0111\"; wait for 10 ns; show;\n    a <= \"1011\"; b <= \"1001\"; wait for 10 ns; show;\n    a <= \"1000\"; b <= \"0110\"; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1111\"; wait for 10 ns; show;\n    a <= \"1010\"; b <= (others => '0'); wait for 10 ns; show;\n    a <= \"1101\"; b <= \"1000\"; wait for 10 ns; show;\n    a <= \"0111\"; b <= (others => '0'); wait for 10 ns; show;\n    a <= \"0110\"; b <= \"1011\"; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1100\"; wait for 10 ns; show;\n    a <= \"1100\"; b <= (others => '0'); wait for 10 ns; show;\n    a <= \"1001\"; b <= \"0100\"; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0011\"; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0101\"; wait for 10 ns; show;\n    a <= \"0001\"; b <= \"1101\"; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1011\"; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; wait for 10 ns; show;\n    a <= \"1010\"; b <= \"1001\"; wait for 10 ns; show;\n    a <= \"0011\"; b <= (others => '0'); wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0111\"; wait for 10 ns; show;\n    a <= (others => '0'); b <= \"0111\"; wait for 10 ns; show;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-half-adder",
+  "group": "VHDL: gates and logic",
+  "name": "Half adder in VHDL",
+  "same": "half-adder",
+  "note": "Two lines, two gates.",
+  "try": "Write it again with a process and an if.",
+  "viva": [
+   "What is the difference between entity and architecture?",
+   "The entity lists the pins. The architecture says what happens inside. One entity can have several architectures."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity half_adder is\n  port (\n    a, b       : in  std_logic;\n    sum, carry : out std_logic\n  );\nend entity half_adder;\n\narchitecture dataflow of half_adder is\nbegin\n  sum   <= a xor b;\n  carry <= a and b;\nend architecture dataflow;\n",
+  "testbench": "-- Made from the ports of half_adder. It tries all 4 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a     : std_logic := '0';\n  signal b     : std_logic := '0';\n  signal sum   : std_logic;\n  signal carry : std_logic;\nbegin\n\n  dut : entity work.half_adder\n    port map (a => a, b => b, sum => sum, carry => carry);\n\n  process\n    variable v : unsigned(1 downto 0);\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  sum=\" & to_string(sum) & \"  carry=\" & to_string(carry);\n    end procedure;\n  begin\n    for i in 0 to 3 loop\n      v := to_unsigned(i, 2);             -- the inputs are the bits of i\n      a <= v(1);\n      b <= v(0);\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-ripple-adder",
+  "group": "VHDL: gates and logic",
+  "name": "4-bit ripple adder with generate",
+  "same": "ripple-adder",
+  "note": "Open the Circuit tab. \"generate\" placed four full adders, and each carry goes to the next one.",
+  "try": "Make it 8 bits wide: change only the generic.",
+  "viva": [
+   "Does \"for ... generate\" run while the circuit works?",
+   "No. It runs once, when the circuit is built, and places copies of the hardware."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity full_adder is\n  port (a, b, cin : in std_logic; sum, cout : out std_logic);\nend entity full_adder;\n\narchitecture dataflow of full_adder is\nbegin\n  sum  <= a xor b xor cin;\n  cout <= (a and b) or (cin and (a xor b));\nend architecture dataflow;\n\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nentity ripple_adder is\n  generic (N : positive := 4);                      -- the size can be changed\n  port (\n    a, b : in  std_logic_vector(N-1 downto 0);\n    cin  : in  std_logic;\n    sum  : out std_logic_vector(N-1 downto 0);\n    cout : out std_logic\n  );\nend entity ripple_adder;\n\narchitecture structure of ripple_adder is\n  signal c : std_logic_vector(N downto 0);          -- the carries between stages\nbegin\n  c(0) <= cin;\n\n  stages : for i in 0 to N-1 generate               -- a label is needed here\n    fa : entity work.full_adder\n      port map (a => a(i), b => b(i), cin => c(i), sum => sum(i), cout => c(i+1));\n  end generate;\n\n  cout <= c(N);\nend architecture structure;\n",
+  "testbench": "-- Made from the ports of ripple_adder. It tries 20 mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a    : std_logic_vector(3 downto 0) := (others => '0');\n  signal b    : std_logic_vector(3 downto 0) := (others => '0');\n  signal cin  : std_logic := '0';\n  signal sum  : std_logic_vector(3 downto 0);\n  signal cout : std_logic;\nbegin\n\n  dut : entity work.ripple_adder\n    port map (a => a, b => b, cin => cin, sum => sum, cout => cout);\n\n  process\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  cin=\" & to_string(cin) & \"  sum=\" & to_string(sum) & \"  cout=\" & to_string(cout);\n    end procedure;\n  begin\n    a <= \"0111\"; b <= \"0111\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1111\"; cin <= '0'; wait for 10 ns; show;\n    a <= (others => '0'); b <= \"1101\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= (others => '0'); cin <= '0'; wait for 10 ns; show;\n    a <= \"1011\"; b <= \"0101\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"1100\"; b <= (others => '0'); cin <= '1'; wait for 10 ns; show;\n    a <= \"0100\"; b <= \"0111\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0101\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"1101\"; b <= \"0101\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"0011\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0111\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0011\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0001\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"1110\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"1101\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"0001\"; b <= \"0100\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0100\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"1100\"; b <= \"0101\"; cin <= '0'; wait for 10 ns; show;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-add-sub",
+  "group": "VHDL: gates and logic",
+  "name": "Adder and subtractor in VHDL",
+  "same": "add-sub",
+  "note": "sub = 1 flips every bit of b and adds 1. That is a minus b.",
+  "try": "Watch borrow for a = 3 and b = 5.",
+  "viva": [
+   "Why is '0' & a used?",
+   "It puts a 0 in front, so the sum has a fifth bit that holds the carry."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity add_sub is\n  port (\n    a, b          : in  std_logic_vector(3 downto 0);\n    sub           : in  std_logic;\n    result        : out std_logic_vector(3 downto 0);\n    carry, borrow : out std_logic\n  );\nend entity add_sub;\n\narchitecture rtl of add_sub is\n  signal b_in : std_logic_vector(3 downto 0);\n  signal s    : unsigned(4 downto 0);\nbegin\n  b_in <= not b when sub = '1' else b;                  -- flip b to subtract\n\n  s <= unsigned('0' & a) + unsigned('0' & b_in)         -- 5 bits: room for a carry\n       + unsigned'(\"\" & sub);                           -- one bit made into a number\n\n  result <= std_logic_vector(s(3 downto 0));\n  carry  <= s(4);\n  borrow <= sub and not s(4);\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of add_sub. It tries 20 mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a      : std_logic_vector(3 downto 0) := (others => '0');\n  signal b      : std_logic_vector(3 downto 0) := (others => '0');\n  signal sub    : std_logic := '0';\n  signal result : std_logic_vector(3 downto 0);\n  signal carry  : std_logic;\n  signal borrow : std_logic;\nbegin\n\n  dut : entity work.add_sub\n    port map (a => a, b => b, sub => sub, result => result, carry => carry, borrow => borrow);\n\n  process\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  sub=\" & to_string(sub) & \"  result=\" & to_string(result) & \"  carry=\" & to_string(carry) & \"  borrow=\" & to_string(borrow);\n    end procedure;\n  begin\n    a <= \"0111\"; b <= \"0111\"; sub <= '1'; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1111\"; sub <= '0'; wait for 10 ns; show;\n    a <= (others => '0'); b <= \"1101\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= (others => '0'); sub <= '0'; wait for 10 ns; show;\n    a <= \"1011\"; b <= \"0101\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"1100\"; b <= (others => '0'); sub <= '1'; wait for 10 ns; show;\n    a <= \"0100\"; b <= \"0111\"; sub <= '1'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0101\"; sub <= '1'; wait for 10 ns; show;\n    a <= \"1101\"; b <= \"0101\"; sub <= '1'; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"0011\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0111\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0011\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0001\"; sub <= '1'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"1110\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"1101\"; sub <= '1'; wait for 10 ns; show;\n    a <= \"0001\"; b <= \"0100\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0100\"; sub <= '0'; wait for 10 ns; show;\n    a <= \"1100\"; b <= \"0101\"; sub <= '0'; wait for 10 ns; show;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-comparator",
+  "group": "VHDL: gates and logic",
+  "name": "Comparator in VHDL",
+  "same": "comparator",
+  "note": "Exactly one of the three outputs is 1.",
+  "try": "Compare signed numbers instead.",
+  "viva": [
+   "What type does a > b give?",
+   "A boolean: true or false. \"when ... else\" turns it into '1' or '0'."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity comparator is\n  port (\n    a, b     : in  std_logic_vector(3 downto 0);\n    a_bigger : out std_logic;\n    equal    : out std_logic;\n    b_bigger : out std_logic\n  );\nend entity comparator;\n\narchitecture rtl of comparator is\nbegin\n  a_bigger <= '1' when unsigned(a) > unsigned(b) else '0';\n  equal    <= '1' when a = b else '0';\n  b_bigger <= '1' when unsigned(a) < unsigned(b) else '0';\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of comparator. It tries 20 mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a        : std_logic_vector(3 downto 0) := (others => '0');\n  signal b        : std_logic_vector(3 downto 0) := (others => '0');\n  signal a_bigger : std_logic;\n  signal equal    : std_logic;\n  signal b_bigger : std_logic;\nbegin\n\n  dut : entity work.comparator\n    port map (a => a, b => b, a_bigger => a_bigger, equal => equal, b_bigger => b_bigger);\n\n  process\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  a_bigger=\" & to_string(a_bigger) & \"  equal=\" & to_string(equal) & \"  b_bigger=\" & to_string(b_bigger);\n    end procedure;\n  begin\n    a <= \"0111\"; b <= \"0111\"; wait for 10 ns; show;\n    a <= \"1011\"; b <= \"1001\"; wait for 10 ns; show;\n    a <= \"1000\"; b <= \"0110\"; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1111\"; wait for 10 ns; show;\n    a <= \"1010\"; b <= (others => '0'); wait for 10 ns; show;\n    a <= \"1101\"; b <= \"1000\"; wait for 10 ns; show;\n    a <= \"0111\"; b <= (others => '0'); wait for 10 ns; show;\n    a <= \"0110\"; b <= \"1011\"; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1100\"; wait for 10 ns; show;\n    a <= \"1100\"; b <= (others => '0'); wait for 10 ns; show;\n    a <= \"1001\"; b <= \"0100\"; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0011\"; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0101\"; wait for 10 ns; show;\n    a <= \"0001\"; b <= \"1101\"; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1011\"; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; wait for 10 ns; show;\n    a <= \"1010\"; b <= \"1001\"; wait for 10 ns; show;\n    a <= \"0011\"; b <= (others => '0'); wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0111\"; wait for 10 ns; show;\n    a <= (others => '0'); b <= \"0111\"; wait for 10 ns; show;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-mux4",
+  "group": "VHDL: gates and logic",
+  "name": "4-to-1 multiplexer, three ways",
+  "same": "mux4",
+  "note": "Three architectures for one job. This one uses \"with ... select\". The others are in the comments.",
+  "try": "Use one of the other forms and check that the Table doesn't change.",
+  "viva": [
+   "Why is \"when others\" needed although sel has only four values?",
+   "A std_logic bit has nine values, such as 'X' and 'Z'. So sel has 81 values, not four."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity mux4 is\n  port (\n    d   : in  std_logic_vector(3 downto 0);\n    sel : in  std_logic_vector(1 downto 0);\n    y   : out std_logic\n  );\nend entity mux4;\n\narchitecture rtl of mux4 is\nbegin\n  with sel select\n    y <= d(0) when \"00\",\n         d(1) when \"01\",\n         d(2) when \"10\",\n         d(3) when others;          -- \"11\", and everything with X in it\n\n  -- The same with \"when ... else\":\n  --   y <= d(0) when sel = \"00\" else d(1) when sel = \"01\" else\n  --        d(2) when sel = \"10\" else d(3);\n\n  -- The same with an index:\n  --   y <= d(to_integer(unsigned(sel)));\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of mux4. It tries all 64 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal d   : std_logic_vector(3 downto 0) := (others => '0');\n  signal sel : std_logic_vector(1 downto 0) := (others => '0');\n  signal y   : std_logic;\nbegin\n\n  dut : entity work.mux4\n    port map (d => d, sel => sel, y => y);\n\n  process\n    variable v : unsigned(5 downto 0);\n    procedure show is\n    begin\n      report \"d=\" & to_string(d) & \"  sel=\" & to_string(sel) & \"  y=\" & to_string(y);\n    end procedure;\n  begin\n    for i in 0 to 63 loop\n      v := to_unsigned(i, 6);             -- the inputs are the bits of i\n      d <= std_logic_vector(v(5 downto 2));\n      sel <= std_logic_vector(v(1 downto 0));\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-demux",
+  "group": "VHDL: gates and logic",
+  "name": "Demultiplexer with a process",
+  "same": "demux",
+  "note": "The process runs again whenever an input changes. y is first set to 0000, then one bit is changed.",
+  "try": "Remove the first line of the process and read the check.",
+  "viva": [
+   "Two lines give y a value. Do they fight?",
+   "No. Inside one process the last value wins. The signal changes only once, when the process waits."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity demux is\n  port (\n    din : in  std_logic;\n    sel : in  std_logic_vector(1 downto 0);\n    y   : out std_logic_vector(3 downto 0)\n  );\nend entity demux;\n\narchitecture rtl of demux is\nbegin\n  process (din, sel)                          -- runs when one of these changes\n  begin\n    y <= (others => '0');                     -- all bits 0, whatever the size\n    y(to_integer(unsigned(sel))) <= din;      -- then one of them gets din\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of demux. It tries all 8 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal din : std_logic := '0';\n  signal sel : std_logic_vector(1 downto 0) := (others => '0');\n  signal y   : std_logic_vector(3 downto 0);\nbegin\n\n  dut : entity work.demux\n    port map (din => din, sel => sel, y => y);\n\n  process\n    variable v : unsigned(2 downto 0);\n    procedure show is\n    begin\n      report \"din=\" & to_string(din) & \"  sel=\" & to_string(sel) & \"  y=\" & to_string(y);\n    end procedure;\n  begin\n    for i in 0 to 7 loop\n      v := to_unsigned(i, 3);             -- the inputs are the bits of i\n      din <= v(2);\n      sel <= std_logic_vector(v(1 downto 0));\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-decoder",
+  "group": "VHDL: gates and logic",
+  "name": "3-to-8 decoder in VHDL",
+  "note": "The same circuit as the Verilog decoder. \"in\" and \"out\" are reserved words in VHDL, so the ports are called code and lines.",
+  "try": "Make the outputs active-low.",
+  "viva": [
+   "What does (others => '0') mean?",
+   "Every element that is not mentioned gets '0'. It fits a vector of any size."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity decoder is\n  port (\n    enable : in  std_logic;\n    code   : in  std_logic_vector(2 downto 0);\n    lines  : out std_logic_vector(7 downto 0)\n  );\nend entity decoder;\n\narchitecture rtl of decoder is\nbegin\n  process (all)                     -- VHDL-2008: every signal that is read\n  begin\n    lines <= (others => '0');\n    if enable = '1' then\n      case code is\n        when \"000\"  => lines <= \"00000001\";\n        when \"001\"  => lines <= \"00000010\";\n        when \"010\"  => lines <= \"00000100\";\n        when \"011\"  => lines <= \"00001000\";\n        when \"100\"  => lines <= \"00010000\";\n        when \"101\"  => lines <= \"00100000\";\n        when \"110\"  => lines <= \"01000000\";\n        when others => lines <= \"10000000\";\n      end case;\n    end if;\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of decoder. It tries all 16 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal enable : std_logic := '0';\n  signal code   : std_logic_vector(2 downto 0) := (others => '0');\n  signal lines  : std_logic_vector(7 downto 0);\nbegin\n\n  dut : entity work.decoder\n    port map (enable => enable, code => code, lines => lines);\n\n  process\n    variable v : unsigned(3 downto 0);\n    procedure show is\n    begin\n      report \"enable=\" & to_string(enable) & \"  code=\" & to_string(code) & \"  lines=\" & to_string(lines);\n    end procedure;\n  begin\n    for i in 0 to 15 loop\n      v := to_unsigned(i, 4);             -- the inputs are the bits of i\n      enable <= v(3);\n      code <= std_logic_vector(v(2 downto 0));\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-priority-encoder",
+  "group": "VHDL: gates and logic",
+  "name": "Priority encoder with when-else",
+  "same": "priority-encoder",
+  "note": "The first condition that is true wins. That is exactly what a priority encoder does.",
+  "try": "Let request(0) win instead of request(3).",
+  "viva": [
+   "What is the difference between \"when ... else\" and \"with ... select\"?",
+   "\"when ... else\" has an order, so it makes a chain of multiplexers. \"with ... select\" treats all choices alike."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity priority_encoder is\n  port (\n    request : in  std_logic_vector(3 downto 0);\n    number  : out std_logic_vector(1 downto 0);\n    valid   : out std_logic\n  );\nend entity priority_encoder;\n\narchitecture rtl of priority_encoder is\nbegin\n  number <= \"11\" when request(3) = '1' else     -- 3 is the most important\n            \"10\" when request(2) = '1' else\n            \"01\" when request(1) = '1' else\n            \"00\";\n\n  valid <= or request;                          -- VHDL-2008: OR of all bits\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of priority_encoder. It tries all 16 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal request : std_logic_vector(3 downto 0) := (others => '0');\n  signal number  : std_logic_vector(1 downto 0);\n  signal valid   : std_logic;\nbegin\n\n  dut : entity work.priority_encoder\n    port map (request => request, number => number, valid => valid);\n\n  process\n    variable v : unsigned(3 downto 0);\n    procedure show is\n    begin\n      report \"request=\" & to_string(request) & \"  number=\" & to_string(number) & \"  valid=\" & to_string(valid);\n    end procedure;\n  begin\n    for i in 0 to 15 loop\n      v := to_unsigned(i, 4);             -- the inputs are the bits of i\n      request <= std_logic_vector(v(3 downto 0));\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-seven-segment",
+  "group": "VHDL: gates and logic",
+  "name": "Seven-segment decoder in VHDL",
+  "same": "seven-segment",
+  "note": "The table is a constant array, so the circuit is one look-up.",
+  "try": "Add the letters A to F.",
+  "viva": [
+   "What is a constant array of bits in hardware?",
+   "A small ROM, or the gates that do the same."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity seven_segment is\n  port (\n    digit : in  std_logic_vector(3 downto 0);\n    seg   : out std_logic_vector(6 downto 0)        -- a b c d e f g\n  );\nend entity seven_segment;\n\narchitecture rtl of seven_segment is\n  type table_t is array (0 to 15) of std_logic_vector(6 downto 0);\n  constant SHAPE : table_t := (\n    \"1111110\", \"0110000\", \"1101101\", \"1111001\",     -- 0 1 2 3\n    \"0110011\", \"1011011\", \"1011111\", \"1110000\",     -- 4 5 6 7\n    \"1111111\", \"1111011\",                           -- 8 9\n    others => \"0000001\"                             -- a dash for the rest\n  );\nbegin\n  seg <= SHAPE(to_integer(unsigned(digit)));        -- the number picks a row\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of seven_segment. It tries all 16 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal digit : std_logic_vector(3 downto 0) := (others => '0');\n  signal seg   : std_logic_vector(6 downto 0);\nbegin\n\n  dut : entity work.seven_segment\n    port map (digit => digit, seg => seg);\n\n  process\n    variable v : unsigned(3 downto 0);\n    procedure show is\n    begin\n      report \"digit=\" & to_string(digit) & \"  seg=\" & to_string(seg);\n    end procedure;\n  begin\n    for i in 0 to 15 loop\n      v := to_unsigned(i, 4);             -- the inputs are the bits of i\n      digit <= std_logic_vector(v(3 downto 0));\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-bcd-adder",
+  "group": "VHDL: gates and logic",
+  "name": "BCD adder in VHDL",
+  "same": "bcd-adder",
+  "note": "7 + 5 gives 12, so digit is 2 and carry is 1.",
+  "try": "Join two of them to add numbers up to 99.",
+  "viva": [
+   "Why is 6 added?",
+   "Four bits count to 15, a digit only to 9. Adding 6 jumps over the six codes that aren't used."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity bcd_adder is\n  port (\n    a, b  : in  std_logic_vector(3 downto 0);\n    cin   : in  std_logic;\n    digit : out std_logic_vector(3 downto 0);\n    carry : out std_logic\n  );\nend entity bcd_adder;\n\narchitecture rtl of bcd_adder is\nbegin\n  process (a, b, cin)\n    variable raw : unsigned(4 downto 0);        -- a variable changes at once\n  begin\n    raw := resize(unsigned(a), 5) + unsigned(b);\n    if cin = '1' then\n      raw := raw + 1;\n    end if;\n\n    if raw > 9 then\n      raw := raw + 6;                           -- jump over 1010 ... 1111\n      carry <= '1';\n    else\n      carry <= '0';\n    end if;\n    digit <= std_logic_vector(raw(3 downto 0));\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of bcd_adder. It tries 20 mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a     : std_logic_vector(3 downto 0) := (others => '0');\n  signal b     : std_logic_vector(3 downto 0) := (others => '0');\n  signal cin   : std_logic := '0';\n  signal digit : std_logic_vector(3 downto 0);\n  signal carry : std_logic;\nbegin\n\n  dut : entity work.bcd_adder\n    port map (a => a, b => b, cin => cin, digit => digit, carry => carry);\n\n  process\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  cin=\" & to_string(cin) & \"  digit=\" & to_string(digit) & \"  carry=\" & to_string(carry);\n    end procedure;\n  begin\n    a <= \"0111\"; b <= \"0111\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1111\"; cin <= '0'; wait for 10 ns; show;\n    a <= (others => '0'); b <= \"1101\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= (others => '0'); cin <= '0'; wait for 10 ns; show;\n    a <= \"1011\"; b <= \"0101\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"1100\"; b <= (others => '0'); cin <= '1'; wait for 10 ns; show;\n    a <= \"0100\"; b <= \"0111\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0101\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"1101\"; b <= \"0101\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"0011\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0111\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0011\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0001\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"1110\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"1101\"; cin <= '1'; wait for 10 ns; show;\n    a <= \"0001\"; b <= \"0100\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0100\"; cin <= '0'; wait for 10 ns; show;\n    a <= \"1100\"; b <= \"0101\"; cin <= '0'; wait for 10 ns; show;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-gray-code",
+  "group": "VHDL: gates and logic",
+  "name": "Gray code in VHDL",
+  "same": "gray-code",
+  "note": "From one number to the next, only one bit of gray changes.",
+  "try": "Make it 8 bits wide.",
+  "viva": [
+   "Why does the loop use a variable?",
+   "Each step needs the result of the step before. A signal would still have its old value."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity gray_code is\n  port (\n    bin  : in  std_logic_vector(3 downto 0);\n    gray : out std_logic_vector(3 downto 0);\n    back : out std_logic_vector(3 downto 0)\n  );\nend entity gray_code;\n\narchitecture rtl of gray_code is\n  signal g : std_logic_vector(3 downto 0);\nbegin\n  g    <= bin xor ('0' & bin(3 downto 1));      -- each bit with its left neighbour\n  gray <= g;\n\n  process (g)\n    variable t : std_logic;\n  begin\n    t := '0';\n    for i in g'range loop                       -- 3, 2, 1, 0\n      t := t xor g(i);\n      back(i) <= t;\n    end loop;\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of gray_code. It tries all 16 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal bin  : std_logic_vector(3 downto 0) := (others => '0');\n  signal gray : std_logic_vector(3 downto 0);\n  signal back : std_logic_vector(3 downto 0);\nbegin\n\n  dut : entity work.gray_code\n    port map (bin => bin, gray => gray, back => back);\n\n  process\n    variable v : unsigned(3 downto 0);\n    procedure show is\n    begin\n      report \"bin=\" & to_string(bin) & \"  gray=\" & to_string(gray) & \"  back=\" & to_string(back);\n    end procedure;\n  begin\n    for i in 0 to 15 loop\n      v := to_unsigned(i, 4);             -- the inputs are the bits of i\n      bin <= std_logic_vector(v(3 downto 0));\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-alu",
+  "group": "VHDL: gates and logic",
+  "name": "8-bit ALU in VHDL",
+  "same": "alu",
+  "note": "The same eight operations as the Verilog ALU.",
+  "try": "Add an output that shows an overflow of signed numbers.",
+  "viva": [
+   "Why does the inside use the signal r and not y itself?",
+   "zero needs to read the result. Before VHDL-2008 an output could not be read inside, and many tools still expect a copy."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity alu is\n  port (\n    a, b : in  std_logic_vector(7 downto 0);\n    op   : in  std_logic_vector(2 downto 0);\n    y    : out std_logic_vector(7 downto 0);\n    zero : out std_logic\n  );\nend entity alu;\n\narchitecture rtl of alu is\n  signal ua, ub, r : unsigned(7 downto 0);\nbegin\n  ua <= unsigned(a);\n  ub <= unsigned(b);\n\n  process (all)\n  begin\n    case op is\n      when \"000\"  => r <= ua + ub;\n      when \"001\"  => r <= ua - ub;\n      when \"010\"  => r <= ua and ub;\n      when \"011\"  => r <= ua or ub;\n      when \"100\"  => r <= ua xor ub;\n      when \"101\"  => r <= not ua;\n      when \"110\"  => r <= shift_left(ua, 1);\n      when others => r <= shift_right(ua, 1);\n    end case;\n  end process;\n\n  y    <= std_logic_vector(r);\n  zero <= '1' when r = 0 else '0';\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of alu. It tries 20 mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a    : std_logic_vector(7 downto 0) := (others => '0');\n  signal b    : std_logic_vector(7 downto 0) := (others => '0');\n  signal op   : std_logic_vector(2 downto 0) := (others => '0');\n  signal y    : std_logic_vector(7 downto 0);\n  signal zero : std_logic;\nbegin\n\n  dut : entity work.alu\n    port map (a => a, b => b, op => op, y => y, zero => zero);\n\n  process\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  op=\" & to_string(op) & \"  y=\" & to_string(y) & \"  zero=\" & to_string(zero);\n    end procedure;\n  begin\n    a <= x\"27\"; b <= x\"F7\"; op <= \"011\"; wait for 10 ns; show;\n    a <= x\"B9\"; b <= x\"A8\"; op <= \"110\"; wait for 10 ns; show;\n    a <= x\"35\"; b <= x\"5F\"; op <= \"010\"; wait for 10 ns; show;\n    a <= x\"10\"; b <= x\"FD\"; op <= (others => '0'); wait for 10 ns; show;\n    a <= x\"47\"; b <= x\"F0\"; op <= \"110\"; wait for 10 ns; show;\n    a <= x\"FB\"; b <= x\"05\"; op <= \"100\"; wait for 10 ns; show;\n    a <= x\"DC\"; b <= x\"C0\"; op <= \"001\"; wait for 10 ns; show;\n    a <= x\"84\"; b <= x\"07\"; op <= \"011\"; wait for 10 ns; show;\n    a <= x\"22\"; b <= x\"A5\"; op <= \"001\"; wait for 10 ns; show;\n    a <= x\"3D\"; b <= x\"75\"; op <= \"011\"; wait for 10 ns; show;\n    a <= x\"19\"; b <= x\"88\"; op <= \"010\"; wait for 10 ns; show;\n    a <= x\"F9\"; b <= x\"63\"; op <= (others => '0'); wait for 10 ns; show;\n    a <= x\"57\"; b <= x\"E7\"; op <= (others => '0'); wait for 10 ns; show;\n    a <= x\"27\"; b <= x\"63\"; op <= \"010\"; wait for 10 ns; show;\n    a <= x\"87\"; b <= x\"21\"; op <= \"101\"; wait for 10 ns; show;\n    a <= x\"C2\"; b <= x\"0E\"; op <= \"110\"; wait for 10 ns; show;\n    a <= x\"B2\"; b <= x\"2D\"; op <= \"101\"; wait for 10 ns; show;\n    a <= x\"61\"; b <= x\"D4\"; op <= \"010\"; wait for 10 ns; show;\n    a <= x\"72\"; b <= x\"D4\"; op <= \"100\"; wait for 10 ns; show;\n    a <= x\"EC\"; b <= x\"85\"; op <= \"110\"; wait for 10 ns; show;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-dff",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "D flip-flop in VHDL",
+  "same": "dff",
+  "note": "Change d, then press clk. q follows only at the press.",
+  "try": "Use falling_edge instead.",
+  "viva": [
+   "Why is d not in the list after \"process\"?",
+   "The process only does something at a clock edge. When d changes, there is nothing to do."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity dff is\n  port (\n    clk, d : in  std_logic;\n    q      : out std_logic\n  );\nend entity dff;\n\narchitecture rtl of dff is\nbegin\n  process (clk)\n  begin\n    if rising_edge(clk) then        -- from '0' to '1'\n      q <= d;\n    end if;                         -- no else: q remembers\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of dff. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk : std_logic := '0';\n  signal d   : std_logic := '0';\n  signal q   : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.dff\n    port map (clk => clk, d => d, q => q);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"d=\" & to_string(d) & \"  q=\" & to_string(q);\n    end procedure;\n  begin\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-dff-reset",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "D flip-flop with asynchronous reset",
+  "same": "dff-reset",
+  "note": "rst_n works at once, without a clock. It is active-low.",
+  "try": "Make the reset wait for the clock: move the test inside rising_edge.",
+  "viva": [
+   "How do you see that this reset is asynchronous?",
+   "It is in the list of the process, and it is tested before the clock edge."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity dff_reset is\n  port (\n    clk, rst_n, d : in  std_logic;\n    q             : out std_logic\n  );\nend entity dff_reset;\n\narchitecture rtl of dff_reset is\nbegin\n  process (clk, rst_n)              -- both can change q\n  begin\n    if rst_n = '0' then             -- the reset comes first\n      q <= '0';\n    elsif rising_edge(clk) then\n      q <= d;\n    end if;\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of dff_reset. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk   : std_logic := '0';\n  signal rst_n : std_logic := '0';\n  signal d     : std_logic := '0';\n  signal q     : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.dff_reset\n    port map (clk => clk, rst_n => rst_n, d => d, q => q);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst_n=\" & to_string(rst_n) & \"  d=\" & to_string(d) & \"  q=\" & to_string(q);\n    end procedure;\n  begin\n    rst_n <= '0';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst_n <= '1';                      -- reset off\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-jk-ff",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "JK flip-flop in VHDL",
+  "same": "jk-ff",
+  "note": "j = k = 1 turns q over at each clock.",
+  "try": "Build a T flip-flop from it.",
+  "viva": [
+   "Why is \"null\" allowed in a case?",
+   "It says \"do nothing\" on purpose. The flip-flop then keeps its value."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity jk_ff is\n  port (\n    clk, rst, j, k : in  std_logic;\n    q, q_bar       : out std_logic\n  );\nend entity jk_ff;\n\narchitecture rtl of jk_ff is\n  signal state : std_logic;\n  signal jk    : std_logic_vector(1 downto 0);\nbegin\n  jk <= j & k;                          -- join two bits for the case\n\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      if rst = '1' then\n        state <= '0';\n      else\n        case jk is\n          when \"00\"   => null;          -- keep\n          when \"01\"   => state <= '0';\n          when \"10\"   => state <= '1';\n          when others => state <= not state;\n        end case;\n      end if;\n    end if;\n  end process;\n\n  q     <= state;\n  q_bar <= not state;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of jk_ff. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk   : std_logic := '0';\n  signal rst   : std_logic := '0';\n  signal j     : std_logic := '0';\n  signal k     : std_logic := '0';\n  signal q     : std_logic;\n  signal q_bar : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.jk_ff\n    port map (clk => clk, rst => rst, j => j, k => k, q => q, q_bar => q_bar);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  j=\" & to_string(j) & \"  k=\" & to_string(k) & \"  q=\" & to_string(q) & \"  q_bar=\" & to_string(q_bar);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    j <= '1'; k <= '1'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '1'; wait until falling_edge(clk); show;\n    j <= '0'; k <= '0'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '1'; wait until falling_edge(clk); show;\n    j <= '0'; k <= '0'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '0'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '0'; wait until falling_edge(clk); show;\n    j <= '0'; k <= '1'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '0'; wait until falling_edge(clk); show;\n    j <= '0'; k <= '0'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '0'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '1'; wait until falling_edge(clk); show;\n    j <= '0'; k <= '1'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '1'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '1'; wait until falling_edge(clk); show;\n    j <= '1'; k <= '0'; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-shift-register",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Shift register in VHDL",
+  "same": "shift-register",
+  "note": "Set din, press clk, and watch the bit walk to the left.",
+  "try": "Shift to the right.",
+  "viva": [
+   "What does q(2 downto 0) & din do?",
+   "It drops the top bit, moves the others one place up and puts din at the bottom."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity shift_register is\n  port (\n    clk, rst, din : in  std_logic;\n    q             : out std_logic_vector(3 downto 0);\n    dout          : out std_logic\n  );\nend entity shift_register;\n\narchitecture rtl of shift_register is\n  signal r : std_logic_vector(3 downto 0);\nbegin\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      if rst = '1' then\n        r <= (others => '0');\n      else\n        r <= r(2 downto 0) & din;\n      end if;\n    end if;\n  end process;\n\n  q    <= r;\n  dout <= r(3);\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of shift_register. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk  : std_logic := '0';\n  signal rst  : std_logic := '0';\n  signal din  : std_logic := '0';\n  signal q    : std_logic_vector(3 downto 0);\n  signal dout : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.shift_register\n    port map (clk => clk, rst => rst, din => din, q => q, dout => dout);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  din=\" & to_string(din) & \"  q=\" & to_string(q) & \"  dout=\" & to_string(dout);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    din <= '1'; wait until falling_edge(clk); show;\n    din <= '1'; wait until falling_edge(clk); show;\n    din <= '1'; wait until falling_edge(clk); show;\n    din <= '1'; wait until falling_edge(clk); show;\n    din <= '0'; wait until falling_edge(clk); show;\n    din <= '0'; wait until falling_edge(clk); show;\n    din <= '1'; wait until falling_edge(clk); show;\n    din <= '1'; wait until falling_edge(clk); show;\n    din <= '0'; wait until falling_edge(clk); show;\n    din <= '0'; wait until falling_edge(clk); show;\n    din <= '1'; wait until falling_edge(clk); show;\n    din <= '0'; wait until falling_edge(clk); show;\n    din <= '1'; wait until falling_edge(clk); show;\n    din <= '0'; wait until falling_edge(clk); show;\n    din <= '0'; wait until falling_edge(clk); show;\n    din <= '1'; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-universal-shift",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Universal shift register in VHDL",
+  "same": "universal-shift",
+  "note": "mode chooses: keep, right, left, load.",
+  "try": "Load 1000, then shift right three times.",
+  "viva": [
+   "How many flip-flops does this need?",
+   "Four, one for each bit of r. The case only chooses what goes into them."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity universal_shift is\n  port (\n    clk, rst          : in  std_logic;\n    mode              : in  std_logic_vector(1 downto 0);\n    in_left, in_right : in  std_logic;\n    data              : in  std_logic_vector(3 downto 0);\n    q                 : out std_logic_vector(3 downto 0)\n  );\nend entity universal_shift;\n\narchitecture rtl of universal_shift is\n  signal r : std_logic_vector(3 downto 0);\nbegin\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      if rst = '1' then\n        r <= \"0000\";\n      else\n        case mode is\n          when \"00\"   => r <= r;                          -- keep\n          when \"01\"   => r <= in_left & r(3 downto 1);    -- to the right\n          when \"10\"   => r <= r(2 downto 0) & in_right;   -- to the left\n          when others => r <= data;                       -- load\n        end case;\n      end if;\n    end if;\n  end process;\n\n  q <= r;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of universal_shift. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk      : std_logic := '0';\n  signal rst      : std_logic := '0';\n  signal mode     : std_logic_vector(1 downto 0) := (others => '0');\n  signal in_left  : std_logic := '0';\n  signal in_right : std_logic := '0';\n  signal data     : std_logic_vector(3 downto 0) := (others => '0');\n  signal q        : std_logic_vector(3 downto 0);\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.universal_shift\n    port map (clk => clk, rst => rst, mode => mode, in_left => in_left, in_right => in_right, data => data, q => q);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  mode=\" & to_string(mode) & \"  in_left=\" & to_string(in_left) & \"  in_right=\" & to_string(in_right) & \"  data=\" & to_string(data) & \"  q=\" & to_string(q);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    mode <= \"11\"; in_left <= '1'; in_right <= '1'; data <= \"1001\"; wait until falling_edge(clk); show;\n    mode <= (others => '0'); in_left <= '0'; in_right <= '1'; data <= \"1111\"; wait until falling_edge(clk); show;\n    mode <= \"10\"; in_left <= '0'; in_right <= '1'; data <= \"1000\"; wait until falling_edge(clk); show;\n    mode <= \"11\"; in_left <= '0'; in_right <= '0'; data <= \"1011\"; wait until falling_edge(clk); show;\n    mode <= \"01\"; in_left <= '0'; in_right <= '0'; data <= (others => '0'); wait until falling_edge(clk); show;\n    mode <= \"01\"; in_left <= '0'; in_right <= '1'; data <= \"0011\"; wait until falling_edge(clk); show;\n    mode <= \"10\"; in_left <= '1'; in_right <= '1'; data <= \"1101\"; wait until falling_edge(clk); show;\n    mode <= \"01\"; in_left <= '1'; in_right <= '1'; data <= \"1000\"; wait until falling_edge(clk); show;\n    mode <= \"10\"; in_left <= '1'; in_right <= '1'; data <= (others => '0'); wait until falling_edge(clk); show;\n    mode <= \"11\"; in_left <= '1'; in_right <= '0'; data <= \"0111\"; wait until falling_edge(clk); show;\n    mode <= \"11\"; in_left <= '0'; in_right <= '1'; data <= \"0001\"; wait until falling_edge(clk); show;\n    mode <= \"01\"; in_left <= '0'; in_right <= '0'; data <= \"0110\"; wait until falling_edge(clk); show;\n    mode <= \"10\"; in_left <= '1'; in_right <= '1'; data <= \"0001\"; wait until falling_edge(clk); show;\n    mode <= (others => '0'); in_left <= '0'; in_right <= '0'; data <= \"0100\"; wait until falling_edge(clk); show;\n    mode <= (others => '0'); in_left <= '0'; in_right <= '1'; data <= \"1110\"; wait until falling_edge(clk); show;\n    mode <= (others => '0'); in_left <= '0'; in_right <= '1'; data <= \"1110\"; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-counter",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Up and down counter in VHDL",
+  "same": "counter",
+  "note": "The counter is an unsigned signal, so + 1 works. The output is turned back into bits.",
+  "try": "Use an integer range 0 to 15 for the counter. What happens after 15?",
+  "viva": [
+   "Why does an unsigned counter start again at 0 after 15?",
+   "It has only four bits, and the carry is dropped. An integer with a range would stop the simulation with an error."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity counter is\n  port (\n    clk, rst, en, down : in  std_logic;\n    q                  : out std_logic_vector(3 downto 0)\n  );\nend entity counter;\n\narchitecture rtl of counter is\n  signal count : unsigned(3 downto 0);\nbegin\n  process (clk, rst)\n  begin\n    if rst = '1' then\n      count <= (others => '0');\n    elsif rising_edge(clk) then\n      if en = '1' then\n        if down = '1' then\n          count <= count - 1;\n        else\n          count <= count + 1;\n        end if;\n      end if;\n    end if;\n  end process;\n\n  q <= std_logic_vector(count);\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of counter. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk  : std_logic := '0';\n  signal rst  : std_logic := '0';\n  signal en   : std_logic := '0';\n  signal down : std_logic := '0';\n  signal q    : std_logic_vector(3 downto 0);\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.counter\n    port map (clk => clk, rst => rst, en => en, down => down, q => q);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  en=\" & to_string(en) & \"  down=\" & to_string(down) & \"  q=\" & to_string(q);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    en <= '1'; down <= '1'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '1'; wait until falling_edge(clk); show;\n    en <= '0'; down <= '0'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '1'; wait until falling_edge(clk); show;\n    en <= '0'; down <= '0'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '0'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '0'; wait until falling_edge(clk); show;\n    en <= '0'; down <= '1'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '0'; wait until falling_edge(clk); show;\n    en <= '0'; down <= '0'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '0'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '1'; wait until falling_edge(clk); show;\n    en <= '0'; down <= '1'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '1'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '1'; wait until falling_edge(clk); show;\n    en <= '1'; down <= '0'; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-decade-counter",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Decade counter with an integer",
+  "same": "decade-counter",
+  "note": "Here the counter is an integer with a range. The tool works out that it needs four bits.",
+  "try": "Remove the test for 9 and run the clock. The simulator stops at the forbidden value 10.",
+  "viva": [
+   "What is good about \"range 0 to 9\"?",
+   "It says what you mean. The simulator watches the limits, and the synthesis tool picks the right number of bits."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity decade_counter is\n  port (\n    clk, rst : in  std_logic;\n    q        : out std_logic_vector(3 downto 0);\n    carry    : out std_logic\n  );\nend entity decade_counter;\n\narchitecture rtl of decade_counter is\n  signal count : integer range 0 to 9;\nbegin\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      if rst = '1' or count = 9 then\n        count <= 0;\n      else\n        count <= count + 1;\n      end if;\n    end if;\n  end process;\n\n  q     <= std_logic_vector(to_unsigned(count, 4));\n  carry <= '1' when count = 9 else '0';\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of decade_counter. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk   : std_logic := '0';\n  signal rst   : std_logic := '0';\n  signal q     : std_logic_vector(3 downto 0);\n  signal carry : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.decade_counter\n    port map (clk => clk, rst => rst, q => q, carry => carry);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  q=\" & to_string(q) & \"  carry=\" & to_string(carry);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    for i in 1 to 16 loop\n      wait until falling_edge(clk);\n      show;\n    end loop;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-signal-variable",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Signals and variables: see the difference",
+  "note": "Press clk three times with d = 1. The signals pass d on one step at a time, the variables all at once.",
+  "try": "Turn the order of the three variable lines round. Now they need three clocks too.",
+  "viva": [
+   "When does a signal get its new value?",
+   "Not at the line itself but when the process waits. A variable changes at once."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity signal_variable is\n  port (\n    clk, d  : in  std_logic;\n    by_sig  : out std_logic;       -- d through three signals\n    by_var  : out std_logic        -- d through three variables\n  );\nend entity signal_variable;\n\narchitecture rtl of signal_variable is\n  signal s1, s2, s3 : std_logic := '0';\nbegin\n  process (clk)\n    variable v1, v2, v3 : std_logic := '0';\n  begin\n    if rising_edge(clk) then\n      s1 <= d;                     -- all three lines read OLD values,\n      s2 <= s1;                    -- so this is a shift register\n      s3 <= s2;\n\n      v1 := d;                     -- each line reads the NEW value above,\n      v2 := v1;                    -- so d runs through at once\n      v3 := v2;\n      by_var <= v3;                -- one flip-flop only\n    end if;\n  end process;\n\n  by_sig <= s3;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of signal_variable. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk    : std_logic := '0';\n  signal d      : std_logic := '0';\n  signal by_sig : std_logic;\n  signal by_var : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.signal_variable\n    port map (clk => clk, d => d, by_sig => by_sig, by_var => by_var);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"d=\" & to_string(d) & \"  by_sig=\" & to_string(by_sig) & \"  by_var=\" & to_string(by_var);\n    end procedure;\n  begin\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '0'; wait until falling_edge(clk); show;\n    d <= '1'; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-moore-101",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Moore machine for 101 in VHDL",
+  "same": "moore-101",
+  "note": "The states have names. Open the States tab to see them as a diagram.",
+  "try": "Leave out one state in the case and read the message.",
+  "viva": [
+   "Who decides which bits stand for got_10?",
+   "The synthesis tool. In VHDL you only name the states."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity moore_101 is\n  port (\n    clk, rst, x : in  std_logic;\n    found       : out std_logic\n  );\nend entity moore_101;\n\narchitecture rtl of moore_101 is\n  type state_t is (none, got_1, got_10, got_101);\n  signal state, nxt : state_t;                  -- \"next\" is a reserved word\nbegin\n  process (clk)                                 -- 1. the memory\n  begin\n    if rising_edge(clk) then\n      if rst = '1' then\n        state <= none;\n      else\n        state <= nxt;\n      end if;\n    end if;\n  end process;\n\n  process (state, x)                            -- 2. where to go\n  begin\n    case state is\n      when none    => if x = '1' then nxt <= got_1;   else nxt <= none;   end if;\n      when got_1   => if x = '1' then nxt <= got_1;   else nxt <= got_10; end if;\n      when got_10  => if x = '1' then nxt <= got_101; else nxt <= none;   end if;\n      when got_101 => if x = '1' then nxt <= got_1;   else nxt <= got_10; end if;\n    end case;\n  end process;\n\n  found <= '1' when state = got_101 else '0';   -- 3. the output: state only\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of moore_101. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk   : std_logic := '0';\n  signal rst   : std_logic := '0';\n  signal x     : std_logic := '0';\n  signal found : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.moore_101\n    port map (clk => clk, rst => rst, x => x, found => found);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  x=\" & to_string(x) & \"  found=\" & to_string(found);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-mealy-1011",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Mealy machine for 1011 in VHDL",
+  "same": "mealy-1011",
+  "note": "found looks at x too, so it can change without a clock.",
+  "try": "Make found wait for the clock.",
+  "viva": [
+   "What is the difference to a Moore machine?",
+   "The output of a Mealy machine depends on the input too. It comes one clock earlier and needs fewer states."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity mealy_1011 is\n  port (\n    clk, rst, x : in  std_logic;\n    found       : out std_logic\n  );\nend entity mealy_1011;\n\narchitecture rtl of mealy_1011 is\n  type state_t is (s0, s1, s10, s101);\n  signal state : state_t;\nbegin\n  process (clk)                       -- one process for memory and next state\n  begin\n    if rising_edge(clk) then\n      if rst = '1' then\n        state <= s0;\n      else\n        case state is\n          when s0   => if x = '1' then state <= s1;   end if;\n          when s1   => if x = '0' then state <= s10;  end if;\n          when s10  => if x = '1' then state <= s101; else state <= s0;  end if;\n          when s101 => if x = '1' then state <= s1;   else state <= s10; end if;\n        end case;\n      end if;\n    end if;\n  end process;\n\n  found <= '1' when state = s101 and x = '1' else '0';\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of mealy_1011. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk   : std_logic := '0';\n  signal rst   : std_logic := '0';\n  signal x     : std_logic := '0';\n  signal found : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.mealy_1011\n    port map (clk => clk, rst => rst, x => x, found => found);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  x=\" & to_string(x) & \"  found=\" & to_string(found);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '0'; wait until falling_edge(clk); show;\n    x <= '1'; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-traffic-light",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Traffic light in VHDL",
+  "same": "traffic-light",
+  "note": "Each colour stays for a number of clocks. Let the clock run and watch the lamps.",
+  "try": "Make green stay for eight clocks.",
+  "viva": [
+   "Why is the timer an integer range 0 to 4?",
+   "It only needs those values. The tool then makes it three bits wide."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity traffic_light is\n  port (\n    clk, rst           : in  std_logic;\n    red, yellow, green : out std_logic\n  );\nend entity traffic_light;\n\narchitecture rtl of traffic_light is\n  type colour_t is (is_red, is_green, is_yellow);\n  signal state : colour_t;\n  signal timer : integer range 0 to 4;\nbegin\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      if rst = '1' then\n        state <= is_red;\n        timer <= 0;\n      elsif timer = 0 then                      -- time is up: next colour\n        case state is\n          when is_red    => state <= is_green;  timer <= 4;\n          when is_green  => state <= is_yellow; timer <= 1;\n          when is_yellow => state <= is_red;    timer <= 3;\n        end case;\n      else\n        timer <= timer - 1;\n      end if;\n    end if;\n  end process;\n\n  red    <= '1' when state = is_red    else '0';\n  yellow <= '1' when state = is_yellow else '0';\n  green  <= '1' when state = is_green  else '0';\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of traffic_light. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk    : std_logic := '0';\n  signal rst    : std_logic := '0';\n  signal red    : std_logic;\n  signal yellow : std_logic;\n  signal green  : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.traffic_light\n    port map (clk => clk, rst => rst, red => red, yellow => yellow, green => green);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  red=\" & to_string(red) & \"  yellow=\" & to_string(yellow) & \"  green=\" & to_string(green);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    for i in 1 to 16 loop\n      wait until falling_edge(clk);\n      show;\n    end loop;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-ram",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "RAM in VHDL",
+  "same": "ram",
+  "note": "Write a value, change the address, come back and read it.",
+  "try": "Give the memory a starting value of all zeros.",
+  "viva": [
+   "How do you declare a memory in VHDL?",
+   "First an array type, then a signal of that type."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity ram16 is\n  port (\n    clk, we : in  std_logic;\n    addr    : in  std_logic_vector(3 downto 0);\n    din     : in  std_logic_vector(7 downto 0);\n    dout    : out std_logic_vector(7 downto 0)\n  );\nend entity ram16;\n\narchitecture rtl of ram16 is\n  type mem_t is array (0 to 15) of std_logic_vector(7 downto 0);\n  signal mem : mem_t;\nbegin\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      if we = '1' then\n        mem(to_integer(unsigned(addr))) <= din;\n      end if;\n      dout <= mem(to_integer(unsigned(addr)));     -- reads the OLD value\n    end if;\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of ram16. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk  : std_logic := '0';\n  signal we   : std_logic := '0';\n  signal addr : std_logic_vector(3 downto 0) := (others => '0');\n  signal din  : std_logic_vector(7 downto 0) := (others => '0');\n  signal dout : std_logic_vector(7 downto 0);\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.ram16\n    port map (clk => clk, we => we, addr => addr, din => din, dout => dout);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"we=\" & to_string(we) & \"  addr=\" & to_string(addr) & \"  din=\" & to_string(din) & \"  dout=\" & to_string(dout);\n    end procedure;\n  begin\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    we <= '1'; addr <= \"0111\"; din <= x\"CB\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= \"1000\"; din <= x\"56\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= \"1111\"; din <= x\"0A\"; wait until falling_edge(clk); show;\n    we <= '0'; addr <= \"1101\"; din <= x\"78\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= (others => '0'); din <= x\"66\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= \"0101\"; din <= x\"FC\"; wait until falling_edge(clk); show;\n    we <= '0'; addr <= (others => '0'); din <= x\"79\"; wait until falling_edge(clk); show;\n    we <= '0'; addr <= \"0111\"; din <= x\"E3\"; wait until falling_edge(clk); show;\n    we <= '0'; addr <= \"0101\"; din <= x\"91\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= \"0101\"; din <= x\"2B\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= \"1000\"; din <= x\"4A\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= \"0011\"; din <= x\"D0\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= \"0111\"; din <= x\"C0\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= \"0011\"; din <= x\"32\"; wait until falling_edge(clk); show;\n    we <= '1'; addr <= \"0001\"; din <= x\"E5\"; wait until falling_edge(clk); show;\n    we <= '0'; addr <= \"1110\"; din <= x\"66\"; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-fifo",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "FIFO in VHDL",
+  "same": "fifo",
+  "note": "Push three values and pop them. They come out in the same order.",
+  "try": "Make it eight places deep. Only DEPTH_BITS must change.",
+  "viva": [
+   "How does it know full from empty?",
+   "Both pointers have one bit more than the address. If only that bit differs, the writer is one full round ahead."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity fifo is\n  generic (DEPTH_BITS : positive := 2);\n  port (\n    clk, rst, push, pop : in  std_logic;\n    din                 : in  std_logic_vector(7 downto 0);\n    dout                : out std_logic_vector(7 downto 0);\n    empty, full         : out std_logic\n  );\nend entity fifo;\n\narchitecture rtl of fifo is\n  type mem_t is array (0 to 2**DEPTH_BITS - 1) of std_logic_vector(7 downto 0);\n  signal mem    : mem_t;\n  signal wr, rd : unsigned(DEPTH_BITS downto 0);          -- one bit extra\n  signal is_empty, is_full : boolean;\nbegin\n  is_empty <= wr = rd;\n  is_full  <= wr(DEPTH_BITS-1 downto 0) = rd(DEPTH_BITS-1 downto 0)\n              and wr(DEPTH_BITS) /= rd(DEPTH_BITS);\n\n  empty <= '1' when is_empty else '0';\n  full  <= '1' when is_full  else '0';\n  dout  <= mem(to_integer(rd(DEPTH_BITS-1 downto 0)));\n\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      if rst = '1' then\n        wr <= (others => '0');\n        rd <= (others => '0');\n      else\n        if push = '1' and not is_full then\n          mem(to_integer(wr(DEPTH_BITS-1 downto 0))) <= din;\n          wr <= wr + 1;\n        end if;\n        if pop = '1' and not is_empty then\n          rd <= rd + 1;\n        end if;\n      end if;\n    end if;\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of fifo. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk   : std_logic := '0';\n  signal rst   : std_logic := '0';\n  signal push  : std_logic := '0';\n  signal pop   : std_logic := '0';\n  signal din   : std_logic_vector(7 downto 0) := (others => '0');\n  signal dout  : std_logic_vector(7 downto 0);\n  signal empty : std_logic;\n  signal full  : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.fifo\n    port map (clk => clk, rst => rst, push => push, pop => pop, din => din, dout => dout, empty => empty, full => full);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  push=\" & to_string(push) & \"  pop=\" & to_string(pop) & \"  din=\" & to_string(din) & \"  dout=\" & to_string(dout) & \"  empty=\" & to_string(empty) & \"  full=\" & to_string(full);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    push <= '1'; pop <= '1'; din <= x\"CB\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '0'; din <= x\"56\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '1'; din <= x\"0A\"; wait until falling_edge(clk); show;\n    push <= '0'; pop <= '1'; din <= x\"78\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '0'; din <= x\"66\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '1'; din <= x\"FC\"; wait until falling_edge(clk); show;\n    push <= '0'; pop <= '0'; din <= x\"79\"; wait until falling_edge(clk); show;\n    push <= '0'; pop <= '1'; din <= x\"E3\"; wait until falling_edge(clk); show;\n    push <= '0'; pop <= '1'; din <= x\"91\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '1'; din <= x\"2B\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '0'; din <= x\"4A\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '1'; din <= x\"D0\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '1'; din <= x\"C0\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '1'; din <= x\"32\"; wait until falling_edge(clk); show;\n    push <= '1'; pop <= '1'; din <= x\"E5\"; wait until falling_edge(clk); show;\n    push <= '0'; pop <= '0'; din <= x\"66\"; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-pwm",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "PWM in VHDL",
+  "same": "pwm",
+  "note": "led is on for level out of 16 clocks.",
+  "try": "Use 8 bits for finer steps.",
+  "viva": [
+   "Why does an LED look dimmer with PWM?",
+   "It blinks faster than the eye can follow, so you only see the average."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity pwm is\n  port (\n    clk, rst : in  std_logic;\n    level    : in  std_logic_vector(3 downto 0);\n    led      : out std_logic\n  );\nend entity pwm;\n\narchitecture rtl of pwm is\n  signal count : unsigned(3 downto 0);\nbegin\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      if rst = '1' then\n        count <= (others => '0');\n      else\n        count <= count + 1;\n      end if;\n    end if;\n  end process;\n\n  led <= '1' when count < unsigned(level) else '0';\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of pwm. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk   : std_logic := '0';\n  signal rst   : std_logic := '0';\n  signal level : std_logic_vector(3 downto 0) := (others => '0');\n  signal led   : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.pwm\n    port map (clk => clk, rst => rst, level => level, led => led);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  level=\" & to_string(level) & \"  led=\" & to_string(led);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    level <= \"0111\"; wait until falling_edge(clk); show;\n    level <= \"0111\"; wait until falling_edge(clk); show;\n    level <= \"1011\"; wait until falling_edge(clk); show;\n    level <= \"1001\"; wait until falling_edge(clk); show;\n    level <= \"1000\"; wait until falling_edge(clk); show;\n    level <= \"0110\"; wait until falling_edge(clk); show;\n    level <= \"0101\"; wait until falling_edge(clk); show;\n    level <= \"1111\"; wait until falling_edge(clk); show;\n    level <= \"1010\"; wait until falling_edge(clk); show;\n    level <= (others => '0'); wait until falling_edge(clk); show;\n    level <= \"1101\"; wait until falling_edge(clk); show;\n    level <= \"1000\"; wait until falling_edge(clk); show;\n    level <= \"0111\"; wait until falling_edge(clk); show;\n    level <= (others => '0'); wait until falling_edge(clk); show;\n    level <= \"0110\"; wait until falling_edge(clk); show;\n    level <= \"1011\"; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-uart-tx",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "UART transmitter in VHDL",
+  "same": "uart-tx",
+  "note": "Set data, turn send on, press clk once and turn it off. Then let the clock run and watch tx.",
+  "try": "Send the letter A, which is 01000001. The lowest bit goes first.",
+  "viva": [
+   "Why is there a start bit?",
+   "The line rests at 1. The first 0 tells the receiver that a byte begins."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity uart_tx is\n  generic (CLOCKS_PER_BIT : positive := 2);\n  port (\n    clk, rst, send : in  std_logic;\n    data           : in  std_logic_vector(7 downto 0);\n    tx, busy       : out std_logic\n  );\nend entity uart_tx;\n\narchitecture rtl of uart_tx is\n  signal frame      : std_logic_vector(9 downto 0);\n  signal bits_left  : integer range 0 to 10;\n  signal wait_count : integer range 0 to CLOCKS_PER_BIT - 1;\nbegin\n  busy <= '1' when bits_left /= 0 else '0';\n  tx   <= frame(0) when bits_left /= 0 else '1';       -- the line rests at 1\n\n  process (clk)\n  begin\n    if rising_edge(clk) then\n      if rst = '1' then\n        frame      <= (others => '1');\n        bits_left  <= 0;\n        wait_count <= 0;\n      elsif bits_left = 0 then\n        if send = '1' then\n          frame      <= '1' & data & '0';              -- stop, data, start\n          bits_left  <= 10;\n          wait_count <= 0;\n        end if;\n      elsif wait_count = CLOCKS_PER_BIT - 1 then\n        wait_count <= 0;\n        frame      <= '1' & frame(9 downto 1);         -- next bit to the end\n        bits_left  <= bits_left - 1;\n      else\n        wait_count <= wait_count + 1;\n      end if;\n    end if;\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of uart_tx. It gives a clock, a reset if there is one, and mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal clk  : std_logic := '0';\n  signal rst  : std_logic := '0';\n  signal send : std_logic := '0';\n  signal data : std_logic_vector(7 downto 0) := (others => '0');\n  signal tx   : std_logic;\n  signal busy : std_logic;\n  signal done : boolean := false;\nbegin\n\n  dut : entity work.uart_tx\n    port map (clk => clk, rst => rst, send => send, data => data, tx => tx, busy => busy);\n\n  clk <= not clk after 5 ns when not done;     -- one clock period is 10 ns\n\n  process\n    procedure show is\n    begin\n      report \"rst=\" & to_string(rst) & \"  send=\" & to_string(send) & \"  data=\" & to_string(data) & \"  tx=\" & to_string(tx) & \"  busy=\" & to_string(busy);\n    end procedure;\n  begin\n    rst <= '1';                      -- reset on\n    wait until falling_edge(clk);       -- change inputs away from the rising edge\n    rst <= '0';                      -- reset off\n    send <= '1'; data <= x\"F7\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"B9\"; wait until falling_edge(clk); show;\n    send <= '0'; data <= x\"56\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"5F\"; wait until falling_edge(clk); show;\n    send <= '0'; data <= x\"10\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"78\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"F0\"; wait until falling_edge(clk); show;\n    send <= '0'; data <= x\"FB\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"FC\"; wait until falling_edge(clk); show;\n    send <= '0'; data <= x\"C0\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"84\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"E3\"; wait until falling_edge(clk); show;\n    send <= '0'; data <= x\"A5\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"3D\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"2B\"; wait until falling_edge(clk); show;\n    send <= '1'; data <= x\"88\"; wait until falling_edge(clk); show;\n    done <= true;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-package",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "A package with your own types and functions",
+  "note": "The package holds a type and two functions. The entity uses them like built-in ones.",
+  "try": "Add a function that counts the ones.",
+  "viva": [
+   "What is the package body for?",
+   "The package says what exists. The body holds the code of the functions."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\npackage tools is\n  type op_t is (op_add, op_sub, op_max);\n  function parity (v : std_logic_vector) return std_logic;     -- any size\n  function max (a, b : unsigned) return unsigned;\nend package tools;\n\npackage body tools is\n  function parity (v : std_logic_vector) return std_logic is\n    variable p : std_logic := '0';\n  begin\n    for i in v'range loop\n      p := p xor v(i);\n    end loop;\n    return p;\n  end function;\n\n  function max (a, b : unsigned) return unsigned is\n  begin\n    if a > b then\n      return a;\n    else\n      return b;\n    end if;\n  end function;\nend package body tools;\n\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nuse work.tools.all;                     -- now its names can be used\n\nentity mini_alu is\n  port (\n    a, b : in  unsigned(3 downto 0);\n    op   : in  op_t;                    -- a port of your own type\n    y    : out unsigned(3 downto 0);\n    odd  : out std_logic\n  );\nend entity mini_alu;\n\narchitecture rtl of mini_alu is\n  signal r : unsigned(3 downto 0);\nbegin\n  with op select\n    r <= a + b     when op_add,\n         a - b     when op_sub,\n         max(a, b) when op_max;\n\n  y   <= r;\n  odd <= parity(std_logic_vector(r));\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of mini_alu. It tries 20 mixed inputs.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nuse work.tools.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a   : unsigned(3 downto 0) := (others => '0');\n  signal b   : unsigned(3 downto 0) := (others => '0');\n  signal op  : op_t := op_add;\n  signal y   : unsigned(3 downto 0);\n  signal odd : std_logic;\nbegin\n\n  dut : entity work.mini_alu\n    port map (a => a, b => b, op => op, y => y, odd => odd);\n\n  process\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  op=\" & op_t'image(op) & \"  y=\" & to_string(y) & \"  odd=\" & to_string(odd);\n    end procedure;\n  begin\n    a <= \"0111\"; b <= \"0111\"; op <= op_max; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; op <= op_add; wait for 10 ns; show;\n    a <= \"0101\"; b <= \"1111\"; op <= op_add; wait for 10 ns; show;\n    a <= (others => '0'); b <= \"1101\"; op <= op_max; wait for 10 ns; show;\n    a <= \"0111\"; b <= (others => '0'); op <= op_max; wait for 10 ns; show;\n    a <= \"1011\"; b <= \"0101\"; op <= op_max; wait for 10 ns; show;\n    a <= \"1100\"; b <= (others => '0'); op <= op_sub; wait for 10 ns; show;\n    a <= \"0100\"; b <= \"0111\"; op <= op_sub; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0101\"; op <= op_add; wait for 10 ns; show;\n    a <= \"1101\"; b <= \"0101\"; op <= op_add; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"1000\"; op <= op_sub; wait for 10 ns; show;\n    a <= \"1001\"; b <= \"0011\"; op <= op_sub; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0111\"; op <= op_sub; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0011\"; op <= op_max; wait for 10 ns; show;\n    a <= \"0111\"; b <= \"0001\"; op <= op_sub; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"1110\"; op <= op_max; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"1101\"; op <= op_sub; wait for 10 ns; show;\n    a <= \"0001\"; b <= \"0100\"; op <= op_add; wait for 10 ns; show;\n    a <= \"0010\"; b <= \"0100\"; op <= op_max; wait for 10 ns; show;\n    a <= \"1100\"; b <= \"0101\"; op <= op_add; wait for 10 ns; show;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-testbench",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "A testbench that checks itself",
+  "note": "Press \"Run testbench\". It tries all 256 pairs and compares each answer with a plain calculation.",
+  "try": "Put a mistake into the adder, for example \"or\" for \"xor\", and run it again.",
+  "viva": [
+   "What does severity failure do?",
+   "It stops the simulation. An error is only reported and the run goes on."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity adder4 is\n  port (\n    a, b : in  std_logic_vector(3 downto 0);\n    s    : out std_logic_vector(4 downto 0)\n  );\nend entity adder4;\n\narchitecture gates of adder4 is\n  signal c : std_logic_vector(4 downto 0);\nbegin\n  c(0) <= '0';\n  bits : for i in 0 to 3 generate\n    s(i)   <= a(i) xor b(i) xor c(i);\n    c(i+1) <= (a(i) and b(i)) or (c(i) and (a(i) xor b(i)));\n  end generate;\n  s(4) <= c(4);\nend architecture gates;\n",
+  "testbench": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a, b : std_logic_vector(3 downto 0) := \"0000\";\n  signal s    : std_logic_vector(4 downto 0);\nbegin\n\n  dut : entity work.adder4 port map (a => a, b => b, s => s);\n\n  process\n    variable errors : natural := 0;\n  begin\n    for i in 0 to 15 loop\n      for j in 0 to 15 loop\n        a <= std_logic_vector(to_unsigned(i, 4));\n        b <= std_logic_vector(to_unsigned(j, 4));\n        wait for 10 ns;                                 -- let it settle\n\n        if to_integer(unsigned(s)) /= i + j then        -- what should it be?\n          errors := errors + 1;\n          report integer'image(i) & \" + \" & integer'image(j) & \" gave \"\n                 & integer'image(to_integer(unsigned(s))) severity error;\n        end if;\n      end loop;\n    end loop;\n\n    report \"256 tests, \" & integer'image(errors) & \" wrong\";\n    wait;\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-bug-latch",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Bug: the output that remembers",
+  "find": "1",
+  "note": "y should be 0 when enable is 0. Try enable 1, then 0. Find out why y stays.",
+  "try": "There are two ways to fix it: an else, or a value at the top.",
+  "viva": [
+   "When does a process without a clock make a latch?",
+   "When there is a way through it that gives the signal no value. The signal must then remember."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity gate_out is\n  port (\n    enable, d : in  std_logic;\n    y         : out std_logic\n  );\nend entity gate_out;\n\narchitecture rtl of gate_out is\nbegin\n  process (enable, d)\n  begin\n    if enable = '1' then\n      y <= d;\n    end if;\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of gate_out. It tries all 4 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal enable : std_logic := '0';\n  signal d      : std_logic := '0';\n  signal y      : std_logic;\nbegin\n\n  dut : entity work.gate_out\n    port map (enable => enable, d => d, y => y);\n\n  process\n    variable v : unsigned(1 downto 0);\n    procedure show is\n    begin\n      report \"enable=\" & to_string(enable) & \"  d=\" & to_string(d) & \"  y=\" & to_string(y);\n    end procedure;\n  begin\n    for i in 0 to 3 loop\n      v := to_unsigned(i, 2);             -- the inputs are the bits of i\n      enable <= v(1);\n      d <= v(0);\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "v-bug-list",
+  "group": "VHDL: clocks, states and testbenches",
+  "name": "Bug: the forgotten signal",
+  "find": "1",
+  "note": "y should always be a and b. Set a to 1 first, then b. Then set b to 0. What happens?",
+  "try": "Fix it with process (all).",
+  "viva": [
+   "Does the real chip have this bug?",
+   "No. Synthesis builds an AND gate anyway. So simulation and chip differ, and that is what makes it dangerous."
+  ],
+  "lang": "vhdl",
+  "design": "library ieee;\nuse ieee.std_logic_1164.all;\nentity and2 is\n  port (\n    a, b : in  std_logic;\n    y    : out std_logic\n  );\nend entity and2;\n\narchitecture rtl of and2 is\nbegin\n  process (a)\n  begin\n    y <= a and b;\n  end process;\nend architecture rtl;\n",
+  "testbench": "-- Made from the ports of and2. It tries all 4 input combinations.\n-- It shows what the design does. It can't know what is right, so check the answers yourself.\nlibrary ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity tb is\nend entity tb;\n\narchitecture sim of tb is\n  signal a : std_logic := '0';\n  signal b : std_logic := '0';\n  signal y : std_logic;\nbegin\n\n  dut : entity work.and2\n    port map (a => a, b => b, y => y);\n\n  process\n    variable v : unsigned(1 downto 0);\n    procedure show is\n    begin\n      report \"a=\" & to_string(a) & \"  b=\" & to_string(b) & \"  y=\" & to_string(y);\n    end procedure;\n  begin\n    for i in 0 to 3 loop\n      v := to_unsigned(i, 2);             -- the inputs are the bits of i\n      a <= v(1);\n      b <= v(0);\n      wait for 10 ns;\n      show;\n    end loop;\n    wait;                                  -- stop here for ever\n  end process;\n\nend architecture sim;\n"
+ },
+ {
+  "id": "s-hello",
+  "group": "SystemVerilog",
+  "name": "Hello, SystemVerilog",
+  "note": "Text, a loop and a first check. Press \"Run testbench\".",
+  "try": "Change the 10 in the assert to 11 and run it again.",
+  "viva": [
+   "Is SystemVerilog a different language from Verilog?",
+   "No, it is Verilog with many additions. Every Verilog design is also SystemVerilog."
+  ],
+  "lang": "sv",
+  "design": "// SystemVerilog is Verilog plus better types and checks.\nmodule hello;\n\n  int total;                                  // a plain integer, starts at 0\n\n  initial begin\n    $display(\"Hello, SystemVerilog!\");\n\n    for (int i = 1; i <= 4; i++)              // i++ works, and i lives in the loop\n      total += i;                             // short for total = total + i\n\n    $display(\"1 + 2 + 3 + 4 = %0d\", total);\n    assert (total == 10)                      // a check in one line\n      else $error(\"That is not right\");\n    $finish;\n  end\n\nendmodule\n",
+  "testbench": ""
+ },
+ {
+  "id": "s-logic",
+  "group": "SystemVerilog",
+  "name": "One type for everything: logic",
+  "same": "three-styles",
+  "note": "The three styles again. In SystemVerilog all three outputs are simply \"logic\".",
+  "try": "Drive y_gate from two places and see what happens.",
+  "viva": [
+   "Do you still need wire?",
+   "Only when several sources drive one line, as on a bus. \"logic\" allows one source."
+  ],
+  "lang": "sv",
+  "design": "module three_styles (\n  input  logic a, b, c,\n  output logic y_gate,           // no \"wire\" or \"reg\" to choose\n  output logic y_flow,\n  output logic y_behave\n);\n\n  // 1. gates\n  logic ab;\n  and g1 (ab, a, b);\n  or  g2 (y_gate, ab, c);\n\n  // 2. a formula\n  assign y_flow = (a & b) | c;\n\n  // 3. a process\n  always_comb                    // no list to forget\n    if (c)\n      y_behave = 1;\n    else\n      y_behave = a & b;\n\nendmodule\n",
+  "testbench": "// Made from the ports of three_styles. It tries all 8 input combinations.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  a;\n  reg  b;\n  reg  c;\n  wire y_gate;\n  wire y_flow;\n  wire y_behave;\n  integer i;\n\n  three_styles dut (\n    .a       (a),\n    .b       (b),\n    .c       (c),\n    .y_gate  (y_gate),\n    .y_flow  (y_flow),\n    .y_behave(y_behave)\n  );\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  a=%b b=%b c=%b y_gate=%b y_flow=%b y_behave=%b\", $time, a, b, c, y_gate, y_flow, y_behave);\n    for (i = 0; i < 8; i = i + 1) begin\n      {a, b, c} = i;\n      #10;\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-mux4",
+  "group": "SystemVerilog",
+  "name": "Multiplexer with always_comb and unique case",
+  "same": "mux4",
+  "note": "always_comb finds its inputs by itself, and it warns when a latch would appear.",
+  "try": "Remove one line of the case and read the check.",
+  "viva": [
+   "What does \"unique\" promise?",
+   "That exactly one choice fits. Tools can then build a simpler circuit, and warn when the promise is broken."
+  ],
+  "lang": "sv",
+  "design": "module mux4 (\n  input  logic [3:0] d,\n  input  logic [1:0] sel,\n  output logic       y\n);\n\n  always_comb\n    unique case (sel)            // exactly one of these is true\n      2'd0: y = d[0];\n      2'd1: y = d[1];\n      2'd2: y = d[2];\n      2'd3: y = d[3];\n    endcase\n\nendmodule\n",
+  "testbench": "// Made from the ports of mux4. It tries all 64 input combinations.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  [3:0] d;\n  reg  [1:0] sel;\n  wire y;\n  integer i;\n\n  mux4 dut (\n    .d  (d),\n    .sel(sel),\n    .y  (y)\n  );\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  d=%0d sel=%0d y=%b\", $time, d, sel, y);\n    for (i = 0; i < 64; i = i + 1) begin\n      {d, sel} = i;\n      #10;\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-priority-encoder",
+  "group": "SystemVerilog",
+  "name": "Priority encoder with inside",
+  "same": "priority-encoder",
+  "note": "\"inside\" asks if a value is in a list or a range.",
+  "try": "Write it with a for loop that runs from 0 to 3.",
+  "viva": [
+   "What does x inside {[8:15]} mean?",
+   "It is true when x is 8 to 15."
+  ],
+  "lang": "sv",
+  "design": "module priority_encoder (\n  input  logic [3:0] request,\n  output logic [1:0] number,\n  output logic       valid\n);\n\n  always_comb begin\n    valid = (request != 0);\n\n    if      (request inside {[8:15]}) number = 3;     // bit 3 is set\n    else if (request inside {[4:7]})  number = 2;\n    else if (request inside {2, 3})   number = 1;\n    else                              number = 0;\n  end\n\nendmodule\n",
+  "testbench": "// Made from the ports of priority_encoder. It tries all 16 input combinations.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  [3:0] request;\n  wire [1:0] number;\n  wire valid;\n  integer i;\n\n  priority_encoder dut (\n    .request(request),\n    .number (number),\n    .valid  (valid)\n  );\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  request=%0d number=%0d valid=%b\", $time, request, number, valid);\n    for (i = 0; i < 16; i = i + 1) begin\n      {request} = i;\n      #10;\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-dff-enable",
+  "group": "SystemVerilog",
+  "name": "Flip-flop with always_ff",
+  "same": "dff-enable",
+  "note": "always_ff says: this must become flip-flops.",
+  "try": "Use = instead of <= and read the check.",
+  "viva": [
+   "What is the use of always_ff if always works too?",
+   "It tells the tool what you want. If the code can't be a flip-flop, you get a message and not a surprise."
+  ],
+  "lang": "sv",
+  "design": "module dff_enable (\n  input  logic clk, rst,\n  input  logic en,\n  input  logic d,\n  output logic q\n);\n\n  always_ff @(posedge clk)\n    if (rst)\n      q <= '0;                   // '0 = all bits 0, whatever the size\n    else if (en)\n      q <= d;\n\nendmodule\n",
+  "testbench": "// Made from the ports of dff_enable. It gives a clock, a reset if there is one, and random inputs.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  clk;\n  reg  rst;\n  reg  en;\n  reg  d;\n  wire q;\n  integer i;\n\n  dff_enable dut (\n    .clk(clk),\n    .rst(rst),\n    .en (en),\n    .d  (d),\n    .q  (q)\n  );\n\n  initial clk = 0;\n  always #5 clk = ~clk;          // one clock period is 10\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  rst=%b en=%b d=%b q=%b\", $time, rst, en, d, q);\n    en = 0;\n    d = 0;\n    rst = 1;            // reset on\n    repeat (2) @(negedge clk);   // change inputs away from the rising edge\n    rst = 0;            // reset off\n    for (i = 0; i < 24; i = i + 1) begin\n      en = $random;\n      d = $random;\n      @(negedge clk);\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-moore-101",
+  "group": "SystemVerilog",
+  "name": "State machine with enum",
+  "same": "moore-101",
+  "note": "The states are names, not numbers. The wave shows the names too. Open the States tab.",
+  "try": "Print the state in the testbench with state.name().",
+  "viva": [
+   "What is better about enum than localparam?",
+   "Only the listed names can be used, and tools show the names instead of numbers."
+  ],
+  "lang": "sv",
+  "design": "module moore_101 (\n  input  logic clk, rst,\n  input  logic x,\n  output logic found\n);\n\n  typedef enum logic [1:0] {NONE, GOT_1, GOT_10, GOT_101} state_t;\n  state_t state, next;\n\n  always_ff @(posedge clk)\n    if (rst) state <= NONE;\n    else     state <= next;\n\n  always_comb\n    unique case (state)\n      NONE:    next = x ? GOT_1   : NONE;\n      GOT_1:   next = x ? GOT_1   : GOT_10;\n      GOT_10:  next = x ? GOT_101 : NONE;\n      GOT_101: next = x ? GOT_1   : GOT_10;\n    endcase\n\n  assign found = (state == GOT_101);\n\nendmodule\n",
+  "testbench": "// Made from the ports of moore_101. It gives a clock, a reset if there is one, and random inputs.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  clk;\n  reg  rst;\n  reg  x;\n  wire found;\n  integer i;\n\n  moore_101 dut (\n    .clk  (clk),\n    .rst  (rst),\n    .x    (x),\n    .found(found)\n  );\n\n  initial clk = 0;\n  always #5 clk = ~clk;          // one clock period is 10\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  rst=%b x=%b found=%b\", $time, rst, x, found);\n    x = 0;\n    rst = 1;            // reset on\n    repeat (2) @(negedge clk);   // change inputs away from the rising edge\n    rst = 0;            // reset off\n    for (i = 0; i < 24; i = i + 1) begin\n      x = $random;\n      @(negedge clk);\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-traffic-light",
+  "group": "SystemVerilog",
+  "name": "Traffic light with enum",
+  "same": "traffic-light",
+  "note": "The time for each colour is given by a function, so it stands in one place.",
+  "try": "Add a state for red and yellow together, as in many countries.",
+  "viva": [
+   "Why \"automatic\"?",
+   "Each call gets its own variables, as in C. Without it they would be shared by all calls."
+  ],
+  "lang": "sv",
+  "design": "module traffic_light (\n  input  logic clk, rst,\n  output logic red, yellow, green\n);\n\n  typedef enum logic [1:0] {RED, GREEN, YELLOW} colour_t;\n  colour_t    state;\n  logic [2:0] timer;\n\n  // how long a colour lasts, minus one clock\n  function automatic logic [2:0] stay (input colour_t c);\n    case (c)\n      GREEN:   return 4;\n      YELLOW:  return 1;\n      default: return 3;\n    endcase\n  endfunction\n\n  function automatic colour_t after (input colour_t c);\n    case (c)\n      RED:     return GREEN;\n      GREEN:   return YELLOW;\n      default: return RED;\n    endcase\n  endfunction\n\n  always_ff @(posedge clk)\n    if (rst) begin\n      state <= RED;\n      timer <= 0;\n    end else if (timer == 0) begin\n      state <= after(state);\n      timer <= stay(after(state));\n    end else\n      timer <= timer - 1;\n\n  assign red    = (state == RED);\n  assign yellow = (state == YELLOW);\n  assign green  = (state == GREEN);\n\nendmodule\n",
+  "testbench": "// Made from the ports of traffic_light. It gives a clock, a reset if there is one, and random inputs.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  clk;\n  reg  rst;\n  wire red;\n  wire yellow;\n  wire green;\n\n  traffic_light dut (\n    .clk   (clk),\n    .rst   (rst),\n    .red   (red),\n    .yellow(yellow),\n    .green (green)\n  );\n\n  initial clk = 0;\n  always #5 clk = ~clk;          // one clock period is 10\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  rst=%b red=%b yellow=%b green=%b\", $time, rst, red, yellow, green);\n    rst = 1;            // reset on\n    repeat (2) @(negedge clk);   // change inputs away from the rising edge\n    rst = 0;            // reset off\n    repeat (24) @(negedge clk);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-struct",
+  "group": "SystemVerilog",
+  "name": "Struct: signals that belong together",
+  "note": "The packet is one signal with three named parts. Watch how all bits lie in one row.",
+  "try": "Add a parity bit to the struct.",
+  "viva": [
+   "What does \"packed\" mean?",
+   "The fields lie next to each other as one vector, so the struct can go through ports and be cut like bits."
+  ],
+  "lang": "sv",
+  "design": "module unpacker (\n  input  logic [11:0] raw,           // 12 bits as they come in\n  output logic        valid,\n  output logic [2:0]  address,\n  output logic [7:0]  data,\n  output logic [11:0] answer\n);\n\n  typedef struct packed {\n    logic       valid;               // bit 11\n    logic [2:0] address;             // bits 10 to 8\n    logic [7:0] data;                // bits 7 to 0\n  } packet_t;\n\n  packet_t p, q;\n\n  assign p = raw;                    // the same bits, now with names\n  assign valid   = p.valid;\n  assign address = p.address;\n  assign data    = p.data;\n\n  always_comb begin\n    q      = p;                      // copy the whole packet\n    q.data = p.data + 1;             // and change one part\n  end\n  assign answer = q;\n\nendmodule\n",
+  "testbench": "// Made from the ports of unpacker. It tries 40 random inputs.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  [11:0] raw;\n  wire valid;\n  wire [2:0] address;\n  wire [7:0] data;\n  wire [11:0] answer;\n  integer i;\n\n  unpacker dut (\n    .raw    (raw),\n    .valid  (valid),\n    .address(address),\n    .data   (data),\n    .answer (answer)\n  );\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  raw=%0d valid=%b address=%0d data=%0d answer=%0d\", $time, raw, valid, address, data, answer);\n    raw = 0;\n    for (i = 0; i < 40; i = i + 1) begin\n      raw = $random;\n      #10;\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-package",
+  "group": "SystemVerilog",
+  "name": "Package: share types between modules",
+  "note": "The names in the package are used by the design and by the testbench.",
+  "try": "Add an operation MIN.",
+  "viva": [
+   "What does \"import alu_pkg::*;\" do?",
+   "It makes all names of the package usable here. alu_pkg::ADD would use just one."
+  ],
+  "lang": "sv",
+  "design": "package alu_pkg;\n  typedef enum logic [1:0] {ADD, SUB, MAX, XOR2} op_t;\n\n  function automatic logic [7:0] max (input logic [7:0] a, b);\n    return a > b ? a : b;\n  endfunction\nendpackage\n\nimport alu_pkg::*;\n\nmodule alu8 (\n  input  op_t        op,             // a port of an enum type\n  input  logic [7:0] a, b,\n  output logic [7:0] y\n);\n\n  always_comb\n    unique case (op)\n      ADD:  y = a + b;\n      SUB:  y = a - b;\n      MAX:  y = max(a, b);\n      XOR2: y = a ^ b;\n    endcase\n\nendmodule\n",
+  "testbench": "module tb;\n  import alu_pkg::*;\n\n  op_t        op;\n  logic [7:0] a = 200, b = 60, y;\n\n  alu8 dut (.*);                     // connect all ports with the same names\n\n  initial begin\n    for (int i = 0; i < 4; i++) begin\n      op = op_t'(i);                 // turn a number into the enum\n      #10 $display(\"%s: %0d and %0d give %0d\", op.name(), a, b, y);\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-interface",
+  "group": "SystemVerilog",
+  "name": "Interface: a bundle of wires",
+  "note": "The bus is one connection between the two modules. The modports say who may drive what.",
+  "try": "Let the receiver change data and read the message.",
+  "viva": [
+   "What problem does an interface solve?",
+   "Without it, every wire of a bus must be written in every module it passes. With it, there is one name."
+  ],
+  "lang": "sv",
+  "design": "interface stream_if (input logic clk);\n  logic [7:0] data;\n  logic       valid, ready;\n\n  modport source (input clk, ready, output data, valid);   // the sender's view\n  modport sink   (input clk, data, valid, output ready);   // the receiver's view\nendinterface\n\nmodule sender (stream_if.source s, input logic rst);\n  always_ff @(posedge s.clk)\n    if (rst) begin\n      s.data  <= 0;\n      s.valid <= 0;\n    end else begin\n      s.valid <= 1;\n      if (s.valid && s.ready)            // taken: send the next one\n        s.data <= s.data + 1;\n    end\nendmodule\n\nmodule receiver (stream_if.sink s, input logic rst, stall, output logic [7:0] sum);\n  assign s.ready = !stall;\n  always_ff @(posedge s.clk)\n    if (rst)                       sum <= 0;\n    else if (s.valid && s.ready)   sum <= sum + s.data;\nendmodule\n\nmodule link (input logic clk, rst, stall, output logic [7:0] sum);\n  stream_if bus (clk);                   // the bundle\n  sender   tx (.s(bus), .rst);\n  receiver rx (.s(bus), .rst, .stall, .sum);\nendmodule\n",
+  "testbench": "// Made from the ports of link. It gives a clock, a reset if there is one, and random inputs.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  clk;\n  reg  rst;\n  reg  stall;\n  wire [7:0] sum;\n  integer i;\n\n  link dut (\n    .clk  (clk),\n    .rst  (rst),\n    .stall(stall),\n    .sum  (sum)\n  );\n\n  initial clk = 0;\n  always #5 clk = ~clk;          // one clock period is 10\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  rst=%b stall=%b sum=%0d\", $time, rst, stall, sum);\n    stall = 0;\n    rst = 1;            // reset on\n    repeat (2) @(negedge clk);   // change inputs away from the rising edge\n    rst = 0;            // reset off\n    for (i = 0; i < 24; i = i + 1) begin\n      stall = $random;\n      @(negedge clk);\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-ram",
+  "group": "SystemVerilog",
+  "name": "RAM with a parameter and $clog2",
+  "note": "The address gets as wide as the depth needs.",
+  "try": "Set DEPTH to 6 and look at the size of addr.",
+  "viva": [
+   "What does $clog2(DEPTH) give?",
+   "How many bits are needed to count DEPTH places. For 8 it is 3."
+  ],
+  "lang": "sv",
+  "design": "module ram #(\n  parameter int DEPTH = 8,\n  parameter int WIDTH = 8,\n  localparam int AW = $clog2(DEPTH)\n)(\n  input  logic             clk, we,\n  input  logic [AW-1:0]    addr,\n  input  logic [WIDTH-1:0] din,\n  output logic [WIDTH-1:0] dout\n);\n\n  logic [WIDTH-1:0] mem [DEPTH];         // the same as [0:DEPTH-1]\n\n  initial foreach (mem[i]) mem[i] = i * 3;   // starting values\n\n  always_ff @(posedge clk) begin\n    if (we)\n      mem[addr] <= din;\n    dout <= mem[addr];\n  end\n\nendmodule\n",
+  "testbench": "// Made from the ports of ram. It gives a clock, a reset if there is one, and random inputs.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  clk;\n  reg  we;\n  reg  [2:0] addr;\n  reg  [7:0] din;\n  wire [7:0] dout;\n  integer i;\n\n  ram dut (\n    .clk (clk),\n    .we  (we),\n    .addr(addr),\n    .din (din),\n    .dout(dout)\n  );\n\n  initial clk = 0;\n  always #5 clk = ~clk;          // one clock period is 10\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  we=%b addr=%0d din=%0d dout=%0d\", $time, we, addr, din, dout);\n    we = 0;\n    addr = 0;\n    din = 0;\n    repeat (2) @(negedge clk);   // change inputs away from the rising edge\n    for (i = 0; i < 24; i = i + 1) begin\n      we = $random;\n      addr = $random;\n      din = $random;\n      @(negedge clk);\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-arrays",
+  "group": "SystemVerilog",
+  "name": "Packed and unpacked arrays",
+  "note": "Press \"Run testbench\" and compare the printout with the code.",
+  "try": "Print the array backwards.",
+  "viva": [
+   "What is the difference between logic [3:0][7:0] a and logic [7:0] b [4]?",
+   "a is one 32-bit row that can be cut into bytes. b is four separate bytes, like a memory."
+  ],
+  "lang": "sv",
+  "design": "module arrays;\n\n  logic [3:0][7:0] word;                       // packed: 4 bytes in one row\n  logic [7:0]      list [4];                   // unpacked: 4 bytes\n  int              grid [2][3];                // two rows, three columns\n  int              sum;\n\n  initial begin\n    word    = 32'h11_22_33_44;\n    word[1] = 8'hFF;                           // change one byte\n    $display(\"word = %h, top byte = %h\", word, word[3]);\n\n    list = '{10, 20, 30, 40};                  // fill all places at once\n    foreach (list[i]) sum += list[i];\n    $display(\"sum of list = %0d\", sum);\n\n    list = '{default: 7};                      // the same value everywhere\n    $display(\"list[2] = %0d\", list[2]);\n\n    foreach (grid[r, c]) grid[r][c] = 10 * r + c;\n    $display(\"grid[1][2] = %0d\", grid[1][2]);\n    $finish;\n  end\n\nendmodule\n",
+  "testbench": ""
+ },
+ {
+  "id": "s-fifo",
+  "group": "SystemVerilog",
+  "name": "FIFO with assertions",
+  "same": "fifo",
+  "note": "Three rules are watched all the time. Run the testbench: no rule is broken.",
+  "try": "Remove \"&& !full\" from the first if. Then run it and see which rule complains.",
+  "viva": [
+   "What is the difference between an assert in a block and assert property?",
+   "The first checks once, when the line runs. The second watches a rule at every clock, also over several clocks."
+  ],
+  "lang": "sv",
+  "design": "module fifo (\n  input  logic       clk, rst,\n  input  logic       push, pop,\n  input  logic [7:0] din,\n  output logic [7:0] dout,\n  output logic       empty, full\n);\n\n  logic [7:0] mem [4];\n  logic [2:0] wr, rd;                    // one bit more than the address\n\n  assign empty = (wr == rd);\n  assign full  = (wr[1:0] == rd[1:0]) && (wr[2] != rd[2]);\n  assign dout  = mem[rd[1:0]];\n\n  always_ff @(posedge clk)\n    if (rst) begin\n      wr <= '0;\n      rd <= '0;\n    end else begin\n      if (push && !full) begin\n        mem[wr[1:0]] <= din;\n        wr <= wr + 1;\n      end\n      if (pop && !empty)\n        rd <= rd + 1;\n    end\n\n  // Rules. a |=> b means: if a is true now, b must be true at the next clock.\n  never_both: assert property (@(posedge clk) disable iff (rst) !(empty && full));\n  push_full:  assert property (@(posedge clk) disable iff (rst) full && push |=> $stable(wr));\n  pop_empty:  assert property (@(posedge clk) disable iff (rst) empty && pop |=> $stable(rd));\n\nendmodule\n",
+  "testbench": "module tb;\n  logic clk = 0, rst = 1, push = 0, pop = 0, empty, full;\n  logic [7:0] din = 0, dout;\n\n  fifo dut (.*);\n  always #5 clk = ~clk;\n\n  task automatic step (input logic p, q, input logic [7:0] v);\n    push = p; pop = q; din = v;\n    @(negedge clk);\n    $display(\"push=%b pop=%b din=%0d  empty=%b full=%b\", p, q, v, empty, full);\n  endtask\n\n  initial begin\n    @(negedge clk) rst = 0;\n    for (int i = 1; i <= 5; i++) step(1, 0, i * 10);    // one more than fits\n    repeat (5) step(0, 1, 0);                           // one more than is there\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-handshake",
+  "group": "SystemVerilog",
+  "name": "Assertions over time",
+  "note": "The rule: after req, ack must come within 1 to 3 clocks. Run it: the second request breaks the rule.",
+  "try": "Change ##[1:3] to ##[1:5]. Now the rule holds.",
+  "viva": [
+   "How do you read req |-> ##[1:3] ack?",
+   "If req is true now, then ack must be true one, two or three clocks later."
+  ],
+  "lang": "sv",
+  "design": "module handshake (\n  input  logic       clk, rst,\n  input  logic       req,\n  input  logic [2:0] delay,              // how long the answer takes\n  output logic       ack\n);\n\n  logic [2:0] left;\n\n  always_ff @(posedge clk)\n    if (rst) begin\n      left <= 0;\n      ack  <= 0;\n    end else begin\n      ack <= (left == 1);\n      if (req && left == 0) left <= delay;\n      else if (left != 0)   left <= left - 1;\n    end\n\n  in_time: assert property (\n    @(posedge clk) disable iff (rst) $rose(req) |-> ##[1:3] ack\n  );\n\n  short_ack: assert property (@(posedge clk) disable iff (rst) ack |=> !ack);\n\nendmodule\n",
+  "testbench": "module tb;\n  logic clk = 0, rst = 1, req = 0, ack;\n  logic [2:0] delay = 2;\n\n  handshake dut (.*);\n  always #5 clk = ~clk;\n\n  task automatic ask (input logic [2:0] d);\n    delay = d; req = 1;\n    @(negedge clk) req = 0;\n    repeat (6) @(negedge clk);\n    $display(\"asked with delay %0d\", d);\n  endtask\n\n  initial begin\n    @(negedge clk) rst = 0;\n    ask(2);                              // answers in time\n    ask(4);                              // too late\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "s-random-test",
+  "group": "SystemVerilog",
+  "name": "Random test with a reference model",
+  "note": "200 random additions are compared with the + of the language.",
+  "try": "Put a mistake into the adder and see how soon it is found.",
+  "viva": [
+   "Why use random values?",
+   "A person tests what comes to mind. Random values also find the cases nobody thought of."
+  ],
+  "lang": "sv",
+  "design": "module adder8 (\n  input  logic [7:0] a, b,\n  output logic [8:0] sum\n);\n\n  logic [8:0] c;                         // the carries\n\n  assign c[0] = 1'b0;\n  for (genvar i = 0; i < 8; i++) begin : bits\n    assign sum[i] = a[i] ^ b[i] ^ c[i];\n    assign c[i+1] = (a[i] & b[i]) | (c[i] & (a[i] ^ b[i]));\n  end\n  assign sum[8] = c[8];\n\nendmodule\n",
+  "testbench": "module tb;\n  logic [7:0] a, b;\n  logic [8:0] sum;\n  int         good, bad;\n\n  adder8 dut (.*);\n\n  initial begin\n    repeat (200) begin\n      a = $urandom_range(255);\n      b = $urandom_range(255);\n      #10;\n      assert (sum == a + b) good++;\n      else begin\n        bad++;\n        $display(\"%0d + %0d gave %0d\", a, b, sum);\n      end\n    end\n  end\n\n  final                                  // runs once, at the very end\n    $display(\"%0d right, %0d wrong\", good, bad);\nendmodule\n"
+ },
+ {
+  "id": "s-bug-latch",
+  "group": "SystemVerilog",
+  "name": "Bug: always_comb with a hole",
+  "find": "1",
+  "note": "The check knows what is wrong, because always_comb must not remember. Find the missing case.",
+  "try": "Fix it in two ways: with a default, or with a value at the top.",
+  "viva": [
+   "Why does always_comb help here?",
+   "It promises that there is no memory. A tool can then report the latch instead of building it."
+  ],
+  "lang": "sv",
+  "design": "module pick (\n  input  logic [1:0] sel,\n  input  logic       a, b, c,\n  output logic       y\n);\n\n  always_comb\n    case (sel)\n      2'd0: y = a;\n      2'd1: y = b;\n      2'd2: y = c;\n    endcase\n\nendmodule\n",
+  "testbench": "// Made from the ports of pick. It tries all 32 input combinations.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  [1:0] sel;\n  reg  a;\n  reg  b;\n  reg  c;\n  wire y;\n  integer i;\n\n  pick dut (\n    .sel(sel),\n    .a  (a),\n    .b  (b),\n    .c  (c),\n    .y  (y)\n  );\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  sel=%0d a=%b b=%b c=%b y=%b\", $time, sel, a, b, c, y);\n    for (i = 0; i < 32; i = i + 1) begin\n      {sel, a, b, c} = i;\n      #10;\n    end\n    $finish;\n  end\nendmodule\n"
  }
 ];

@@ -18,7 +18,7 @@ import { TEACHERS, FORM_JS } from './teacherPages.js';
 
 const CLIENT = 'ca-pub-5748273843361979';
 const TOOLS = [
-  { id: 'regwire', name: 'RegWire', subject: 'Verilog tutorial', data: 'programs.js', list: 'Verilog tutorial and commented programs', what: 'Verilog programs', button: 'Lab' },
+  { id: 'regwire', name: 'RegWire', subject: 'Verilog and VHDL tutorial', data: 'programs.js', list: 'Verilog, SystemVerilog and VHDL: tutorial and programs', what: 'Verilog, SystemVerilog and VHDL programs', button: 'Lab' },
   { id: 'busstop', name: 'BusStop', subject: 'Computer organization, 8085 and 8086', data: 'programs.js', extra: 'lessons.js', list: 'Computer organization tutorial, 8086 and 8085 programs', what: 'assembly programs', extraName: 'Calculators with steps', hash: 'machine-' },
   { id: 'patchcord', name: 'PatchCord', subject: 'Computer networks and cyber security tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Computer networks and cyber security: tutorial and labs', what: 'networking labs', extraName: 'Calculators with steps', hash: 'machine-' },
   { id: 'probetip', name: 'ProbeTip', subject: 'Electronics tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Circuits, signals and control: tutorial and labs', what: 'circuit labs', extraName: 'Calculators with steps', hash: 'prac-' },
@@ -102,7 +102,9 @@ const KEYWORDS = {
 };
 KEYWORDS.lockstep = /\b(break|case|char|const|continue|default|do|double|else|enum|float|for|if|int|long|return|short|sizeof|static|struct|switch|typedef|unsigned|void|volatile|while|pid_t|size_t|ssize_t|FILE|DIR|sem_t|pthread_t|pthread_mutex_t)\b/g;
 KEYWORDS.shell = /\b(if|then|else|elif|fi|for|in|do|done|while|case|esac|read|echo|break)\b/g;
-const COMMENT = { lockstep: '//', shell: '#', regwire: '//', busstop: ';', patchcord: '!', rowcall: '--' };
+KEYWORDS.vhdl = /\b(library|use|entity|architecture|is|of|begin|end|port|generic|map|in|out|inout|signal|variable|constant|type|subtype|array|record|process|if|then|else|elsif|case|when|others|for|while|loop|generate|function|procedure|return|package|body|component|downto|to|and|or|xor|nand|nor|xnor|not|mod|rem|wait|until|after|report|assert|severity|with|select|range|null|all|work)\b/g;
+KEYWORDS.sv = new RegExp(KEYWORDS.regwire.source.replace('module|', 'module|logic|always_ff|always_comb|typedef|enum|struct|packed|interface|endinterface|modport|package|endpackage|import|int|unique|foreach|assert|property|disable|iff|automatic|return|inside|final|'), 'g');
+const COMMENT = { vhdl: '--', sv: '//', lockstep: '//', shell: '#', regwire: '//', busstop: ';', patchcord: '!', rowcall: '--' };
 const code = (t, src) => `<pre>${src.replace(/\s+$/, '').split('\n').map((l) => { const i = l.indexOf(COMMENT[t]); const a = esc(i < 0 ? l : l.slice(0, i)).replace(KEYWORDS[t], (m, x, y) => (typeof y === 'string' ? `${x}<b>${y}</b>` : `<b>${m}</b>`)); return a + (i < 0 ? '' : `<i>${esc(l.slice(i))}</i>`); }).join('\n')}</pre>`;
 const cell = (v) => (v === null ? 'NULL' : esc(v));
 /** What a query gives, as it was calculated when the exercises were built. */
@@ -120,7 +122,7 @@ function programPage(t, page, pages, labs, extra) {
     if (t.id === 'tapehead') return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p><strong>Question:</strong> ${esc(p.task)}</p>${p.svg ? `<div class="pic">${p.svg}</div><h3>As text</h3>` : `<h3>${esc(p.kind)}</h3>`}<pre>${esc(p.code)}</pre>${p.out ? `<h3>${/->/.test(p.out) ? 'Input and output' : 'Test strings'}</h3><pre>${esc(p.out)}</pre>` : ''}<p><strong>The idea:</strong> ${esc(p.hint)}</p><p><a class="runit" href="../#run-${esc(p.id)}">Try it yourself in TapeHead</a></p>`;
     const asked = t.id === 'rowcall' && p.id.startsWith('iv-'), q = asked ? p.iv.follow : Array.isArray(p.viva[0]) ? p.viva : [p.viva];
     const body = t.id === 'rowcall' ? `${p.start ? `<p>The query with the mistake:</p>${code(t.id, p.start)}<p>Repaired:</p>` : ''}${code(t.id, p.answer)}${result(p.out)}${p.iv ? `${p.iv.ways.map((w) => `<p>Another way:</p>${code(t.id, w)}`).join('')}${p.iv.trap && !p.start ? `<h3>The usual mistake</h3>${code(t.id, p.iv.trap)}<p>${esc(p.iv.why)}</p>` : ''}` : ''}`
-      : t.id === 'regwire' ? `${code(t.id, p.design)}${p.testbench ? `<h3>Testbench</h3>${code(t.id, p.testbench)}` : ''}`
+      : t.id === 'regwire' ? `${code(p.lang || t.id, p.design)}${p.testbench ? `<h3>Testbench</h3>${code(p.lang || t.id, p.testbench)}` : ''}`
       : t.id === 'busstop' ? `${code(t.id, p.code)}${p.expect ? `<p><strong>Result:</strong> <code>${esc(p.expect)}</code></p>` : ''}`
         : `${p.blocks.map((b) => `<h3>${esc(b.d)}</h3>${code(t.id, b.lines.join('\n'))}`).join('')}${checks(p.tests).length ? `<p><strong>Check:</strong> ${esc([...new Set(checks(p.tests))].join('. '))}.</p>` : ''}`;
     return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p>${esc(p.note)}</p><p><a href="../#run-${esc(p.id)}">Run it in ${t.name}</a></p>${body}${asked ? '<h3>What they ask next</h3>' : `<p><strong>Try:</strong> ${esc(p.try)}</p>`}${q.map(([a, b]) => `<p><strong>${esc(a)}</strong> ${esc(b)}</p>`).join('')}`;

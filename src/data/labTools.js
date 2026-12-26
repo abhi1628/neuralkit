@@ -4,7 +4,7 @@ const count = (id) => `${N[id].labs} ${['casetrail', 'rowcall', 'pullthread'].in
 // The nine virtual labs in public/. Used on the home page, the lab hub and in scripts/prerender.js.
 export const LAB_TOOLS = [
   { id: 'probetip', name: 'ProbeTip', subject: 'Circuits and electronics', desc: 'Touch any wire to see why its voltage is what it is. Multimeter, oscilloscope, real part numbers, sensors, and a board to draw, print and etch.', count: count('probetip') },
-  { id: 'regwire', name: 'RegWire', subject: 'Verilog and digital design', desc: 'Your code becomes a board with switches and lamps. Click any value to see the line behind it.', count: count('regwire') },
+  { id: 'regwire', name: 'RegWire', subject: 'Verilog, SystemVerilog and VHDL', desc: 'Your code becomes a board with switches and lamps. Click any value to see the line behind it.', count: count('regwire') },
   { id: 'busstop', name: 'BusStop', subject: 'Computer organization, 8085 and 8086', desc: 'Watch every value travel on the bus. Solve Booth, cache and pipeline numericals step by step.', count: count('busstop') },
   { id: 'patchcord', name: 'PatchCord', subject: 'Networks and cyber security', desc: 'Type Cisco IOS-style commands, follow every packet, find out why a ping failed, and see attacks work and fail.', count: count('patchcord') },
   { id: 'casetrail', name: 'CaseTrail', subject: 'Process mining', desc: 'Open a CSV and see the process as a metro map. Find delays, repeats and skipped steps, draw it in BPMN, and ask why.', count: count('casetrail') },
@@ -16,7 +16,7 @@ export const LAB_TOOLS = [
 
 // The cards on /lab-programs. scripts/prerender.js writes the same cards as static HTML.
 export const LAB_CARDS = [
-  { id: 'regwire', title: 'Verilog labs', sub: 'Digital design', learn: 'Verilog tutorial', desc: 'Gates, adders, multiplexers, flip-flops, counters, state machines, memory, a FIFO, a UART transmitter and a tiny processor, each with a testbench.' },
+  { id: 'regwire', title: 'Verilog and VHDL labs', sub: 'Digital design', learn: 'Verilog, SystemVerilog and VHDL tutorial', desc: 'Gates, adders, multiplexers, flip-flops, counters, state machines, memory, a FIFO, a UART transmitter and a tiny processor, each with a testbench. In Verilog, SystemVerilog and VHDL.' },
   { id: 'busstop', title: '8086 and 8085 assembly labs', sub: 'Computer organization', learn: 'Computer organization tutorial', desc: 'Arithmetic, bits, arrays, strings, sorting, searching, keyboard and screen, the stack, procedures and interrupts. The 8085 comes with an 8255, lamps, switches and a stepper motor.' },
   { id: 'patchcord', title: 'Computer networks labs', sub: 'Cisco IOS-style commands', learn: 'Computer networks tutorial', desc: 'Switches, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists, Wi-Fi and IPv6. Network security: ARP spoofing, SYN flood, firewall, RADIUS and more, all inside the simulation.' },
   { id: 'probetip', title: 'Circuit labs', sub: 'Electrical, electronics, digital, communication, control', learn: 'Circuits, signals and control tutorial', desc: 'Theorems, resonance, diodes, transistors, op-amps, SCRs, switching regulators, logic gates, counters, AM and FM, bridges and sensors. Turn a circuit into a printed circuit board.' },
