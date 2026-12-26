@@ -7,6 +7,7 @@ const B = (i, n) => ['busstop', 'run', i, n];
 const D = (i, n) => ['rowcall', 'run', i, n], DC = (s, n) => C('rowcall', s, n);
 const E = (i, n) => ['pullthread', 'run', i, n], EC = (s, n) => C('pullthread', s, n);
 const O = (i, n) => ['lockstep', 'run', i, n], OC = (s, n) => C('lockstep', s, n);
+const A = (i, n) => ['tapehead', 'run', i, n], AC = (s, n) => C('tapehead', s, n);
 const Y = 'yes', H = 'part', X = 'no';
 
 export const RGPV = [
@@ -192,6 +193,28 @@ export const RGPV = [
       ["Banker's algorithm", Y, [O('bankers', 'Program'), OC('bankers-algorithm-calculator', 'With steps')], ''],
       ['Remote procedure call (RPC)', H, [O('rpc', 'Client, server and stub')], 'Over a message queue on one computer, without a network'],
       ['Device driver for any device', H, [O('driver', 'A device to read'), O('driver-write', 'Read and write')], 'Runs in a model of the kernel, not on real hardware'],
+    ] },
+  { name: 'Theory of Computation', code: 'CS501, AD501 and CD501', when: 'CSE, AI and Data Science, fifth semester', tool: 'TapeHead', learn: 'tapehead',
+    units: [
+      ['I', 'Sets, proofs, languages, finite automata, Moore and Mealy machines', [['what-is-toc', 'What is it about?'], ['sets-proofs', 'Sets and proofs'], ['languages', 'Languages'], ['dfa', 'DFA'], ['design', 'How to design a DFA'], ['output', 'Moore and Mealy']]],
+      ['II', 'NDFA, conversion, minimization, regular expressions, Arden, two-way DFA', [['nfa', 'NFA'], ['epsilon', 'ε-moves'], ['subset', 'NFA to DFA'], ['minimize', 'The smallest DFA'], ['regex', 'Regular expressions'], ['arden', "Arden's theorem"], ['closure-regular', 'Closure and two-way DFA']]],
+      ['III', 'Grammars, ambiguity, simplification, Chomsky hierarchy, CNF and GNF', [['grammars', 'Chomsky hierarchy'], ['cfg', 'Context-free grammars'], ['ambiguity', 'Ambiguity'], ['simplify', 'Simplifying'], ['normal-forms', 'CNF and GNF']]],
+      ['IV', 'Pushdown automata, grammars and automata, Petri nets', [['pda', 'Pushdown automata'], ['pda-cfg', 'PDA and grammars'], ['cyk', 'Parsing'], ['petri', 'Petri nets']]],
+      ['V', 'Turing machines, universal machine, LBA, halting problem, Post, Church, P and NP', [['turing', 'Turing machines'], ['tm-tricks', 'Building them'], ['universal', 'Universal machine'], ['unrestricted', 'LBA and grammars'], ['recursive-re', 'Recursive and enumerable'], ['undecidable', 'Halting problem and Post'], ['p-np', 'P and NP']]],
+    ],
+    items: [
+      ['Machine that accepts three consecutive ones', Y, [A('three-ones', 'DFA')], ''],
+      ['Machine that accepts strings ending with 101', Y, [A('ends-101', 'DFA'), A('re-101', 'As an expression')], ''],
+      ['Mod 3 machine', Y, [A('mod3', 'Binary'), A('decimal-3', 'Decimal'), A('moore-3', 'As a Moore machine')], ''],
+      ['Machine that accepts decimal numbers divisible by 2', Y, [A('decimal-2', 'DFA')], ''],
+      ['Machine that accepts strings with equal numbers of 1 and 0', Y, [A('pd-equal', 'PDA'), A('tm-equal', 'Turing machine')], ''],
+      ['Count the number of 1s and 0s in a string', Y, [A('count', 'Mealy machine'), A('tm-sort', 'Turing machine')], 'The machines write marks that are counted, not a decimal number'],
+      ["2's complement of a binary number", Y, [A('twos-comp', 'Mealy machine'), A('tm-twos', 'Turing machine')], ''],
+      ['Increment a binary number by 1', Y, [A('inc-mealy', 'Mealy machine'), A('tm-inc', 'Turing machine')], ''],
+      ['Convert NDFA to DFA', Y, [A('nfa-to-dfa', 'Do it'), AC('nfa-to-dfa-calculator', 'Every step')], ''],
+      ['PDA for well-formed parentheses', Y, [A('pd-brackets', 'One kind'), A('pd-three', 'Two kinds')], ''],
+      ['PDA for WCWR', Y, [A('pd-wcw', 'PDA'), A('pd-wwr', 'Without the C')], ''],
+      ['Turing machine for a^n b^n c^n', Y, [A('tm-abc', 'One tape'), A('tape2-abc', 'Two tapes')], ''],
     ] },
   { name: 'Software Engineering', code: 'CS403 and CD403', when: 'CSE and Data Science, fourth semester', tool: 'PullThread', learn: 'pullthread', topics: true,
     units: [
@@ -455,6 +478,15 @@ export const IOE = [
       ['Memory management: paging and segmentation', Y, [O('paging', 'Paging'), O('segments', 'Segmentation'), O('lru-page', 'LRU')], ''],
       ['Term project', X, [], 'Own work of the students'],
     ] },
+  { name: 'Theory of Computation', code: 'CT 502', when: 'Year 2, Part I (earlier syllabus)', tool: 'TapeHead', url: 'https://ioenotes.edu.np/?p=436',
+    items: [
+      ['Finite automata, regular expressions and their equivalence', Y, [A('ends-101', 'DFA'), A('third-last', 'NFA'), AC('nfa-to-dfa-calculator', 'NFA to DFA'), AC('regular-expression-to-nfa-calculator', 'Expression to NFA')], ''],
+      ['Pumping lemma and decision algorithms', Y, [AC('pumping-lemma-calculator', 'All splits'), AC('dfa-equivalence-checker', 'Equal machines')], 'There is also a game against the computer'],
+      ['Context-free grammars, trees, simplification, Chomsky normal form', Y, [A('cf-expr', 'Ambiguity'), AC('leftmost-rightmost-derivation-calculator', 'Trees'), AC('cfg-to-cnf-converter', 'CNF')], ''],
+      ['Pushdown automata and context-free languages', Y, [A('pd-anbn', 'PDA'), AC('cfg-to-pda-converter', 'Grammar to PDA'), AC('pda-to-cfg-converter', 'PDA to grammar')], ''],
+      ['Turing machines and their extensions', Y, [A('tm-inc', 'One tape'), A('tape2-pal', 'Two tapes'), A('guess-ww', 'With guessing')], ''],
+      ['Unrestricted grammars, recursive functions, undecidability', H, [AC('context-sensitive-grammar-derivation', 'Grammars'), AC('recursive-function-calculator', 'Recursive functions'), AC('post-correspondence-problem-solver', 'Post')], 'The proofs are in the chapters'],
+    ], more: 'The syllabus has no practicals. These lines follow its units.' },
   { name: 'Software Engineering', code: 'ENCT 352', when: 'Year 3, Part II', tool: 'PullThread', url: 'https://portal.tu.edu.np/downloads/ENCT352SOFTWAREENGINEERING_2026_04_25_10_01_01.pdf',
     items: [
       ['Preparation of an SRS from a standard template', Y, [E('kinds', 'From a statement'), E('vague-one', 'Testable requirements'), E('split', 'One thing each')], 'The lab file prints it in the order of IEEE 830'],

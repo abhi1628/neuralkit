@@ -1,4 +1,4 @@
-// scripts/tools.js: search and AdSense set-up for the eight lab tools (RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep).
+// scripts/tools.js: search and AdSense set-up for the nine lab tools (RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep, TapeHead).
 // They are plain folders in public/, so nothing else in the build touches them. prerender.js calls this after Vite has
 // copied them to dist/. The copies in public/ stay clean, because the same files also run on github.io.
 //
@@ -25,6 +25,7 @@ const TOOLS = [
   { id: 'casetrail', name: 'CaseTrail', subject: 'Process mining tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Process mining: tutorial and exercises', what: 'process mining exercises', extraName: 'Algorithms by hand', hash: 'machine-' },
   { id: 'rowcall', name: 'RowCall', subject: 'SQL and DBMS tutorial', data: 'labs.js', extra: 'lessons.js', list: 'SQL and database systems: tutorial and exercises', what: 'SQL exercises', extraName: 'Calculators with steps', hash: 'machine-' },
   { id: 'lockstep', name: 'LockStep', subject: 'Operating systems tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Operating systems: tutorial, C programs and shell scripts', what: 'operating system experiments', extraName: 'Calculators with steps', hash: 'machine-' },
+  { id: 'tapehead', name: 'TapeHead', subject: 'Theory of computation tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Theory of computation: tutorial and solved examples', what: 'theory of computation experiments', extraName: 'Calculators with steps', hash: 'machine-' },
   { id: 'pullthread', name: 'PullThread', subject: 'Software engineering tutorial', data: 'labs.js', extra: 'lessons.js', cases: 'cases.js', list: 'Software engineering: tutorial, case studies and exercises', what: 'software engineering exercises', extraName: 'Calculators with steps', hash: 'machine-' },
 ];
 
@@ -116,6 +117,7 @@ function programPage(t, page, pages, labs, extra) {
   const [title, intro] = TEXT[page.slug].map((x) => x.replace('{n}', items.length));
   const part = (p, i) => {
     if (t.id === 'lockstep') { const k = p.sh ? 'shell' : t.id; return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p><strong>Aim:</strong> ${esc(p.task)}</p><h3>${p.sh ? 'Script' : 'Program'}</h3>${code(k, p.code)}${p.input ? `<h3>Input</h3><pre>${esc(p.input.trim())}</pre>` : ''}<h3>Output</h3><pre>${esc(p.out)}</pre><p><strong>The idea:</strong> ${esc(p.hint)}</p>${p.any ? '<p>The order of some lines can differ. The scheduler decides it.</p>' : ''}<p><a class="runit" href="../#run-${esc(p.id)}">Try it yourself in LockStep</a></p>`; }
+    if (t.id === 'tapehead') return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p><strong>Question:</strong> ${esc(p.task)}</p>${p.svg ? `<div class="pic">${p.svg}</div><h3>As text</h3>` : `<h3>${esc(p.kind)}</h3>`}<pre>${esc(p.code)}</pre>${p.out ? `<h3>${/->/.test(p.out) ? 'Input and output' : 'Test strings'}</h3><pre>${esc(p.out)}</pre>` : ''}<p><strong>The idea:</strong> ${esc(p.hint)}</p><p><a class="runit" href="../#run-${esc(p.id)}">Try it yourself in TapeHead</a></p>`;
     const asked = t.id === 'rowcall' && p.id.startsWith('iv-'), q = asked ? p.iv.follow : Array.isArray(p.viva[0]) ? p.viva : [p.viva];
     const body = t.id === 'rowcall' ? `${p.start ? `<p>The query with the mistake:</p>${code(t.id, p.start)}<p>Repaired:</p>` : ''}${code(t.id, p.answer)}${result(p.out)}${p.iv ? `${p.iv.ways.map((w) => `<p>Another way:</p>${code(t.id, w)}`).join('')}${p.iv.trap && !p.start ? `<h3>The usual mistake</h3>${code(t.id, p.iv.trap)}<p>${esc(p.iv.why)}</p>` : ''}` : ''}`
       : t.id === 'regwire' ? `${code(t.id, p.design)}${p.testbench ? `<h3>Testbench</h3>${code(t.id, p.testbench)}` : ''}`
@@ -124,7 +126,7 @@ function programPage(t, page, pages, labs, extra) {
     return `<h2 id="${esc(p.id)}">${i + 1}. ${esc(p.name)}</h2><p>${esc(p.note)}</p><p><a href="../#run-${esc(p.id)}">Run it in ${t.name}</a></p>${body}${asked ? '<h3>What they ask next</h3>' : `<p><strong>Try:</strong> ${esc(p.try)}</p>`}${q.map(([a, b]) => `<p><strong>${esc(a)}</strong> ${esc(b)}</p>`).join('')}`;
   };
   const article = `<article><h1>${esc(title)}</h1><p>${esc(intro)}</p>${extra}<p><strong>On this page:</strong> ${items.map((p) => `<a href="#${esc(p.id)}">${esc(p.name)}</a>`).join(', ')}.</p>${items.map(part).join('')}<h2>More</h2><ul>${pages.filter((x) => x !== page).map((x) => `<li><a href="${x.slug}.html">${esc(x.label)}</a></li>`).join('')}<li><a href="../learn/">${esc(t.list)}</a></li></ul></article>`;
-  return { title, desc: `${items.slice(0, 5).map((p) => p.name).join(', ')} and more. ${t.id === 'rowcall' ? 'Each with its query, the real result and a viva answer. Run it' : t.id === 'lockstep' ? 'Complete programs with their real output. Run them step by step' : 'Complete commented code, results and viva answers. Run each one'} free in the browser.`, article };
+  return { title, desc: `${items.slice(0, 5).map((p) => p.name).join(', ')} and more. ${t.id === 'rowcall' ? 'Each with its query, the real result and a viva answer. Run it' : t.id === 'lockstep' ? 'Complete programs with their real output. Run them step by step' : t.id === 'tapehead' ? 'Drawings, the idea and test strings. Run each machine step by step' : 'Complete commented code, results and viva answers. Run each one'} free in the browser.`, article };
 }
 
 /** A finished project of PullThread with all its documents */

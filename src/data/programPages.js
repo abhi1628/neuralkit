@@ -1,4 +1,4 @@
-// Pages that show the complete code of the programs inside RegWire, BusStop, PatchCord, RowCall and LockStep, and the case studies of PullThread, one page per topic.
+// Pages that show the complete code of the programs inside RegWire, BusStop, PatchCord, RowCall, LockStep and TapeHead, and the case studies of PullThread, one page per topic.
 // Used by scripts/tools.js (builds the pages) and src/pages/LabPrograms.jsx (links to them).
 // `group` must match the group name in the tool's own data file.
 export const PROGRAM_PAGES = [
@@ -36,6 +36,14 @@ export const PROGRAM_PAGES = [
   { tool: 'rowcall', dir: 'queries', slug: 'sql-interview-questions', group: ['Interview: Salaries and ranks', 'Interview: Repeats and cleaning', 'Interview: Joins and missing partners', 'Interview: Totals and tables turned round'], label: 'SQL: interview questions' },
   { tool: 'rowcall', dir: 'queries', slug: 'gaps-and-islands', group: ['Interview: Days in a row', 'Interview: Time and growth'], label: 'SQL: gaps, streaks and dates' },
   { tool: 'rowcall', dir: 'queries', slug: 'find-the-mistake', group: 'Find the mistake', label: 'SQL: queries with a mistake' },
+  { tool: 'tapehead', dir: 'programs', slug: 'dfa-examples-with-solutions', group: 'Deterministic machines', label: 'Theory of computation: DFA examples with solutions' },
+  { tool: 'tapehead', dir: 'programs', slug: 'nfa-examples-with-solutions', group: 'Machines with choices', label: 'Theory of computation: NFA and ε-NFA examples' },
+  { tool: 'tapehead', dir: 'programs', slug: 'mealy-moore-machine-examples', group: 'Machines with output', label: 'Theory of computation: Mealy and Moore machine examples' },
+  { tool: 'tapehead', dir: 'programs', slug: 'regular-expression-examples-toc', group: 'Regular expressions', label: 'Theory of computation: Regular expression examples' },
+  { tool: 'tapehead', dir: 'programs', slug: 'context-free-grammar-examples', group: 'Grammars', label: 'Theory of computation: Context-free grammar examples' },
+  { tool: 'tapehead', dir: 'programs', slug: 'pushdown-automata-examples', group: 'Pushdown automata', label: 'Theory of computation: Pushdown automata examples' },
+  { tool: 'tapehead', dir: 'programs', slug: 'turing-machine-examples', group: 'Turing machines', label: 'Theory of computation: Turing machine examples' },
+  { tool: 'tapehead', dir: 'programs', slug: 'multi-tape-turing-machine-examples', group: 'More than one tape', label: 'Theory of computation: Turing machines with two tapes, busy beaver' },
   { tool: 'lockstep', dir: 'programs', slug: 'shell-script-programs', group: 'Commands and shell scripts', label: 'Operating systems: shell scripts' },
   { tool: 'lockstep', dir: 'programs', slug: 'system-call-programs-in-c', group: 'Files and system calls', label: 'Operating systems: system calls, ls, cp, grep in C' },
   { tool: 'lockstep', dir: 'programs', slug: 'fork-exec-wait-programs-in-c', group: 'Processes', label: 'Operating systems: fork, exec, wait, signals' },

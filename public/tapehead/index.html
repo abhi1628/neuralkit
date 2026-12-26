@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol!=="file:"&&/\/tapehead$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<title>TapeHead: Free Online Automata and Turing Machine Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Draw DFA, NFA, pushdown automata and Turing machines in the browser. If your machine is wrong, see the shortest string that proves it and the state that causes it.">
+<link rel="canonical" href="https://zeroapi.in/tapehead/">
+<meta property="og:title" content="TapeHead: an automata lab that tells you why your machine is wrong">
+<meta property="og:description" content="Finite automata, regular expressions, grammars, pushdown automata and Turing machines. Every step forwards and backwards. Free, without login.">
+<meta name="theme-color" content="#ff9ecb">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="lab" data-view="code">
+<header>
+  <a class="skip" href="#main">Skip to the main part</a>
+  <a class="brand" href="#lab">TapeHead</a>
+  <nav class="top" aria-label="Main"><a href="#lab" data-p="lab">Lab</a><a href="#practice" data-p="practice">Experiments</a><a href="#game-pumping" data-p="games">Games</a><a href="#machines" data-p="machines">Calculators</a><a href="#learn" data-p="learn">Learn</a><a id="labs" href="https://zeroapi.in/lab-programs">All Labs</a><a href="#about" data-p="about">About</a></nav>
+  <span class="grow"></span>
+  <a id="home" class="quiet" href="/" hidden>ZeroAPI</a>
+  <button id="record" class="quiet" type="button">Lab file</button>
+  <button id="share" class="quiet" type="button">Share</button>
+</header>
+<div id="job" role="region" aria-label="Experiment" hidden></div>
+<main id="main">
+  <h1 class="sr">TapeHead: theory of computation lab</h1>
+  <section id="left" aria-label="Machine"></section>
+  <section id="stage" aria-label="What happens"></section>
+</main>
+<nav id="nav" aria-label="Views"></nav>
+<div id="practice" class="page" role="main"></div>
+<div id="games" class="page" role="main"></div>
+<div id="machines" class="page" role="main"></div>
+<div id="learn" class="page" role="main"></div>
+<div id="about" class="page" role="main"></div>
+<div id="recordp" class="page" role="main"></div>
+<footer id="use">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</footer>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+<script type="module" src="guide.js"></script>
+<script type="module" src="a11y.js"></script>
+</body>
+</html>

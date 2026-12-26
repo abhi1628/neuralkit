@@ -1,4 +1,4 @@
-// scripts/solvers.js: gives every solver inside BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread and LockStep its own page, e.g. /patchcord/solve/crc-calculator.html
+// scripts/solvers.js: gives every solver inside BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep and TapeHead its own page, e.g. /patchcord/solve/crc-calculator.html
 // The page runs the tool's own solver, and below it stands an example that the same solver calculated at build time.
 // Texts: scripts/solverText.js. Called by scripts/tools.js.
 import fs from 'fs';
@@ -12,6 +12,7 @@ const KIND = {
   casetrail: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Process Mining Calculators' },
   rowcall: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'DBMS Calculators' },
   lockstep: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Operating System Calculators' },
+  tapehead: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Theory of Computation Calculators' },
   pullthread: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Software Engineering Calculators' },
 };
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -32,7 +33,7 @@ const CSS = '<style>#solver{padding:4px 0 0;max-width:none;margin:0;min-height:2
 function page(t, m, M, list, lessons, hash) {
   const [, title, how, faq] = SOLVERS[t.id][m.id], r = M[m.f](Object.fromEntries(m.in.map(([k, , v]) => [k, v])));
   const flat = (c) => esc(c).replace(/\n/g, '<br>');
-  const shown = ([, name, v, opt]) => `${esc(name)}: <strong>${esc(Array.isArray(opt) ? [].concat(opt.find((o) => [].concat(o)[0] === v) ?? v).at(-1) : v || 'none')}</strong>`;
+  const shown = ([, name, v, opt]) => `${esc(name)}: <strong>${esc(Array.isArray(opt) ? [].concat(opt.find((o) => [].concat(o)[0] === v) ?? v).at(-1) : String(v || 'none').replace(/\n/g, '; '))}</strong>`;
   const rows = r.rows.slice(0, 40), says = r.rows.map((q) => q.say).filter(Boolean), steps = [...new Set(says)].slice(0, 12);
   const chapter = lessons.find((l) => l.html.includes(`#${hash}${m.id}"`));
   const same = list.filter((x) => x !== m && x.unit === m.unit), related = same.length ? same : list.filter((x) => x !== m).slice(0, 6);

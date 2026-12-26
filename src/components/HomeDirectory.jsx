@@ -85,8 +85,8 @@ export default function HomeDirectory({ visitorStats, onAsk, children }) {
                   <section key={key} id={k} aria-labelledby={`g-${k}`}>
                     <h3 id={`g-${k}`}>{n}</h3>
                     <ul className="tiles">{(all ? l : l.slice(0, FEW)).map((t) => <Tile key={t.u} t={t} />)}
-                      {k === 'labs' && <li><Link to="/contact" className="tile ask"><strong>Which lab is missing?</strong><span className="q">Tell me the subject and I will look at it.</span></Link></li>}
                     </ul>
+                    {k === 'labs' && <p className="hd-miss">Is a lab missing for your subject? <Link to="/contact">Tell me which one</Link></p>}
                     {!all && <button type="button" className="hd-more" onClick={() => setOpen({ ...open, [key]: true })}>Show all {l.length}</button>}
                   </section>
                 ) : null;
