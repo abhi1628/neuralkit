@@ -1,0 +1,11 @@
+// src/components/LabArt.jsx: one small drawing for each lab, of what the lab really shows. The colours are those of the lab.
+const ART = {
+  probetip: <><path d="M0 48h64c10 0 10-30 22-30s14 60 28 60 14-60 28-60 14 60 28 60 12-30 22-30h48" /><circle cx="114" cy="78" r="6" className="f" /></>,
+  regwire: <><path d="M8 30h36V14h40v16h40V14h40v16h68M8 62h72V46h80v16h72M8 84h224" /><path d="M124 6v84" strokeDasharray="4 5" /></>,
+  busstop: <><path d="M20 30h200M20 48h200M20 66h200" /><path d="M56 12v72M120 12v72M184 12v72" strokeWidth="2" /><circle cx="56" cy="30" r="7" className="f" /><circle cx="120" cy="66" r="7" className="f" /><circle cx="184" cy="48" r="7" className="f" /></>,
+  patchcord: <><path d="M62 48h36M142 48h36" /><rect x="32" y="34" width="28" height="28" rx="3" /><circle cx="192" cy="48" r="14" /><path d="M108 36l24 24M132 36l-24 24" strokeWidth="5" /></>,
+  rowcall: <><path d="M40 16h160v64H40zM40 32h160M40 64h160M94 16v64" /><path d="M40 48h160" strokeWidth="16" opacity="0.35" /><path d="M54 48h26M108 48h70" strokeDasharray="5 5" /></>,
+  pullthread: <><path d="M68 22h104M68 48c50 0 54 26 104 26M68 48c50 0 54-26 104-26M68 74h24" /><rect x="34" y="12" width="34" height="20" className="f" /><rect x="34" y="38" width="34" height="20" className="f" /><rect x="34" y="64" width="34" height="20" /><rect x="172" y="12" width="34" height="20" className="f" /><rect x="172" y="64" width="34" height="20" className="f" /></>,
+  casetrail: <><path d="M40 60h160M40 60C54 12 134 12 148 60" strokeWidth="6" />{[40, 94, 148, 200].map((x) => <circle key={x} cx={x} cy="60" r="9" className="o" />)}</>,
+};
+export default function LabArt({ id }) { return <svg viewBox="0 0 240 96" aria-hidden="true" preserveAspectRatio="xMidYMid slice">{ART[id]}</svg>; }

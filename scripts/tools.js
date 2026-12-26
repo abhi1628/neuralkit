@@ -69,6 +69,7 @@ const HEAD = `<meta name="google-adsense-account" content="${CLIENT}">
 <style>.zx-ad{margin:44px 0;text-align:center;clear:both}.zx-ad>div{font-size:.72rem;opacity:.7;margin-bottom:6px}.zx-ad:has(ins[data-ad-status="unfilled"]){display:none}.sitefoot{border-top:1px solid var(--rule,#ccc);margin-top:36px;padding:18px 0 8px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem}.sitefoot a{color:inherit}@media print{.zx-ad,.sitefoot{display:none}}</style>`;
 // Units are filled only on the real site: impressions on localhost or a Vercel preview count as invalid traffic.
 const PUSH = `<script>if(/^(www\\.)?zeroapi\\.in$/.test(location.hostname))document.querySelectorAll('ins.adsbygoogle').forEach(function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}});else document.querySelectorAll('.zx-ad').forEach(function(e){e.remove()})</script>`;
+export const LAB_ROWS = []; // every experiment, for the search box of the homepage
 const FOOT = '<nav class="sitefoot" aria-label="Site"><a href="./">All chapters and labs</a><a href="/">ZeroAPI</a><a href="/learn">Articles</a><a href="/lab-programs">All Labs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a></nav>';
 
 /** One unit before a heading near the middle, but only after plain text: never beside an "Open it" button or a clickable diagram. */
@@ -134,6 +135,7 @@ export async function publishTools(DIST, SITE) {
     const dir = path.join(DIST, t.id), base = `${SITE}/${t.id}/`, load = (f) => import(pathToFileURL(path.join(dir, f)).href);
     const { lessons } = await load('lessons.js');
     const labs = rows(await load(t.data), t.data);
+    for (const x of labs) LAB_ROWS.push([x.name, `/${t.id}/#run-${x.id}`, `${t.name}, experiment`, `${x.group || ''} ${x.note || ''}`.trim().slice(0, 160)]);
     const extra = t.extra ? rows(await load(t.extra), t.extra) : [];
 
     /* the tool itself */

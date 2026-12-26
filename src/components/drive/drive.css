@@ -109,11 +109,11 @@
 .dd-practice { max-width: 860px; } .dd-plain { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 4px 28px; }
 
 /* on the homepage */
-.dd-home { max-width: 1104px; margin: 0 auto; padding: 24px 32px 48px; } .dd-home .dd-ticket h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; } .dd-home .kind { font-size: 0.95rem; font-weight: 600; margin-bottom: 10px; letter-spacing: 0; } .dd-home .main p:last-child { max-width: 58ch; line-height: 1.6; }
+
 body.dd-on button[aria-label="Chat with Zer0"] { display: none !important; }
 
 @media (max-width: 900px) {
-  .dd { padding: 84px 16px 64px; } .dd-test { padding-top: 0; } .dd-home { padding: 16px 16px 40px; }
+  .dd { padding: 84px 16px 64px; } .dd-test { padding-top: 0; }
   .dd-start, .dd-taste, .dd-split, .dd-two { grid-template-columns: minmax(0, 1fr); } .dd-side { position: static; } .dd-watch { margin-top: 0; }
   .dd-prob { max-height: none; padding: 0; } .dd-links { columns: 2; }
 }

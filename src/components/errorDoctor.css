@@ -19,7 +19,7 @@
 .ed-msg { min-height: 168px; background: var(--bg-code); color: #ffd9d2; border: 1px solid var(--bg-code); border-left: 5px solid #f0654f; }
 .ed-msg::placeholder { color: #9db3ab; }
 .ed-prog { min-height: 150px; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-strong); }
-.ed-row, .ed-home .ed-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ed-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .ed select, .ed input[type="search"] { font: inherit; font-size: 0.92rem; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); max-width: 100%; }
 .ed details > summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; padding: 8px 0; color: var(--accent); }
 .ed details[open] > summary { margin-bottom: 6px; }
@@ -73,21 +73,13 @@
 .ed-list span { display: block; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-top: 2px; }
 
 /* on the homepage */
-.ed-home { max-width: 1040px; margin: 0 auto; padding: 56px 32px 8px; }
-.ed-home-box { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 44px; align-items: start; }
-.ed-home .ed-msg { min-height: 150px; }
-.ed-home .ed-row { margin-top: 12px; }
-.ed-home label { font-weight: 600; font-size: 0.92rem; display: block; margin-bottom: 6px; color: var(--text-primary); }
-.ed-home p { color: var(--text-secondary); font-size: 0.96rem; line-height: 1.65; margin-top: 12px; }
-.ed-home a { color: var(--accent); }
 
 @media (max-width: 820px) {
   .ed { padding: 84px 16px 64px; }
-  .ed-two, .ed-home-box { grid-template-columns: minmax(0, 1fr); }
+  .ed-two { grid-template-columns: minmax(0, 1fr); }
   .ed-list { columns: 1; }
-  .ed-home { padding: 40px 20px 0; }
   .ed-fix { padding: 18px 16px; }
-  .ed .ed-msg, .ed .ed-prog, .ed-home .ed-msg { font-size: 16px; } /* smaller text makes iPhones zoom in */
+  .ed .ed-msg, .ed .ed-prog { font-size: 16px; } /* smaller text makes iPhones zoom in */
   .ed-ans { margin-top: 28px; padding-top: 22px; }
 }
 

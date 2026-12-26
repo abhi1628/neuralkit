@@ -1,0 +1,72 @@
+// src/components/LabPeek.jsx: a small working piece of one lab at the top of the homepage. Every visit starts with the next lab, so all seven get the same turns.
+import { useState } from 'react';
+import { TILES } from '../data/catalog';
+import { trackEvent } from '../utils';
+
+const LABS = TILES.filter((t) => t.k === 'labs');
+const press = (label, on, fn) => ({ role: 'button', tabIndex: 0, 'aria-label': label, 'aria-pressed': on, onClick: fn, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } } });
+
+function Wire() {
+  const [w, set] = useState(null);
+  const W = { a: ['M60 62V22H260V44', '9 V', 'This wire sits on the plus of the battery, with nothing in between.'], b: ['M260 78V90H318', '3 V', 'The same current runs through 2 kΩ and 1 kΩ, so the 1 kΩ keeps one third of the 9 V.'], c: ['M260 124V150H60V82', '0 V', 'This is the minus of the battery, the point from which we measure.'] };
+  return [<svg key="s" viewBox="0 0 360 170" role="group" aria-label="A battery of 9 volts with two resistors">
+    {Object.entries(W).map(([k, [d]]) => <g key={k} className={w === k ? 'hit on' : 'hit'} {...press(`${{ a: 'Top', b: 'Middle', c: 'Bottom' }[k]} wire`, w === k, () => set(k))}><path d={d} className="fat" /><path d={d} className="ln" /></g>)}
+    <path d="M42 62h36M50 72h20M42 82h36" className="ln" /><path d="M260 44l-8 4 16 6-16 7 16 6-16 6 8 5M260 90l-8 4 16 6-16 6 16 6-16 6 8 6" className="ln" />
+    <text x="24" y="77" textAnchor="end">9 V</text><text x="238" y="66" textAnchor="end">2 kΩ</text><text x="238" y="112" textAnchor="end">1 kΩ</text>
+    {w && <g><rect x="284" y={{ a: 8, b: 76, c: 136 }[w]} width="54" height="28" rx="3" className="tag" /><text x="311" y={{ a: 28, b: 96, c: 156 }[w]} textAnchor="middle" className="tag-t">{W[w][1]}</text></g>}
+  </svg>, w ? W[w][2] : 'Touch a wire to measure it.'];
+}
+function Adder() {
+  const [a, sa] = useState(0), [b, sb] = useState(0);
+  const sw = (n, v, f) => <button type="button" className={v ? 'pk-sw on' : 'pk-sw'} aria-pressed={!!v} onClick={() => f(1 - v)}>{n} = {v}</button>;
+  const lamp = (n, v) => <span className={v ? 'pk-lamp on' : 'pk-lamp'}><i />{n} = {v}</span>;
+  return [<div key="s" className="pk-row2"><div className="pk-stack">{sw('a', a, sa)}{sw('b', b, sb)}</div><pre>{'assign sum   = a ^ b;\nassign carry = a & b;'}</pre><div className="pk-stack">{lamp('sum', a ^ b)}{lamp('carry', a & b)}</div></div>,
+    a + b === 0 ? 'Press a switch.' : a + b === 1 ? 'The first line lit sum, because a and b differ.' : 'a and b are the same, so sum is off. Both are 1, so the second line lit carry.'];
+}
+function Bus() {
+  const [n, set] = useState(0);
+  const S = [['', '--', '--', 'Press Step to run the first line.'], ['3E 05', '05', '--', '3E means “load A”. The next byte, 05, is the value.'], ['06 03', '05', '03', '06 means “load B”. Then 03 follows on the same wires.'], ['80', '08', '03', 'Only one byte: 80 means “add B to A”. The sum stays inside the processor.']][n];
+  return [<div key="s" className="pk-row2"><ol className="pk-code">{['MVI A, 05', 'MVI B, 03', 'ADD B'].map((l, i) => <li key={l} className={i === n - 1 ? 'on' : ''}>{l}</li>)}</ol><div className="pk-regs"><span>A <b>{S[1]}</b></span><span>B <b>{S[2]}</b></span><span className="wide">Data bus <b>{S[0] || '--'}</b></span></div><button type="button" className="pk-sw" onClick={() => set((n + 1) % 4)}>{n === 3 ? 'Again' : 'Step'}</button></div>, S[3]];
+}
+function Ping() {
+  const [gw, setGw] = useState(false), [sent, send] = useState(false);
+  return [<div key="s"><svg viewBox="0 0 360 96" role="img" aria-label="A computer, a router and a server in a row"><path d="M58 40H302" className="ln" />{[[12, 'PC', '192.168.1.10'], [157, 'Router', '192.168.1.1'], [302, 'Server', '10.0.0.5']].map(([x, t, ip]) => <g key={t}><rect x={x} y="22" width="46" height="36" rx="4" className="box" /><text x={x + 23} y="14" textAnchor="middle">{t}</text><text x={Math.min(Math.max(x + 23, 44), 326)} y="78" textAnchor="middle" className="sm">{ip}</text></g>)}
+    {sent && (gw ? <path d="M340 30l-10 11-6-6" transform="translate(-7 5)" className="yes" /> : <path d="M28 33l14 14M42 33L28 47" className="no" />)}</svg>
+    <div className="pk-btns"><button type="button" className={gw ? 'pk-sw on' : 'pk-sw'} aria-pressed={gw} onClick={() => { setGw(!gw); send(false); }}>Gateway {gw ? '192.168.1.1' : 'not set'}</button><button type="button" className="pk-sw" onClick={() => send(true)}>ping 10.0.0.5</button></div></div>,
+  !sent ? 'Send the ping. Then set the gateway and try again.' : gw ? 'Reply received. The PC gave the packet to the router, and the router knows both networks.' : 'It never left the PC. 10.0.0.5 is in another network, and the PC has no gateway for it.'];
+}
+function Rows() {
+  const [r, set] = useState(null);
+  const R = [['Asha', '82', 1, '82 is more than 60, so Asha stays.'], ['Ravi', '47', 0, '47 is not more than 60.'], ['Meena', 'NULL', 0, 'NULL means “not known”. NULL > 60 is not true, so the row goes, without any error.'], ['Imran', '71', 1, '71 is more than 60, so Imran stays.']];
+  return [<div key="s"><pre>SELECT name FROM students WHERE marks &gt; 60;</pre><ul className="pk-rows">{R.map(([n, m, ok], i) => <li key={n}><button type="button" aria-pressed={r === i} className={ok ? '' : 'gone'} onClick={() => set(i)}><span>{n}</span><span>{m}</span><span>{ok ? 'in the result' : 'missing'}</span></button></li>)}</ul></div>, r === null ? 'Press a missing row.' : R[r][3]];
+}
+function Pull() {
+  const [c, set] = useState(false);
+  const P = [['Rule', `A member keeps at most ${c ? 2 : 3} books`, c], ['Code', `if (books >= ${c ? 2 : 3}) refuse();`, c], ['Test', c ? 'third book is issued: fails' : 'third book is issued: passes', c], ['Classes', 'Member, Book, Loan', false]];
+  return [<div key="s"><ul className="pk-rows pull">{P.map(([k, v, hit]) => <li key={k} className={hit ? 'hit' : ''}><span>{k}</span><span>{v}</span></li>)}</ul><div className="pk-btns"><button type="button" className={c ? 'pk-sw on' : 'pk-sw'} aria-pressed={c} onClick={() => set(!c)}>{c ? 'Back to 3 books' : 'Change 3 books to 2'}</button></div></div>, c ? 'One number moved a line of code and broke a test. The classes stay as they are.' : 'Change the rule and see what moves.'];
+}
+function Flow() {
+  const [w, set] = useState(null);
+  const L = { a: ['M56 100H140', 'Order to check', '88 of 100 orders, after about one hour.'], b: ['M164 100H238', 'Check to pack', '88 orders, after about two hours. This part is fine.'], c: ['M262 100H328', 'Pack to send', 'Packed parcels wait 3 days here. This is where orders get stuck.'], s: ['M44 88C44 24 250 24 250 88', 'Order straight to pack', '12 orders skipped the check, and nobody stopped them.'] };
+  return [<svg key="s" viewBox="0 0 384 150" role="group" aria-label="The way of 100 orders: order, check, pack, send">{Object.entries(L).map(([k, [d, n]]) => <g key={k} className={`${w === k ? 'hit on' : 'hit'} l-${k}`} {...press(n, w === k, () => set(k))}><path d={d} className="fat" /><path d={d} className="ln" /></g>)}{[[44, 'Order'], [152, 'Check'], [250, 'Pack'], [340, 'Send']].map(([x, t]) => <g key={t}><circle cx={x} cy="100" r="12" className="box" /><text x={x} y="136" textAnchor="middle">{t}</text></g>)}</svg>, w ? L[w][2] : 'Touch a line of the map.'];
+}
+const PLAY = { probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, pullthread: Pull, casetrail: Flow };
+
+function Bench({ id }) { const Play = PLAY[id]; return <PlayView play={Play} />; }
+function PlayView({ play: usePlay }) { const [bench, say] = usePlay(); return <><div className="pk-bench">{bench}</div><p className="pk-say" aria-live="polite">{say}</p></>; }
+
+export default function LabPeek() {
+  const [i, set] = useState(() => {
+    let n = Math.floor(Math.random() * LABS.length);
+    try { const was = parseInt(localStorage.getItem('zeroapi_peek'), 10); if (was >= 0) n = (was + 1) % LABS.length; localStorage.setItem('zeroapi_peek', n); } catch { /* private window: a random lab */ }
+    return n;
+  });
+  const lab = LABS[i];
+  return (
+    <section className="peek" style={{ '--bg': lab.bg, '--ink': lab.ink }} aria-label={`Try a piece of ${lab.t}`}>
+      <h2>{lab.q}</h2>
+      <Bench key={lab.id} id={lab.id} />
+      <div className="pk-foot"><a href={lab.u} onClick={() => trackEvent('tool_selected', { tool_name: lab.t })}>Open {lab.t}</a><button type="button" onClick={() => { set((i + 1) % LABS.length); try { localStorage.setItem('zeroapi_peek', (i + 1) % LABS.length); } catch { /* not kept */ } }}>Try another lab</button></div>
+    </section>
+  );
+}
