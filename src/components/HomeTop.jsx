@@ -1,6 +1,6 @@
 // src/components/HomeTop.jsx: the first screen, with the seven labs as files on a shelf.
 // The mouse or the keyboard pulls a file out. On a phone the files lie in a pile, and a tap opens the lab.
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SHELF } from '../data/siteGroups';
 import { LAB_TOOLS } from '../data/labTools';
@@ -10,9 +10,11 @@ const FILES = SHELF.map((s) => ({ ...s, ...LAB_TOOLS.find((t) => t.id === s.id) 
 
 export default function HomeTop({ visitorStats }) {
   const [out, setOut] = useState(FILES[0].id);
+  const down = useRef(''); // the file that was open when a finger touched the shelf
   // A finger can't hover: the first tap pulls the file out, the second one opens it.
   const tap = (e, f) => {
-    if (out !== f.id && window.matchMedia('(hover: none) and (min-width: 861px)').matches) { e.preventDefault(); setOut(f.id); return; }
+    const was = down.current; down.current = '';
+    if (was && was !== f.id && window.innerWidth > 860) { e.preventDefault(); setOut(f.id); return; }
     trackEvent('tool_selected', { tool_name: f.name });
   };
   return (
@@ -28,7 +30,7 @@ export default function HomeTop({ visitorStats }) {
       <div className="zh-w">
         <ul className="shelf">
           {FILES.map((f) => (
-            <li key={f.id} className={out === f.id ? 'is-out' : ''} style={{ '--bg': f.bg, '--ink': f.ink, '--h': `${f.h}%` }} onMouseEnter={() => setOut(f.id)} onFocus={() => setOut(f.id)}>
+            <li key={f.id} className={out === f.id ? 'is-out' : ''} style={{ '--bg': f.bg, '--ink': f.ink, '--h': `${f.h}%` }} onPointerDown={(e) => { down.current = e.pointerType === 'mouse' ? '' : out; }} onMouseEnter={() => setOut(f.id)} onFocus={() => setOut(f.id)}>
               <a href={`/${f.id}/`} onClick={(e) => tap(e, f)}>
                 <span className="spine"><strong>{f.word}</strong><span className="lab-name">{f.name}</span></span>
                 <span className="face" aria-hidden={out !== f.id}>
