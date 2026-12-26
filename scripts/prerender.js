@@ -93,7 +93,7 @@ function page({ urlPath, title, description, type = 'website', body, jsonLd, noi
 // Same links as src/components/SiteFooter.jsx, so crawlers see About/Contact/Privacy on every page.
 const FOOTER = `<footer class="pr pr-foot"><nav>${[
   ['/', 'Home'], ['/learn', 'Articles'], ['/tutorials', 'Tutorials'], ['/breakit', 'BreakIt'], ['/roadmaps', 'Roadmaps'], ['/drive-day', 'Drive Day'], ['/errors', 'Error Doctor'],
-  ['/playground', 'Code Playground'], ['/lab-programs', 'All Labs'], ['/regwire/', 'Verilog Lab'], ['/busstop/', '8086 Lab'], ['/patchcord/', 'Networks Lab'], ['/probetip/', 'Circuits Lab'], ['/casetrail/', 'Process Mining Lab'], ['/rowcall/', 'SQL and DBMS Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
+  ['/playground', 'Code Playground'], ['/lab-programs', 'All Labs'], ['/regwire/', 'Verilog Lab'], ['/busstop/', '8086 Lab'], ['/patchcord/', 'Networks Lab'], ['/probetip/', 'Circuits Lab'], ['/casetrail/', 'Process Mining Lab'], ['/rowcall/', 'SQL and DBMS Lab'], ['/pullthread/', 'Software Engineering Lab'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy'],
 ].map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</nav><p class="meta">© ${new Date().getFullYear()} ZeroAPI · Built by Prof. Abhishek Singh, Jabalpur, India · Operated by CodeWorksPress (UDYAM-MP-24-0112722)</p></footer>`;
 
 /* ───────── reader feedback, written into the static pages ─────────
@@ -539,7 +539,7 @@ write('/lab-programs', page({
 <ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}${LAB_CARDS.map((L) => { const code = PROGRAM_PAGES.filter((p) => p.tool === L.id); return `<li><a href="/${L.id}/">${esc(L.title)} (${L.count})</a>${esc(L.desc)} <a href="/${L.id}/learn/">${esc(L.learn)}</a>${L.more ? `, <a href="/${L.id}/solve/">${L.more} calculators with steps</a>` : ''}, <a href="/${L.id}/for-teachers/">for teachers</a>${code.length ? `. Read the code: ${code.map((p) => `<a href="/${p.tool}/${p.dir}/${p.slug}.html">${esc(p.label.replace(/^[^:]*: /, ''))}</a>`).join(', ')}` : ''}</li>`; }).join('')}</ul><p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a></p></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
-// RegWire, BusStop, PatchCord, ProbeTip, CaseTrail and RowCall: see scripts/tools.js.
+// RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall and PullThread: see scripts/tools.js.
 extraUrls.push(...await publishTools(DIST, SITE));
 extraUrls.push(...await publishSyllabus(DIST)); // /rgpv-labs/ and /ioe-labs/: labs matched to a syllabus
 console.log(`✓ /lab-programs + ${LABS.length} languages`);

@@ -1,4 +1,4 @@
-// Pages that show the complete code of the programs inside RegWire, BusStop, PatchCord and RowCall, one page per topic.
+// Pages that show the complete code of the programs inside RegWire, BusStop, PatchCord and RowCall, and the case studies of PullThread, one page per topic.
 // Used by scripts/tools.js (builds the pages) and src/pages/LabPrograms.jsx (links to them).
 // `group` must match the group name in the tool's own data file.
 export const PROGRAM_PAGES = [
@@ -36,4 +36,8 @@ export const PROGRAM_PAGES = [
   { tool: 'rowcall', dir: 'queries', slug: 'sql-interview-questions', group: ['Interview: Salaries and ranks', 'Interview: Repeats and cleaning', 'Interview: Joins and missing partners', 'Interview: Totals and tables turned round'], label: 'SQL: interview questions' },
   { tool: 'rowcall', dir: 'queries', slug: 'gaps-and-islands', group: ['Interview: Days in a row', 'Interview: Time and growth'], label: 'SQL: gaps, streaks and dates' },
   { tool: 'rowcall', dir: 'queries', slug: 'find-the-mistake', group: 'Find the mistake', label: 'SQL: queries with a mistake' },
+  { tool: 'pullthread', dir: 'cases', slug: 'library-management-system', group: [], label: 'Software engineering: library management system, SRS and UML' },
+  { tool: 'pullthread', dir: 'cases', slug: 'atm-system', group: [], label: 'Software engineering: ATM system, SRS and UML' },
+  { tool: 'pullthread', dir: 'cases', slug: 'parking-lot-system', group: [], label: 'Software engineering: parking lot system, SRS and UML' },
+  { tool: 'pullthread', dir: 'cases', slug: 'food-ordering-system', group: [], label: 'Software engineering: food ordering system, SRS and UML' },
 ];

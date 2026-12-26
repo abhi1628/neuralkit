@@ -1,4 +1,4 @@
-// scripts/tools.js: search and AdSense set-up for the six lab tools (RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall).
+// scripts/tools.js: search and AdSense set-up for the seven lab tools (RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread).
 // They are plain folders in public/, so nothing else in the build touches them. prerender.js calls this after Vite has
 // copied them to dist/. The copies in public/ stay clean, because the same files also run on github.io.
 //
@@ -24,6 +24,7 @@ const TOOLS = [
   { id: 'probetip', name: 'ProbeTip', subject: 'Electronics tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Circuits, signals and control: tutorial and labs', what: 'circuit labs', extraName: 'Calculators with steps', hash: 'prac-' },
   { id: 'casetrail', name: 'CaseTrail', subject: 'Process mining tutorial', data: 'labs.js', extra: 'lessons.js', list: 'Process mining: tutorial and exercises', what: 'process mining exercises', extraName: 'Algorithms by hand', hash: 'machine-' },
   { id: 'rowcall', name: 'RowCall', subject: 'SQL and DBMS tutorial', data: 'labs.js', extra: 'lessons.js', list: 'SQL and database systems: tutorial and exercises', what: 'SQL exercises', extraName: 'Calculators with steps', hash: 'machine-' },
+  { id: 'pullthread', name: 'PullThread', subject: 'Software engineering tutorial', data: 'labs.js', extra: 'lessons.js', cases: 'cases.js', list: 'Software engineering: tutorial, case studies and exercises', what: 'software engineering exercises', extraName: 'Calculators with steps', hash: 'machine-' },
 ];
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -121,6 +122,12 @@ function programPage(t, page, pages, labs, extra) {
   return { title, desc: `${items.slice(0, 5).map((p) => p.name).join(', ')} and more. ${t.id === 'rowcall' ? 'Each with its query, the real result and a viva answer. Run it' : 'Complete commented code, results and viva answers. Run each one'} free in the browser.`, article };
 }
 
+/** A finished project of PullThread with all its documents */
+function casePage(cases, pg, pages, t) {
+  const c = cases.find((x) => x.slug === pg.slug); if (!c) throw new Error(`${t.id}: no case study ${pg.slug}`);
+  return { title: c.title, desc: c.desc, article: `<article><h1>${esc(c.title)}</h1><p>${esc(c.desc)}</p>${c.html}<h2>More</h2><ul>${pages.filter((x) => x !== pg).map((x) => `<li><a href="${x.slug}.html">${esc(cases.find((y) => y.slug === x.slug).title)}</a></li>`).join('')}<li><a href="../learn/">${esc(t.list)}</a></li></ul></article>` };
+}
+
 export async function publishTools(DIST, SITE) {
   const urls = [];
   for (const t of TOOLS) {
@@ -153,9 +160,10 @@ ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name
     const pages = PROGRAM_PAGES.filter((x) => x.tool === t.id);
     const note = t.id === 'patchcord' ? '<p>The router and switch commands follow Cisco IOS. In Packet Tracer the interface names depend on the model, and a PC gets its address under Desktop, IP Configuration instead of the <code>ip</code> line shown here.</p>'
       : t.id === 'rowcall' ? '<p>Every answer on this page was run and checked. %DB%</p>' : '';
+    const cases = t.cases ? (await load(t.cases)).cases : null;
     for (const pg of pages) {
-      const { title, desc: d, article } = programPage(t, pg, pages, labs, note.replace('%DB%', labs.some((l) => l.pg && [].concat(pg.group).includes(l.group)) ? 'The database is PostgreSQL, and it runs inside your browser.' : 'The database is SQLite. PL/SQL and the special forms of Oracle are understood as well.')), url = `${base}${pg.dir}/${pg.slug}.html`;
-      const toc = `<nav class="toc" aria-label="Pages"><h2>${t.id === 'patchcord' ? 'Configurations' : t.id === 'rowcall' ? 'Queries' : 'Programs'}</h2>${pages.map((x, i) => `<a href="${x.slug}.html"${x === pg ? ' aria-current="page"' : ''}>${t.id === 'regwire' ? '' : `<i>${i + 1}</i>`}<span>${esc(x.label.replace(/^[^:]*: /, '').replace(/^./, (c) => c.toUpperCase()))}</span></a>`).join('')}</nav>`;
+      const { title, desc: d, article } = cases ? casePage(cases, pg, pages, t) : programPage(t, pg, pages, labs, note.replace('%DB%', labs.some((l) => l.pg && [].concat(pg.group).includes(l.group)) ? 'The database is PostgreSQL, and it runs inside your browser.' : 'The database is SQLite. PL/SQL and the special forms of Oracle are understood as well.')), url = `${base}${pg.dir}/${pg.slug}.html`;
+      const toc = `<nav class="toc" aria-label="Pages"><h2>${t.id === 'patchcord' ? 'Configurations' : t.id === 'rowcall' ? 'Queries' : t.cases ? 'Case studies' : 'Programs'}</h2>${pages.map((x, i) => `<a href="${x.slug}.html"${x === pg ? ' aria-current="page"' : ''}>${t.id === 'regwire' ? '' : `<i>${i + 1}</i>`}<span>${esc(x.label.replace(/^[^:]*: /, '').replace(/^./, (c) => c.toUpperCase()))}</span></a>`).join('')}</nav>`;
       const html = finish(shell.replace(/<nav class="toc[\s\S]*?<\/nav>/, () => toc), t, { url, title: `${title} | ${t.name}`, desc: d, article, mid: true, jsonld: [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description: d, url, inLanguage: 'en', isAccessibleForFree: true, author: person, image: `${SITE}/images/tools/${t.id}.jpg` }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ZeroAPI', `${SITE}/`], [t.name, base], [title, url]].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) }] }).replace('<a href="./">All chapters and labs</a>', '<a href="../learn/">All chapters and labs</a>');
       fs.mkdirSync(path.join(dir, pg.dir), { recursive: true });
       fs.writeFileSync(path.join(dir, pg.dir, `${pg.slug}.html`), html);
@@ -179,7 +187,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name
 
     /* the list of everything */
     const groups = [...new Set(labs.map((x) => x.group))], li = (href, n, d) => `<li><a href="${esc(href)}">${esc(n)}</a>${d ? `: ${esc(d)}` : ''}</li>`;
-    const article = `<article><h1>${esc(t.list)}</h1><p>${esc(desc)}</p><p><a href="../">Open ${t.name}</a></p><h2>Chapters</h2><ol>${list.map(([l, d]) => li(`${l.id}.html`, l.title, d)).join('')}</ol>${groups.map((g) => `<h2>${esc(g)}</h2>${pages.filter((x) => [].concat(x.group).includes(g)).map((x) => `<p><a href="../${x.dir}/${x.slug}.html">All of these with complete ${t.id === 'patchcord' ? 'commands' : t.id === 'rowcall' ? 'queries' : 'code'} on one page</a></p>`).join('')}<ul>${labs.filter((x) => x.group === g).map((x) => li(`../#run-${x.id}`, x.name, x.note)).join('')}</ul>`).join('')}${extra.length ? `<h2>${t.extraName}</h2><ul>${extra.map((x) => li(`../solve/${solverUrl(t.id, x.id)}`, x.name, x.note)).join('')}</ul>` : ''}</article>`;
+    const article = `<article><h1>${esc(t.list)}</h1><p>${esc(desc)}</p><p><a href="../">Open ${t.name}</a></p><h2>Chapters</h2><ol>${list.map(([l, d]) => li(`${l.id}.html`, l.title, d)).join('')}</ol>${cases ? `<h2>Case studies</h2><ul>${cases.map((c) => li(`../cases/${c.slug}.html`, c.title, c.desc)).join('')}</ul>` : ''}${groups.map((g) => `<h2>${esc(g)}</h2>${pages.filter((x) => [].concat(x.group).includes(g)).map((x) => `<p><a href="../${x.dir}/${x.slug}.html">All of these with complete ${t.id === 'patchcord' ? 'commands' : t.id === 'rowcall' ? 'queries' : 'code'} on one page</a></p>`).join('')}<ul>${labs.filter((x) => x.group === g).map((x) => li(`../#run-${x.id}`, x.name, x.note)).join('')}</ul>`).join('')}${extra.length ? `<h2>${t.extraName}</h2><ul>${extra.map((x) => li(`../solve/${solverUrl(t.id, x.id)}`, x.name, x.note)).join('')}</ul>` : ''}</article>`;
     const url = `${base}learn/`, d = `${lessons.length} chapters and ${LAB_COUNTS[t.id].labs} ${t.what}, each with a short explanation. Free, in the browser, with nothing to install.`;
     fs.writeFileSync(path.join(dir, 'learn', 'index.html'), finish(shell.replace(/(<nav class="toc[\s\S]*?) aria-current="page"/, '$1'), t, { url, title: `${t.list} | ${t.name}`, desc: d, article, mid: false, jsonld: [crumbs([])] }));
     urls.push({ loc: url, lastmod: null, priority: '0.8' });

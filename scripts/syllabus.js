@@ -15,9 +15,9 @@ const slug = (c) => c.toLowerCase().split(' ')[0] + (c.includes(' ') && !c.inclu
 const href = ([t, k, i]) => (k === 'solve' ? `${SITE}/${t}/solve/${i}.html` : `${SITE}/${t}/#run-${i}`);
 
 const PAGES = [
-  { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, CS304, CS502, EC303 to EC405 | ZeroAPI',
-    desc: 'Free browser labs matched to eleven RGPV subjects: electrical, digital, DBMS, electronic devices, networks, signals, communication, control, analog circuits.',
-    intro: 'This page matches the experiments of eleven subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
+  { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, CS304, CS403, CS502, EC303 to EC405 | ZeroAPI',
+    desc: 'Free browser labs matched to twelve RGPV subjects: electrical, digital, DBMS, software engineering, devices, networks, signals, communication, control.',
+    intro: 'This page matches the experiments of twelve subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
     after: `<p>Four more subjects are matched topic by topic: <a href="${SITE}/busstop/learn/syllabus.html">Computer Organization and Architecture, CD504 (C)</a> and <a href="${SITE}/patchcord/learn/syllabus.html">Computer Networks, Cyber Security CS-503 (C) and Cyber Security Operations</a>.</p>`,
     who: 'Compared with the syllabus documents of the AICTE-based scheme published by RGPV, December 2026. ZeroAPI is not connected with RGPV. Check the current scheme of your branch before you plan a course.' },
   { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Labs Online (BCT, BEI): Digital Logic, Networks, 8085, 8086 | ZeroAPI',
@@ -60,7 +60,7 @@ function html(p) {
 <h1>${e(p.h1)}</h1>
 <p>${e(p.intro)}</p>
 <div class="sum"><table><thead><tr><th>Subject</th><th>Code</th><th>Tool</th><th class="n">Ready</th><th class="n">Partly</th><th class="n">Not covered</th></tr></thead><tbody>${rows}<tr><td><b>Total</b></td><td></td><td></td>${total.map((x) => `<td class="n">${x}</td>`).join('')}</tr></tbody></table></div>${p.after}
-<div class="box"><p><b>What the labs add</b></p><p>They explain why a voltage, signal or ping has its result. They can also hide one fault for students to find. BusStop, PatchCord, ProbeTip and RowCall print a lab record. The labs support practical work, but they don't replace real instruments.</p><p>For teachers: <a href="${SITE}/probetip/for-teachers/">ProbeTip</a>, <a href="${SITE}/regwire/for-teachers/">RegWire</a>, <a href="${SITE}/busstop/for-teachers/">BusStop</a>, <a href="${SITE}/patchcord/for-teachers/">PatchCord</a>, <a href="${SITE}/casetrail/for-teachers/">CaseTrail</a>, <a href="${SITE}/rowcall/for-teachers/">RowCall</a></p></div>
+<div class="box"><p><b>What the labs add</b></p><p>They explain why a voltage, signal or ping has its result. They can also hide one fault for students to find. BusStop, PatchCord, ProbeTip, RowCall and PullThread print a lab record. The labs support practical work, but they don't replace real instruments.</p><p>For teachers: <a href="${SITE}/probetip/for-teachers/">ProbeTip</a>, <a href="${SITE}/regwire/for-teachers/">RegWire</a>, <a href="${SITE}/busstop/for-teachers/">BusStop</a>, <a href="${SITE}/patchcord/for-teachers/">PatchCord</a>, <a href="${SITE}/casetrail/for-teachers/">CaseTrail</a>, <a href="${SITE}/rowcall/for-teachers/">RowCall</a>, <a href="${SITE}/pullthread/for-teachers/">PullThread</a></p></div>
 ${body}
 <h2>Something missing?</h2><p>Tell me which practical matters most to your class, and I will try to add it: <a href="${SITE}/contact">zeroapi.in/contact</a>.</p>
 <footer>Made by Abhishek Singh, Assistant Professor of Computer Science, Jabalpur, India. ${e(p.who)}<br><a href="${SITE}/">ZeroAPI</a> &nbsp; <a href="${SITE}/lab-programs">All Labs</a> &nbsp; <a href="${SITE}/${p.dir === 'rgpv-labs' ? 'ioe-labs/">IOE (Nepal)' : 'rgpv-labs/">RGPV'}</a> &nbsp; <a href="${SITE}/about">About</a> &nbsp; <a href="${SITE}/privacy">Privacy Policy</a></footer>
@@ -68,7 +68,7 @@ ${body}
 }
 
 /* ───────── checking ───────── */
-const DATA = { regwire: 'programs.js', busstop: 'programs.js', patchcord: 'labs.js', probetip: 'labs.js', casetrail: 'labs.js', rowcall: 'labs.js' };
+const DATA = { regwire: 'programs.js', busstop: 'programs.js', patchcord: 'labs.js', probetip: 'labs.js', casetrail: 'labs.js', rowcall: 'labs.js', pullthread: 'labs.js' };
 async function known(root) {
   const o = {};
   for (const [t, f] of Object.entries(DATA)) {
@@ -95,7 +95,7 @@ export async function publishSyllabus(dist) {
 /* ───────── the line above each lab in the tools ───────── */
 const SUBJECT = {
   probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements', 'Communication': 'Communication Systems', 'Power electronics': 'Power Electronics' },
-  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' }, casetrail: 'Process mining', rowcall: 'Database Management Systems',
+  regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' }, casetrail: 'Process mining', rowcall: 'Database Management Systems', pullthread: 'Software Engineering',
 };
 // The topic of each ProbeTip lab. Labs that are not listed show the name of their group.
 const TOPIC = Object.fromEntries(Object.entries({
