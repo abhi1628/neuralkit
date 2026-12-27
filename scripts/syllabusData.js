@@ -9,6 +9,7 @@ const E = (i, n) => ['pullthread', 'run', i, n], EC = (s, n) => C('pullthread', 
 const O = (i, n) => ['lockstep', 'run', i, n], OC = (s, n) => C('lockstep', s, n);
 const A = (i, n) => ['tapehead', 'run', i, n], AC = (s, n) => C('tapehead', s, n);
 const K = (i, n) => ['bigoak', 'run', i, n], KC = (s, n) => C('bigoak', s, n);
+const G = (i, n) => ['losscurve', 'run', i, n], GC = (s, n) => C('losscurve', s, n);
 const Y = 'yes', H = 'part', X = 'no';
 
 export const RGPV = [
@@ -344,6 +345,77 @@ RGPV.push(
       ['Creational patterns', Y, [E('pat-factory', 'Factory method'), E('pat-singleton', 'Singleton')], ''],
       ['Structural patterns', Y, [E('pat-adapter', 'Adapter'), E('pat-decorator', 'Decorator'), E('pat-composite', 'Composite'), E('pat-facade', 'Facade')], ''],
       ['Behavioural patterns', Y, [E('pat-strategy', 'Strategy'), E('pat-observer', 'Observer'), E('pat-state', 'State'), E('pat-command', 'Command'), E('pat-template', 'Template method')], ''],
+    ] },
+);
+RGPV.push(
+  { name: "Machine Learning", code: "CS601", when: "CSE, sixth semester", tool: 'LossCurve', learn: 'losscurve', topics: true, 
+    units: [["I", "Machine learning, statistics, linear algebra, convex optimisation, visualisation, hypothesis testing, preprocessing, supervised and unsupervised", [["what-is-ml", "What is ML?"], ["statistics", "Statistics"], ["linear-algebra", "Linear algebra"], ["visualisation", "Charts"], ["hypothesis-testing", "Tests"], ["preprocessing", "Preparing data"], ["linear-regression", "Regression"]]], ["II", "Activation functions, loss, gradient descent, backpropagation, start values, unstable gradients, autoencoders, batch normalisation, dropout, L1 and L2, momentum", [["neurons", "Neurons"], ["backpropagation", "Backpropagation"], ["training-problems", "Unstable gradients"], ["optimisers", "Optimizers"], ["regularisation", "Regularisation"], ["autoencoders", "Autoencoders"]]], ["III", "Convolutional networks, pooling, inception, transfer learning, one-shot learning, TensorFlow and Keras", [["cnn", "CNN"], ["cnn-architectures", "Known networks"], ["dimension-reduction", "Fewer columns"], ["keras-pytorch", "Keras"]]], ["IV", "RNN, LSTM, GRU, translation, beam search, BLEU, attention, reinforcement learning, Q-learning, SARSA", [["rnn", "RNN and LSTM"], ["translation", "Translation"], ["attention", "Attention"], ["reinforcement", "Reinforcement learning"]]], ["V", "SVM, Bayesian learning, applications in vision, speech and language, ImageNet", [["svm", "SVM"], ["naive-bayes", "Bayes"], ["speech", "Speech"], ["nlp-start", "Language"], ["cnn-architectures", "ImageNet"]]]],
+    items: [
+      ["Statistics, charts and hypothesis tests", Y, [G('stat-centre', "Mean to variance"), G('plot-basic', "Charts"), G('stat-ttest', "t-test")], ""],
+      ["Preprocessing, normalisation and augmentation", Y, [G('prep-missing', "Missing values"), G('prep-scale', "Normalise"), G('prep-augment', "Augment"), GC('normalization-calculator-min-max-z-score', "By hand")], ""],
+      ["Linear regression", Y, [G('reg-simple', "By formula"), G('reg-gd', "Gradient descent"), GC('linear-regression-calculator', "By hand")], ""],
+      ["Network with backpropagation, activation functions", Y, [G('nn-xor', "XOR"), G('nn-activation', "Activation"), GC('backpropagation-calculator', "By hand")], ""],
+      ["Start values, unstable gradients, batch normalisation, dropout, momentum", Y, [G('nn-init', "Start values"), G('pt-vanish', "Vanishing"), G('nn-dropout', "Dropout and batch norm"), G('nn-optimisers', "Optimizers"), G('pt-regularise', "Regularisation")], ""],
+      ["Autoencoder", Y, [G('ae-compress', "Compress"), G('ae-denoise', "Remove noise")], ""],
+      ["CNN: padding, stride, pooling", Y, [G('pt-cnn-digits', "Digits"), GC('convolution-calculator-cnn', "Convolution"), GC('cnn-output-size-parameters-calculator', "Sizes")], ""],
+      ["Transfer learning", H, [G('pt-transfer', "In small")], "With small pictures. Large trained networks need Colab"],
+      ["TensorFlow and Keras", H, [G('ke-first', "First network"), G('ke-cnn', "CNN")], "A small version of Keras runs here. The same program runs in Colab with the full one"],
+      ["RNN, LSTM, GRU", Y, [G('pt-rnn-sine', "RNN"), G('pt-lstm-air', "LSTM"), G('pt-gates', "Three compared"), GC('lstm-calculator', "By hand")], ""],
+      ["Translation, beam search, BLEU, attention", Y, [G('nl-translate', "Translate words"), G('nl-beam', "Beam"), G('nl-bleu', "BLEU"), G('pt-attention', "Attention")], ""],
+      ["MDP, value and policy iteration, Q-learning, SARSA, actor-critic", Y, [G('rl-value', "Value"), G('rl-policy', "Policy"), G('rl-qlearning', "Q-learning"), G('rl-sarsa', "SARSA"), G('rl-actor', "Actor-critic")], ""],
+      ["SVM and Bayesian learning", Y, [G('svm-linear', "Margin"), G('svm-kernel', "Kernels"), G('nb-hand', "Bayes"), G('stat-mle', "MLE and MAP")], ""],
+    ] },
+  { name: "Data Mining and Warehousing", code: "CD503(A)", when: "Data Science, fifth semester", tool: 'LossCurve', learn: 'losscurve', topics: true, 
+    units: [["I", "Data warehouse, architecture, schemas, metadata, delivery, pattern warehouse", [["data-warehouse", "Data warehouse"]]], ["II", "OLAP, OLAP and OLTP, servers, security, backup", [["olap", "OLAP"]]], ["III", "Data mining, preprocessing, similarity", [["data-mining", "Data mining"], ["preprocessing", "Preparing data"], ["similarity", "Similarity"]]], ["IV", "Association rules, Apriori, FP-growth, parallel methods", [["association", "Association rules"]]], ["V", "Classification and clustering, BIRCH, CURE, DBSCAN", [["decision-trees", "Trees"], ["naive-bayes", "Bayes"], ["kmeans", "k-means"], ["hierarchical", "Hierarchical, BIRCH, CURE"], ["density-mixture", "DBSCAN"]]]],
+    items: [
+      ["Star schema", Y, [G('star-schema', "With SQL")], ""],
+      ["OLAP operations", Y, [G('olap', "Roll up, drill down, slice, dice")], ""],
+      ["Preprocessing", Y, [G('prep-missing', "Missing values"), G('prep-bins', "Bins"), G('prep-scale', "Normalise"), GC('binning-smoothing-calculator', "By hand")], ""],
+      ["Similarity", Y, [G('similarity', "All measures"), GC('distance-similarity-calculator', "By hand")], ""],
+      ["Association rules", Y, [G('apriori', "Apriori"), G('fpgrowth', "FP-growth"), G('apriori-parallel', "In parts"), GC('apriori-algorithm-calculator', "By hand")], ""],
+      ["Classification", Y, [G('id3-hand', "ID3"), G('nb-hand', "Naive Bayes"), G('knn-hand', "kNN"), GC('decision-tree-calculator-id3', "Tree by hand")], ""],
+      ["Clustering", Y, [G('km-points', "k-means"), G('hier-hand', "Hierarchical"), G('birch', "BIRCH"), G('cure', "CURE"), G('dbscan-hand', "DBSCAN")], ""],
+      ["Security and backup of a warehouse", X, [], "Explained in a chapter only"],
+    ] },
+  { name: "Natural Language Processing", code: "CD604(C)", when: "Data Science, sixth semester, elective", tool: 'LossCurve', learn: 'losscurve', topics: true, 
+    units: [["I", "Introduction, ambiguity, regular expressions, automata, text processing", [["nlp-start", "Start"], ["text-features", "Texts as numbers"]]], ["II", "Morphology, transducers, n-grams, smoothing, entropy, spelling, tagging", [["morphology", "Morphology"], ["language-models", "Language models"], ["spelling", "Spelling"], ["pos-tagging", "Tagging"]]], ["III", "Parsing, probabilistic grammars, discourse, HMM, maximum entropy", [["parsing", "Parsing"], ["entities", "Names and reference"], ["pos-tagging", "HMM"]]], ["IV", "Meaning, word sense, similarity, speech", [["semantics", "Meaning"], ["speech", "Speech"]]], ["V", "Translation and applications", [["translation", "Translation"], ["attention", "Attention"]]]],
+    items: [
+      ["Regular expressions, tokens, stop words, stems", Y, [G('nl-regex', "Regex"), G('nl-tokens', "Tokens"), G('nl-clean', "Clean")], ""],
+      ["Morphology", Y, [G('nl-morph', "Transducer")], "A small machine for English and Hindi"],
+      ["n-grams, smoothing, backoff, entropy", Y, [G('nl-ngram', "Bigram"), G('nl-backoff', "Backoff"), G('nl-entropy', "Entropy"), GC('bigram-probability-perplexity-calculator', "By hand")], ""],
+      ["Edit distance and spelling", Y, [G('nl-edit', "Distance"), G('nl-spell', "Spelling"), GC('minimum-edit-distance-calculator', "By hand")], ""],
+      ["Tagging with rules, transformation and HMM", Y, [G('nl-tag-rule', "Rules and Brill"), G('nl-viterbi', "Viterbi"), G('nl-baumwelch', "Baum-Welch"), GC('viterbi-algorithm-calculator', "By hand")], ""],
+      ["Parsing", Y, [G('nl-cfg', "Two trees"), G('nl-cyk', "CYK"), G('nl-pcfg', "PCFG"), GC('cyk-parser-calculator', "By hand")], ""],
+      ["Word sense and similarity", Y, [G('nl-lesk', "Lesk"), G('nl-similar', "Similar words"), G('nl-word2vec', "word2vec")], ""],
+      ["Names and anaphora", Y, [G('nl-ner', "Names"), G('nl-coref', "She and it")], ""],
+      ["Speech recognition", H, [G('ke-music', "Sounds by spectrum")], "Made-up sounds, no microphone"],
+      ["Translation, classification, assistants", Y, [G('nl-translate', "Translate"), G('nl-spam', "Spam"), G('nl-chatbot', "Assistant")], ""],
+    ] },
+  { name: "Machine Learning lab", code: "ML lab", when: "List of ten experiments", tool: 'LossCurve', learn: 'losscurve', 
+    items: [
+      ["Mean, median, variance and other numbers of a data set, a function that predicts", Y, [G('stat-centre', "Numbers"), G('stat-predict', "Predict")], ""],
+      ["Big data sets, normal distribution, scatter plot", Y, [G('stat-distributions', "Distributions"), G('stat-clt', "Central limit theorem")], ""],
+      ["Neural network with backpropagation", Y, [G('nn-xor', "XOR"), G('nn-iris', "Iris"), GC('backpropagation-calculator', "By hand")], ""],
+      ["Absent on a Friday: Bayes' rule", Y, [G('stat-bayes', "Bayes"), GC('bayes-theorem-calculator', "By hand")], ""],
+      ["k nearest neighbours on iris", Y, [G('knn-hand', "By hand"), G('knn-iris', "scikit-learn"), GC('knn-calculator', "Step by step")], ""],
+      ["Linear regression from a CSV file", Y, [G('reg-simple', "By formula"), G('reg-sklearn', "scikit-learn")], ""],
+      ["Logistic regression from a CSV file", Y, [G('log-hand', "Gradient descent"), G('log-sklearn', "scikit-learn")], ""],
+      ["Naive Bayes from a CSV file, with accuracy", Y, [G('nb-hand', "By counting"), G('nb-gauss', "Gaussian")], ""],
+      ["Decision tree with ID3, classify a new row", Y, [G('id3-hand', "ID3"), GC('decision-tree-calculator-id3', "By hand")], ""],
+      ["k-means for points with two columns", Y, [G('km-points', "k-means"), GC('k-means-clustering-calculator', "By hand")], ""],
+    ] },
+  { name: "Deep Learning lab", code: "DL lab", when: "Data Science, list of ten experiments", tool: 'LossCurve', learn: 'losscurve', 
+    items: [
+      ["Classify pictures with a CNN", H, [G('ke-cnn', "Keras"), G('pt-cnn-digits', "PyTorch")], "Small pictures only. Large ones need Colab"],
+      ["Face detection with OpenCV", Y, [G('cv-face', "OpenCV"), G('ke-face', "Sliding window")], "With your own photo. No camera"],
+      ["Handwritten digits with a CNN", Y, [G('pt-cnn-digits', "CNN"), G('digits-svm', "SVM to compare")], "With the 8 × 8 digits of scikit-learn"],
+      ["Music genre", H, [G('ke-music', "By spectrum")], "Made-up sounds"],
+      ["Compress pictures with encoder and decoder", Y, [G('ae-compress', "Autoencoder"), G('svd-image', "SVD to compare")], ""],
+      ["Airline passengers with RNN and LSTM", Y, [G('ke-lstm', "Keras"), G('pt-lstm-air', "PyTorch")], ""],
+      ["Diabetes with Keras, sequential and functional", Y, [G('ke-diabetes', "Both ways")], "Small or made-up data in the browser. Put the real data in as a CSV file, or save the program as a notebook for Colab"],
+      ["Customer churn", Y, [G('ke-churn', "Keras"), G('churn-forest', "Forest")], "Small or made-up data in the browser. Put the real data in as a CSV file, or save the program as a notebook for Colab"],
+      ["Several classes: wine", Y, [G('ke-wine', "Wine")], ""],
+      ["Breast cancer", Y, [G('cancer-lr', "Classify")], ""],
     ] },
 );
 RGPV.push(

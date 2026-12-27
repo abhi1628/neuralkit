@@ -1,0 +1,421 @@
+date,city,state,product,category,quantity,amount
+2025-01-02,Bhopal,Madhya Pradesh,Phone,Device,1,15482
+2025-01-03,Nagpur,Maharashtra,Headset,Accessory,1,1766
+2025-01-04,Bhopal,Madhya Pradesh,Headset,Accessory,2,3767
+2025-01-04,Indore,Madhya Pradesh,Phone,Device,1,14579
+2025-01-04,Indore,Madhya Pradesh,Printer,Accessory,1,9059
+2025-01-05,Jabalpur,Madhya Pradesh,Printer,Accessory,4,34130
+2025-01-07,Jabalpur,Madhya Pradesh,Headset,Accessory,4,7340
+2025-01-07,Nagpur,Maharashtra,Phone,Device,1,15633
+2025-01-08,Bhopal,Madhya Pradesh,Laptop,Device,2,87549
+2025-01-10,Nagpur,Maharashtra,Phone,Device,4,62856
+2025-01-11,Indore,Madhya Pradesh,Headset,Accessory,2,3613
+2025-01-11,Jabalpur,Madhya Pradesh,Phone,Device,2,28259
+2025-01-12,Indore,Madhya Pradesh,Laptop,Device,4,172212
+2025-01-17,Indore,Madhya Pradesh,Headset,Accessory,4,7211
+2025-01-17,Indore,Madhya Pradesh,Phone,Device,1,14642
+2025-01-19,Indore,Madhya Pradesh,Headset,Accessory,1,1846
+2025-01-20,Jabalpur,Madhya Pradesh,Headset,Accessory,4,6889
+2025-01-22,Bhopal,Madhya Pradesh,Laptop,Device,2,84272
+2025-01-22,Indore,Madhya Pradesh,Headset,Accessory,2,3633
+2025-02-02,Indore,Madhya Pradesh,Phone,Device,4,62891
+2025-02-03,Bhopal,Madhya Pradesh,Printer,Accessory,2,17581
+2025-02-06,Bhopal,Madhya Pradesh,Phone,Device,1,14990
+2025-02-13,Indore,Madhya Pradesh,Headset,Accessory,4,7319
+2025-02-13,Jabalpur,Madhya Pradesh,Laptop,Device,1,39524
+2025-02-14,Bhopal,Madhya Pradesh,Headset,Accessory,1,1825
+2025-02-17,Bhopal,Madhya Pradesh,Phone,Device,4,62408
+2025-02-21,Bhopal,Madhya Pradesh,Laptop,Device,2,81340
+2025-02-22,Indore,Madhya Pradesh,Headset,Accessory,1,1862
+2025-02-22,Indore,Madhya Pradesh,Laptop,Device,4,165497
+2025-02-26,Bhopal,Madhya Pradesh,Phone,Device,2,28691
+2025-02-26,Indore,Madhya Pradesh,Phone,Device,3,45300
+2025-02-26,Nagpur,Maharashtra,Phone,Device,3,43223
+2025-03-01,Jabalpur,Madhya Pradesh,Headset,Accessory,1,1733
+2025-03-03,Indore,Madhya Pradesh,Headset,Accessory,2,3525
+2025-03-05,Jabalpur,Madhya Pradesh,Phone,Device,4,56116
+2025-03-06,Bhopal,Madhya Pradesh,Phone,Device,3,43399
+2025-03-09,Indore,Madhya Pradesh,Headset,Accessory,3,5206
+2025-03-09,Indore,Madhya Pradesh,Phone,Device,1,14196
+2025-03-11,Bhopal,Madhya Pradesh,Phone,Device,2,29459
+2025-03-11,Indore,Madhya Pradesh,Printer,Accessory,1,8293
+2025-03-14,Indore,Madhya Pradesh,Headset,Accessory,1,1810
+2025-03-14,Nagpur,Maharashtra,Headset,Accessory,3,5252
+2025-03-15,Bhopal,Madhya Pradesh,Printer,Accessory,2,16594
+2025-03-15,Indore,Madhya Pradesh,Printer,Accessory,3,25027
+2025-03-16,Indore,Madhya Pradesh,Headset,Accessory,4,6860
+2025-03-18,Bhopal,Madhya Pradesh,Headset,Accessory,1,1817
+2025-03-19,Bhopal,Madhya Pradesh,Headset,Accessory,2,3453
+2025-03-20,Jabalpur,Madhya Pradesh,Headset,Accessory,4,6721
+2025-03-21,Bhopal,Madhya Pradesh,Printer,Accessory,3,27066
+2025-03-22,Indore,Madhya Pradesh,Printer,Accessory,4,33969
+2025-03-26,Bhopal,Madhya Pradesh,Headset,Accessory,3,5236
+2025-03-26,Bhopal,Madhya Pradesh,Phone,Device,2,27674
+2025-03-28,Indore,Madhya Pradesh,Phone,Device,2,29276
+2025-04-01,Nagpur,Maharashtra,Printer,Accessory,4,33823
+2025-04-05,Indore,Madhya Pradesh,Printer,Accessory,3,27431
+2025-04-11,Nagpur,Maharashtra,Phone,Device,1,14451
+2025-04-12,Bhopal,Madhya Pradesh,Phone,Device,4,56054
+2025-04-13,Bhopal,Madhya Pradesh,Headset,Accessory,4,6942
+2025-04-16,Nagpur,Maharashtra,Printer,Accessory,1,8861
+2025-04-18,Nagpur,Maharashtra,Phone,Device,1,14081
+2025-04-19,Indore,Madhya Pradesh,Phone,Device,4,55842
+2025-04-19,Nagpur,Maharashtra,Laptop,Device,4,176264
+2025-04-20,Jabalpur,Madhya Pradesh,Printer,Accessory,1,8601
+2025-04-20,Jabalpur,Madhya Pradesh,Printer,Accessory,3,27865
+2025-04-21,Jabalpur,Madhya Pradesh,Laptop,Device,1,43940
+2025-05-03,Indore,Madhya Pradesh,Headset,Accessory,3,5324
+2025-05-15,Bhopal,Madhya Pradesh,Printer,Accessory,2,17489
+2025-05-17,Indore,Madhya Pradesh,Phone,Device,3,46101
+2025-05-18,Indore,Madhya Pradesh,Headset,Accessory,1,1872
+2025-05-23,Nagpur,Maharashtra,Phone,Device,2,29976
+2025-05-23,Nagpur,Maharashtra,Printer,Accessory,2,16795
+2025-05-25,Nagpur,Maharashtra,Laptop,Device,3,123237
+2025-05-28,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5141
+2025-06-04,Bhopal,Madhya Pradesh,Printer,Accessory,1,8462
+2025-06-04,Jabalpur,Madhya Pradesh,Laptop,Device,3,119720
+2025-06-04,Nagpur,Maharashtra,Headset,Accessory,1,1704
+2025-06-05,Indore,Madhya Pradesh,Laptop,Device,3,121699
+2025-06-05,Indore,Madhya Pradesh,Phone,Device,3,47044
+2025-06-07,Bhopal,Madhya Pradesh,Headset,Accessory,1,1869
+2025-06-12,Nagpur,Maharashtra,Phone,Device,4,59835
+2025-06-13,Nagpur,Maharashtra,Phone,Device,4,55696
+2025-06-14,Indore,Madhya Pradesh,Laptop,Device,4,166237
+2025-06-14,Indore,Madhya Pradesh,Phone,Device,2,29696
+2025-06-15,Bhopal,Madhya Pradesh,Headset,Accessory,4,7419
+2025-06-15,Indore,Madhya Pradesh,Headset,Accessory,2,3575
+2025-06-17,Indore,Madhya Pradesh,Headset,Accessory,3,5592
+2025-06-22,Bhopal,Madhya Pradesh,Headset,Accessory,1,1688
+2025-06-23,Jabalpur,Madhya Pradesh,Phone,Device,3,43557
+2025-06-23,Nagpur,Maharashtra,Phone,Device,1,14686
+2025-06-23,Nagpur,Maharashtra,Phone,Device,4,59105
+2025-06-24,Bhopal,Madhya Pradesh,Laptop,Device,1,38848
+2025-06-24,Bhopal,Madhya Pradesh,Phone,Device,1,13811
+2025-06-28,Nagpur,Maharashtra,Laptop,Device,4,169514
+2025-06-28,Nagpur,Maharashtra,Printer,Accessory,3,25286
+2025-07-01,Nagpur,Maharashtra,Phone,Device,2,28997
+2025-07-02,Bhopal,Madhya Pradesh,Phone,Device,3,45912
+2025-07-02,Indore,Madhya Pradesh,Headset,Accessory,1,1794
+2025-07-05,Indore,Madhya Pradesh,Laptop,Device,2,86706
+2025-07-07,Nagpur,Maharashtra,Printer,Accessory,3,27689
+2025-07-09,Indore,Madhya Pradesh,Phone,Device,1,14941
+2025-07-14,Indore,Madhya Pradesh,Phone,Device,4,55368
+2025-07-15,Indore,Madhya Pradesh,Laptop,Device,4,175669
+2025-07-19,Indore,Madhya Pradesh,Headset,Accessory,4,6784
+2025-07-19,Nagpur,Maharashtra,Headset,Accessory,2,3552
+2025-07-20,Jabalpur,Madhya Pradesh,Headset,Accessory,4,7204
+2025-07-21,Indore,Madhya Pradesh,Headset,Accessory,4,7205
+2025-07-22,Nagpur,Maharashtra,Phone,Device,3,43815
+2025-07-23,Indore,Madhya Pradesh,Headset,Accessory,1,1707
+2025-07-25,Jabalpur,Madhya Pradesh,Printer,Accessory,4,36072
+2025-07-26,Bhopal,Madhya Pradesh,Laptop,Device,3,118492
+2025-07-26,Indore,Madhya Pradesh,Headset,Accessory,3,5618
+2025-07-27,Indore,Madhya Pradesh,Laptop,Device,3,131915
+2025-07-28,Bhopal,Madhya Pradesh,Headset,Accessory,1,1805
+2025-07-28,Jabalpur,Madhya Pradesh,Laptop,Device,2,80063
+2025-08-03,Bhopal,Madhya Pradesh,Phone,Device,2,29109
+2025-08-10,Indore,Madhya Pradesh,Headset,Accessory,4,7489
+2025-08-15,Bhopal,Madhya Pradesh,Headset,Accessory,2,3382
+2025-08-15,Indore,Madhya Pradesh,Printer,Accessory,1,8565
+2025-08-16,Bhopal,Madhya Pradesh,Printer,Accessory,1,9024
+2025-08-16,Indore,Madhya Pradesh,Headset,Accessory,2,3697
+2025-08-16,Jabalpur,Madhya Pradesh,Laptop,Device,3,126692
+2025-08-17,Jabalpur,Madhya Pradesh,Phone,Device,4,59503
+2025-08-18,Indore,Madhya Pradesh,Phone,Device,1,15202
+2025-08-19,Jabalpur,Madhya Pradesh,Laptop,Device,2,81282
+2025-08-21,Indore,Madhya Pradesh,Headset,Accessory,4,7104
+2025-08-22,Jabalpur,Madhya Pradesh,Laptop,Device,4,158813
+2025-08-23,Nagpur,Maharashtra,Laptop,Device,3,121626
+2025-09-10,Indore,Madhya Pradesh,Headset,Accessory,3,5159
+2025-09-12,Indore,Madhya Pradesh,Printer,Accessory,1,8895
+2025-09-13,Bhopal,Madhya Pradesh,Printer,Accessory,3,27433
+2025-09-13,Jabalpur,Madhya Pradesh,Phone,Device,2,28832
+2025-09-16,Bhopal,Madhya Pradesh,Phone,Device,3,43247
+2025-09-17,Bhopal,Madhya Pradesh,Headset,Accessory,1,1769
+2025-09-19,Bhopal,Madhya Pradesh,Headset,Accessory,2,3561
+2025-09-20,Bhopal,Madhya Pradesh,Headset,Accessory,3,5081
+2025-09-20,Bhopal,Madhya Pradesh,Laptop,Device,2,84441
+2025-09-20,Nagpur,Maharashtra,Phone,Device,3,46603
+2025-09-22,Indore,Madhya Pradesh,Phone,Device,2,30322
+2025-09-26,Indore,Madhya Pradesh,Laptop,Device,4,168669
+2025-10-12,Bhopal,Madhya Pradesh,Phone,Device,2,31031
+2025-10-13,Nagpur,Maharashtra,Headset,Accessory,3,5147
+2025-10-14,Bhopal,Madhya Pradesh,Phone,Device,3,43072
+2025-10-15,Indore,Madhya Pradesh,Phone,Device,4,58413
+2025-10-18,Indore,Madhya Pradesh,Laptop,Device,4,172978
+2025-10-18,Nagpur,Maharashtra,Phone,Device,4,56136
+2025-10-19,Nagpur,Maharashtra,Phone,Device,2,29711
+2025-10-23,Indore,Madhya Pradesh,Headset,Accessory,1,1829
+2025-10-24,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5457
+2025-10-24,Nagpur,Maharashtra,Phone,Device,2,31117
+2025-10-26,Indore,Madhya Pradesh,Phone,Device,3,43671
+2025-10-27,Indore,Madhya Pradesh,Phone,Device,4,62401
+2025-11-01,Jabalpur,Madhya Pradesh,Phone,Device,3,45424
+2025-11-01,Nagpur,Maharashtra,Headset,Accessory,2,3725
+2025-11-02,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5629
+2025-11-05,Indore,Madhya Pradesh,Phone,Device,4,56499
+2025-11-06,Bhopal,Madhya Pradesh,Printer,Accessory,1,8833
+2025-11-08,Nagpur,Maharashtra,Phone,Device,1,14347
+2025-11-12,Indore,Madhya Pradesh,Phone,Device,3,44423
+2025-11-15,Indore,Madhya Pradesh,Headset,Accessory,2,3470
+2025-11-16,Jabalpur,Madhya Pradesh,Phone,Device,1,14409
+2025-11-17,Bhopal,Madhya Pradesh,Laptop,Device,2,84208
+2025-11-17,Indore,Madhya Pradesh,Laptop,Device,3,127266
+2025-11-19,Indore,Madhya Pradesh,Headset,Accessory,4,7276
+2025-11-20,Bhopal,Madhya Pradesh,Phone,Device,3,44280
+2025-11-21,Indore,Madhya Pradesh,Laptop,Device,3,129133
+2025-11-26,Indore,Madhya Pradesh,Phone,Device,1,15448
+2025-11-26,Nagpur,Maharashtra,Headset,Accessory,1,1820
+2025-11-27,Nagpur,Maharashtra,Headset,Accessory,3,5072
+2025-11-27,Nagpur,Maharashtra,Phone,Device,1,15111
+2025-11-28,Bhopal,Madhya Pradesh,Laptop,Device,3,132025
+2025-11-28,Indore,Madhya Pradesh,Phone,Device,1,15097
+2025-12-03,Nagpur,Maharashtra,Phone,Device,4,61397
+2025-12-05,Indore,Madhya Pradesh,Headset,Accessory,2,3707
+2025-12-06,Indore,Madhya Pradesh,Headset,Accessory,1,1774
+2025-12-10,Indore,Madhya Pradesh,Laptop,Device,3,122179
+2025-12-11,Indore,Madhya Pradesh,Phone,Device,4,58500
+2025-12-14,Indore,Madhya Pradesh,Phone,Device,3,41422
+2025-12-16,Jabalpur,Madhya Pradesh,Phone,Device,3,44186
+2025-12-17,Jabalpur,Madhya Pradesh,Laptop,Device,3,120929
+2025-12-17,Nagpur,Maharashtra,Headset,Accessory,3,5077
+2025-12-19,Bhopal,Madhya Pradesh,Headset,Accessory,3,5152
+2025-12-20,Nagpur,Maharashtra,Headset,Accessory,4,7376
+2025-12-21,Bhopal,Madhya Pradesh,Phone,Device,1,15287
+2025-12-21,Jabalpur,Madhya Pradesh,Laptop,Device,1,39669
+2025-12-22,Indore,Madhya Pradesh,Headset,Accessory,4,7102
+2025-12-22,Jabalpur,Madhya Pradesh,Printer,Accessory,1,9364
+2025-12-24,Nagpur,Maharashtra,Phone,Device,2,28737
+2025-12-28,Indore,Madhya Pradesh,Laptop,Device,1,40101
+2025-12-28,Indore,Madhya Pradesh,Laptop,Device,3,117069
+2026-01-09,Bhopal,Madhya Pradesh,Phone,Device,1,14122
+2026-01-10,Indore,Madhya Pradesh,Headset,Accessory,3,5066
+2026-01-11,Bhopal,Madhya Pradesh,Headset,Accessory,4,7478
+2026-01-11,Bhopal,Madhya Pradesh,Laptop,Device,4,173330
+2026-01-13,Indore,Madhya Pradesh,Phone,Device,1,15379
+2026-01-14,Bhopal,Madhya Pradesh,Headset,Accessory,1,1811
+2026-01-14,Indore,Madhya Pradesh,Phone,Device,1,15337
+2026-01-14,Jabalpur,Madhya Pradesh,Laptop,Device,4,161355
+2026-01-15,Bhopal,Madhya Pradesh,Laptop,Device,3,118485
+2026-01-16,Indore,Madhya Pradesh,Printer,Accessory,4,34473
+2026-01-16,Nagpur,Maharashtra,Printer,Accessory,3,28045
+2026-01-18,Bhopal,Madhya Pradesh,Phone,Device,2,27605
+2026-01-19,Indore,Madhya Pradesh,Phone,Device,4,60537
+2026-01-21,Jabalpur,Madhya Pradesh,Phone,Device,3,42904
+2026-01-21,Nagpur,Maharashtra,Laptop,Device,2,83688
+2026-01-23,Jabalpur,Madhya Pradesh,Headset,Accessory,4,7473
+2026-01-24,Bhopal,Madhya Pradesh,Phone,Device,2,31453
+2026-01-27,Bhopal,Madhya Pradesh,Headset,Accessory,2,3551
+2026-01-27,Indore,Madhya Pradesh,Phone,Device,4,55454
+2026-01-27,Jabalpur,Madhya Pradesh,Phone,Device,2,30169
+2026-01-27,Nagpur,Maharashtra,Headset,Accessory,2,3771
+2026-02-01,Jabalpur,Madhya Pradesh,Laptop,Device,3,121964
+2026-02-03,Jabalpur,Madhya Pradesh,Phone,Device,4,62635
+2026-02-03,Nagpur,Maharashtra,Laptop,Device,2,84337
+2026-02-07,Indore,Madhya Pradesh,Headset,Accessory,2,3386
+2026-02-09,Bhopal,Madhya Pradesh,Phone,Device,4,60044
+2026-02-09,Bhopal,Madhya Pradesh,Printer,Accessory,3,27619
+2026-02-11,Jabalpur,Madhya Pradesh,Phone,Device,4,61854
+2026-02-12,Bhopal,Madhya Pradesh,Phone,Device,1,14553
+2026-02-12,Bhopal,Madhya Pradesh,Phone,Device,4,62916
+2026-02-13,Nagpur,Maharashtra,Phone,Device,1,14749
+2026-02-14,Indore,Madhya Pradesh,Phone,Device,4,61205
+2026-02-14,Jabalpur,Madhya Pradesh,Phone,Device,1,15489
+2026-02-16,Bhopal,Madhya Pradesh,Headset,Accessory,2,3347
+2026-02-16,Indore,Madhya Pradesh,Printer,Accessory,4,34037
+2026-02-16,Jabalpur,Madhya Pradesh,Phone,Device,4,56416
+2026-02-18,Bhopal,Madhya Pradesh,Headset,Accessory,3,5655
+2026-02-21,Jabalpur,Madhya Pradesh,Phone,Device,1,14810
+2026-02-22,Indore,Madhya Pradesh,Laptop,Device,4,164409
+2026-02-24,Nagpur,Maharashtra,Phone,Device,4,62976
+2026-02-25,Indore,Madhya Pradesh,Laptop,Device,4,169013
+2026-02-25,Jabalpur,Madhya Pradesh,Phone,Device,1,13848
+2026-02-28,Nagpur,Maharashtra,Laptop,Device,4,174737
+2026-03-02,Bhopal,Madhya Pradesh,Headset,Accessory,2,3490
+2026-03-03,Jabalpur,Madhya Pradesh,Phone,Device,4,58013
+2026-03-04,Bhopal,Madhya Pradesh,Phone,Device,3,43991
+2026-03-05,Indore,Madhya Pradesh,Phone,Device,1,15606
+2026-03-07,Bhopal,Madhya Pradesh,Laptop,Device,3,124068
+2026-03-11,Indore,Madhya Pradesh,Laptop,Device,4,171805
+2026-03-18,Nagpur,Maharashtra,Phone,Device,2,27872
+2026-03-18,Nagpur,Maharashtra,Phone,Device,2,30749
+2026-03-19,Bhopal,Madhya Pradesh,Phone,Device,3,41533
+2026-03-20,Nagpur,Maharashtra,Headset,Accessory,4,7056
+2026-03-24,Indore,Madhya Pradesh,Printer,Accessory,2,18748
+2026-04-01,Nagpur,Maharashtra,Headset,Accessory,3,5603
+2026-04-04,Bhopal,Madhya Pradesh,Headset,Accessory,1,1746
+2026-04-04,Indore,Madhya Pradesh,Laptop,Device,1,39878
+2026-04-07,Bhopal,Madhya Pradesh,Headset,Accessory,1,1878
+2026-04-09,Nagpur,Maharashtra,Laptop,Device,2,81141
+2026-04-10,Indore,Madhya Pradesh,Printer,Accessory,3,27281
+2026-04-12,Indore,Madhya Pradesh,Laptop,Device,1,41409
+2026-04-13,Indore,Madhya Pradesh,Phone,Device,4,59110
+2026-04-14,Bhopal,Madhya Pradesh,Headset,Accessory,1,1789
+2026-04-15,Jabalpur,Madhya Pradesh,Phone,Device,1,15635
+2026-04-15,Jabalpur,Madhya Pradesh,Phone,Device,3,45775
+2026-04-17,Bhopal,Madhya Pradesh,Headset,Accessory,1,1746
+2026-04-17,Jabalpur,Madhya Pradesh,Laptop,Device,4,170776
+2026-04-18,Bhopal,Madhya Pradesh,Headset,Accessory,1,1839
+2026-04-18,Bhopal,Madhya Pradesh,Laptop,Device,3,128698
+2026-04-20,Jabalpur,Madhya Pradesh,Phone,Device,2,29265
+2026-04-21,Indore,Madhya Pradesh,Headset,Accessory,1,1770
+2026-04-23,Indore,Madhya Pradesh,Headset,Accessory,4,6631
+2026-04-25,Indore,Madhya Pradesh,Headset,Accessory,4,6805
+2026-04-26,Bhopal,Madhya Pradesh,Phone,Device,4,57975
+2026-04-28,Jabalpur,Madhya Pradesh,Phone,Device,1,14503
+2026-04-28,Jabalpur,Madhya Pradesh,Printer,Accessory,1,8987
+2026-05-01,Nagpur,Maharashtra,Printer,Accessory,4,34418
+2026-05-02,Indore,Madhya Pradesh,Laptop,Device,2,78944
+2026-05-05,Indore,Madhya Pradesh,Phone,Device,1,14937
+2026-05-08,Indore,Madhya Pradesh,Headset,Accessory,1,1849
+2026-05-09,Indore,Madhya Pradesh,Headset,Accessory,3,5350
+2026-05-10,Indore,Madhya Pradesh,Headset,Accessory,1,1800
+2026-05-10,Indore,Madhya Pradesh,Phone,Device,2,30752
+2026-05-10,Nagpur,Maharashtra,Headset,Accessory,2,3576
+2026-05-13,Bhopal,Madhya Pradesh,Laptop,Device,4,162571
+2026-05-13,Indore,Madhya Pradesh,Laptop,Device,3,122601
+2026-05-14,Indore,Madhya Pradesh,Headset,Accessory,2,3500
+2026-05-14,Indore,Madhya Pradesh,Phone,Device,1,14201
+2026-05-14,Nagpur,Maharashtra,Printer,Accessory,1,8942
+2026-05-16,Jabalpur,Madhya Pradesh,Laptop,Device,1,39117
+2026-05-18,Indore,Madhya Pradesh,Headset,Accessory,3,5546
+2026-05-20,Bhopal,Madhya Pradesh,Phone,Device,1,15498
+2026-05-21,Bhopal,Madhya Pradesh,Phone,Device,3,41954
+2026-05-22,Nagpur,Maharashtra,Headset,Accessory,1,1831
+2026-05-23,Jabalpur,Madhya Pradesh,Printer,Accessory,3,26210
+2026-05-24,Nagpur,Maharashtra,Laptop,Device,4,169358
+2026-05-28,Jabalpur,Madhya Pradesh,Headset,Accessory,1,1771
+2026-06-01,Indore,Madhya Pradesh,Headset,Accessory,2,3733
+2026-06-01,Jabalpur,Madhya Pradesh,Headset,Accessory,2,3323
+2026-06-07,Indore,Madhya Pradesh,Headset,Accessory,3,4981
+2026-06-07,Indore,Madhya Pradesh,Headset,Accessory,4,6752
+2026-06-08,Nagpur,Maharashtra,Phone,Device,1,15041
+2026-06-11,Indore,Madhya Pradesh,Phone,Device,2,28086
+2026-06-15,Indore,Madhya Pradesh,Phone,Device,4,55744
+2026-06-18,Bhopal,Madhya Pradesh,Phone,Device,1,15621
+2026-06-18,Indore,Madhya Pradesh,Phone,Device,4,59655
+2026-06-19,Indore,Madhya Pradesh,Phone,Device,2,30154
+2026-06-20,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5497
+2026-06-21,Indore,Madhya Pradesh,Printer,Accessory,1,8943
+2026-06-22,Bhopal,Madhya Pradesh,Phone,Device,4,55944
+2026-06-22,Indore,Madhya Pradesh,Headset,Accessory,4,7481
+2026-06-23,Jabalpur,Madhya Pradesh,Headset,Accessory,2,3406
+2026-06-24,Indore,Madhya Pradesh,Headset,Accessory,3,5584
+2026-06-27,Bhopal,Madhya Pradesh,Printer,Accessory,3,28294
+2026-06-28,Bhopal,Madhya Pradesh,Laptop,Device,2,83215
+2026-07-03,Bhopal,Madhya Pradesh,Phone,Device,2,30784
+2026-07-05,Bhopal,Madhya Pradesh,Phone,Device,4,62047
+2026-07-06,Indore,Madhya Pradesh,Phone,Device,1,14425
+2026-07-06,Nagpur,Maharashtra,Printer,Accessory,1,9129
+2026-07-07,Nagpur,Maharashtra,Phone,Device,3,45364
+2026-07-09,Nagpur,Maharashtra,Headset,Accessory,4,6890
+2026-07-12,Indore,Madhya Pradesh,Printer,Accessory,3,26180
+2026-07-13,Nagpur,Maharashtra,Headset,Accessory,1,1783
+2026-07-14,Jabalpur,Madhya Pradesh,Printer,Accessory,3,27065
+2026-07-15,Jabalpur,Madhya Pradesh,Laptop,Device,3,118130
+2026-07-16,Nagpur,Maharashtra,Phone,Device,3,41470
+2026-07-17,Indore,Madhya Pradesh,Headset,Accessory,1,1777
+2026-07-18,Bhopal,Madhya Pradesh,Laptop,Device,4,174437
+2026-07-18,Indore,Madhya Pradesh,Laptop,Device,3,125370
+2026-07-22,Indore,Madhya Pradesh,Headset,Accessory,2,3617
+2026-07-22,Nagpur,Maharashtra,Laptop,Device,2,85241
+2026-07-25,Bhopal,Madhya Pradesh,Headset,Accessory,1,1862
+2026-07-25,Indore,Madhya Pradesh,Headset,Accessory,2,3405
+2026-07-25,Nagpur,Maharashtra,Headset,Accessory,4,6853
+2026-07-26,Bhopal,Madhya Pradesh,Headset,Accessory,4,6662
+2026-07-26,Jabalpur,Madhya Pradesh,Phone,Device,4,57465
+2026-07-26,Nagpur,Maharashtra,Laptop,Device,3,119241
+2026-08-03,Indore,Madhya Pradesh,Phone,Device,4,61059
+2026-08-05,Indore,Madhya Pradesh,Headset,Accessory,3,5368
+2026-08-05,Nagpur,Maharashtra,Headset,Accessory,4,6989
+2026-08-07,Indore,Madhya Pradesh,Headset,Accessory,1,1656
+2026-08-07,Indore,Madhya Pradesh,Headset,Accessory,2,3472
+2026-08-07,Jabalpur,Madhya Pradesh,Phone,Device,3,45388
+2026-08-08,Indore,Madhya Pradesh,Headset,Accessory,1,1739
+2026-08-08,Nagpur,Maharashtra,Printer,Accessory,4,34818
+2026-08-09,Jabalpur,Madhya Pradesh,Printer,Accessory,2,17731
+2026-08-11,Nagpur,Maharashtra,Printer,Accessory,3,25169
+2026-08-12,Bhopal,Madhya Pradesh,Phone,Device,3,41559
+2026-08-13,Nagpur,Maharashtra,Headset,Accessory,4,7543
+2026-08-14,Indore,Madhya Pradesh,Headset,Accessory,1,1692
+2026-08-15,Indore,Madhya Pradesh,Laptop,Device,2,84963
+2026-08-15,Nagpur,Maharashtra,Headset,Accessory,2,3397
+2026-08-17,Indore,Madhya Pradesh,Headset,Accessory,4,6647
+2026-08-18,Nagpur,Maharashtra,Headset,Accessory,1,1749
+2026-08-19,Bhopal,Madhya Pradesh,Headset,Accessory,2,3732
+2026-08-20,Bhopal,Madhya Pradesh,Laptop,Device,3,129598
+2026-08-26,Bhopal,Madhya Pradesh,Headset,Accessory,4,6882
+2026-08-28,Indore,Madhya Pradesh,Printer,Accessory,1,8909
+2026-09-02,Jabalpur,Madhya Pradesh,Headset,Accessory,1,1796
+2026-09-03,Indore,Madhya Pradesh,Headset,Accessory,4,7295
+2026-09-06,Bhopal,Madhya Pradesh,Phone,Device,3,45503
+2026-09-07,Nagpur,Maharashtra,Laptop,Device,4,162450
+2026-09-08,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5166
+2026-09-09,Bhopal,Madhya Pradesh,Phone,Device,4,61665
+2026-09-11,Indore,Madhya Pradesh,Laptop,Device,1,43191
+2026-09-13,Indore,Madhya Pradesh,Phone,Device,4,55780
+2026-09-14,Nagpur,Maharashtra,Headset,Accessory,2,3446
+2026-09-17,Bhopal,Madhya Pradesh,Headset,Accessory,1,1879
+2026-09-17,Nagpur,Maharashtra,Headset,Accessory,4,7222
+2026-09-18,Bhopal,Madhya Pradesh,Phone,Device,3,41720
+2026-09-18,Bhopal,Madhya Pradesh,Printer,Accessory,1,9233
+2026-09-20,Indore,Madhya Pradesh,Headset,Accessory,3,5607
+2026-09-22,Indore,Madhya Pradesh,Phone,Device,1,15097
+2026-09-26,Indore,Madhya Pradesh,Headset,Accessory,2,3377
+2026-09-27,Indore,Madhya Pradesh,Phone,Device,2,28185
+2026-09-27,Nagpur,Maharashtra,Headset,Accessory,3,5175
+2026-09-28,Nagpur,Maharashtra,Printer,Accessory,4,34210
+2026-10-03,Bhopal,Madhya Pradesh,Headset,Accessory,4,7485
+2026-10-04,Indore,Madhya Pradesh,Phone,Device,2,30925
+2026-10-06,Bhopal,Madhya Pradesh,Headset,Accessory,4,6890
+2026-10-07,Nagpur,Maharashtra,Phone,Device,3,44687
+2026-10-08,Indore,Madhya Pradesh,Laptop,Device,3,122355
+2026-10-10,Bhopal,Madhya Pradesh,Headset,Accessory,4,7183
+2026-10-10,Indore,Madhya Pradesh,Phone,Device,3,41494
+2026-10-11,Jabalpur,Madhya Pradesh,Headset,Accessory,2,3617
+2026-10-12,Indore,Madhya Pradesh,Phone,Device,2,29187
+2026-10-13,Bhopal,Madhya Pradesh,Headset,Accessory,1,1676
+2026-10-13,Bhopal,Madhya Pradesh,Laptop,Device,2,86040
+2026-10-13,Indore,Madhya Pradesh,Phone,Device,4,58619
+2026-10-14,Bhopal,Madhya Pradesh,Laptop,Device,2,78045
+2026-10-15,Bhopal,Madhya Pradesh,Headset,Accessory,3,5294
+2026-10-17,Indore,Madhya Pradesh,Headset,Accessory,2,3486
+2026-10-17,Nagpur,Maharashtra,Phone,Device,4,59853
+2026-10-20,Nagpur,Maharashtra,Printer,Accessory,4,34775
+2026-10-23,Indore,Madhya Pradesh,Headset,Accessory,3,5608
+2026-10-25,Indore,Madhya Pradesh,Phone,Device,1,14163
+2026-10-25,Nagpur,Maharashtra,Headset,Accessory,3,5499
+2026-10-26,Jabalpur,Madhya Pradesh,Headset,Accessory,4,7485
+2026-11-02,Nagpur,Maharashtra,Headset,Accessory,3,5007
+2026-11-05,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5276
+2026-11-06,Bhopal,Madhya Pradesh,Headset,Accessory,2,3356
+2026-11-06,Bhopal,Madhya Pradesh,Phone,Device,4,56177
+2026-11-07,Nagpur,Maharashtra,Headset,Accessory,3,5207
+2026-11-08,Indore,Madhya Pradesh,Phone,Device,2,30787
+2026-11-09,Indore,Madhya Pradesh,Laptop,Device,4,173987
+2026-11-09,Jabalpur,Madhya Pradesh,Phone,Device,4,60065
+2026-11-12,Nagpur,Maharashtra,Headset,Accessory,1,1740
+2026-11-13,Jabalpur,Madhya Pradesh,Headset,Accessory,4,7080
+2026-11-16,Jabalpur,Madhya Pradesh,Phone,Device,2,30265
+2026-11-18,Indore,Madhya Pradesh,Headset,Accessory,1,1877
+2026-11-21,Indore,Madhya Pradesh,Phone,Device,2,28859
+2026-11-21,Nagpur,Maharashtra,Phone,Device,2,28525
+2026-11-23,Bhopal,Madhya Pradesh,Headset,Accessory,1,1713
+2026-11-26,Bhopal,Madhya Pradesh,Headset,Accessory,2,3414
+2026-12-01,Bhopal,Madhya Pradesh,Headset,Accessory,2,3347
+2026-12-02,Nagpur,Maharashtra,Printer,Accessory,1,8832
+2026-12-04,Jabalpur,Madhya Pradesh,Headset,Accessory,2,3715
+2026-12-06,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5569
+2026-12-09,Bhopal,Madhya Pradesh,Laptop,Device,1,39028
+2026-12-09,Bhopal,Madhya Pradesh,Printer,Accessory,2,18312
+2026-12-11,Indore,Madhya Pradesh,Laptop,Device,1,43989
+2026-12-12,Indore,Madhya Pradesh,Phone,Device,2,30815
+2026-12-12,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5361
+2026-12-15,Indore,Madhya Pradesh,Phone,Device,1,13982
+2026-12-15,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5439
+2026-12-15,Jabalpur,Madhya Pradesh,Phone,Device,3,41841
+2026-12-17,Jabalpur,Madhya Pradesh,Headset,Accessory,3,5296
+2026-12-18,Indore,Madhya Pradesh,Headset,Accessory,3,5063
+2026-12-19,Bhopal,Madhya Pradesh,Phone,Device,1,15580
+2026-12-24,Bhopal,Madhya Pradesh,Phone,Device,3,43054
+2026-12-28,Jabalpur,Madhya Pradesh,Headset,Accessory,2,3483

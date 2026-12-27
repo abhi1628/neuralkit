@@ -1,0 +1,374 @@
+label,text
+pos,i enjoyed the music and the ending
+pos,the food was really brilliant
+neg,the battery was dull
+pos,the phone was quite great
+pos,"not awful at all, the room was wonderful"
+pos,the food was very good
+pos,"not awful at all, the book was excellent"
+pos,the camera was not awful
+neg,i hated the ending and the camera
+pos,the phone was so brilliant
+neg,the room was awful
+neg,"not brilliant at all, the acting was terrible"
+neg,"not brilliant at all, the battery was bad"
+neg,i hated the film and the camera
+pos,the battery was so good
+pos,the battery was so lovely
+neg,"bad music, never again"
+pos,the film was quite excellent
+neg,"not excellent at all, the story was poor"
+pos,"great room, i will come back"
+pos,"great service, i will come back"
+pos,i liked the story and the camera
+neg,the ending was so dull
+neg,the story was quite awful
+pos,the book was so great
+pos,the room was not bad
+pos,"not awful at all, the music was lovely"
+neg,the room was not brilliant
+neg,the camera was really terrible
+neg,i hated the music and the room
+neg,i regret the battery and the music
+pos,i liked the food and the acting
+neg,the service was very awful
+neg,the film was quite boring
+neg,"terrible music, never again"
+neg,i regret the acting and the acting
+pos,i enjoyed the book and the book
+pos,the ending was quite good
+neg,the battery was not brilliant
+pos,the ending was not terrible
+neg,the room was not lovely
+pos,i enjoyed the camera and the ending
+pos,"excellent phone, i will come back"
+pos,i liked the battery and the ending
+neg,i regret the service and the room
+pos,the service was quite excellent
+pos,i loved the ending and the music
+neg,the book was really bad
+pos,"brilliant acting, i will come back"
+neg,the book was boring
+neg,"poor story, never again"
+pos,the music was not boring
+neg,"not good at all, the service was boring"
+pos,the camera was so good
+neg,the service was very dull
+pos,the phone was very lovely
+neg,i hated the room and the battery
+neg,the film was very terrible
+pos,the book was really lovely
+pos,the food was not dull
+pos,"not awful at all, the room was excellent"
+pos,the service was not boring
+pos,"excellent ending, i will come back"
+pos,i loved the book and the room
+pos,the service was really wonderful
+pos,the story was excellent
+pos,"not poor at all, the music was lovely"
+pos,the film was wonderful
+neg,the battery was not wonderful
+neg,the service was quite awful
+pos,i liked the food and the service
+neg,"not brilliant at all, the phone was terrible"
+pos,the battery was quite brilliant
+pos,i liked the music and the book
+pos,"great story, i will come back"
+neg,the battery was not good
+pos,"not poor at all, the room was great"
+neg,"not wonderful at all, the book was terrible"
+pos,the ending was not bad
+pos,the battery was excellent
+pos,"not awful at all, the story was excellent"
+pos,"not poor at all, the room was lovely"
+pos,the service was quite wonderful
+neg,i hated the acting and the acting
+neg,i hated the film and the room
+neg,the food was quite terrible
+neg,the service was really poor
+pos,the room was really good
+pos,"wonderful story, i will come back"
+pos,the film was not boring
+neg,i hated the music and the ending
+pos,the phone was not dull
+neg,the film was not wonderful
+pos,"brilliant film, i will come back"
+pos,"not poor at all, the food was excellent"
+pos,the camera was really great
+pos,the camera was good
+pos,the food was lovely
+neg,i regret the music and the story
+neg,the film was poor
+pos,i loved the service and the camera
+pos,the service was really great
+neg,"not wonderful at all, the phone was boring"
+neg,the music was awful
+neg,the film was not good
+neg,the battery was quite awful
+neg,the phone was really poor
+pos,"not dull at all, the phone was brilliant"
+neg,the camera was very boring
+neg,the camera was not great
+neg,the phone was so poor
+pos,the food was excellent
+neg,i regret the ending and the battery
+neg,the phone was quite awful
+pos,i loved the room and the food
+pos,i loved the service and the book
+neg,the story was very awful
+neg,the acting was awful
+neg,the room was very boring
+pos,"not bad at all, the food was good"
+pos,i liked the phone and the story
+pos,the room was good
+neg,"not lovely at all, the story was awful"
+pos,the food was brilliant
+pos,the music was quite good
+neg,"not great at all, the film was awful"
+pos,the camera was so brilliant
+pos,the ending was good
+neg,"not brilliant at all, the ending was poor"
+pos,the room was very excellent
+neg,the music was quite terrible
+neg,the music was really boring
+neg,i regret the film and the story
+pos,i enjoyed the film and the food
+pos,i enjoyed the food and the battery
+pos,the room was very lovely
+neg,i regret the book and the music
+neg,"not great at all, the story was bad"
+neg,"not great at all, the food was dull"
+pos,i enjoyed the story and the food
+pos,the service was quite great
+neg,i hated the food and the book
+neg,i hated the music and the food
+neg,the battery was not great
+neg,the story was really poor
+pos,the phone was wonderful
+neg,the acting was really bad
+neg,i hated the food and the food
+neg,"boring story, never again"
+pos,the ending was quite wonderful
+neg,"not excellent at all, the room was boring"
+pos,the book was quite excellent
+neg,"awful food, never again"
+neg,the room was so poor
+neg,i regret the acting and the room
+pos,the book was not dull
+neg,the music was not lovely
+pos,the film was not bad
+pos,the acting was so wonderful
+pos,i enjoyed the acting and the battery
+pos,"not bad at all, the battery was good"
+pos,the food was very great
+pos,"not poor at all, the music was wonderful"
+pos,the battery was quite good
+pos,the camera was very lovely
+pos,the service was so excellent
+pos,i enjoyed the film and the camera
+pos,i loved the story and the story
+neg,the food was very dull
+neg,the ending was not wonderful
+neg,the ending was not brilliant
+pos,the ending was brilliant
+neg,"not great at all, the music was dull"
+pos,"great book, i will come back"
+neg,the film was boring
+neg,"not excellent at all, the music was bad"
+neg,the battery was not lovely
+neg,the service was not excellent
+pos,i liked the ending and the food
+neg,the ending was quite terrible
+pos,the book was brilliant
+neg,"terrible service, never again"
+neg,the service was so bad
+pos,i enjoyed the battery and the story
+pos,"not dull at all, the ending was wonderful"
+pos,the ending was really excellent
+pos,the book was good
+neg,"poor camera, never again"
+pos,i enjoyed the service and the camera
+neg,"not great at all, the camera was dull"
+neg,the phone was not excellent
+neg,i hated the music and the book
+pos,the ending was so brilliant
+neg,i hated the book and the food
+neg,the film was so awful
+neg,"bad battery, never again"
+pos,i enjoyed the story and the camera
+pos,the music was very wonderful
+neg,i hated the camera and the music
+pos,"not poor at all, the phone was great"
+neg,i regret the service and the service
+pos,i enjoyed the ending and the ending
+neg,i hated the phone and the phone
+pos,the battery was quite lovely
+pos,the service was brilliant
+neg,the food was awful
+pos,the food was good
+neg,i hated the book and the acting
+neg,"not wonderful at all, the camera was poor"
+pos,"not poor at all, the music was good"
+pos,i liked the phone and the battery
+neg,the book was really awful
+neg,the room was bad
+neg,the music was so dull
+pos,i enjoyed the story and the story
+neg,the ending was so terrible
+pos,i enjoyed the room and the food
+pos,the ending was so good
+neg,the room was quite dull
+neg,"not brilliant at all, the food was poor"
+pos,the phone was very wonderful
+pos,the film was quite brilliant
+pos,the food was quite great
+pos,"not terrible at all, the food was good"
+pos,"wonderful book, i will come back"
+pos,"good battery, i will come back"
+pos,the food was quite excellent
+pos,"not boring at all, the acting was excellent"
+neg,the music was not great
+pos,i loved the film and the room
+pos,the acting was very great
+pos,the story was lovely
+pos,i loved the service and the film
+pos,the food was not poor
+neg,the story was very terrible
+neg,"poor service, never again"
+neg,the music was not wonderful
+pos,i loved the music and the ending
+neg,the phone was very terrible
+pos,the camera was quite lovely
+neg,the room was not good
+pos,the story was so excellent
+neg,"not lovely at all, the service was boring"
+neg,the phone was so dull
+neg,i hated the ending and the music
+pos,i liked the acting and the room
+neg,"not lovely at all, the ending was bad"
+neg,"not brilliant at all, the camera was poor"
+neg,"boring camera, never again"
+neg,"not excellent at all, the service was bad"
+pos,the battery was really great
+neg,the service was really terrible
+neg,the battery was bad
+pos,i loved the film and the story
+neg,i hated the battery and the ending
+neg,i regret the acting and the music
+pos,i enjoyed the book and the music
+pos,the service was quite brilliant
+pos,i loved the book and the acting
+neg,i hated the story and the phone
+neg,i regret the camera and the ending
+neg,the book was awful
+pos,"not poor at all, the camera was excellent"
+pos,"not awful at all, the acting was lovely"
+pos,i loved the service and the acting
+neg,the room was boring
+neg,"not wonderful at all, the ending was boring"
+neg,the camera was not lovely
+pos,i liked the food and the book
+pos,i loved the service and the service
+neg,i hated the battery and the music
+pos,the story was very brilliant
+pos,the camera was not bad
+neg,i hated the ending and the battery
+neg,the book was very boring
+pos,"wonderful room, i will come back"
+neg,"not lovely at all, the book was poor"
+pos,"wonderful camera, i will come back"
+pos,the music was very brilliant
+neg,the food was not excellent
+neg,"not good at all, the room was bad"
+neg,the phone was not good
+pos,i loved the battery and the ending
+neg,i regret the book and the service
+neg,the battery was so awful
+pos,"not awful at all, the book was great"
+neg,the phone was dull
+neg,the acting was quite awful
+neg,the room was really bad
+neg,the film was so poor
+neg,the book was very poor
+pos,"excellent food, i will come back"
+pos,the room was really brilliant
+neg,the food was really awful
+pos,the camera was not terrible
+pos,the book was great
+pos,the acting was so excellent
+pos,the acting was not boring
+pos,the service was not terrible
+neg,i regret the music and the acting
+neg,"terrible room, never again"
+neg,the acting was so awful
+pos,the battery was very wonderful
+pos,the battery was great
+neg,the book was quite awful
+pos,the acting was not awful
+pos,the camera was quite brilliant
+neg,i regret the camera and the acting
+pos,the service was not poor
+neg,the ending was so bad
+pos,the ending was really lovely
+neg,the service was quite boring
+pos,i liked the service and the ending
+neg,the film was quite bad
+pos,i liked the film and the service
+pos,"not boring at all, the camera was wonderful"
+neg,i regret the ending and the book
+pos,the book was not terrible
+neg,the service was not great
+neg,the music was really awful
+neg,the room was very bad
+neg,"not lovely at all, the ending was terrible"
+pos,the battery was really excellent
+neg,the film was really awful
+pos,the room was quite brilliant
+neg,the ending was terrible
+neg,the food was so boring
+pos,i loved the ending and the food
+neg,the music was very boring
+neg,"terrible film, never again"
+pos,the film was really brilliant
+neg,the phone was terrible
+pos,i liked the music and the acting
+pos,the food was very lovely
+neg,the service was so awful
+pos,"not dull at all, the food was excellent"
+pos,the battery was very great
+neg,the ending was really dull
+neg,"not good at all, the camera was poor"
+pos,i enjoyed the film and the acting
+neg,the film was quite awful
+pos,the music was so lovely
+pos,i liked the camera and the ending
+neg,the ending was so boring
+pos,i liked the battery and the camera
+neg,the battery was boring
+pos,the film was not terrible
+neg,the food was very poor
+neg,the music was so bad
+pos,i liked the service and the music
+neg,i hated the camera and the battery
+pos,"not boring at all, the phone was good"
+neg,the story was not wonderful
+neg,the food was dull
+neg,the food was quite awful
+pos,"not dull at all, the service was brilliant"
+neg,"not wonderful at all, the ending was dull"
+neg,the food was not brilliant
+neg,"not brilliant at all, the room was boring"
+pos,"not dull at all, the camera was wonderful"
+neg,the battery was very poor
+pos,the story was not boring
+pos,"wonderful acting, i will come back"
+pos,the story was quite good
+neg,the camera was really poor
+neg,i hated the service and the food
+pos,"not boring at all, the book was brilliant"
+pos,"brilliant phone, i will come back"
+neg,"awful ending, never again"
+pos,"lovely acting, i will come back"
+pos,i enjoyed the acting and the book
+neg,i regret the acting and the service
+neg,i hated the acting and the music

@@ -1,4 +1,4 @@
-// src/components/LabPeek.jsx: a small working piece of one lab at the top of the homepage. Every visit starts with the next lab, so all nine get the same turns.
+// src/components/LabPeek.jsx: a small working piece of one lab at the top of the homepage. Every visit starts with the next lab, so all get the same turns.
 import { useState } from 'react';
 import { TILES } from '../data/catalog';
 import { trackEvent } from '../utils';
@@ -74,7 +74,16 @@ function Automaton() {
     <div className="pk-btns"><button type="button" className="pk-sw" disabled={w.length > 11} onClick={() => set(`${w}0`)}>Read 0</button><button type="button" className="pk-sw" disabled={w.length > 11} onClick={() => set(`${w}1`)}>Read 1</button>{w && <button type="button" className="pk-sw" onClick={() => set('')}>Again</button>}</div></div>,
   !w ? 'It wants three 1s in a row. Feed it, letter by letter.' : yes ? `${w} is accepted: 111 is in it, and nothing can change that any more.` : w.endsWith('0') && seen.at(-2) > 0 ? `${w}: the 0 breaks the row. Back to the start.` : `${w}: refused so far. The machine only remembers how many 1s stand at the end: ${q}.`];
 }
-const PLAY = { probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, tapehead: Automaton, bigoak: Chain, pullthread: Pull, casetrail: Flow };
+const TRAIN = [0.95, 0.62, 0.42, 0.29, 0.2, 0.13, 0.08, 0.04], FRESH = [0.97, 0.68, 0.51, 0.42, 0.4, 0.47, 0.58, 0.72];
+function Curve() {
+  const [n, set] = useState(0), X = (i) => 60 + i * 30, Y = (v) => 14 + (1 - v) * 82, line = (a) => `M${a.slice(0, n + 1).map((v, i) => `${X(i)} ${Y(v).toFixed(1)}`).join('L')}`;
+  return [<div key="s"><svg viewBox="0 0 360 122" role="img" aria-label={`After ${n * 10} rounds the loss is ${TRAIN[n]} on training rows and ${FRESH[n]} on new rows`}><path d="M46 8V100H344" className="ln" />
+    <path d={line(TRAIN)} className="ln" /><path d={line(FRESH)} className="ln" style={{ stroke: '#e2341d', strokeDasharray: '7 4' }} /><circle cx={X(n)} cy={Y(TRAIN[n])} r="5" className="tag" /><circle cx={X(n)} cy={Y(FRESH[n])} r="6" style={{ fill: '#e2341d' }} />
+    <text x="38" y="20" textAnchor="end" className="sm">loss</text><text x="344" y="117" textAnchor="end" className="sm">{n * 10} rounds of training</text>{n > 3 && <><text x={X(n) + 11} y={Y(TRAIN[n]) + 4} className="sm">training rows</text><text x={X(n) + 11} y={Y(FRESH[n]) + 4} className="sm">new rows</text></>}</svg>
+    <div className="pk-btns"><button type="button" className="pk-sw" disabled={n === 7} onClick={() => set(n + 1)}>Train 10 more rounds</button>{n > 0 && <button type="button" className="pk-sw" onClick={() => set(n - 1)}>Go back</button>}</div></div>,
+  n === 0 ? 'The model knows nothing yet. Train it, and stop at the right moment.' : n < 4 ? 'Both lines fall. It is learning something useful.' : n === 4 ? 'Stop here? New rows are guessed best now.' : n < 7 ? 'The black line still falls, but new rows get worse. It learns the rows by heart.' : 'Nearly perfect on training rows, and bad on new ones. That is overfitting.'];
+}
+const PLAY = { losscurve: Curve, probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, tapehead: Automaton, bigoak: Chain, pullthread: Pull, casetrail: Flow };
 
 function Bench({ id }) { const Play = PLAY[id]; return <PlayView play={Play} />; }
 function PlayView({ play: usePlay }) { const [bench, say] = usePlay(); return <><div className="pk-bench">{bench}</div><p className="pk-say" aria-live="polite">{say}</p></>; }

@@ -4,6 +4,7 @@
 export const GROUPS = [
   { id: 'labs', name: 'Labs', say: 'Virtual labs that run in the browser', cols: [
     { name: 'Virtual labs', links: [
+      { href: '/losscurve/', label: 'ML, deep learning, NLP, Python', note: 'LossCurve' },
       { href: '/probetip/', label: 'Circuits and electronics', note: 'ProbeTip' },
       { href: '/regwire/', label: 'Verilog and VHDL', note: 'RegWire' },
       { href: '/busstop/', label: '8086, 8085 and 8051', note: 'BusStop' },
@@ -51,6 +52,7 @@ export const GROUPS = [
   ] },
   { id: 'teachers', name: 'For teachers', say: 'Labs for your class, at any university', cols: [
     { name: 'A lab for your class', links: [
+      { href: '/losscurve/for-teachers/', label: 'Machine learning' },
       { href: '/probetip/for-teachers/', label: 'Circuits' },
       { href: '/regwire/for-teachers/', label: 'Verilog and VHDL' },
       { href: '/busstop/for-teachers/', label: '8086, 8085 and 8051' },
