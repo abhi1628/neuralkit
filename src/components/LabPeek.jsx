@@ -87,7 +87,7 @@ export default function LabPeek() {
   });
   const lab = LABS[i];
   return (
-    <section className="peek" style={{ '--bg': lab.bg, '--ink': lab.ink }} aria-label={`Try a piece of ${lab.t}`}>
+    <section className="peek" style={{ '--bg': lab.bg }} aria-label={`Try a piece of ${lab.t}`}>
       <h2>{lab.q}</h2>
       <Bench key={lab.id} id={lab.id} />
       <div className="pk-foot"><a href={lab.u} onClick={() => trackEvent('tool_selected', { tool_name: lab.t })}>Open {lab.t}</a><button type="button" onClick={() => { set((i + 1) % LABS.length); try { localStorage.setItem('zeroapi_peek', (i + 1) % LABS.length); } catch { /* not kept */ } }}>Try another lab</button></div>

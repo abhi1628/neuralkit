@@ -52,8 +52,9 @@ export default function HomeDirectory({ visitorStats, onAsk, children }) {
         <div>
           <h1 id="hd-t">The engineering lab that never closes.</h1>
           <form role="search" className="hd-search" onSubmit={(e) => { e.preventDefault(); if (errorText && !results.some((r) => r.p > 6)) doctor(); else if (results[0]) (inApp(results[0].u) ? navigate(results[0].u) : window.location.assign(results[0].u)); }}>
-            <label htmlFor="hd-q">Search a topic, or paste an error message</label>
-            <input id="hd-q" type="search" value={q} autoComplete="off" spellCheck={false} onFocus={need} onPaste={(e) => { const t = e.clipboardData.getData('text'); setPasted(t.includes('\n') ? t.slice(0, 6000) : ''); }} onChange={(e) => { need(); if (!e.target.value) setPasted(''); setQ(e.target.value); }} placeholder="deadlock, half adder, IndexError" />
+            <label htmlFor="hd-q">Find a lab, program or lesson on this site</label>
+            <input id="hd-q" type="search" value={q} autoComplete="off" spellCheck={false} onFocus={need} onPaste={(e) => { const t = e.clipboardData.getData('text'); setPasted(t.includes('\n') ? t.slice(0, 6000) : ''); }} onChange={(e) => { need(); if (!e.target.value) setPasted(''); setQ(e.target.value); }} placeholder="linked list, half adder, deadlock" aria-describedby="hd-say" />
+            <p id="hd-say" className="hd-say">Searches ZeroAPI only, not the web. Error messages work too.</p>
           </form>
           <p>Free virtual labs, tutorials and tests for engineering students. No login, nothing to install.</p>
           <p className="hd-by">Built by Prof. Abhishek Singh, computer science faculty, Jabalpur.{visitorStats?.value ? ` ${Number(visitorStats.value).toLocaleString('en-IN')} visits so far.` : ''}</p>
@@ -69,7 +70,7 @@ export default function HomeDirectory({ visitorStats, onAsk, children }) {
             <h2 id="hd-f" aria-live="polite">{!results.length && !pages.length && !errorText ? 'Searching' : results.length ? `${results.length === 24 ? 'Best 24' : results.length} ${results.length === 1 ? 'result' : 'results'} for “${q.trim().slice(0, 60)}”` : `Nothing found for “${q.trim().slice(0, 60)}”`}</h2>
             {errorText && <button type="button" className="btn btn-primary" onClick={doctor}>Explain this error in Error Doctor</button>}
             <ul>{results.map((r) => <li key={r.u}><Go u={r.u}><strong>{r.t}</strong><span>{r.n}</span></Go></li>)}</ul>
-            {askable && !errorText && (pages.length > 0) && <p>{results.length ? 'Not what you meant?' : 'No page has these words.'} <button type="button" className="hd-more" onClick={() => { onAsk(q.trim()); setQ(''); }}>Ask the AI this question</button></p>}
+            {askable && !errorText && (pages.length > 0) && <p>{results.length ? 'Not what you meant?' : 'ZeroAPI has no page with these words.'} <button type="button" className="hd-more" onClick={() => { onAsk(q.trim()); setQ(''); }}>Ask the AI this question</button></p>}
           </section>
         ) : (
           <>
