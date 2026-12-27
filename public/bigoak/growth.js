@@ -1,0 +1,14 @@
+// How does the work grow? The same program with larger and larger inputs
+import { count } from './run.js';
+export const SHAPES = [['1', 'constant', () => 1], ['log n', 'logarithmic', n => Math.log2(n)], ['√n', 'square root', n => Math.sqrt(n)], ['n', 'linear', n => n], ['n log n', 'n log n', n => n * Math.log2(n)], ['n²', 'quadratic', n => n * n], ['n² log n', 'n² log n', n => n * n * Math.log2(n)], ['n³', 'cubic', n => n ** 3], ['1.6ⁿ', 'exponential', n => 1.618 ** n], ['2ⁿ', 'exponential', n => 2 ** n], ['n!', 'factorial', n => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; }]];
+let seed = 7; const rnd = m => { seed = seed * 48271 % 2147483647; return seed % m; };
+export const KINDS = [['random', 'Random'], ['sorted', 'Sorted'], ['reverse', 'Reversed'], ['same', 'All equal']];
+export function input(kind, n) { seed = 7 + n; const a = Array.from({ length: n }, (_, i) => kind === 'sorted' ? 2 * i + 1 : kind === 'reverse' ? 2 * (n - i) - 1 : kind === 'same' ? 5 : rnd(4 * n) + 1); return `${n}\n${a.join(' ')}\n${a[n >> 1] ?? 1}\n`; }
+/** Measures sizes until the work gets too large. small: for programs that explode (2^n) */
+export function measure(P, kind, small, budget = 4e6) { const o = [], N = small ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20] : [4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096]; let stop = ''; for (const n of N) { const c = count(P, input(kind, n), budget); if (c.crash) { stop = `With n = ${n} the program stops: ${c.crash.msg}.`; break; } if (c.endless) { if (o.length < 4) stop = `With n = ${n} the run was too long and was stopped.`; break; } o.push({ n, ...c }); if (c.steps > budget / 3) break; } return { o, stop }; }
+/** Which curve fits? Least squares for a·f(n) + b with relative errors, the simplest one that is nearly as good as the best */
+export function fit(o, key) {
+  const pts = o.filter(p => p.n >= 2).slice(-8), y = pts.map(p => p[key]); if (pts.length < 4) return null; const mx = Math.max(...y), mn = Math.min(...y); if (mx === 0) return null; if (mx - mn <= Math.max(1, mx * .02)) return { shape: SHAPES[0], a: 0, b: mx, err: 0 };
+  const R = SHAPES.slice(1).map(s => { const f = pts.map(p => s[2](p.n)); if (f.some(v => !Number.isFinite(v)) || f.at(-1) > 1e15 && !/ⁿ|!/.test(s[0])) return { shape: s, err: 1e9 }; const w = y.map(v => 1 / Math.max(1, v) ** 2); let sw = 0, sf = 0, sy = 0, sff = 0, sfy = 0; f.forEach((v, i) => { sw += w[i]; sf += w[i] * v; sy += w[i] * y[i]; sff += w[i] * v * v; sfy += w[i] * v * y[i]; }); const d = sw * sff - sf * sf; let a = (sw * sfy - sf * sy) / d, b = (sy - a * sf) / sw; if (!(a > 0)) return { shape: s, err: 1e9 }; const err = Math.sqrt(f.reduce((q, v, i) => q + ((a * v + b - y[i]) / Math.max(1, y[i])) ** 2, 0) / f.length); return { shape: s, a, b, err: err + (b < -.5 * y[0] - 4 ? .02 : 0) }; }).sort((a, b) => a.err - b.err);
+  const best = R[0]; return best.err > .25 ? null : best;
+}

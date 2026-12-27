@@ -8,6 +8,7 @@ const D = (i, n) => ['rowcall', 'run', i, n], DC = (s, n) => C('rowcall', s, n);
 const E = (i, n) => ['pullthread', 'run', i, n], EC = (s, n) => C('pullthread', s, n);
 const O = (i, n) => ['lockstep', 'run', i, n], OC = (s, n) => C('lockstep', s, n);
 const A = (i, n) => ['tapehead', 'run', i, n], AC = (s, n) => C('tapehead', s, n);
+const K = (i, n) => ['bigoak', 'run', i, n], KC = (s, n) => C('bigoak', s, n);
 const Y = 'yes', H = 'part', X = 'no';
 
 export const RGPV = [
@@ -343,6 +344,54 @@ RGPV.push(
       ['Creational patterns', Y, [E('pat-factory', 'Factory method'), E('pat-singleton', 'Singleton')], ''],
       ['Structural patterns', Y, [E('pat-adapter', 'Adapter'), E('pat-decorator', 'Decorator'), E('pat-composite', 'Composite'), E('pat-facade', 'Facade')], ''],
       ['Behavioural patterns', Y, [E('pat-strategy', 'Strategy'), E('pat-observer', 'Observer'), E('pat-state', 'State'), E('pat-command', 'Command'), E('pat-template', 'Template method')], ''],
+    ] },
+);
+RGPV.push(
+  { name: 'Data Structure', code: 'CS303', when: 'CSE, third semester', tool: 'BigOak', learn: 'bigoak', topics: true,
+    units: [
+      ['I', 'Review of C, abstract data types, arrays, linked lists, polynomials', [['c-pointers', 'Pointers and structs'], ['algorithms', 'Algorithms'], ['arrays', 'Arrays'], ['linked-list', 'Linked lists'], ['circular-doubly', 'Circular and doubly'], ['polynomials', 'Polynomials']]],
+      ['II', 'Stacks, expressions, recursion, queues, deque, priority queue, simulation', [['stacks', 'Stacks'], ['expressions', 'Infix and postfix'], ['recursion', 'Recursion'], ['queues', 'Queues'], ['deque-priority', 'Deque and priority queue']]],
+      ['III', 'Trees, BST, AVL, heap, forest, multi-way trees, B, B+ and B* tree, red-black tree', [['trees', 'Trees'], ['traversals', 'Walks'], ['bst', 'Search tree'], ['avl', 'AVL'], ['heaps', 'Heaps'], ['b-trees', 'B-trees'], ['red-black', 'Red-black']]],
+      ['IV', 'Graphs, DFS, BFS, Kruskal, Prim, Dijkstra', [['graphs', 'Graphs'], ['bfs-dfs', 'BFS and DFS'], ['spanning-trees', 'Spanning trees'], ['shortest-paths', 'Shortest paths']]],
+      ['V', 'Sorting, searching, hashing, indexing, case study', [['simple-sorts', 'Simple sorts'], ['fast-sorts', 'Fast sorts'], ['searching', 'Searching'], ['hashing', 'Hashing'], ['os-dbms', 'OS and DBMS']]],
+    ],
+    items: [
+      ['Insert and delete in an array, sparse matrix', Y, [K('array-insert', 'Array'), K('sparse', 'Sparse matrix')], ''],
+      ['Singly, circular and doubly linked list', Y, [K('list-insert', 'Insert'), K('list-delete', 'Delete'), K('circular-list', 'Circular'), K('doubly-list', 'Doubly')], ''],
+      ['Polynomials as linked lists', Y, [K('polynomial', 'Add two polynomials')], ''],
+      ['Stack, several stacks, infix to postfix, postfix evaluation', Y, [K('stack-array', 'Array'), K('stack-list', 'List'), K('two-stacks', 'Two stacks'), K('infix-postfix', 'Infix to postfix'), K('postfix-eval', 'Evaluate')], ''],
+      ['Recursion', Y, [K('factorial', 'Factorial'), K('hanoi', 'Towers of Hanoi'), K('fibonacci', 'Fibonacci')], ''],
+      ['Queue, circular queue, deque, priority queue, simulation', Y, [K('queue-array', 'Queue'), K('circular-queue', 'Circular'), K('deque', 'Deque'), K('priority-queue', 'Priority'), K('queue-simulation', 'Simulation')], ''],
+      ['Binary search tree: insert, delete, search, walks', Y, [K('bst', 'Insert and walk'), K('bst-delete', 'Delete'), K('tree-stack', 'Without recursion')], ''],
+      ['AVL tree, red-black tree', Y, [K('avl', 'AVL'), K('red-black', 'Red-black'), KC('avl-tree-calculator', 'AVL by hand'), KC('red-black-tree-calculator', 'Red-black by hand')], ''],
+      ['B-tree and B+ tree', Y, [K('b-tree', 'B-tree'), KC('b-tree-insertion-deletion-calculator', 'Insert and delete'), KC('b-plus-tree-calculator', 'B+ tree')], 'B* tree is explained in a chapter'],
+      ['Heap and forest', Y, [K('heap', 'Heap'), K('forest', 'Forest')], ''],
+      ['Graph: adjacency list, BFS, DFS', Y, [K('graph-list', 'List'), K('bfs', 'BFS'), K('dfs', 'DFS')], ''],
+      ['Kruskal, Prim, Dijkstra', Y, [K('kruskal', 'Kruskal'), K('prim', 'Prim'), K('dijkstra', 'Dijkstra')], ''],
+      ['Bubble, quick, selection, heap, insertion, shell, merge and radix sort', Y, [K('bubble-sort', 'Bubble'), K('quick-sort', 'Quick'), K('selection-sort', 'Selection'), K('heap-sort', 'Heap'), K('insertion-sort', 'Insertion'), K('shell-sort', 'Shell'), K('merge-sort', 'Merge'), K('radix-sort', 'Radix')], ''],
+      ['Sequential and binary search, hashing', Y, [K('linear-search', 'Sequential'), K('binary-search', 'Binary'), K('hash-chain', 'Chaining'), K('hash-probe', 'Probing')], ''],
+    ] },
+  { name: 'Analysis and Design of Algorithms', code: 'CS402', when: 'CSE, fourth semester', tool: 'BigOak', learn: 'bigoak',
+    units: [
+      ['I', 'Asymptotic notation, divide and conquer, Strassen', [['algorithms', 'Big O'], ['recurrences', 'Recurrences'], ['divide-conquer', 'Divide and conquer'], ['fast-sorts', 'Merge and quick sort']]],
+      ['II', 'Greedy method', [['greedy', 'Greedy'], ['spanning-trees', 'Spanning trees'], ['shortest-paths', 'Shortest paths']]],
+      ['III', 'Dynamic programming', [['dynamic-programming', 'Dynamic programming'], ['dp-examples', 'Multistage, reliability']]],
+      ['IV', 'Backtracking, branch and bound, lower bounds, parallel algorithms', [['backtracking', 'Backtracking'], ['branch-bound', 'Branch and bound'], ['lower-bounds', 'Lower bounds']]],
+      ['V', 'Search trees, 2-3 trees, B-trees, graph search, NP-completeness', [['bst', 'Search trees'], ['b-trees', '2-3 and B-trees'], ['bfs-dfs', 'BFS and DFS'], ['np-complete', 'NP-complete']]],
+    ],
+    items: [
+      ['Iterative and recursive binary search', Y, [K('binary-search', 'Loop'), K('binary-search-rec', 'Recursive')], ''],
+      ['Merge sort', Y, [K('merge-sort', 'Merge sort'), KC('merge-sort-calculator', 'By hand')], ''],
+      ['Quick sort', Y, [K('quick-sort', 'Quick sort'), K('quick-worst', 'Sorted input')], ''],
+      ["Strassen's matrix multiplication", Y, [K('strassen', '4 × 4'), KC('strassen-matrix-multiplication-calculator', 'By hand')], ''],
+      ['Optimal merge patterns', Y, [K('optimal-merge', 'Merge pattern')], ''],
+      ['Huffman coding', Y, [K('huffman', 'Huffman'), KC('huffman-coding-calculator', 'By hand')], ''],
+      ["Minimum spanning tree with Kruskal's algorithm", Y, [K('kruskal', 'Kruskal')], ''],
+      ["Minimum spanning tree with Prim's algorithm", Y, [K('prim', 'Prim')], ''],
+      ['Single source shortest path', Y, [K('dijkstra', 'Dijkstra'), K('bellman-ford', 'Bellman-Ford')], ''],
+      ['Floyd-Warshall algorithm', Y, [K('floyd-warshall', 'All pairs')], ''],
+      ['Travelling salesman problem', Y, [K('tsp', 'Branch and bound'), KC('travelling-salesman-branch-and-bound-calculator', 'Reduced matrix')], ''],
+      ['Hamiltonian cycle problem', Y, [K('hamiltonian', 'Backtracking')], ''],
     ] },
 );
 export const IOE = [
