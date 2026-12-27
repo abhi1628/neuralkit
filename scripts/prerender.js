@@ -28,6 +28,7 @@ import { PROGRAM_PAGES } from '../src/data/programPages.js';
 import { GROUPS, SITE_LINKS, allLinks } from '../src/data/siteGroups.js';
 import { SUBJECTS } from '../src/data/subjects.js';
 import { TILES } from '../src/data/catalog.js';
+import * as DOOMSDAY from '../src/data/doomsdayTracker.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -223,6 +224,22 @@ function block(b) {
     case 'quiz':
     case 'programs':
       return b.text ? `<h2>${esc(b.text)}</h2>` : '';
+    case 'box-office-tracker': {
+      // Static version of the live dashboard (src/components/BoxOfficeTracker.jsx), same data file.
+      const T = DOOMSDAY; const s = T.summary();
+      const m = (v) => (v >= 1000 ? `$${(v / 1000).toFixed(2)}B` : `$${Math.round(v)}M`);
+      return `<h3>Forecast vs reality (data updated ${esc(T.UPDATED)})</h3>`
+        + `<ul><li>Opening weekend: ${m(T.RERUN.opening)} (we assumed ${m(T.ORIGINAL.opening)})</li>`
+        + `<li>Domestic so far, day ${s.run.day}: ${m(s.run.total)}${s.run.est ? ' (estimate)' : ''}</li>`
+        + `<li>Worldwide so far (${esc(s.ww.date)}): ${m(s.ww.total)}</li>`
+        + `<li>Second weekend: ${m(T.WEEKENDS[1].gross)}, down ${s.drop.toFixed(1)}%</li></ul>`
+        + `<table><thead><tr><th>Day</th><th>Date</th><th>Domestic total</th><th>Note</th></tr></thead><tbody>${
+          T.RUN.map((r) => `<tr><td>${r.day}</td><td>${esc(r.date)}</td><td>${m(r.total)}${r.est ? ' (est.)' : ''}</td><td>${esc(r.note)} (${esc(r.source)})</td></tr>`).join('')
+        }</tbody></table>`
+        + `<table><thead><tr><th>Scenario</th><th>Dec 20 forecast (domestic / worldwide)</th><th>Rerun with real opening</th></tr></thead><tbody>${
+          [['low', 'Front-loaded'], ['mid', 'Typical'], ['high', 'Strong legs']].map(([k, l]) => `<tr><td>${l}</td><td>${m(T.ORIGINAL.domestic[k])} / ${m(T.ORIGINAL.wwFit[k])}</td><td>${m(T.RERUN.domestic[k])} / ${m(T.RERUN.wwFit[k])}</td></tr>`).join('')
+        }<tr><td>Second-weekend drop model</td><td>-</td><td>${m(s.dropModel.low)} to ${m(s.dropModel.high)} domestic</td></tr></tbody></table>`;
+    }
     case 'cta':
       return `<p><a href="${esc(safeHref(b.href))}">${esc(b.text)}</a>${b.note ? ` <span class="meta">${esc(b.note)}</span>` : ''}</p>`;
     default:
@@ -245,7 +262,7 @@ for (const post of BLOG_POSTS) {
   const description = clip(post.excerpt);
   const body = `<main class="pr"><article>
 <p class="meta"><a href="/learn">← All articles</a></p>
-<p class="meta">${esc(post.category)}${post.date ? ` · ${esc(post.date)}` : ''}${post.readTime ? ` · ${esc(post.readTime)}` : ''} · By ${esc(AUTHOR)}</p>
+<p class="meta">${esc(post.category)}${post.date ? ` · ${esc(post.date)}` : ''}${post.updated ? ` · Updated ${esc(post.updated)}` : ''}${post.readTime ? ` · ${esc(post.readTime)}` : ''} · By ${esc(AUTHOR)}</p>
 <h1>${esc(post.title)}</h1>
 <p class="lede">${esc(post.excerpt)}</p>
 ${content.map(block).join('\n')}
@@ -258,14 +275,14 @@ ${Array.isArray(post.tags) && post.tags.length ? `<p class="meta">Tags: ${post.t
     jsonLd: {
       '@context': 'https://schema.org', '@type': 'Article',
       headline: clip(post.title, 110), description,
-      ...(published ? { datePublished: published, dateModified: published } : {}),
+      ...(published ? { datePublished: published, dateModified: isoDate(post.updated) || published } : {}),
       author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` },
       publisher: { '@type': 'Organization', name: 'ZeroAPI', logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } },
       mainEntityOfPage: `${SITE}${urlPath}`, image: OG_IMAGE,
       ...(Array.isArray(post.tags) ? { keywords: post.tags.join(', ') } : {}),
     },
   }));
-  learnUrls.push({ loc: `${SITE}${urlPath}`, lastmod: published });
+  learnUrls.push({ loc: `${SITE}${urlPath}`, lastmod: isoDate(post.updated) || published });
 }
 console.log(`✓ ${learnUrls.length} articles written with full text`);
 
