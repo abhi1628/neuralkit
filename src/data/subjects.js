@@ -19,6 +19,7 @@ export const SUBJECTS = [
 // The labs in the order of the subjects. `ask` is the question the lab answers, `since` shows "New" for two weeks.
 // `x`: words that people search for. The search box and the Ask box use them.
 export const LABS = {
+  losscurve: { x: 'machine learning ML deep learning DL artificial intelligence AI NLP natural language processing Python data science data mining numpy pandas matplotlib scikit-learn sklearn PyTorch TensorFlow Keras regression classification kNN naive Bayes decision tree ID3 random forest SVM k-means clustering PCA Apriori neural network perceptron backpropagation CNN RNN LSTM GRU transformer attention GAN autoencoder reinforcement learning Q-learning time series ARIMA overfitting data leakage cross-validation confusion matrix precision recall ROC AUC gradient descent spam sentiment TF-IDF word2vec tokenization POS tagging Viterbi BLEU', s: ['data', 'programming'], bg: '#a4dcff', ink: '#0b2239', ask: 'Why is my model wrong?', since: '2026-12-27' },
   probetip: { x: 'ohm resistor capacitor inductor diode transistor amplifier CSE common-emitter op-amp opamp filter theorem voltage current oscilloscope rectifier PCB printed circuit board layout etching', s: ['circuits'], bg: '#ffc800', ink: '#1b1a12', ask: 'Why is this wire at 3 volts?' },
   regwire: { x: 'flip-flop counter adder multiplexer mux fsm gate testbench VHDL SystemVerilog HDL assertion interface', s: ['digital'], bg: '#1b559e', ink: '#ffffff', ask: 'Which line of my code lit this lamp?' },
   busstop: { x: '8086 8085 8051 microcontroller embedded timer serial uart lcd keypad assembly register opcode addressing interrupt cache pipeline booth', s: ['processors'], bg: '#c4161c', ink: '#ffffff', ask: 'What travels on the bus when I add?' },
@@ -40,6 +41,7 @@ export const PAGES = [
   { k: 'practise', u: '/lab-programs/python', t: 'Python lab programs', w: 'Python', q: 'Run each one and change it', s: ['programming', 'data'] },
   { k: 'practise', u: '/drive-day', t: 'Drive Day', w: '60 seconds', x: 'campus placement preparation prepare aptitude mock drive', q: 'A campus test: aptitude, then coding', s: ['placement', 'programming'] },
   { k: 'practise', u: '/rowcall/#interview', t: 'SQL interview questions', w: 'JOIN', q: 'With the usual mistake, and what they ask next', s: ['databases', 'placement'] },
+  { k: 'practise', u: '/losscurve/#practice', t: 'Great score, wrong model', w: '83 %', x: 'machine learning interview data leakage overfitting', q: 'Python programs that look fine. Find the mistake', s: ['data', 'placement'] },
   { k: 'tools', u: '/errors', t: 'Error Doctor', w: '{errors} errors', q: 'Paste a message and see the cause', s: ['programming', 'databases', 'digital', 'processors', 'networks'] },
   { k: 'tools', u: '/playground', t: 'Code Playground', w: 'Run', x: 'compiler editor online ide', q: 'Python, C, C++, Java, JavaScript', s: ['programming', 'data'] },
 ];

@@ -1,8 +1,9 @@
 import { LAB_COUNTS as N } from './labCounts.js';
 
-const count = (id) => `${N[id].labs} ${id === 'bigoak' ? 'programs and exercises' : ['casetrail', 'rowcall', 'pullthread'].includes(id) ? 'exercises' : 'experiments'}${N[id].more ? `, ${N[id].more} calculators` : ''}${N[id].puzzles ? `, ${N[id].puzzles} puzzles` : ''}`;
-// The ten virtual labs in public/. Used on the home page, the lab hub and in scripts/prerender.js.
+const count = (id) => `${N[id].labs} ${['bigoak', 'losscurve'].includes(id) ? 'programs and exercises' : ['casetrail', 'rowcall', 'pullthread'].includes(id) ? 'exercises' : 'experiments'}${N[id].more ? `, ${N[id].more} calculators` : ''}${N[id].puzzles ? `, ${N[id].puzzles} puzzles` : ''}`;
+// The eleven virtual labs in public/. Used on the home page, the lab hub and in scripts/prerender.js.
 export const LAB_TOOLS = [
+  { id: 'losscurve', name: 'LossCurve', subject: 'Machine learning, deep learning, NLP and Python', desc: 'Your own Python program with scikit-learn, PyTorch or Keras code. The lab checks if the score is honest, shows why each guess went wrong, and finds silent mistakes in networks.', count: count('losscurve') },
   { id: 'probetip', name: 'ProbeTip', subject: 'Circuits and electronics', desc: 'Touch any wire to see why its voltage is what it is. Multimeter, oscilloscope, real part numbers, sensors, and a board to draw, print and etch.', count: count('probetip') },
   { id: 'regwire', name: 'RegWire', subject: 'Verilog, SystemVerilog and VHDL', desc: 'Your code becomes a board with switches and lamps. Click any value to see the line behind it.', count: count('regwire') },
   { id: 'busstop', name: 'BusStop', subject: 'Computer organization, 8086, 8085 and 8051', desc: 'Watch every value travel on the bus. Solve Booth, cache and pipeline numericals step by step.', count: count('busstop') },
@@ -17,6 +18,7 @@ export const LAB_TOOLS = [
 
 // The cards on /lab-programs. scripts/prerender.js writes the same cards as static HTML.
 export const LAB_CARDS = [
+  { id: 'losscurve', title: 'Machine learning, deep learning and NLP labs', sub: 'Python, scikit-learn, PyTorch, Keras', learn: 'Machine learning, deep learning and NLP tutorial', desc: 'Python, NumPy, pandas, statistics, regression, kNN, naive Bayes, trees, SVM, random forest, clustering, PCA, Apriori, reinforcement learning, time series, neural networks, CNN, LSTM, transformers, GAN, and language from tokens to translation. Every program can be changed. In many exercises the score is great and the model is still wrong.' },
   { id: 'regwire', title: 'Verilog and VHDL labs', sub: 'Digital design', learn: 'Verilog, SystemVerilog and VHDL tutorial', desc: 'Gates, adders, multiplexers, flip-flops, counters, state machines, memory, a FIFO, a UART transmitter and a tiny processor, each with a testbench. In Verilog, SystemVerilog and VHDL.' },
   { id: 'busstop', title: '8086, 8085 and 8051 assembly labs', sub: 'Computer organization', learn: 'Computer organization tutorial', desc: 'Arithmetic, bits, arrays, strings, sorting, searching, keyboard and screen, the stack, procedures and interrupts. The 8085 comes with an 8255, lamps, switches and a stepper motor. The 8051 runs live with timers, interrupts, a serial port, LCD, keypad, ADC and motors.' },
   { id: 'patchcord', title: 'Computer networks labs', sub: 'Cisco IOS-style commands', learn: 'Computer networks tutorial', desc: 'Switches, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, DHCP, DNS, NAT, access lists, Wi-Fi and IPv6. Network security: ARP spoofing, SYN flood, firewall, RADIUS and more, all inside the simulation.' },
