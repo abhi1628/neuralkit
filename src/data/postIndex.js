@@ -6,10 +6,10 @@ export const POST_INDEX = [
     "slug": "avengers-doomsday-box-office-python-prediction",
     "title": "Can Python Predict Avengers: Doomsday's Box Office? A Beginner Data Science Project",
     "date": "December 20, 2026",
-    "readTime": "11 min read",
+    "readTime": "14 min read",
     "category": "Data Science",
     "categoryColor": "#8b5cf6",
-    "excerpt": "Avengers: Doomsday just had the biggest opening ever. How much will it make in the end? We answer it with 38 Marvel films, pandas, NumPy and one regression, compare two models that disagree, and list what no model can see. Runs in your browser.",
+    "excerpt": "Updated December 27 with real numbers: a live dashboard compares our Python forecast with Doomsday's actual box office, a new second-weekend model, and why it is earning less than Endgame. The original model uses 38 Marvel films, pandas and NumPy. Runs in your browser.",
     "coverEmoji": "🎬",
     "tags": [
       "Data Science",
