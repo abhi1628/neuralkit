@@ -20,4 +20,4 @@ const onLab = () => ['lab', 'editor'].includes(document.body.dataset.page);
 /** The button for the About page */
 export const guideButton = h => h('p', {}, h('button', { type: 'button', class: 'btn', onclick: () => { location.hash = onLab() ? location.hash : document.querySelector('header nav a').getAttribute('href'); setTimeout(guide, 350); } }, 'Show the first steps'));
 // Automatic tests drive the page themselves, so they start the guide only when they ask for it.
-setTimeout(() => { if (location.hash === '#guide' || !seen() && !navigator.webdriver) { if (location.hash === '#guide') history.replaceState(null, '', location.pathname); if (onLab() && STEPS[0].at()) guide(); } }, 900);
+setTimeout(() => { if (location.hash === '#guide' || !seen() && !navigator.webdriver && /^(#lab)?$/.test(location.hash)) { if (location.hash === '#guide') history.replaceState(null, '', location.pathname); if (onLab() && STEPS[0].at()) guide(); } }, 900);
