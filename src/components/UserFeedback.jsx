@@ -13,7 +13,7 @@ const cooling = () => { try { return Date.now() - (Number(localStorage.getItem(L
 const EMPTY = { message: '', rating: 0, category: '', name: '', reply: false, email: '', consent: false, website: '' };
 
 export default function UserFeedback() {
-  const [f, setF] = useState(EMPTY), [hover, setHover] = useState(0), [sent, setSent] = useState(() => (cooling() ? 'before' : '')), [busy, setBusy] = useState(false), [error, setError] = useState('');
+  const [f, setF] = useState(EMPTY), [hover, setHover] = useState(0), [sent, setSent] = useState(() => (cooling() ? 'before' : '')), [busy, setBusy] = useState(false), [error, setError] = useState(''), [every, setEvery] = useState(false);
   const [all, setAll] = useState([]), [summary, setSummary] = useState(null);
   const [shownAt] = useState(() => Date.now()), loadedAt = useRef(0), stars = useRef([]);
   const set = (patch) => { setF((c) => ({ ...c, ...patch })); setError(''); };
@@ -63,6 +63,7 @@ export default function UserFeedback() {
 
   return (
     <>
+      <div className="bd-write">
       <h2 id="write-t">Write to Prof. Singh</h2>
       {sent ? <p className="fb-done" role="status">{sent === 'before' ? 'You wrote recently. Thank you. You can write again in about an hour.' : sent === 'pending' ? 'Thank you. Your message is with him. It appears here after a quick check.' : 'Thank you. Your message is with him.'}</p> : (
         <form onSubmit={send} noValidate>
@@ -86,10 +87,11 @@ export default function UserFeedback() {
           <div className="bd-row"><button type="submit" className="bd-btn" disabled={busy}>{busy ? 'Sending' : 'Send'}</button>{!started && <span>It goes to him, not to an AI.</span>}</div>
         </form>
       )}
+      </div>
       {written.length > 0 && (
         <div className="fb-wall">
-          <h3>What others wrote{stats ? <small> {stats.average.toFixed(1)} of 5 from {stats.count} ratings</small> : null}</h3>
-          <ul>{written.map((x, i) => { const n = clampStars(x.rating), when = new Date(x.created_at); return <li key={x.id ?? i}><p>{String(x.message)}</p><small>{String(x.name ?? 'Anonymous')}, <span aria-label={`${n} of 5 stars`}>{'★'.repeat(n)}</span>{Number.isNaN(+when) ? '' : `, ${when.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`}</small></li>; })}</ul>
+          <div className="fb-sum"><h3>What others wrote</h3>{stats ? <p><b>{stats.average.toFixed(1)}</b> of 5, from {stats.count} ratings</p> : null}{written.length > 3 && <button type="button" className="bd-link" aria-expanded={every} onClick={() => setEvery(!every)}>{every ? 'Show fewer' : `Show all ${written.length}`}</button>}</div>
+          <ul>{(every ? written : written.slice(0, 3)).map((x, i) => { const n = clampStars(x.rating), when = new Date(x.created_at); return <li key={x.id ?? i}><p>{String(x.message)}</p><small>{String(x.name ?? 'Anonymous')}, <span aria-label={`${n} of 5 stars`}>{'★'.repeat(n)}</span>{Number.isNaN(+when) ? '' : `, ${when.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`}</small></li>; })}</ul>
         </div>
       )}
     </>
