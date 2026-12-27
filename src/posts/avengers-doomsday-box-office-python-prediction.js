@@ -26,6 +26,57 @@ const post = {
     },
     {
       "type": "h2",
+      "text": "The Doomsday Box-Office Dashboard"
+    },
+    {
+      "type": "p",
+      "text": "A snapshot of the original model, built from the figures and assumptions used in this article. The estimates below are deliberately preserved: the goal is not to make a forecast look perfect, but to make the reasoning visible and give readers a clear benchmark to revisit as the theatrical run unfolds."
+    },
+    {
+      "type": "callout",
+      "icon": "🎬",
+      "text": "THE MODEL'S STARTING POINT  |  Assumed opening weekend: $380M. Comparable big openers suggest domestic legs between 2.40 and 3.01, with 2.63 as the midpoint. Think of this as a range of possibilities—not a verdict on the film."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Model scenario",
+        "Domestic estimate",
+        "Worldwide (regression)",
+        "Worldwide (Avengers ratio)"
+      ],
+      "rows": [
+        [
+          "Cautious · front-loaded",
+          "$912M",
+          "$2.33B",
+          "$2.76B"
+        ],
+        [
+          "Central · typical legs",
+          "$1.001B",
+          "$2.57B",
+          "$3.03B"
+        ],
+        [
+          "Optimistic · strong word of mouth",
+          "$1.144B",
+          "$2.96B",
+          "$3.47B"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "How to read the range: the cautious case still points to a remarkable domestic run. The central case gives us a useful planning benchmark, while the optimistic case shows what sustained audience enthusiasm could make possible. The two worldwide columns are not competing promises: one learns from the full MCU dataset, while the other uses the smaller set of Avengers event films."
+    },
+    {
+      "type": "callout",
+      "icon": "📈",
+      "text": "A forecast is a starting line, not a finish line. As real collections arrive, compare them with these benchmarks, ask which assumptions are holding up, and update the model transparently. A thoughtful model that learns is more valuable than a bold prediction that never gets tested."
+    },
+    {
+      "type": "h2",
       "text": "The Question, Stated Like a Data Scientist"
     },
     {
