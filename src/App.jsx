@@ -57,7 +57,7 @@ function AppInner() {
       <HomeDirectory visitorStats={visitorStats} onAsk={(text) => { setAsk({ text, id: Date.now() }); setTimeout(() => document.getElementById('ask')?.scrollIntoView(), 60); }}>
         <section id="code" className="hc" aria-labelledby="hc-t"><Suspense fallback={null}><HomeCode /></Suspense></section>
       </HomeDirectory>
-      <section id="ask" className="bd"><div className="bd-ask"><AskAuthor ask={ask} /></div><div className="bd-write"><UserFeedback /></div></section>
+      <section id="ask" className="bd"><div className="hd-w bd-in"><div className="bd-ask"><AskAuthor ask={ask} /></div><UserFeedback /></div></section>
       <HomeAbout />
       </main>
 
