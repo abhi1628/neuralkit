@@ -1,0 +1,6 @@
+ChainStitch uses these fonts under the SIL Open Font License, Version 1.1 (https://openfontlicense.org):
+Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
+Copyright 2018 The Sometype Mono Project Authors (https://github.com/googlefonts/sometype-mono)
+
+The Solidity compiler (https://github.com/ethereum/solidity, version 0.8.30, GNU General Public License v3.0) is not part of this lab.
+It is loaded without changes from https://cdn.jsdelivr.net/npm/solc@0.8.30/ when you change a contract.
