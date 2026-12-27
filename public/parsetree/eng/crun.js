@@ -1,0 +1,11 @@
+// Runs the C code of Lex and Yacc in the browser
+import { build, CErr } from './c/cc.js'; import { World } from './c/vm.js'; import './c/lib.js'; import { Fs } from './c/fs.js'; import { toC } from './yacc.js'; import { Bad } from './gram.js';
+let empty = null; const files = () => { empty ||= new Fs(1766700000); return empty.clone(); };
+/** Both files -> output. hits: which rule matched which part of the input */
+export function tool(l, y, input = '', o = {}) {
+  const R = toC(l, y); let c = R.c; const L = c.split('\n'); if (R.X && o.hits !== false) L[R.marks.hook - 1] = 'putc(1, stderr); fprintf(stderr, "%d %d %d", yy_rule, yy_pos, yy_end); putc(2, stderr);'; if (R.Y && o.hits !== false) L[R.marks.red - 1] = 'putc(3, stderr); fprintf(stderr, "%d %d", yy_n, yyssp - yy_ss); putc(2, stderr);'; if (o.hits !== false) { /* yy_pos is set to yy_end before the hook, so the length is printed instead */ if (R.X) L[R.marks.hook - 1] = 'putc(1, stderr); fprintf(stderr, "%d %d", yy_rule, yyleng); putc(2, stderr);'; } c = L.join('\n');
+  let P; try { P = build(c); } catch (e) { if (!(e instanceof CErr)) throw e; const m = R.map[Math.min(e.line, R.map.length - 1)] || R.map.slice(0, e.line).reverse().find(Boolean); throw Object.assign(new Bad(e.message, m?.[1]), { file: m?.[0], gen: e.line }); }
+  const w = new World(P, { fs: files(), input, eof: true, log: false }); w.clean = false; const p = w.boot(P[0], ['./main']); let g = 0; const max = o.max || 3e7; while (p.state === 'live' && w.n < max && g++ < 1e6) { const r = w.exec(p.th[0], 2e5, ''); if (r === 'block' && !w.advance()) break; }
+  let text = '', hits = [], reds = []; const re = /[\x01\x03]([^\x02]*)\x02/g; let k = 0; for (const m of w.text.matchAll(re)) { text += w.text.slice(k, m.index); k = m.index + m[0].length; if (m[0][0] === '\x01') { const [r, n] = m[1].split(' ').map(Number); hits.push({ r, n, out: text.length }); } else { const [a, b] = m[1].split(' ').map(Number); reds.push({ p: a, sp: b, out: text.length, h: hits.length }); } } text += w.text.slice(k); const crash = p.crash ? { ...p.crash, at: R.map[p.crash.line] } : null; return { ...R, text, hits, reds, crash, endless: p.state === 'live' && w.n >= max };
+}
+export { Bad, CErr };

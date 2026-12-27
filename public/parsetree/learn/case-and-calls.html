@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case statements and procedure calls | ParseTree</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="switch First evaluate the expression into t. The tests are collected at one place: Few cases: a chain of comparisons. Many cases: a search tree or a hash">
+<link rel="canonical" href="https://zeroapi.in/parsetree/learn/case-and-calls.html">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="plain">
+<header><a class="brand" href="../">ParseTree</a><nav class="top"><a href="../">Compiler lab</a><a href="../#programs">Programs</a><a href="../#practice">Exercises</a><a href="../#machines">Calculators</a><a href="../#learn" aria-current="page">Learn</a><a href="https://zeroapi.in/lab-programs">All Labs</a></nav></header>
+<div class="read"><nav class="toc" aria-label="Chapters"><h2>Chapters</h2><a href="what-is-a-compiler.html"><i>1</i><span>What is a compiler?</span></a><a href="phases.html"><i>2</i><span>The phases of a compiler</span></a><a href="bootstrapping.html"><i>3</i><span>Bootstrapping and porting</span></a><a href="lexical-analysis.html"><i>4</i><span>Lexical analysis</span></a><a href="input-buffering.html"><i>5</i><span>Input buffering</span></a><a href="patterns.html"><i>6</i><span>Patterns: regular expressions</span></a><a href="pattern-to-machine.html"><i>7</i><span>From a pattern to a machine</span></a><a href="lex.html"><i>8</i><span>LEX, a generator for scanners</span></a><a href="grammars.html"><i>9</i><span>Context-free grammars</span></a><a href="transformations.html"><i>10</i><span>Changing a grammar for top-down parsing</span></a><a href="first-follow.html"><i>11</i><span>FIRST and FOLLOW</span></a><a href="top-down.html"><i>12</i><span>Top-down parsing</span></a><a href="bottom-up.html"><i>13</i><span>Bottom-up parsing: shift and reduce</span></a><a href="operator-precedence.html"><i>14</i><span>Operator precedence parsing</span></a><a href="lr-items.html"><i>15</i><span>LR parsing: items and states</span></a><a href="slr-lalr-lr1.html"><i>16</i><span>SLR, LALR and LR(1)</span></a><a href="yacc.html"><i>17</i><span>YACC, a generator for parsers</span></a><a href="syntax-errors.html"><i>18</i><span>Syntax errors and recovery</span></a><a href="sdd.html"><i>19</i><span>Syntax-directed definitions</span></a><a href="s-and-l-attributed.html"><i>20</i><span>S-attributed, L-attributed, evaluation</span></a><a href="syntax-trees.html"><i>21</i><span>Syntax trees and DAGs</span></a><a href="types.html"><i>22</i><span>Type systems and type checking</span></a><a href="conversion-overloading.html"><i>23</i><span>Conversions, overloading, polymorphic functions</span></a><a href="runtime-storage.html"><i>24</i><span>Storage while the program runs</span></a><a href="parameters.html"><i>25</i><span>Passing parameters</span></a><a href="heap.html"><i>26</i><span>Dynamic storage allocation</span></a><a href="symbol-table.html"><i>27</i><span>The symbol table</span></a><a href="semantic-errors.html"><i>28</i><span>Errors in the meaning</span></a><a href="three-address-code.html"><i>29</i><span>Intermediate code</span></a><a href="declarations-arrays.html"><i>30</i><span>Declarations, assignments, arrays</span></a><a href="boolean-backpatching.html"><i>31</i><span>Conditions, jumps and backpatching</span></a><a href="case-and-calls.html" aria-current="page"><i>32</i><span>Case statements and procedure calls</span></a><a href="code-generation.html"><i>33</i><span>Code generation</span></a><a href="basic-blocks.html"><i>34</i><span>Basic blocks and flow graphs</span></a><a href="simple-code-generator.html"><i>35</i><span>A simple code generator: getReg</span></a><a href="register-allocation.html"><i>36</i><span>Register allocation</span></a><a href="dag-of-a-block.html"><i>37</i><span>The DAG of a basic block</span></a><a href="peephole.html"><i>38</i><span>Peephole optimization</span></a><a href="optimization.html"><i>39</i><span>Where can code be improved?</span></a><a href="loops.html"><i>40</i><span>Loops in flow graphs</span></a><a href="loop-optimization.html"><i>41</i><span>Loop optimization</span></a><a href="data-flow.html"><i>42</i><span>Global data flow analysis</span></a><a href="transformations-aliases.html"><i>43</i><span>Code-improving transformations, aliases</span></a><a href="symbolic-debugging.html"><i>44</i><span>Symbolic debugging of optimized code</span></a><a href="object-oriented-compiler.html"><i>45</i><span>A compiler for an object-oriented language</span></a><a href="lab-guide.html"><i>46</i><span>Guide to the lab experiments</span></a></nav>
+<article><h1>Case statements and procedure calls</h1><h2>switch</h2><p>First evaluate the expression into t. The tests are collected at one place:</p><pre>      t = day
+      goto test
+L1:   … case 1 …
+      goto next
+L2:   … case 6 …
+      goto next
+test: if t == 1 goto L1
+      if t == 6 goto L2
+next:</pre><ul><li>Few cases: a chain of comparisons.</li><li>Many cases: a search tree or a hash table.</li><li>Cases close together: a <b>jump table</b>. The value is the index into a list of addresses.</li></ul><div class="mcs"><a class="runit" href="../#show-c-switch">A switch in the lab</a><a class="runit" href="../#show-yc-switch">A switch translated with Yacc</a></div><h2>Calls</h2><pre>x = f(a + 1, b)
+
+t1 = a + 1
+param t1
+param b
+x = call f, 2</pre><p>All arguments are evaluated first, then come the param instructions without anything between them. The number 2 is needed, because calls can stand inside of arguments. C doesn't say in which order arguments are evaluated.</p><div class="mcs"><a class="runit" href="../#show-c-fact">A recursive call</a></div><details class="viva"><summary>Why does the code of a call contain the number of arguments?</summary><p>In f(a, g(b), c) the params of both calls lie on the same stack. The number says how many belong to which call.</p></details>
+<nav class="nextprev"><a href="boolean-backpatching.html">Before: Conditions, jumps and backpatching</a><a href="code-generation.html">Next: Code generation</a></nav>
+<p class="fineprint">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</p></article></div>
+</body>
+</html>
