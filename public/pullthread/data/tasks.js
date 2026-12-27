@@ -32,6 +32,10 @@ export const groups = [
  [
   "Make it simpler",
   "Better code, same results."
+ ],
+ [
+  "Build a design pattern",
+  "After your rework a class arrives that you have never seen. It must work without changing yours."
  ]
 ];
 export const tasks = [
@@ -1294,5 +1298,443 @@ export const tasks = [
   "tests": "total(200, 50, -5) == 230\ntotal(100, 101, 0) == 191\n",
   "codeAnswer": "int one(int x) {\n  if (x > 100) return x - x / 10;\n  if (x > 0) return x;\n  return 0;\n}\n\nint total(int a, int b, int c) {\n  return one(a) + one(b) + one(c);\n}\n",
   "hint": "Write a second function for one price. The main function must come last or keep its name."
+ },
+ {
+  "id": "pat-strategy",
+  "group": "Build a design pattern",
+  "name": "Strategy: a new discount every month",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "bill",
+  "task": "Every new discount needs another if in Checkout. Make an interface Discount with int apply(int sum). Each discount becomes a class. Checkout gets a Discount in its constructor, and total(sum) only asks it. bill() must give the same results as now.",
+  "code": "class Checkout {\n  int total(String kind, int sum) {\n    if (kind.equals(\"member\")) return sum - sum / 10;\n    if (kind.equals(\"sale\")) return sum >= 500 ? sum - 100 : sum;\n    return sum;\n  }\n}\n\nint bill(String kind, int sum) {\n  return new Checkout().total(kind, sum);\n}\n",
+  "tests": "bill(\"member\", 200) == 180\nbill(\"sale\", 500) == 400\nbill(\"sale\", 499) == 499\nbill(\"none\", 80) == 80\n",
+  "pattern": "Strategy",
+  "shape": {
+   "iface": [
+    "Discount",
+    "apply"
+   ],
+   "atLeast": [
+    "Discount",
+    2
+   ],
+   "noIf": [
+    "Checkout"
+   ]
+  },
+  "plug": {
+   "say": "FestivalDiscount",
+   "code": "class FestivalDiscount implements Discount {\n  public int apply(int sum) { return sum / 2; }\n}\nint plug(int sum) {\n  return new Checkout(new FestivalDiscount()).total(sum);\n}\n",
+   "tests": "plug(800) == 400\n"
+  },
+  "codeAnswer": "interface Discount {\n  int apply(int sum);\n}\n\nclass NoDiscount implements Discount {\n  public int apply(int sum) { return sum; }\n}\n\nclass MemberDiscount implements Discount {\n  public int apply(int sum) { return sum - sum / 10; }\n}\n\nclass SaleDiscount implements Discount {\n  public int apply(int sum) { return sum >= 500 ? sum - 100 : sum; }\n}\n\nclass Checkout {\n  private Discount discount;\n  Checkout(Discount discount) { this.discount = discount; }\n  int total(int sum) { return discount.apply(sum); }\n}\n\nint bill(String kind, int sum) {\n  Discount d = new NoDiscount();\n  if (kind.equals(\"member\")) d = new MemberDiscount();\n  if (kind.equals(\"sale\")) d = new SaleDiscount();\n  return new Checkout(d).total(sum);\n}\n",
+  "hint": "The ifs don't disappear completely. They move to the one place that chooses the discount, here bill()."
+ },
+ {
+  "id": "pat-observer",
+  "group": "Build a design pattern",
+  "name": "Observer: who wants to know?",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "report",
+  "task": "Station knows the display and the alarm by name. A third listener would mean changing Station. Make an interface Listener with void changed(int value). Station keeps a list of them, gets add(listener), and tells all of them in set(value). report() must give the same as now.",
+  "code": "class Display {\n  int shown;\n}\n\nclass Alarm {\n  boolean on;\n}\n\nclass Station {\n  Display display = new Display();\n  Alarm alarm = new Alarm();\n  void set(int value) {\n    display.shown = value;\n    if (value > 40) alarm.on = true;\n  }\n}\n\nString report(int a, int b) {\n  Station s = new Station();\n  s.set(a);\n  s.set(b);\n  return s.display.shown + (s.alarm.on ? \" alarm\" : \" quiet\");\n}\n",
+  "tests": "report(20, 30) == \"30 quiet\"\nreport(41, 30) == \"30 alarm\"\n",
+  "pattern": "Observer",
+  "shape": {
+   "iface": [
+    "Listener",
+    "changed"
+   ],
+   "atLeast": [
+    "Listener",
+    2
+   ],
+   "forget": [
+    "Station",
+    [
+     "Display",
+     "Alarm"
+    ]
+   ],
+   "methods": [
+    "Station",
+    [
+     "add",
+     "set"
+    ]
+   ]
+  },
+  "plug": {
+   "say": "Highest",
+   "code": "class Highest implements Listener {\n  int top = 0;\n  public void changed(int value) { if (value > top) top = value; }\n}\nint plug(int a, int b, int c) {\n  Station s = new Station();\n  Highest x = new Highest();\n  Highest y = new Highest();\n  s.add(x);\n  s.set(a);\n  s.add(y);\n  s.set(b);\n  s.set(c);\n  return x.top * 1000 + y.top;\n}\n",
+   "tests": "plug(50, 20, 30) == 50030\n"
+  },
+  "codeAnswer": "interface Listener {\n  void changed(int value);\n}\n\nclass Display implements Listener {\n  int shown;\n  public void changed(int value) { shown = value; }\n}\n\nclass Alarm implements Listener {\n  boolean on;\n  public void changed(int value) { if (value > 40) on = true; }\n}\n\nclass Station {\n  private List<Listener> listeners = new ArrayList<>();\n  void add(Listener l) { listeners.add(l); }\n  void set(int value) {\n    for (Listener l : listeners) l.changed(value);\n  }\n}\n\nString report(int a, int b) {\n  Station s = new Station();\n  Display d = new Display();\n  Alarm alarm = new Alarm();\n  s.add(d);\n  s.add(alarm);\n  s.set(a);\n  s.set(b);\n  return d.shown + (alarm.on ? \" alarm\" : \" quiet\");\n}\n",
+  "hint": "Station should not know any class except Listener. report() puts the parts together."
+ },
+ {
+  "id": "pat-factory",
+  "group": "Build a design pattern",
+  "name": "Factory method: who says new?",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "out",
+  "task": "Report decides itself which page it makes, so each new kind of report changes Report. Make Report abstract with abstract Page newPage(). Page is an interface with String show(String text). print(text) in Report calls newPage(). One subclass for each kind decides which page is made.",
+  "code": "class Report {\n  String kind;\n  Report(String kind) { this.kind = kind; }\n  String print(String text) {\n    if (kind.equals(\"html\")) return \"<p>\" + text + \"</p>\";\n    return \"* \" + text;\n  }\n}\n\nString out(String kind, String text) {\n  return new Report(kind).print(text);\n}\n",
+  "tests": "out(\"html\", \"Hi\") == \"<p>Hi</p>\"\nout(\"text\", \"Hi\") == \"* Hi\"\n",
+  "pattern": "Factory method",
+  "shape": {
+   "iface": [
+    "Page",
+    "show"
+   ],
+   "abs": [
+    "Report",
+    "newPage"
+   ],
+   "atLeast": [
+    "Report",
+    2
+   ],
+   "noIf": [
+    "Report"
+   ]
+  },
+  "plug": {
+   "say": "LoudReport",
+   "code": "class LoudPage implements Page {\n  public String show(String text) { return text + \"!\"; }\n}\nclass LoudReport extends Report {\n  Page newPage() { return new LoudPage(); }\n}\nString plug(String t) {\n  Report r = new LoudReport();\n  return r.print(t);\n}\n",
+   "tests": "plug(\"Hi\") == \"Hi!\"\n"
+  },
+  "codeAnswer": "interface Page {\n  String show(String text);\n}\n\nclass HtmlPage implements Page {\n  public String show(String text) { return \"<p>\" + text + \"</p>\"; }\n}\n\nclass TextPage implements Page {\n  public String show(String text) { return \"* \" + text; }\n}\n\nabstract class Report {\n  abstract Page newPage();\n  String print(String text) { return newPage().show(text); }\n}\n\nclass HtmlReport extends Report {\n  Page newPage() { return new HtmlPage(); }\n}\n\nclass TextReport extends Report {\n  Page newPage() { return new TextPage(); }\n}\n\nString out(String kind, String text) {\n  Report r = new TextReport();\n  if (kind.equals(\"html\")) r = new HtmlReport();\n  return r.print(text);\n}\n",
+  "hint": "print() says what happens, the subclass says with which object. There is no word \"new\" left in Report."
+ },
+ {
+  "id": "pat-singleton",
+  "group": "Build a design pattern",
+  "name": "Singleton: only one counter",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "receipts",
+  "task": "Two parts of the program each make their own Numbers, so two receipts get the same number. Make sure that there can be only one: a private constructor, one static field, and a static method get() that always gives the same object. receipts() must then give \"1 2 3\".",
+  "code": "class Numbers {\n  private int last = 0;\n  int next() { last++; return last; }\n}\n\nclass Desk {\n  private Numbers numbers = new Numbers();\n  int sell() { return numbers.next(); }\n}\n\nString receipts() {\n  Desk a = new Desk();\n  Desk b = new Desk();\n  return a.sell() + \" \" + b.sell() + \" \" + a.sell();\n}\n",
+  "tests": "receipts() == \"1 2 3\"\n",
+  "pattern": "Singleton",
+  "fresh": true,
+  "shape": {
+   "single": [
+    "Numbers",
+    "get"
+   ]
+  },
+  "plug": {
+   "say": "a second user",
+   "code": "boolean plug() {\n  Numbers a = Numbers.get();\n  Numbers b = Numbers.get();\n  int x = a.next();\n  return a == b && b.next() == x + 1;\n}\n",
+   "tests": "plug() == true\n"
+  },
+  "codeAnswer": "class Numbers {\n  private static Numbers one = null;\n  private int last = 0;\n  private Numbers() { }\n  static Numbers get() {\n    if (one == null) one = new Numbers();\n    return one;\n  }\n  int next() { last++; return last; }\n}\n\nclass Desk {\n  int sell() { return Numbers.get().next(); }\n}\n\nString receipts() {\n  Desk a = new Desk();\n  Desk b = new Desk();\n  return a.sell() + \" \" + b.sell() + \" \" + a.sell();\n}\n",
+  "hint": "With a private constructor nobody outside can write new Numbers(). Use this pattern rarely: it is a global variable in good clothes, and it makes testing harder."
+ },
+ {
+  "id": "pat-adapter",
+  "group": "Build a design pattern",
+  "name": "Adapter: the plug doesn't fit",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "buy",
+  "task": "The shop works with the interface Payment: boolean pay(int rupees). The bank gives you the class OldBank, which counts in paise and answers with text. You may not change OldBank or Shop. Write a class BankAdapter that is a Payment and has an OldBank inside, and use it in buy().",
+  "code": "interface Payment {\n  boolean pay(int rupees);\n}\n\nclass OldBank {\n  int paise;\n  OldBank(int paise) { this.paise = paise; }\n  String debit(int amount) {\n    if (amount > paise) return \"ERR\";\n    paise -= amount;\n    return \"OK\";\n  }\n}\n\nclass Shop {\n  private Payment payment;\n  Shop(Payment payment) { this.payment = payment; }\n  String sell(int rupees) { return payment.pay(rupees) ? \"sold\" : \"no money\"; }\n}\n\nString buy(int have, int price) {\n  return \"not connected yet\";\n}\n",
+  "tests": "buy(100, 60) == \"sold\"\nbuy(50, 60) == \"no money\"\nbuy(60, 60) == \"sold\"\n",
+  "pattern": "Adapter",
+  "fresh": true,
+  "shape": {
+   "is": [
+    "BankAdapter",
+    "Payment"
+   ],
+   "has": [
+    "BankAdapter",
+    "OldBank"
+   ],
+   "keep": [
+    "OldBank",
+    "Shop",
+    "Payment"
+   ]
+  },
+  "plug": {
+   "say": "the bank after two payments",
+   "code": "int plug(int have, int a, int b) {\n  OldBank bank = new OldBank(have * 100);\n  Shop s = new Shop(new BankAdapter(bank));\n  s.sell(a);\n  s.sell(b);\n  return bank.paise;\n}\n",
+   "tests": "plug(100, 60, 30) == 1000\nplug(100, 60, 50) == 4000\n"
+  },
+  "codeAnswer": [
+   [
+    "String buy(int have, int price) {\n  return \"not connected yet\";\n}",
+    "class BankAdapter implements Payment {\n  private OldBank bank;\n  BankAdapter(OldBank bank) { this.bank = bank; }\n  public boolean pay(int rupees) {\n    return bank.debit(rupees * 100).equals(\"OK\");\n  }\n}\n\nString buy(int have, int price) {\n  OldBank bank = new OldBank(have * 100);\n  return new Shop(new BankAdapter(bank)).sell(price);\n}"
+   ]
+  ],
+  "hint": "The adapter translates twice: rupees into paise on the way in, \"OK\" into true on the way out."
+ },
+ {
+  "id": "pat-decorator",
+  "group": "Build a design pattern",
+  "name": "Decorator: tea with everything",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "cost",
+  "task": "Every mix needs its own class: TeaWithMilk, TeaWithMilkAndSugar. With five extras there would be 32 classes. Make an interface Drink with int price(). Tea is a Drink. Milk and Sugar are also Drinks, and each has another Drink inside, given in the constructor.",
+  "code": "class Tea {\n  int price() { return 10; }\n}\n\nclass TeaWithMilk extends Tea {\n  int price() { return 15; }\n}\n\nclass TeaWithSugar extends Tea {\n  int price() { return 12; }\n}\n\nclass TeaWithMilkAndSugar extends Tea {\n  int price() { return 17; }\n}\n\nint cost(boolean milk, boolean sugar) {\n  Tea t = new Tea();\n  if (milk && sugar) t = new TeaWithMilkAndSugar();\n  else if (milk) t = new TeaWithMilk();\n  else if (sugar) t = new TeaWithSugar();\n  return t.price();\n}\n",
+  "tests": "cost(false, false) == 10\ncost(true, false) == 15\ncost(false, true) == 12\ncost(true, true) == 17\n",
+  "pattern": "Decorator",
+  "shape": {
+   "iface": [
+    "Drink",
+    "price"
+   ],
+   "is": [
+    "Milk",
+    "Drink"
+   ],
+   "has": [
+    "Milk",
+    "Drink"
+   ],
+   "and": [
+    [
+     "Sugar",
+     "Drink"
+    ]
+   ],
+   "most": 5
+  },
+  "plug": {
+   "say": "Ginger, and tea with two sugars",
+   "code": "class Ginger implements Drink {\n  private Drink inner;\n  Ginger(Drink inner) { this.inner = inner; }\n  public int price() { return inner.price() + 4; }\n}\nint plug() {\n  return new Ginger(new Sugar(new Sugar(new Milk(new Tea())))).price();\n}\n",
+   "tests": "plug() == 23\n"
+  },
+  "codeAnswer": "interface Drink {\n  int price();\n}\n\nclass Tea implements Drink {\n  public int price() { return 10; }\n}\n\nclass Milk implements Drink {\n  private Drink inner;\n  Milk(Drink inner) { this.inner = inner; }\n  public int price() { return inner.price() + 5; }\n}\n\nclass Sugar implements Drink {\n  private Drink inner;\n  Sugar(Drink inner) { this.inner = inner; }\n  public int price() { return inner.price() + 2; }\n}\n\nint cost(boolean milk, boolean sugar) {\n  Drink d = new Tea();\n  if (milk) d = new Milk(d);\n  if (sugar) d = new Sugar(d);\n  return d.price();\n}\n",
+  "hint": "Milk asks the drink inside for its price and adds 5. It doesn't know whether tea or something else is inside."
+ },
+ {
+  "id": "pat-state",
+  "group": "Build a design pattern",
+  "name": "State: the turnstile",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "run",
+  "task": "A string says in which state the gate is, and every method asks for it again. Make an interface State with State coin() and State push(). Locked and Open are its classes, and each method gives the next state. Gate only keeps the current State and passes the call on. run() reads c for coin and p for push.",
+  "code": "class Gate {\n  String state = \"Locked\";\n  int people = 0;\n  void coin() {\n    if (state.equals(\"Locked\")) state = \"Open\";\n  }\n  void push() {\n    if (state.equals(\"Open\")) {\n      people++;\n      state = \"Locked\";\n    }\n  }\n}\n\nint run(String events) {\n  Gate g = new Gate();\n  for (int i = 0; i < events.length(); i++) {\n    if (events.charAt(i) == 'c') g.coin();\n    if (events.charAt(i) == 'p') g.push();\n  }\n  return g.people;\n}\n",
+  "tests": "run(\"cp\") == 1\nrun(\"pp\") == 0\nrun(\"ccpp\") == 1\nrun(\"cpcp\") == 2\n",
+  "pattern": "State",
+  "shape": {
+   "iface": [
+    "State",
+    "push"
+   ],
+   "is": [
+    "Locked",
+    "State"
+   ],
+   "and2": [
+    [
+     "Open",
+     "State"
+    ]
+   ],
+   "holds": [
+    "Gate",
+    "State"
+   ],
+   "noText": [
+    "Gate"
+   ]
+  },
+  "plug": {
+   "say": "a test that walks through the states itself",
+   "code": "boolean plug() {\n  State s = new Locked();\n  s = s.push();\n  boolean a = s instanceof Locked;\n  s = s.coin();\n  boolean b = s instanceof Open;\n  s = s.coin();\n  boolean c = s instanceof Open;\n  s = s.push();\n  return a && b && c && s instanceof Locked;\n}\n",
+   "tests": "plug() == true\n"
+  },
+  "codeAnswer": "interface State {\n  State coin();\n  State push();\n}\n\nclass Locked implements State {\n  public State coin() { return new Open(); }\n  public State push() { return this; }\n}\n\nclass Open implements State {\n  public State coin() { return this; }\n  public State push() { return new Locked(); }\n}\n\nclass Gate {\n  private State state = new Locked();\n  int people = 0;\n  void coin() { state = state.coin(); }\n  void push() {\n    State next = state.push();\n    if (next != state) people++;\n    state = next;\n  }\n}\n\nint run(String events) {\n  Gate g = new Gate();\n  for (int i = 0; i < events.length(); i++) {\n    if (events.charAt(i) == 'c') g.coin();\n    if (events.charAt(i) == 'p') g.push();\n  }\n  return g.people;\n}\n",
+  "hint": "Draw the state diagram first. Each box becomes a class and each arrow a method that returns the next box. A person has passed when push() leads to another state."
+ },
+ {
+  "id": "pat-command",
+  "group": "Build a design pattern",
+  "name": "Command: undo",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "calc",
+  "task": "The calculator can't take a step back. Make an interface Command with int run(int value) and int undo(int value). Add and Times are Commands with a number. Calc keeps the commands that were done, and undo() takes back the last one. If nothing is left, undo() changes nothing. calc() uses a number n for Add, then Times 2, then undoes \"back\" steps.",
+  "code": "class Calc {\n  int value = 0;\n  void add(int n) { value += n; }\n  void times(int n) { value *= n; }\n}\n\nint calc(int n, int back) {\n  Calc c = new Calc();\n  c.add(n);\n  c.times(2);\n  return c.value;\n}\n",
+  "tests": "calc(5, 0) == 10\ncalc(5, 1) == 5\ncalc(5, 2) == 0\ncalc(5, 3) == 0\n",
+  "pattern": "Command",
+  "fresh": true,
+  "shape": {
+   "iface": [
+    "Command",
+    "undo"
+   ],
+   "is": [
+    "Add",
+    "Command"
+   ],
+   "and2": [
+    [
+     "Times",
+     "Command"
+    ]
+   ],
+   "methods": [
+    "Calc",
+    [
+     "doIt",
+     "undo"
+    ]
+   ]
+  },
+  "plug": {
+   "say": "Minus",
+   "code": "class Minus implements Command {\n  private int n;\n  Minus(int n) { this.n = n; }\n  public int run(int value) { return value - n; }\n  public int undo(int value) { return value + n; }\n}\nint plug() {\n  Calc c = new Calc();\n  c.doIt(new Add(10));\n  c.doIt(new Minus(3));\n  c.doIt(new Times(4));\n  c.undo();\n  c.undo();\n  return c.value;\n}\n",
+   "tests": "plug() == 10\n"
+  },
+  "codeAnswer": "interface Command {\n  int run(int value);\n  int undo(int value);\n}\n\nclass Add implements Command {\n  private int n;\n  Add(int n) { this.n = n; }\n  public int run(int value) { return value + n; }\n  public int undo(int value) { return value - n; }\n}\n\nclass Times implements Command {\n  private int n;\n  Times(int n) { this.n = n; }\n  public int run(int value) { return value * n; }\n  public int undo(int value) { return value / n; }\n}\n\nclass Calc {\n  int value = 0;\n  private List<Command> done = new ArrayList<>();\n  void doIt(Command c) {\n    value = c.run(value);\n    done.add(c);\n  }\n  void undo() {\n    if (done.isEmpty()) return;\n    Command c = done.remove(done.size() - 1);\n    value = c.undo(value);\n  }\n}\n\nint calc(int n, int back) {\n  Calc c = new Calc();\n  c.doIt(new Add(n));\n  c.doIt(new Times(2));\n  for (int i = 0; i < back; i++) c.undo();\n  return c.value;\n}\n",
+  "hint": "Name the method of Calc doIt(command). The list of commands is used like a stack."
+ },
+ {
+  "id": "pat-composite",
+  "group": "Build a design pattern",
+  "name": "Composite: folders in folders",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "sizes",
+  "task": "Folder has one list for files and one for folders, and size() treats them apart. Make an interface Item with int size(). File and Folder are both Items. A Folder has only one list of Items, and add(item) takes both. sizes() must give the same as now.",
+  "code": "class File {\n  int kb;\n  File(int kb) { this.kb = kb; }\n}\n\nclass Folder {\n  List<File> files = new ArrayList<>();\n  List<Folder> folders = new ArrayList<>();\n  void addFile(File f) { files.add(f); }\n  void addFolder(Folder f) { folders.add(f); }\n  int size() {\n    int sum = 0;\n    for (File f : files) sum += f.kb;\n    for (Folder f : folders) sum += f.size();\n    return sum;\n  }\n}\n\nint sizes(int a, int b, int c) {\n  Folder inner = new Folder();\n  inner.addFile(new File(b));\n  inner.addFile(new File(c));\n  Folder outer = new Folder();\n  outer.addFile(new File(a));\n  outer.addFolder(inner);\n  return outer.size();\n}\n",
+  "tests": "sizes(1, 2, 3) == 6\nsizes(0, 0, 0) == 0\n",
+  "pattern": "Composite",
+  "shape": {
+   "iface": [
+    "Item",
+    "size"
+   ],
+   "is": [
+    "File",
+    "Item"
+   ],
+   "and2": [
+    [
+     "Folder",
+     "Item"
+    ]
+   ],
+   "forget": [
+    "Folder",
+    [
+     "File"
+    ]
+   ],
+   "fields": [
+    "Folder",
+    1
+   ]
+  },
+  "plug": {
+   "say": "Link",
+   "code": "class Link implements Item {\n  public int size() { return 1; }\n}\nint plug() {\n  Folder a = new Folder();\n  Folder b = new Folder();\n  Folder c = new Folder();\n  c.add(new File(7));\n  c.add(new Link());\n  b.add(c);\n  b.add(new Link());\n  a.add(b);\n  return a.size();\n}\n",
+   "tests": "plug() == 9\n"
+  },
+  "codeAnswer": "interface Item {\n  int size();\n}\n\nclass File implements Item {\n  private int kb;\n  File(int kb) { this.kb = kb; }\n  public int size() { return kb; }\n}\n\nclass Folder implements Item {\n  private List<Item> items = new ArrayList<>();\n  void add(Item i) { items.add(i); }\n  public int size() {\n    int sum = 0;\n    for (Item i : items) sum += i.size();\n    return sum;\n  }\n}\n\nint sizes(int a, int b, int c) {\n  Folder inner = new Folder();\n  inner.add(new File(b));\n  inner.add(new File(c));\n  Folder outer = new Folder();\n  outer.add(new File(a));\n  outer.add(inner);\n  return outer.size();\n}\n",
+  "hint": "A folder doesn't ask what an item is. It only asks how big it is."
+ },
+ {
+  "id": "pat-facade",
+  "group": "Build a design pattern",
+  "name": "Facade: one door",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "trip",
+  "task": "To book a trip, trip() must know four classes and the right order. Write a class TravelDesk with String book(int budget) that does all this. trip() may then use only TravelDesk. The four classes stay as they are.",
+  "code": "class Seats {\n  int left = 2;\n  boolean take() {\n    if (left == 0) return false;\n    left--;\n    return true;\n  }\n}\n\nclass Hotel {\n  int price() { return 700; }\n}\n\nclass Bank {\n  boolean pay(int have, int sum) { return have >= sum; }\n}\n\nclass Mail {\n  String send(String text) { return \"Mail: \" + text; }\n}\n\nString trip(int budget) {\n  Seats s = new Seats();\n  Hotel h = new Hotel();\n  Bank b = new Bank();\n  Mail m = new Mail();\n  int sum = 300 + h.price();\n  if (!b.pay(budget, sum)) return m.send(\"too expensive\");\n  if (!s.take()) return m.send(\"no seat\");\n  return m.send(\"booked for \" + sum);\n}\n",
+  "tests": "trip(1000) == \"Mail: booked for 1000\"\ntrip(999) == \"Mail: too expensive\"\n",
+  "pattern": "Facade",
+  "shape": {
+   "methods": [
+    "TravelDesk",
+    [
+     "book"
+    ]
+   ],
+   "keep": [
+    "Seats",
+    "Hotel",
+    "Bank",
+    "Mail"
+   ],
+   "only": [
+    "trip",
+    [
+     "Seats",
+     "Hotel",
+     "Bank",
+     "Mail"
+    ]
+   ]
+  },
+  "plug": {
+   "say": "three customers for two seats",
+   "code": "String plug() {\n  TravelDesk d = new TravelDesk();\n  d.book(2000);\n  d.book(10);\n  d.book(2000);\n  return d.book(2000);\n}\n",
+   "tests": "plug() == \"Mail: no seat\"\n"
+  },
+  "codeAnswer": [
+   [
+    "String trip(int budget) {\n  Seats s = new Seats();\n  Hotel h = new Hotel();\n  Bank b = new Bank();\n  Mail m = new Mail();\n  int sum = 300 + h.price();\n  if (!b.pay(budget, sum)) return m.send(\"too expensive\");\n  if (!s.take()) return m.send(\"no seat\");\n  return m.send(\"booked for \" + sum);\n}",
+    "class TravelDesk {\n  private Seats seats = new Seats();\n  private Hotel hotel = new Hotel();\n  private Bank bank = new Bank();\n  private Mail mail = new Mail();\n  String book(int budget) {\n    int sum = 300 + hotel.price();\n    if (!bank.pay(budget, sum)) return mail.send(\"too expensive\");\n    if (!seats.take()) return mail.send(\"no seat\");\n    return mail.send(\"booked for \" + sum);\n  }\n}\n\nString trip(int budget) {\n  return new TravelDesk().book(budget);\n}"
+   ]
+  ],
+  "hint": "Make the four objects fields of TravelDesk. If book() made new Seats every time, the seats would never run out."
+ },
+ {
+  "id": "pat-template",
+  "group": "Build a design pattern",
+  "name": "Template method: the same steps, other details",
+  "page": "code",
+  "goal": "pattern",
+  "edit": true,
+  "main": "cup",
+  "task": "TeaMaker and CoffeeMaker have the same four steps, and only two of them differ. Make an abstract class Maker with String make() that has the steps in the right order, and two abstract methods String brew() and String extra() for what differs.",
+  "code": "class TeaMaker {\n  String make() { return \"boil, \" + \"steep leaves\" + \", pour, \" + \"lemon\"; }\n}\n\nclass CoffeeMaker {\n  String make() { return \"boil, \" + \"drip coffee\" + \", pour, \" + \"milk\"; }\n}\n\nString cup(boolean tea) {\n  if (tea) return new TeaMaker().make();\n  return new CoffeeMaker().make();\n}\n",
+  "tests": "cup(true) == \"boil, steep leaves, pour, lemon\"\ncup(false) == \"boil, drip coffee, pour, milk\"\n",
+  "pattern": "Template method",
+  "shape": {
+   "abs": [
+    "Maker",
+    "brew"
+   ],
+   "atLeast": [
+    "Maker",
+    2
+   ],
+   "once": [
+    "Maker",
+    "make"
+   ]
+  },
+  "plug": {
+   "say": "CocoaMaker",
+   "code": "class CocoaMaker extends Maker {\n  String brew() { return \"stir cocoa\"; }\n  String extra() { return \"cream\"; }\n}\nString plug() {\n  Maker m = new CocoaMaker();\n  return m.make();\n}\n",
+   "tests": "plug() == \"boil, stir cocoa, pour, cream\"\n"
+  },
+  "codeAnswer": "abstract class Maker {\n  abstract String brew();\n  abstract String extra();\n  String make() { return \"boil, \" + brew() + \", pour, \" + extra(); }\n}\n\nclass TeaMaker extends Maker {\n  String brew() { return \"steep leaves\"; }\n  String extra() { return \"lemon\"; }\n}\n\nclass CoffeeMaker extends Maker {\n  String brew() { return \"drip coffee\"; }\n  String extra() { return \"milk\"; }\n}\n\nString cup(boolean tea) {\n  Maker m = new CoffeeMaker();\n  if (tea) m = new TeaMaker();\n  return m.make();\n}\n",
+  "hint": "Strategy puts the part that differs into another object. Template method puts it into a subclass."
  }
 ].map(R);

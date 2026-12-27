@@ -2,12 +2,12 @@
 export const TILES = [
 {"k":"labs","id":"probetip","u":"/probetip/","t":"ProbeTip","a":"Circuits and electronics","q":"Why is this wire at 3 volts?","n":"213 experiments, 56 calculators","s":["circuits"],"bg":"#ffc800","ink":"#1b1a12","x":"ohm resistor capacitor inductor diode transistor amplifier CSE common-emitter op-amp opamp filter theorem voltage current oscilloscope rectifier PCB printed circuit board layout etching"},
 {"k":"labs","id":"regwire","u":"/regwire/","t":"RegWire","a":"Verilog, SystemVerilog and VHDL","q":"Which line of my code lit this lamp?","n":"111 experiments, 8 puzzles","s":["digital"],"bg":"#1b559e","ink":"#ffffff","x":"flip-flop counter adder multiplexer mux fsm gate testbench VHDL SystemVerilog HDL assertion interface"},
-{"k":"labs","id":"busstop","u":"/busstop/","t":"BusStop","a":"Computer organization, 8086, 8085 and 8051","q":"What travels on the bus when I add?","n":"123 experiments, 17 calculators","s":["processors"],"bg":"#c4161c","ink":"#ffffff","x":"8086 8085 8051 microcontroller embedded timer serial uart lcd keypad assembly register opcode addressing interrupt cache pipeline booth"},
+{"k":"labs","id":"busstop","u":"/busstop/","t":"BusStop","a":"Computer organization, 8086, 8085 and 8051","q":"What travels on the bus when I add?","n":"127 experiments, 27 calculators","s":["processors"],"bg":"#c4161c","ink":"#ffffff","x":"8086 8085 8051 microcontroller embedded timer serial uart lcd keypad assembly register opcode addressing interrupt cache pipeline booth"},
 {"k":"labs","id":"patchcord","u":"/patchcord/","t":"PatchCord","a":"Networks and cyber security","q":"Why did my ping fail?","n":"86 experiments, 35 calculators","s":["networks"],"bg":"#f26a1b","ink":"#1b1208","x":"TCP UDP IP subnet subnetting router switch VLAN DNS DHCP OSPF NAT firewall ping"},
 {"k":"labs","id":"rowcall","u":"/rowcall/","t":"RowCall","a":"SQL and databases","q":"Why is this row missing?","n":"153 exercises, 24 calculators, 10 puzzles","s":["databases","placement"],"bg":"#14503c","ink":"#ffffff","d":"2026-12-24","x":"join SQL normalization normalisation 1NF 2NF 3NF BCNF transaction index PL/SQL subquery"},
 {"k":"labs","id":"lockstep","u":"/lockstep/","t":"LockStep","a":"Operating systems","q":"What if the scheduler had chosen differently?","n":"72 experiments, 46 calculators","s":["systems","programming"],"bg":"#bfe300","ink":"#15180b","d":"2026-12-26","x":"process thread fork exec wait pipe signal semaphore mutex deadlock race condition scheduling FCFS SJF round robin priority paging page replacement LRU FIFO banker disk SCAN shell script linux unix commands system call memory allocation dining philosophers producer consumer readers writers"},
 {"k":"labs","id":"tapehead","u":"/tapehead/","t":"TapeHead","a":"Theory of computation","q":"Why was my string refused?","n":"88 experiments, 43 calculators","s":["theory","programming"],"bg":"#ff9ecb","ink":"#1d1022","d":"2026-12-27","x":"theory of computation TOC automata DFA NFA NDFA finite automaton epsilon regular expression regex subset construction minimization Myhill Nerode Arden Moore Mealy pumping lemma grammar CFG CNF GNF Chomsky Greibach CYK ambiguous derivation parse tree pushdown PDA turing machine halting undecidable PCP Petri net P NP complete SAT JFLAP compiler"},
-{"k":"labs","id":"pullthread","u":"/pullthread/","t":"PullThread","a":"Software engineering","q":"What breaks when a rule changes?","n":"29 exercises, 25 calculators, 11 puzzles","s":["software"],"bg":"#00798c","ink":"#ffffff","d":"2026-12-26","x":"SRS UML DFD COCOMO testing use case class diagram agile scrum requirement"},
+{"k":"labs","id":"pullthread","u":"/pullthread/","t":"PullThread","a":"Software engineering","q":"What breaks when a rule changes?","n":"40 exercises, 25 calculators, 11 puzzles","s":["software"],"bg":"#00798c","ink":"#ffffff","d":"2026-12-26","x":"SRS UML DFD COCOMO testing use case class diagram agile scrum requirement"},
 {"k":"labs","id":"casetrail","u":"/casetrail/","t":"CaseTrail","a":"Process mining","q":"Where do orders get stuck?","n":"37 exercises, 12 calculators, 6 puzzles","s":["data"],"bg":"#a3005a","ink":"#ffffff","x":"event log BPMN petri net bottleneck"},
 {"k":"practise","u":"/breakit","t":"BreakIt","w":"62 bugs","q":"Broken programs. You find out why.","s":["programming","data","databases","software","networks","placement"]},
 {"k":"practise","u":"/lab-programs/c","t":"C lab programs","w":"C","q":"Code, input and the real output","s":["programming"]},
@@ -19,7 +19,7 @@ export const TILES = [
 {"k":"tools","u":"/errors","t":"Error Doctor","w":"176 errors","q":"Paste a message and see the cause","s":["programming","databases","digital","processors","networks"]},
 {"k":"tools","u":"/playground","t":"Code Playground","w":"Run","x":"compiler editor online ide","q":"Python, C, C++, Java, JavaScript","s":["programming","data"]},
 {"k":"practise","u":"/probetip/solve/","t":"Circuits and electronics calculators","w":"56 sums","q":"Your own numbers, every step shown","s":["circuits"]},
-{"k":"practise","u":"/busstop/solve/","t":"Computer organization calculators","w":"17 sums","q":"Your own numbers, every step shown","s":["processors"]},
+{"k":"practise","u":"/busstop/solve/","t":"Computer organization calculators","w":"27 sums","q":"Your own numbers, every step shown","s":["processors"]},
 {"k":"practise","u":"/patchcord/solve/","t":"Networks and cyber security calculators","w":"35 sums","q":"Your own numbers, every step shown","s":["networks"]},
 {"k":"practise","u":"/rowcall/solve/","t":"SQL and databases calculators","w":"24 sums","q":"Your own numbers, every step shown","s":["databases"]},
 {"k":"practise","u":"/lockstep/solve/","t":"Operating systems calculators","w":"46 sums","q":"Your own numbers, every step shown","s":["systems"]},
@@ -58,12 +58,12 @@ export const TILES = [
 {"k":"read","art":1,"u":"/learn/ats-resume-2026","t":"How to Write an ATS-Friendly Resume in 2026","w":"Resume","q":"90% of large companies use Applicant Tracking Systems to filter resumes before a human ever sees them.","s":["placement"],"d":"2026-05-16"},
 {"k":"read","u":"/probetip/learn/","t":"Circuits, signals and control tutorial","w":"33 chapters","q":"The theory behind ProbeTip","s":["circuits"]},
 {"k":"read","u":"/regwire/learn/","t":"Verilog, SystemVerilog and VHDL tutorial","w":"19 chapters","q":"The theory behind RegWire","s":["digital"]},
-{"k":"read","u":"/busstop/learn/","t":"Computer organization tutorial","w":"21 chapters","q":"The theory behind BusStop","s":["processors"]},
-{"k":"read","u":"/patchcord/learn/","t":"Computer networks tutorial","w":"27 chapters","q":"The theory behind PatchCord","s":["networks"]},
+{"k":"read","u":"/busstop/learn/","t":"Computer organization tutorial","w":"29 chapters","q":"The theory behind BusStop","s":["processors"]},
+{"k":"read","u":"/patchcord/learn/","t":"Computer networks tutorial","w":"28 chapters","q":"The theory behind PatchCord","s":["networks"]},
 {"k":"read","u":"/rowcall/learn/","t":"SQL and DBMS tutorial","w":"39 chapters","q":"The theory behind RowCall","s":["databases"]},
 {"k":"read","u":"/lockstep/learn/","t":"Operating systems tutorial","w":"31 chapters","q":"The theory behind LockStep","s":["systems"]},
 {"k":"read","u":"/tapehead/learn/","t":"Theory of computation tutorial","w":"33 chapters","q":"The theory behind TapeHead","s":["theory"]},
-{"k":"read","u":"/pullthread/learn/","t":"Software engineering tutorial","w":"34 chapters","q":"The theory behind PullThread","s":["software"]},
+{"k":"read","u":"/pullthread/learn/","t":"Software engineering tutorial","w":"35 chapters","q":"The theory behind PullThread","s":["software"]},
 {"k":"read","u":"/casetrail/learn/","t":"Process mining tutorial","w":"22 chapters","q":"The theory behind CaseTrail","s":["data"]},
 {"k":"read","u":"/roadmaps/agenticai-developer","t":"Agentic AI Developer Roadmap","w":"Roadmap","q":"A practical agentic AI roadmap: what to learn in each phase, how long it takes, free resources and one…","s":["data","placement"]},
 {"k":"read","u":"/roadmaps/data-analyst","t":"Data Analyst Roadmap","w":"Roadmap","q":"A step-by-step data analyst roadmap: Excel, SQL, Python, dashboards and business thinking, with time…","s":["data","placement"]},
@@ -83,4 +83,4 @@ export const TILES = [
 {"k":"tools","u":"/tools/regex-generator","t":"Regex generator","w":"^\\d{4}$","q":"Describe it, then test it","s":["programming"]},
 {"k":"tools","u":"/tools/citation-generator","t":"Citation generator","w":"[1] IEEE","q":"APA, MLA, IEEE, Chicago","s":[]}
 ];
-export const IN_SUBJECT = {"circuits":92,"digital":22,"processors":43,"networks":71,"databases":72,"systems":80,"software":74,"theory":79,"programming":32,"data":58,"placement":30};
+export const IN_SUBJECT = {"circuits":92,"digital":22,"processors":61,"networks":72,"databases":72,"systems":80,"software":75,"theory":79,"programming":32,"data":58,"placement":30};
