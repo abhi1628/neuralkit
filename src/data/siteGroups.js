@@ -4,6 +4,7 @@
 export const GROUPS = [
   { id: 'labs', name: 'Labs', say: 'Virtual labs that run in the browser', cols: [
     { name: 'Virtual labs', links: [
+      { href: '/parsetree/', label: 'Compiler design, Lex, Yacc', note: 'ParseTree' },
       { href: '/losscurve/', label: 'ML, deep learning, NLP, Python', note: 'LossCurve' },
       { href: '/probetip/', label: 'Circuits and electronics', note: 'ProbeTip' },
       { href: '/regwire/', label: 'Verilog and VHDL', note: 'RegWire' },
@@ -52,6 +53,7 @@ export const GROUPS = [
   ] },
   { id: 'teachers', name: 'For teachers', say: 'Labs for your class, at any university', cols: [
     { name: 'A lab for your class', links: [
+      { href: '/parsetree/for-teachers/', label: 'Compiler design' },
       { href: '/losscurve/for-teachers/', label: 'Machine learning' },
       { href: '/probetip/for-teachers/', label: 'Circuits' },
       { href: '/regwire/for-teachers/', label: 'Verilog and VHDL' },

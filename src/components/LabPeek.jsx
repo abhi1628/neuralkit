@@ -83,7 +83,17 @@ function Curve() {
     <div className="pk-btns"><button type="button" className="pk-sw" disabled={n === 7} onClick={() => set(n + 1)}>Train 10 more rounds</button>{n > 0 && <button type="button" className="pk-sw" onClick={() => set(n - 1)}>Go back</button>}</div></div>,
   n === 0 ? 'The model knows nothing yet. Train it, and stop at the right moment.' : n < 4 ? 'Both lines fall. It is learning something useful.' : n === 4 ? 'Stop here? New rows are guessed best now.' : n < 7 ? 'The black line still falls, but new rows get worse. It learns the rows by heart.' : 'Nearly perfect on training rows, and bad on new ones. That is overfitting.'];
 }
-const PLAY = { losscurve: Curve, probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, tapehead: Automaton, bigoak: Chain, pullthread: Pull, casetrail: Flow };
+const STAGE = [['Words', ['y', '=', 'a', '+', 'b', '*', '60', ';']], ['Tree', null], ['Three-address code', ['t1 = b * 60', 't2 = a + t1', 'y = t2']], ['Machine code', ['LD R1, b', 'MUL R1, R1, #60', 'LD R2, a', 'ADD R1, R1, R2', 'ST y, R1']]];
+function Line() {
+  const [n, set] = useState(0), [name, L] = STAGE[n], node = (x, y, t) => <g key={t + x}><circle cx={x} cy={y} r="12" className="tag" style={{ fill: '#fff', stroke: 'currentColor' }} /><text x={x} y={y + 4.5} textAnchor="middle" className="sm">{t}</text></g>;
+  return [<div key="s"><svg viewBox="0 0 360 122" role="img" aria-label={`${name} of y = a + b * 60: ${L ? L.join('   ') : 'a plus the product of b and 60'}`}><text x="12" y="18" className="sm" style={{ fontWeight: 700 }}>{name}</text>
+    {n === 0 && L.map((t, i) => <g key={i}><rect x={12 + i * 42} y="46" width="36" height="30" rx="3" style={{ fill: /[a-z]/.test(t) ? '#93e6c4' : /\d/.test(t) ? '#f3d3f7' : '#e4ebe8' }} /><text x={30 + i * 42} y="66" textAnchor="middle">{t}</text></g>)}
+    {n === 1 && <><path d="M140 26L96 52M140 26L196 52M196 52L156 82M196 52L236 82" className="ln" />{node(140, 24, '=')}{node(96, 54, 'y')}{node(196, 54, '+')}{node(156, 84, 'a')}<path d="M236 84L210 108M236 84L266 108" className="ln" />{node(236, 82, '*')}{node(206, 109, 'b')}{node(270, 109, '60')}</>}
+    {n > 1 && L.map((t, i) => <text key={t} x="12" y={42 + i * 17}>{t}</text>)}</svg>
+    <div className="pk-btns"><button type="button" className="pk-sw" onClick={() => set((n + 1) % 4)}>{n === 3 ? 'From the start' : 'Next step'}</button></div></div>,
+  ['The compiler first cuts  y = a + b * 60;  into words.', '* lies deeper in the tree than +, so it is calculated first.', 'Now there is only one operation in each line.', 'Two registers are enough. Open the lab and take a line of your own.'][n]];
+}
+const PLAY = { parsetree: Line, losscurve: Curve, probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, tapehead: Automaton, bigoak: Chain, pullthread: Pull, casetrail: Flow };
 
 function Bench({ id }) { const Play = PLAY[id]; return <PlayView play={Play} />; }
 function PlayView({ play: usePlay }) { const [bench, say] = usePlay(); return <><div className="pk-bench">{bench}</div><p className="pk-say" aria-live="polite">{say}</p></>; }

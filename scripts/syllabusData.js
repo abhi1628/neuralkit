@@ -9,6 +9,7 @@ const E = (i, n) => ['pullthread', 'run', i, n], EC = (s, n) => C('pullthread', 
 const O = (i, n) => ['lockstep', 'run', i, n], OC = (s, n) => C('lockstep', s, n);
 const A = (i, n) => ['tapehead', 'run', i, n], AC = (s, n) => C('tapehead', s, n);
 const K = (i, n) => ['bigoak', 'run', i, n], KC = (s, n) => C('bigoak', s, n);
+const PT = (i, n) => ['parsetree', 'run', i, n], PC = (s, n) => C('parsetree', s, n);
 const G = (i, n) => ['losscurve', 'run', i, n], GC = (s, n) => C('losscurve', s, n);
 const Y = 'yes', H = 'part', X = 'no';
 
@@ -293,6 +294,27 @@ export const RGPV = [
     ] },
 ];
 
+RGPV.push(
+  { name: "Compiler Design", code: "CS603(C)", when: "CSE, sixth semester, elective", tool: 'ParseTree', learn: 'parsetree', topics: true, 
+    units: [["I", "Compilers, data structures, front and back end, analysis and synthesis, phases, input buffering, tokens, lexical analyzer generator, LEX", [["what-is-a-compiler", "What is a compiler?"], ["phases", "Phases"], ["bootstrapping", "Bootstrapping"], ["lexical-analysis", "Lexical analysis"], ["input-buffering", "Input buffering"], ["patterns", "Patterns"], ["pattern-to-machine", "Automata"], ["lex", "LEX"]]], ["II", "Grammars, top-down, brute force, recursive descent, transformations, predictive parsing, bottom-up, operator precedence, SLR, LALR, LR, syntax-directed definitions, syntax trees, S- and L-attributed", [["grammars", "Grammars"], ["transformations", "Transformations"], ["first-follow", "FIRST and FOLLOW"], ["top-down", "Top-down"], ["bottom-up", "Bottom-up"], ["operator-precedence", "Operator precedence"], ["lr-items", "LR items"], ["slr-lalr-lr1", "SLR, LALR, LR(1)"], ["yacc", "YACC"], ["sdd", "Syntax-directed"], ["s-and-l-attributed", "S- and L-attributed"], ["syntax-trees", "Syntax trees"]]], ["III", "Type checking, conversion, overloading, polymorphism, storage, parameter passing, dynamic allocation, symbol table, errors", [["types", "Types"], ["conversion-overloading", "Conversion, overloading"], ["runtime-storage", "Storage"], ["parameters", "Parameters"], ["heap", "Heap"], ["symbol-table", "Symbol table"], ["syntax-errors", "Syntax errors"], ["semantic-errors", "Other errors"]]], ["IV", "Intermediate code, declarations, assignments, conditions, case, backpatching, calls, code generation, basic blocks, registers, DAG, peephole", [["three-address-code", "Three-address code"], ["declarations-arrays", "Declarations, arrays"], ["boolean-backpatching", "Backpatching"], ["case-and-calls", "Case, calls"], ["code-generation", "Code generation"], ["basic-blocks", "Basic blocks"], ["simple-code-generator", "getReg"], ["register-allocation", "Registers"], ["dag-of-a-block", "DAG"], ["peephole", "Peephole"]]], ["V", "Sources of optimization, loops, dead code, data flow analysis, transformations, symbolic debugging", [["optimization", "Optimization"], ["loops", "Loops"], ["loop-optimization", "Loop optimization"], ["data-flow", "Data flow"], ["transformations-aliases", "Transformations"], ["symbolic-debugging", "Debugging"]]]],
+    items: [
+      ["Lexical analyzer that ignores spaces, tabs and new lines", Y, [PT('lx-spaces', "LEX"), PC('lexical-analyzer-online-tokens', "By hand")], ""],
+      ["Is a line a comment?", Y, [PT('lx-commentline', "LEX")], ""],
+      ["Recognise a*, a*b+ and abb", Y, [PT('lx-patterns', "LEX"), PC('regex-to-dfa-subset-construction', "As automaton")], ""],
+      ["Valid identifier", Y, [PT('lx-ident', "LEX"), PT('l-identifier', "Exercise")], ""],
+      ["LEX: tokens, identifiers, abc to ABC, vowels and consonants", Y, [PT('lx-tokens', "Tokens"), PT('lx-kwid', "Identifiers"), PT('lx-abc', "abc to ABC"), PT('lx-vowels', "Vowels")], ""],
+      ["Operator precedence parsing", Y, [PC('operator-precedence-table-generator', "Table"), PC('operator-precedence-parser-simulator', "Parser")], ""],
+      ["LALR parsing", Y, [PT('g-notslr', "Grammar"), PC('slr-lalr-clr-parsing-table-generator', "Table"), PC('shift-reduce-parser-simulator', "Parser")], ""],
+      ["FIRST, FOLLOW, LL(1), recursive descent, brute force", Y, [PC('first-and-follow-calculator', "FIRST and FOLLOW"), PC('ll1-parser-simulator', "LL(1)"), PT('g-call', "Recursive descent"), PC('brute-force-top-down-parser-backtracking', "Brute force")], "The lab writes the recursive descent parser in C"],
+      ["YACC: calculator, translation, errors", Y, [PT('yc-calc', "Calculator"), PT('yc-tac', "Three-address code"), PT('yc-errors', "Errors")], ""],
+      ["Type checking, conversion, overloading", Y, [PT('e-types', "Messages"), PT('c-convert', "Conversion"), PT('c-overload', "Overloading"), PC('type-checking-calculator', "By hand")], ""],
+      ["Storage: activation records, parameters, heap", Y, [PT('c-hanoi', "Recursion"), PC('call-by-value-reference-name-copy-restore', "Parameters"), PC('heap-allocation-first-fit-best-fit', "Heap")], ""],
+      ["Intermediate code and backpatching", Y, [PT('c-backpatch', "Jumps"), PT('c-switch', "switch"), PC('three-address-code-generator', "Quadruples"), PC('backpatching-calculator', "Backpatching")], ""],
+      ["Basic blocks, DAG, registers, peephole", Y, [PC('basic-blocks-flow-graph-generator', "Blocks"), PC('dag-of-basic-block-generator', "DAG"), PT('c-registers', "Registers"), PC('peephole-optimization-examples', "Peephole")], "For the register machine of the textbooks"],
+      ["Code optimization and data flow", Y, [PT('c-matmul', "Before and after"), PT('x-loop-div', "Careless"), PC('reaching-definitions-calculator', "Reaching definitions"), PC('live-variable-analysis-calculator', "Live variables")], ""],
+      ["Study of an object-oriented compiler", H, [PT('c-overload', "Overloading")], "Explained in a chapter. The lab compiles a part of C, without classes"],
+    ] },
+);
 RGPV.push(
   { name: 'Computer Organization and Architecture', code: 'AL404', when: 'AI and Machine Learning, fourth semester', tool: 'BusStop', learn: 'busstop',
     units: [
