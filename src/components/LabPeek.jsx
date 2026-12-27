@@ -57,6 +57,14 @@ function Flow() {
   const L = { a: ['M56 100H140', 'Order to check', '88 of 100 orders, after about one hour.'], b: ['M164 100H238', 'Check to pack', '88 orders, after about two hours. This part is fine.'], c: ['M262 100H328', 'Pack to send', 'Packed parcels wait 3 days here. This is where orders get stuck.'], s: ['M44 88C44 24 250 24 250 88', 'Order straight to pack', '12 orders skipped the check, and nobody stopped them.'] };
   return [<svg key="s" viewBox="0 0 384 150" role="group" aria-label="The way of 100 orders: order, check, pack, send">{Object.entries(L).map(([k, [d, n]]) => <g key={k} className={`${w === k ? 'hit on' : 'hit'} l-${k}`} {...press(n, w === k, () => set(k))}><path d={d} className="fat" /><path d={d} className="ln" /></g>)}{[[44, 'Order'], [152, 'Check'], [250, 'Pack'], [340, 'Send']].map(([x, t]) => <g key={t}><circle cx={x} cy="100" r="12" className="box" /><text x={x} y="136" textAnchor="middle">{t}</text></g>)}</svg>, w ? L[w][2] : 'Touch a line of the map.'];
 }
+function Chain() {
+  const [p, set] = useState([]);
+  const has = (k) => p.includes(k), lost = p[0] === 'b', B = ({ x, y, t, on }) => <g><rect x={x} y={y} width="34" height="30" className="box" style={on ? { fill: '#ffd640' } : undefined} /><rect x={x + 34} y={y} width="22" height="30" className="box" /><text x={x + 17} y={y + 20} textAnchor="middle">{t}</text></g>;
+  return [<div key="s"><svg viewBox="0 0 360 122" role="img" aria-label={lost ? 'The list 10, 30. The nodes 40 and 50 are lost.' : has('b') ? 'The list 10, 30, 40, 50' : 'The list 10, 40, 50 and a new node 30'}><B x={10} y={12} t="10" /><g opacity={lost ? 0.35 : 1}><B x={180} y={12} t="40" /><B x={290} y={12} t="50" /><path d="M225 27H280" className="ln" /><path d="M279 21l11 6-11 6z" className="tag" /></g><B x={96} y={80} t="30" on />
+    {!has('b') && <><path d="M55 27H170" className="ln" /><path d="M169 21l11 6-11 6z" className="tag" /></>}{has('b') && <><path d="M55 27L104 71" className="ln" /><path d="M112 80l-13-5 7-9z" className="tag" /></>}{has('a') && !lost && <><path d="M141 95L193 51" className="ln" /><path d="M202 43l-5 12-8-9z" className="tag" /></>}{lost && <text x="262" y="66" textAnchor="middle" className="sm">nobody points here</text>}</svg>
+    <div className="pk-btns"><button type="button" className="pk-sw" disabled={has('a') || lost} onClick={() => set([...p, 'a'])}>new-&gt;next = p-&gt;next</button><button type="button" className="pk-sw" disabled={has('b')} onClick={() => set([...p, 'b'])}>p-&gt;next = new</button>{p.length > 0 && <button type="button" className="pk-sw" onClick={() => set([])}>Again</button>}</div></div>,
+  !p.length ? 'Put 30 between 10 and 40. Which line must run first?' : lost ? '40 and 50 are lost. The only arrow to them was overwritten.' : p.length === 1 ? 'Good. 30 knows its next one, and nothing is lost yet.' : 'Right: 10, 30, 40, 50. In this order no node is lost.'];
+}
 function Automaton() {
   const [w, set] = useState('');
   const at = ['none', 'one', 'two', 'three'], step = (q, c) => (q === 3 ? 3 : c === '1' ? q + 1 : 0); let q = 0; const seen = [0]; for (const c of w) { q = step(q, c); seen.push(q); }
@@ -66,7 +74,7 @@ function Automaton() {
     <div className="pk-btns"><button type="button" className="pk-sw" disabled={w.length > 11} onClick={() => set(`${w}0`)}>Read 0</button><button type="button" className="pk-sw" disabled={w.length > 11} onClick={() => set(`${w}1`)}>Read 1</button>{w && <button type="button" className="pk-sw" onClick={() => set('')}>Again</button>}</div></div>,
   !w ? 'It wants three 1s in a row. Feed it, letter by letter.' : yes ? `${w} is accepted: 111 is in it, and nothing can change that any more.` : w.endsWith('0') && seen.at(-2) > 0 ? `${w}: the 0 breaks the row. Back to the start.` : `${w}: refused so far. The machine only remembers how many 1s stand at the end: ${q}.`];
 }
-const PLAY = { probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, tapehead: Automaton, pullthread: Pull, casetrail: Flow };
+const PLAY = { probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, tapehead: Automaton, bigoak: Chain, pullthread: Pull, casetrail: Flow };
 
 function Bench({ id }) { const Play = PLAY[id]; return <PlayView play={Play} />; }
 function PlayView({ play: usePlay }) { const [bench, say] = usePlay(); return <><div className="pk-bench">{bench}</div><p className="pk-say" aria-live="polite">{say}</p></>; }
