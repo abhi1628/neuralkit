@@ -140,6 +140,19 @@ function casePage(cases, pg, pages, t) {
   return { title: c.title, desc: c.desc, article: `<article><h1>${esc(c.title)}</h1><p>${esc(c.desc)}</p>${c.html}<h2>More</h2><ul>${pages.filter((x) => x !== pg).map((x) => `<li><a href="${x.slug}.html">${esc(cases.find((y) => y.slug === x.slug).title)}</a></li>`).join('')}<li><a href="../learn/">${esc(t.list)}</a></li></ul></article>` };
 }
 
+/** Every module that a lab needs at its start. With this list in the page the browser fetches all of them at once,
+ *  and not one level after the other (app.js, then what it imports, then what those import). */
+function preloads(dir, html) {
+  const seen = new Set(), go = (file) => {
+    if (seen.has(file)) return; seen.add(file);
+    const src = fs.readFileSync(path.join(dir, file), 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of src.matchAll(/(?:^|[;\s}])(?:import|export)\s*(?:[\w$*{][^'"`;()]*?\bfrom\s*)?['"](\.{1,2}\/[^'"]+\.m?js)['"]/g)) { const f = path.posix.join(path.posix.dirname(file), m[1]); if (fs.existsSync(path.join(dir, f))) go(f); }
+  };
+  const own = [...html.matchAll(/<script type="module" src="([^"]+)"/g)].map((m) => m[1]);
+  own.forEach(go);
+  return [...seen].map((f) => `<link rel="modulepreload" href="${f}">`).join('\n');
+}
+
 export async function publishTools(DIST, SITE) {
   const urls = [];
   for (const t of TOOLS) {
@@ -156,6 +169,7 @@ export async function publishTools(DIST, SITE) {
     html = html.replace(/<meta property="og:[^>]*>\n?/g, '').replace(/<link rel="canonical"[^>]*>/, (m) => `${m}\n${social(t, name, desc, base)}
 <meta name="google-adsense-account" content="${CLIENT}">
 ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, url: base, description: desc, applicationCategory: 'EducationalApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: person, image: `${SITE}/images/tools/${t.id}.jpg` })}`);
+    html = html.replace(/<link rel="stylesheet"[^>]*>/, (m) => `${m}\n${preloads(dir, html)}`);
     fs.writeFileSync(file, html);
     urls.push({ loc: base, lastmod: null, priority: '0.8' });
 
