@@ -239,5 +239,71 @@ export const labs = [
   "group": "Make it simpler",
   "name": "The same three lines again and again",
   "note": "The complexity is 7. Take out what is written three times, so that no function has more than 3."
+ },
+ {
+  "id": "pat-strategy",
+  "group": "Build a design pattern",
+  "name": "Strategy: a new discount every month",
+  "note": "Every new discount needs another if in Checkout. Make an interface Discount with int apply(int sum)."
+ },
+ {
+  "id": "pat-observer",
+  "group": "Build a design pattern",
+  "name": "Observer: who wants to know?",
+  "note": "Station knows the display and the alarm by name. A third listener would mean changing Station."
+ },
+ {
+  "id": "pat-factory",
+  "group": "Build a design pattern",
+  "name": "Factory method: who says new?",
+  "note": "Report decides itself which page it makes, so each new kind of report changes Report."
+ },
+ {
+  "id": "pat-singleton",
+  "group": "Build a design pattern",
+  "name": "Singleton: only one counter",
+  "note": "Two parts of the program each make their own Numbers, so two receipts get the same number."
+ },
+ {
+  "id": "pat-adapter",
+  "group": "Build a design pattern",
+  "name": "Adapter: the plug doesn't fit",
+  "note": "The shop works with the interface Payment: boolean pay(int rupees). The bank gives you the class OldBank, which counts in paise and answers with text."
+ },
+ {
+  "id": "pat-decorator",
+  "group": "Build a design pattern",
+  "name": "Decorator: tea with everything",
+  "note": "Every mix needs its own class: TeaWithMilk, TeaWithMilkAndSugar. With five extras there would be 32 classes."
+ },
+ {
+  "id": "pat-state",
+  "group": "Build a design pattern",
+  "name": "State: the turnstile",
+  "note": "A string says in which state the gate is, and every method asks for it again."
+ },
+ {
+  "id": "pat-command",
+  "group": "Build a design pattern",
+  "name": "Command: undo",
+  "note": "The calculator can't take a step back. Make an interface Command with int run(int value) and int undo(int value)."
+ },
+ {
+  "id": "pat-composite",
+  "group": "Build a design pattern",
+  "name": "Composite: folders in folders",
+  "note": "Folder has one list for files and one for folders, and size() treats them apart."
+ },
+ {
+  "id": "pat-facade",
+  "group": "Build a design pattern",
+  "name": "Facade: one door",
+  "note": "To book a trip, trip() must know four classes and the right order. Write a class TravelDesk with String book(int budget) that does all this."
+ },
+ {
+  "id": "pat-template",
+  "group": "Build a design pattern",
+  "name": "Template method: the same steps, other details",
+  "note": "TeaMaker and CoffeeMaker have the same four steps, and only two of them differ."
  }
 ];

@@ -106,3 +106,5 @@ figure .fd{fill:var(--tint);stroke:var(--ink);stroke-width:2}figure .k0{fill:var
 .wt.words td:nth-child(2){min-width:8.5em}.wt.words td.tx{min-width:5.2em}
 .ly.l3>b{background:#1f5ca8;color:#fff}.ly.l4>b{background:#0b6e35;color:#fff}.start span{overflow-wrap:anywhere}
 #use{flex:none;padding:3px 12px 4px;border-top:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent);color:var(--soft);font-size:13.5px;line-height:1.35;text-align:center}@media(max-width:900px){body[data-page=lab] #use,body[data-page=editor] #use{display:none}}@media print{#use{display:none}}
+
+dialog.dl{border:2px solid currentColor;border-radius:8px;padding:18px 20px;max-width:min(360px,92vw);background:var(--paper);color:var(--ink)}dialog.dl h2{margin:0 0 12px}dialog.dl p{margin:5px 0 16px;font-size:15px}dialog.dl::backdrop{background:#0009}

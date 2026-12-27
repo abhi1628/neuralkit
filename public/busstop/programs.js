@@ -1192,6 +1192,68 @@ export const programs = [
   "code": "; Each press of RST 7.5 adds 1 to the lamps\n      ORG 003CH       ; RST 7.5 always comes here\n      JMP PRESS\n\n      ORG 2000H\nSTART: LXI SP, 3000H\n      MVI A, 80H\n      OUT 83H         ; port A is an output\n      MVI B, 00H      ; the count\n      MVI A, 0BH      ; 0000 1011: RST 7.5 is allowed, 6.5 and 5.5 are not\n      SIM\n      EI              ; allow interrupts\nWAIT: HLT             ; sleep until an interrupt comes\n      JMP WAIT\n\nPRESS: INR B          ; one more press\n      MOV A, B\n      OUT 80H         ; show it\n      EI              ; allow the next one\n      RET\n      END START\n"
  },
  {
+  "id": "x85-anyzero",
+  "group": "8085 programs",
+  "name": "8085: is any bit 0?",
+  "cpu": "8085",
+  "note": "Only FFH has no 0. So one comparison answers the question for all eight bits.",
+  "try": "Write 0FFH at address 2000H and run it again.",
+  "viva": [
+   "Which instruction could replace CPI 0FFH?",
+   "INR A. FFH + 1 gives 00, and the zero flag is set."
+  ],
+  "in": "BYTE=0..255",
+  "out": "ANS",
+  "expect": "ANS=0",
+  "code": "; 2001H = 00 if the byte at 2000H has a 0 in any bit, otherwise FF\n      ORG 2100H\n      LDA BYTE        ; the byte at 2000H\n      CPI 0FFH        ; all eight bits 1?\n      MVI A, 00H      ; MVI doesn't change the flags\n      JNZ SAVE        ; no: at least one bit is 0\n      MVI A, 0FFH     ; yes\nSAVE: STA ANS\n      HLT\n\n      ORG 2000H\nBYTE: DB 0F7H\nANS:  DB 0\n"
+ },
+ {
+  "id": "x85-load",
+  "group": "8085 programs",
+  "name": "8085: load C, D, E and A from three bytes",
+  "cpu": "8085",
+  "note": "HL walks through the memory. A gets the byte at 2001H, the same as D.",
+  "try": "Load the same registers with LDA and MOV. Which way is shorter?",
+  "viva": [
+   "Why is HL called the memory pointer?",
+   "M in an instruction always means the byte at the address in HL."
+  ],
+  "expect": "A=34",
+  "code": "; C = (2000H), D = (2001H), E = (2002H), A = (2001H)\n      ORG 2100H\n      LXI H, 2000H    ; HL points to the first byte\n      MOV C, M\n      INX H\n      MOV D, M\n      INX H\n      MOV E, M\n      LDA 2001H       ; A directly from its address\n      HLT\n\n      ORG 2000H\nLIST: DB 11H, 22H, 33H\n"
+ },
+ {
+  "id": "x85-increase",
+  "group": "8085 programs",
+  "name": "8085: add 1 to each of sixteen bytes",
+  "cpu": "8085",
+  "note": "INR M changes the byte in memory without going through a register.",
+  "try": "Make the last byte 0FFH. What does it become?",
+  "viva": [
+   "Which flag does INR not change?",
+   "The carry flag. All others follow the result."
+  ],
+  "out": "LIST",
+  "in": "LIST=0..255",
+  "expect": "LIST=2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17",
+  "code": "; Sixteen bytes from 2000H on, each becomes 1 larger\n      ORG 2100H\n      LXI H, LIST\n      MVI C, 10H      ; 16 bytes\nNEXT: INR M           ; add 1 in memory\n      INX H\n      DCR C\n      JNZ NEXT\n      HLT\n\n      ORG 2000H\nLIST: DB 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16\n"
+ },
+ {
+  "id": "x85-ten",
+  "group": "8085 programs",
+  "name": "8085: add ten bytes, store at 300AH",
+  "cpu": "8085",
+  "note": "The sum of ten bytes can need two. The low byte goes to 300AH and the carry to 300BH.",
+  "try": "Put ten times 0FFH there. The answer is 9F6H.",
+  "viva": [
+   "How large can the sum of ten bytes be?",
+   "10 x 255 = 2550, which is 9F6H, so two bytes are enough."
+  ],
+  "in": "LIST=0..255",
+  "out": "SUM",
+  "expect": "SUM=550",
+  "code": "; Ten bytes at 3000H to 3009H, the sum at 300AH and 300BH\n      ORG 2100H\n      LXI H, LIST\n      MVI C, 0AH      ; ten numbers\n      XRA A           ; A = 0\n      MOV D, A        ; D counts the carries\nNEXT: ADD M\n      JNC SKIP\n      INR D\nSKIP: INX H\n      DCR C\n      JNZ NEXT\n      MOV L, A        ; HL = the whole sum\n      MOV H, D\n      SHLD SUM        ; low byte first\n      HLT\n\n      ORG 3000H\nLIST: DB 10, 20, 30, 40, 50, 60, 70, 80, 90, 100\nSUM:  DW 0\n"
+ },
+ {
   "id": "x51-first",
   "group": "8051 programs",
   "name": "8051: your first program",
