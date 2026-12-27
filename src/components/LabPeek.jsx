@@ -93,7 +93,13 @@ function Line() {
     <div className="pk-btns"><button type="button" className="pk-sw" onClick={() => set((n + 1) % 4)}>{n === 3 ? 'From the start' : 'Next step'}</button></div></div>,
   ['The compiler first cuts  y = a + b * 60;  into words.', '* lies deeper in the tree than +, so it is calculated first.', 'Now there is only one operation in each line.', 'Two registers are enough. Open the lab and take a line of your own.'][n]];
 }
-const PLAY = { parsetree: Line, losscurve: Curve, probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, tapehead: Automaton, bigoak: Chain, pullthread: Pull, casetrail: Flow };
+const HASH = [['4a1f', '08c3', '5be9'], ['4a1f', 'e27d', '5be9']], ST = (x) => `M${x} 58C${x + 34} 36 ${x + 104} 8 ${x + 104} 58S${x + 34} 80 ${x} 58Z`;
+function Stitch() {
+  const [c, set] = useState(0), W = [['1', 'Asha pays Bela 5', true], ['2', c ? 'Bela pays Mallory 90' : 'Bela pays Asha 9', !c], ['3', 'Chirag pays Bela 2', !c]];
+  return [<div key="s"><svg viewBox="0 0 360 122" role="img" aria-label={c ? 'Block 2 was changed. Its hash is another one, so block 3 points to nothing.' : 'Three blocks, each one points to the hash of the one before.'}>{W.map(([n, t, ok], i) => { const x = 8 + i * 92 + (c && i > 1 ? 40 : 0); return <g key={n}><path d={ST(x)} style={{ fill: 'none', stroke: ok ? ['#e79a12', '#2b8fd6', '#2f9e63'][i] : '#c4161c', strokeWidth: 7 }} /><text x={x + 62} y="56" textAnchor="middle" style={{ fontWeight: 700 }}>{n}</text><text x={x + 62} y="71" textAnchor="middle" className="sm">{HASH[c][i]}</text></g>; })}<text x="8" y="112" className="sm">{`Block 2: ${W[1][1]}`}</text></svg>
+    <div className="pk-btns"><button type="button" className="pk-sw" onClick={() => set(1 - c)}>{c ? 'Undo it' : 'Change block 2'}</button></div></div>, c ? 'The hash of block 2 is e27d now, but block 3 still says 08c3. Every node refuses it.' : 'Each block carries the hash of the one before. Change an old payment and look at the chain.'];
+}
+const PLAY = { chainstitch: Stitch, parsetree: Line, losscurve: Curve, probetip: Wire, regwire: Adder, busstop: Bus, patchcord: Ping, rowcall: Rows, lockstep: Lanes, tapehead: Automaton, bigoak: Chain, pullthread: Pull, casetrail: Flow };
 
 function Bench({ id }) { const Play = PLAY[id]; return <PlayView play={Play} />; }
 function PlayView({ play: usePlay }) { const [bench, say] = usePlay(); return <><div className="pk-bench">{bench}</div><p className="pk-say" aria-live="polite">{say}</p></>; }

@@ -1,0 +1,2 @@
+// Everybody has a thread in one colour, the same in all parts of the lab
+const THREAD = { Asha: '#ffb238', Bela: '#4db8ff', Chirag: '#4fd18b', Divya: '#ff8fc4', Shop: '#b9a2ff', Mallory: '#ff5a4d', Eve: '#d98a5b', Farid: '#e8d94a', Gita: '#6fe0d8' }, MORE = ['#9fb8d8', '#c9e36b', '#f0b6a0', '#8fa5ff', '#d3c3a8', '#7fc9a9']; export const thread = n => THREAD[n] || MORE[[...String(n)].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % MORE.length];

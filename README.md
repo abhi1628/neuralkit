@@ -71,13 +71,14 @@ Each lab explains *why* something happened, can hide a fault for you to find, an
 | [CaseTrail](https://zeroapi.in/casetrail/) | Process mining. Open a CSV, XES or OCEL file and see the process as a map, find delays and skipped steps, ask questions in plain words, check cases against a BPMN diagram, build a dashboard | 37 exercises with checked answers, 6 hunts, 12 algorithms by hand, 22 chapters, one real log. Checked against PM4Py |
 | [RowCall](https://zeroapi.in/rowcall/) | SQL and database systems. Run SQL, PL/SQL or real PostgreSQL and see why a row is missing, get the smallest table on which a wrong query fails, find the dependencies in your own table, climb with it from 1NF to 6NF, and practise interview questions | 153 exercises with checked answers (30 of them interview questions), 10 queries to repair, 24 calculators with steps, 39 chapters. Runs SQLite and PostgreSQL (PGlite, with pgvector) in the browser, and keeps the user's own databases there |
 | [TapeHead](https://zeroapi.in/tapehead/) | Theory of computation. Draw DFA, NFA, Moore, Mealy, pushdown and Turing machines, or write regular expressions and grammars. A wrong answer is explained with the shortest string that proves it and the state that causes it. Opens and saves JFLAP files | 88 experiments, 43 calculators with steps, 33 chapters, a pumping lemma game, 8 pages of solved examples |
+| [ChainStitch](https://zeroapi.in/chainstitch/) | Blockchain. Build a chain with real signatures and hashes, cheat, and see which check catches you. Networks with proof of work, proof of stake, finality and PBFT with liars. Solidity contracts with ten attacks, shown call by call, with storage and gas of each line. EVM code by hand. No wallet and no coins | 72 examples, 29 exercises, 44 calculators with steps, 38 chapters, 6 pages of complete code |
 | [ParseTree](https://zeroapi.in/parsetree/) | Compiler design. Press one line of a C program and see its tokens, tree, three-address code, optimized code and machine code. LL(1), LR(0), SLR, LALR and LR(1) parsers from your own grammar, with two trees for each ambiguity. LEX and YACC files run in the browser. For careless optimizations the lab finds an input that breaks the program | 131 programs and grammars, 45 exercises, 53 calculators with steps, 46 chapters, 9 pages of complete code |
 | [LossCurve](https://zeroapi.in/losscurve/) | Machine learning, deep learning, NLP and Python. Write normal Python with scikit-learn, PyTorch or Keras style code. The lab watches every split, fit and score, says whether the score is honest and in which line the mistake is, explains each wrong guess, and finds silent mistakes in networks | 181 programs, 41 exercises (21 with a mistake to find), 48 calculators with steps, 59 chapters, 20 pages of complete code |
 | [BigOak](https://zeroapi.in/bigoak/) | Data structures and algorithms. Write C, and the lab draws the lists, trees, stacks, tables and graphs that are really in the memory of the program. Step back in time, press a value to see which lines changed it, see the moment when a node is lost, and measure how the work grows | 79 programs, 38 exercises (11 with a mistake to find), 48 calculators with steps, 37 chapters, 12 pages of complete code |
 | [LockStep](https://zeroapi.in/lockstep/) | Operating systems. Real C with fork, exec, pipes, signals, threads, mutexes and semaphores on a small kernel in the browser. Step back in time, look into memory, files and locks, and let it try every order of the scheduler to find deadlocks and lost updates. A terminal with a shell and gcc | 72 experiments that are checked in every order, 46 calculators with steps, 31 chapters, 10 pages of programs with output |
 | [PullThread](https://zeroapi.in/pullthread/) | Software engineering. Requirements, use cases, UML, DFD, Java code and tests in one linked project. Pull one requirement and see what it moves, find contradictions between the parts, compare sequence diagrams with what really ran | 51 exercises that are checked, 11 of them design patterns, 25 calculators with steps, a flow graph and mutation lab, a sprint game, 4 case studies, 34 chapters |
 
-BusStop, PatchCord, ProbeTip, RowCall, PullThread, LockStep, TapeHead, BigOak, LossCurve and ParseTree also print a lab record. ParseTree's parsing tables were compared with bison, its LEX and YACC with flex, bison and gcc, and its compiler with gcc in more than 100,000 runs of random programs. TapeHead's conversions were tested against each other with random machines. LossCurve's small PyTorch was compared with the real PyTorch in 644 cases, and all its programs run in the same Python as in the browser. BigOak's programs and answers and LockStep's C were compared with gcc on Linux, its shell with sh. PatchCord's simulator was compared with
+BusStop, PatchCord, ProbeTip, RowCall, PullThread, LockStep, TapeHead, BigOak, LossCurve, ParseTree and ChainStitch also print a lab record. ChainStitch's Ethereum machine was compared with ethereumjs in 4,000 random programs, and its simulations with the known formulas. ParseTree's parsing tables were compared with bison, its LEX and YACC with flex, bison and gcc, and its compiler with gcc in more than 100,000 runs of random programs. TapeHead's conversions were tested against each other with random machines. LossCurve's small PyTorch was compared with the real PyTorch in 644 cases, and all its programs run in the same Python as in the browser. BigOak's programs and answers and LockStep's C were compared with gcc on Linux, its shell with sh. PatchCord's simulator was compared with
 real Linux network stacks, and ProbeTip's with ngspice. RegWire's VHDL programs print the same as GHDL.
 
 CaseTrail is independent and not connected with Celonis or any other maker of process mining software.
@@ -90,7 +91,7 @@ PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademark
 39 more pages list the complete code of the Verilog, VHDL, 8086, 8085 and 8051 programs, the network configurations and the SQL queries with their results, topic by topic. Four more show finished software projects from SRS to test report.
 
 **169 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
-[computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), [databases](https://zeroapi.in/rowcall/solve/) (24), [operating systems](https://zeroapi.in/lockstep/solve/) (46), [compiler design](https://zeroapi.in/parsetree/solve/) (53), [machine learning, deep learning and NLP](https://zeroapi.in/losscurve/solve/) (48), [data structures and algorithms](https://zeroapi.in/bigoak/solve/) (48), [theory of computation](https://zeroapi.in/tapehead/solve/) (43), and [software engineering](https://zeroapi.in/pullthread/solve/) (25).
+[computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), [databases](https://zeroapi.in/rowcall/solve/) (24), [operating systems](https://zeroapi.in/lockstep/solve/) (46), [blockchain and cryptography](https://zeroapi.in/chainstitch/solve/) (44), [compiler design](https://zeroapi.in/parsetree/solve/) (53), [machine learning, deep learning and NLP](https://zeroapi.in/losscurve/solve/) (48), [data structures and algorithms](https://zeroapi.in/bigoak/solve/) (48), [theory of computation](https://zeroapi.in/tapehead/solve/) (43), and [software engineering](https://zeroapi.in/pullthread/solve/) (25).
 
 ### 4. Articles ([/learn](https://zeroapi.in/learn))
 
@@ -162,7 +163,7 @@ Ready patterns, or set your own number of questions, seconds, topics and problem
 ## Privacy in one paragraph
 
 ZeroAPI does not store the text you paste into a tool or the files you upload. That input is sent to the AI
-provider (currently Groq) only to produce your answer. The twelve virtual labs, Error Doctor and Drive Day run in your browser, and what you
+provider (currently Groq) only to produce your answer. The thirteen virtual labs, Error Doctor and Drive Day run in your browser, and what you
 build or paste there stays in your browser. Anonymous, aggregated counters (visits, tool runs,
 article views) are kept in Redis with hashed identifiers. Google Analytics and Google AdSense use cookies as
 described in the [Privacy Policy](https://zeroapi.in/privacy). Consent for visitors from the EEA, UK and
@@ -191,7 +192,7 @@ The site is a single-page React app, but every content page is also written as r
 2. `vite build --ssr src/prerender-data.js` bundles the content (articles, tutorials, challenges, roadmaps, tool pages).
 3. `node scripts/prerender.js` writes about 720 HTML pages with full text, titles, descriptions,
    canonical links, Open Graph tags and JSON-LD (Article, Course, WebApplication, FAQPage, LearningResource),
-   plus `sitemap.xml` and `404.html`. `scripts/tools.js` prepares the pages of the twelve virtual labs.
+   plus `sitemap.xml` and `404.html`. `scripts/tools.js` prepares the pages of the thirteen virtual labs.
 
 When the page loads, React replaces the static HTML with the interactive app. Unknown `/learn/…`,
 `/breakit/…`, `/tools/…`, `/tutorials/…`, `/roadmaps/…` and `/errors/…` addresses return a real 404.
@@ -237,6 +238,7 @@ neuralkit/
 │   ├── rowcall/              SQL and database lab
 │   ├── lockstep/             Operating systems lab
 │   ├── tapehead/             Theory of computation lab
+│   ├── chainstitch/          Blockchain lab: chain, consensus, Solidity, cryptography
 │   ├── parsetree/            Compiler design lab: parsing, LEX, YACC, code, optimization
 │   ├── losscurve/            Machine learning, deep learning, NLP and Python lab
 │   ├── bigoak/               Data structures and algorithms lab
@@ -246,7 +248,7 @@ neuralkit/
 │   ├── gen-post-index.mjs    Builds src/data/postIndex.js from src/posts (runs before dev/build)
 │   ├── gen-catalog.mjs      Sorts all pages into subjects for the homepage (runs before dev/build)
 │   ├── prerender.js          Writes static HTML for every page + sitemap.xml
-│   ├── tools.js              Titles, share images and code pages for the twelve virtual labs
+│   ├── tools.js              Titles, share images and code pages for the thirteen virtual labs
 │   ├── solvers.js            One page for each calculator in the virtual labs
 │   ├── check-lab-programs.mjs  Checks the lab programs
 │   ├── check-errors.mjs      Runs every example of Error Doctor and compares the messages
@@ -304,7 +306,7 @@ A coding problem goes into `src/data/drive/coding.js`. Then run `node scripts/ch
 
 **A syllabus:** which lab belongs to which experiment is listed in `scripts/syllabusData.js`. The build writes `/rgpv-labs/` and `/ioe-labs/` from it and stops if a lab doesn't exist. After a change also run `node scripts/syllabus.js`. The texts of the pages for teachers are in `scripts/teacherPages.js`.
 
-**A virtual lab:** `public/regwire`, `public/busstop`, `public/patchcord`, `public/probetip`, `public/casetrail`, `public/rowcall`, `public/pullthread`, `public/lockstep`, `public/tapehead`, `public/bigoak`, `public/losscurve` and `public/parsetree` are generated copies.
+**A virtual lab:** `public/regwire`, `public/busstop`, `public/patchcord`, `public/probetip`, `public/casetrail`, `public/rowcall`, `public/pullthread`, `public/lockstep`, `public/tapehead`, `public/bigoak`, `public/losscurve`, `public/parsetree` and `public/chainstitch` are generated copies.
 Change the lab's own source, then export it again.
 
 **An error for Error Doctor:** add it to the file of its language in `src/data/errors/` (pattern, meaning, causes, a broken and a repaired program).
