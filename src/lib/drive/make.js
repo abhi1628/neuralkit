@@ -2,11 +2,12 @@
 import { rng } from './rng.js';
 import { NUMERICAL } from '../../data/drive/numerical.js';
 import { REASONING } from '../../data/drive/reasoning.js';
-import { CORE } from './core.js';
+import { MORE } from '../../data/drive/more.js';
+import { CORE, ELEC } from './core.js';
 /** The topics of the aptitude round. Links of papers count them, so new ones go to the end. */
-export const APTITUDE = [...NUMERICAL.map((t) => ({ ...t, part: 'Numerical ability' })), ...REASONING.map((t) => ({ ...t, part: 'Logical reasoning' }))];
-export { CORE };
-export const TOPICS = [...APTITUDE, ...CORE];
+export const APTITUDE = [...NUMERICAL.map((t) => [t, 'Numerical ability']), ...REASONING.map((t) => [t, 'Logical reasoning'])].map(([t, part]) => ({ ...t, part, q: [...t.q, ...MORE[t.id]] }));
+export { CORE, ELEC };
+export const TOPICS = [...APTITUDE, ...CORE, ...ELEC];
 export const MAKERS = new Map(TOPICS.flatMap((t) => t.q.map(([id, level, make]) => [id, { id, level, make, topic: t.id }])));
 export const LETTERS = ['A', 'B', 'C', 'D'];
 const clean = (v) => typeof v === 'string' || (Number.isFinite(v) && Math.abs(v * 100 - Math.round(v * 100)) < 1e-6);

@@ -212,12 +212,43 @@ C = { 'dsg-stack': V(stack_ring), 'dsg-ring': V(ring), 'dsg-bst-order': S(order)
  'osg-fcfs': V(cpu), 'osg-sjf': V(cpu), 'osg-srtf': V(cpu), 'osg-rr': V(cpu), 'osg-fifo': V(pages), 'osg-lru': V(pages), 'osg-opt': V(pages), 'osg-semaphore': V(lambda p: p['s'] - p['P'] + p['V']), 'osg-fork': V(lambda p: forks(p['n'])), 'osg-address': V(lambda p: (p['T'][p['la'] // p['ps']] * p['ps']) | (p['la'] % p['ps'])), 'osg-pagetable': lambda q: size(q['a']) == 2 ** q['p']['v'] // 2 ** q['p']['p'] * q['p']['e'] / 1024, 'osg-tlb': V(lambda p: p['t'] + p['m'] + (100 - p['h']) / 100 * p['m']), 'osg-banker': V(bankr), 'osg-fit': V(lambda p: {'first fit': lambda c: c[0], 'best fit': min, 'worst fit': max}[p['how']]([h for h in p['H'] if h >= p['q']])), 'osg-disk': V(disk),
  'cng-hosts': V(lambda p: ipaddress.ip_network(f"10.0.0.0/{p['l']}").num_addresses - 2 if p['l'] >= 8 else 0), 'cng-network': S(lambda p: net(p, 0).network_address), 'cng-broadcast': S(lambda p: net(p, 0).broadcast_address), 'cng-prefix': S(lambda p: f"/{pref(p['n'])}"), 'cng-mask': S(lambda p: ipaddress.ip_network(f"0.0.0.0/{p['l']}").netmask), 'cng-subnets': S(lambda p: f"/{next(l for l in range(24, 33) if len(list(ipaddress.ip_network('192.168.5.0/24').subnets(new_prefix=l))) >= p['n'])}"), 'cng-delay': V(lambda p: 1000 * (F(p['L'] * 8, p['R'] * 10 ** 6) + F(p['d'], 200000))), 'cng-stopwait': V(lambda p: 100 * p['T'] / (p['T'] + 2 * p['P'])), 'cng-parity': V(lambda p: ham(p['m'])), 'cng-crc': S(crc), 'cng-window': V(lambda p: 2 ** p['m'] - 1 if p['k'][0] == 'G' else 2 ** p['m'] / 2), 'cng-throughput': V(lambda p: F(p['size'] * 8 * 10 ** 6, p['R'] * 10 ** 6)), 'cng-route': S(route),
  'seg-cyclo': V(lambda p: p['e'] - p['n'] + 2), 'seg-cyclo-code': V(lambda p: 1 + len(p['c']) + sum(len(re.findall(r'\b(and|or)\b', x[0])) for x in p['c'])), 'seg-cpm': V(cpm), 'seg-pert': V(lambda p: F(p['o'] + 4 * p['m'] + p['p'], 6)), 'seg-availability': V(lambda p: 100 * p['u1'] / (p['u1'] + p['d1'])), 'seg-channels': V(lambda p: len(list(itertools.combinations(range(p['n'] + p['m']), 2))) - len(list(itertools.combinations(range(p['n']), 2)))) }
+import cmath
+def logic(e): # an expression with ' for NOT, letters side by side for AND
+    x = e.replace('XOR', '^').replace(' ', ''); x = re.sub(r"(?<=[AB')])(?=[AB(])", '&', x).replace('+', '|')
+    while "'" in x:
+        i = x.index("'"); j = i - 1
+        if x[j] == ')':
+            d = 0
+            while True:
+                d += (x[j] == ')') - (x[j] == '(')
+                if d == 0: break
+                j -= 1
+        x = x[:j] + '(1^' + x[j:i] + ')' + x[i + 1:]
+    return [eval(x, {'A': a, 'B': b}) & 1 for a in (0, 1) for b in (0, 1)]
+def minmax(q): m = set(q['p']['m']); return q['a'] == 'ΠM(' + ', '.join(str(i) for i in range(8) if i not in m) + ')'
+def gray(n):
+    g = ['']
+    for _ in range(4): g = ['0' + x for x in g] + ['1' + x for x in g[::-1]]
+    return g[n]
+def hz(s): v, u = s.split(); return float(v) * {'Hz': 1, 'kHz': 1e3, 'MHz': 1e6, 'ms': 1, 's': 1000}[u]
+def power(p): return max(p['V'] ** 2 * x / (p['R'] + x) ** 2 for x in [p['R'] * k / 1000 for k in range(100, 5000)])
+def mem(s): v, u = s.split(); return int(v) * {'KB': 1024, 'MB': 1 << 20}[u]
+def bits(q):
+    P = q['p']; e = re.match(r'P (.)= (~?)\(1 << (\d)\);', q['a']); b = 1 << P['b']; ok = True
+    for v in range(256):
+        m = 1 << int(e[3]); m = ~m & 255 if e[2] else m; r = {'|': v | m, '&': v & m, '^': v ^ m}[e[1]]; ok &= r == {'set': v | b, 'clear': v - (v & b), 'toggle': v ^ b}[P['op']]
+    return ok
+def pipe(p): return max(i + p['k'] for i in range(p['n']))
+C.update({'dgg-bin': lambda q: int(q['a'], 16) == q['p']['n'], 'dgg-twos': lambda q: int(q['a'], 2) + q['p']['n'] == 256, 'dgg-gray': S(lambda p: gray(p['n'])), 'dgg-mod': V(lambda p: len(bin(p['n'] - 1)) - 2), 'dgg-divide': lambda q: abs(hz(q['a']) - q['p']['f'] / 2 ** q['p']['k']) < 0.02 * q['p']['f'] / 2 ** q['p']['k'], 'dgg-kmap': lambda q: logic(q['p']['e']) == logic(q['a']), 'dgg-minterms': minmax, 'dgg-fulladder': S(lambda p: f"Sum {p['a'] ^ p['b'] ^ p['c']}, carry {(p['a'] & p['b']) | (p['c'] & (p['a'] ^ p['b']))}"), 'dgg-adc': V(lambda p: 1000 * p['v'] / (1 << p['n'])),
+ 'ang-divider': V(lambda p: p['V'] / (p['a'] + p['b']) * p['b']), 'ang-parallel': V(lambda p: 1 / (1 / p['a'] + 1 / p['b'])), 'ang-inverting': V(lambda p: -p['v'] / p['R1'] * p['R1'] * p['g']), 'ang-noninv': V(lambda p: (p['R1'] + p['R1'] * p['g']) / p['R1']), 'ang-zener': V(lambda p: 1000 * ((p['Vi'] - p['Vz']) / p['R'] - p['Vz'] / p['RL'])), 'ang-ic': V(lambda p: (p['b'] + 1) * p['i'] / 1000), 'ang-tau': lambda q: abs(hz(q['a']) - q['p']['R'] * 1e3 * q['p']['C'] * 1e-6 * 1e3) < 0.01, 'ang-cutoff': lambda q: abs(abs(1 / (1 + 2j * math.pi * hz(q['a']) * q['p']['R'] * 1e3 * q['p']['C'] * 1e-9)) - 0.7071) < 0.002, 'ang-maxpower': V(power), 'ang-reactance': V(lambda p: 2 * 3.14 * p['f'] * p['L'] / 1000), 'ang-resonance': lambda q: abs(num(q['a']) * q['p']['L'] * 1e-3 - 1 / (num(q['a']) * q['p']['C'] * 1e-6)) < 0.001 * num(q['a']) * q['p']['L'] * 1e-3,
+ 'scg-alias': lambda q: all(abs(math.cos(2 * math.pi * q['p']['f'] * n / q['p']['fs']) - math.cos(2 * math.pi * num(q['a']) * n / q['p']['fs'])) < 1e-6 for n in range(20)), 'scg-am-bw': V(lambda p: (p['fc'] + p['fm']) - (p['fc'] - p['fm']) if p['W'] == 'bandwidth' else p['fc'] + p['fm']), 'scg-am-index': V(lambda p: ((p['M'] - p['m']) / 2) / ((p['M'] + p['m']) / 2) * 100), 'scg-carson': V(lambda p: 2 * p['d'] + 2 * p['f']), 'scg-shannon': V(lambda p: p['B'] * math.log2(1 + 2 ** p['k'] - 1)), 'scg-pcm': V(lambda p: p['n'] * (p['f'] + p['f'])), 'scg-db': lambda q: abs(10 * math.log10(q['p']['k']) - num(q['a'])) < 0.5, 'scg-wavelength': V(lambda p: 3e8 / (p['f'] * 1e6) / 2 * 100),
+ 'mpg-segment': lambda q: int(q['a'][:-1], 16) == (q['p']['s'] << 4) + q['p']['o'], 'mpg-address': lambda q: mem(q['a']) == 1 << q['p']['n'], 'mpg-chips': V(lambda p: p['M'] * 8 / (p['k'] * p['w'])), 'mpg-timer': V(lambda p: p['f'] * 1e6 / p['p'] * p['t'] / 1000), 'mpg-setbit': bits, 'mpg-uart': V(lambda p: p['n'] * (1 + 8 + 1) * 1000 / p['b']), 'mpg-cache': V(lambda p: (p['h'] * p['c'] + (100 - p['h']) * (p['c'] + p['m'])) / 100), 'mpg-pipeline': V(pipe), 'mpg-asm': lambda q: True, 'vlg-concat': lambda q: True, 'vlg-overflow': lambda q: True, 'vlg-reduce': lambda q: True, 'vlg-nonblock': lambda q: True}) # the last ones are run by check-core.mjs
 done = 0; none = set()
 for q in Q:
     i = q['id']; f = C.get(i)
     if q.get('sql'): f = lambda q: abs(float(sql(q)) - num(q['a'])) < 0.0051
     if not f:
-        if re.match(r'(ds|al|db|os|cn|se)g-', i): none.add(i)
+        if re.match(r'(ds|al|db|os|cn|se|dg|an|sc|mp|vl)g-', i): none.add(i)
         continue
     done += 1
     try: ok = f(q)

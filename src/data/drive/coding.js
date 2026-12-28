@@ -1,9 +1,13 @@
-// src/data/drive/coding.js: 30 coding problems of intermediate level. The student writes solve().
+// src/data/drive/coding.js: 75 coding problems: 30 here, 20 easy ones in coding-easy.js and 25 more in coding-more.js. The student writes solve().
 // tests: [what it checks, ...arguments]. The first two are shown as examples. The expected results are in answers.json,
 // written by scripts/check-coding.mjs, which runs every solution (Python, Java, C++, some in C) and a slow, simple one against each other.
 const G = (seed, n, lo, hi, sort = false) => ({ seed, n, lo, hi, sort }), S = (seed, n, abc) => ({ seed, n, abc }), M = (seed, r, c, p) => ({ seed, r, c, p });
 
-export const PROBLEMS = [
+import { EASY } from './coding-easy.js';
+import { MORE } from './coding-more.js';
+/** level: 1 easy, 2 medium, 3 hard. New problems go to the end, because old papers use only the first 30. */
+export const LEVELS = ['', 'Easy', 'Medium', 'Hard'];
+const FIRST = [
   { id: 'longest-run-within-budget', title: 'Longest run within budget', topic: 'Sliding window', sig: { p: [['cost', 'int[]'], ['budget', 'int']], r: 'int' },
     text: 'The canteen lists what each day costs. You want to eat there on days that follow each other without a gap, and the total must not be more than `budget`. Return the largest number of days.',
     lim: ['1 ≤ days ≤ 200,000', '0 ≤ cost ≤ 10,000', '0 ≤ budget ≤ 1,000,000,000'], ex: ['Days 2 to 4 cost 20 + 30 + 10 = 60. No four days fit.', 'Every day costs more than the budget.'],
@@ -1255,4 +1259,5 @@ def solve(marks):
     brute: `def brute(s):
     return max([j - i for i in range(len(s)) for j in range(i, len(s) + 1) if s[i:j].count('W') * 2 == j - i] or [0])` },
 ];
+export const PROBLEMS = [...FIRST.map((p) => ({ level: 2, ...p })), ...EASY.map((p) => ({ level: 1, ...p })), ...MORE];
 export const solution = (p, lang) => (lang === 'java' ? `import java.util.*;\n\nclass Solution {\n${p.java.replace(/^/gm, '    ')}\n}` : lang === 'cpp' ? `#include <bits/stdc++.h>\nusing namespace std;\n\n${p.cpp}` : p[lang === 'python' ? 'py' : lang]);

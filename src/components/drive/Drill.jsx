@@ -7,7 +7,7 @@ import { labLink } from '../../lib/drive/core';
 export function Table({ tb }) {
   return <div className="dd-tb" tabIndex={0} role="group" aria-label="Table"><table><thead><tr>{tb.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{tb.rows.map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th>{r.slice(1).map((v, i) => <td key={i}>{v}</td>)}</tr>)}</tbody></table></div>;
 }
-const LANG = { c: 'C', java: 'Java', python: 'Python', sql: 'SQL', pseudo: 'Pseudocode' };
+const LANG = { c: 'C', java: 'Java', python: 'Python', sql: 'SQL', pseudo: 'Pseudocode', verilog: 'Verilog', asm: '8086 assembly' };
 export const CodeBox = ({ q }) => <div className="dd-code" tabIndex={0} role="group" aria-label={`Program, ${LANG[q.lang] || 'pseudocode'}`}><span>{LANG[q.lang] || 'Pseudocode'}</span><pre>{q.lines ? q.code.split('\n').map((l, k) => `${String(k + 1).padStart(2)}  ${l}`).join('\n') : q.code}</pre></div>;
 /** Find the bug: each line of the program can be chosen */
 function Lines({ q, name, pick, onPick, state, locked }) {
@@ -45,11 +45,11 @@ export function Explain({ q, pick }) {
     </div>
   );
 }
-/** ids: question kinds that take turns. With one id it is always the same kind. */
-export default function Drill({ ids: list, first, title, onAnswer, mix }) {
+/** ids: question kinds that take turns. With one id it is always the same kind. With onEnd, each comes once. */
+export default function Drill({ ids: list, first, title, onAnswer, onEnd, mix }) {
   const name = useId(), [k, setK] = useState(0), [pick, setPick] = useState(-1), [seed] = useState(() => first || `drill${Math.floor(Math.random() * 1e9)}`), [score, setScore] = useState([0, 0]), [ids] = useState(() => (mix ? rng(seed).shuffle(list) : list));
   const q = makeQuestion(ids[k % ids.length], `${seed}.${k}`), done = pick >= 0;
-  const choose = (i) => { setPick(i); setScore(([a, b]) => [a + (i === q.answer ? 1 : 0), b + 1]); onAnswer?.(i === q.answer); };
+  const choose = (i) => { setPick(i); setScore(([a, b]) => [a + (i === q.answer ? 1 : 0), b + 1]); onAnswer?.(i === q.answer, q.id); };
   return (
     <div className="dd-drill">
       {title && <h3>{title}</h3>}
@@ -58,7 +58,7 @@ export default function Drill({ ids: list, first, title, onAnswer, mix }) {
       {q.code && !q.lines && <CodeBox q={q} />}
       <Options q={q} name={name} pick={pick} onPick={choose} locked={done} state={(i) => (done ? (i === q.answer ? 'right' : i === pick ? 'wrong' : '') : '')} />
       <div aria-live="polite">{done && <><p className={pick === q.answer ? 'dd-yes' : 'dd-no'}>{pick === q.answer ? 'Right.' : `The answer is ${q.options[q.answer].t}${/[.!?]$/.test(q.options[q.answer].t) ? '' : '.'}`}</p><Explain q={q} pick={pick} /></>}</div>
-      {done && <div className="dd-row"><button type="button" className="btn btn-primary" onClick={() => { setK(k + 1); setPick(-1); }}>{ids.length > 1 ? 'Next question' : 'Same kind, new numbers'}</button>{score[1] > 1 && <span className="dd-soft">{score[0]} of {score[1]} right</span>}</div>}
+      {done && <div className="dd-row"><button type="button" className="btn btn-primary" onClick={() => { if (onEnd && k + 1 >= ids.length) { onEnd(); return; } setK(k + 1); setPick(-1); }}>{onEnd && k + 1 >= ids.length ? 'Finish' : ids.length > 1 ? 'Next question' : 'Same kind, new numbers'}</button>{score[1] > 1 && <span className="dd-soft">{score[0]} of {score[1]} right</span>}</div>}
     </div>
   );
 }
