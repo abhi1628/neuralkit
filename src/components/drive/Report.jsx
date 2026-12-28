@@ -7,6 +7,7 @@ import { show, showResult, isLarge } from '../../lib/drive/run';
 import { Listing, Text } from '../ErrorPieces';
 import '../errorDoctor.css';
 import Ticket from './Ticket';
+import Defend from './Defend';
 import Drill, { CodeBox, Explain, Options, Table } from './Drill';
 
 const FILTERS = [['wrong', 'Wrong'], ['none', 'Left out'], ['right', 'Right'], ['all', 'All']];
@@ -63,6 +64,7 @@ export default function Report({ c, qs, ps, run, name, onAgain, onNew }) {
         <ul className="dd-cause">{r.causes.map((x) => <li key={x.id} className={x.id}><button type="button" aria-pressed={f === x.id} onClick={() => { setF(x.id); document.getElementById('dd-yours')?.scrollIntoView({ block: 'start' }); }}><b>{x.n}</b><strong>{x.name}</strong><i aria-hidden="true"><i style={{ width: `${(x.n / lost) * 100}%` }} /></i></button><p>{x.todo}</p></li>)}</ul></>}
         <h2>What else your answers show</h2>
         <ul className="dd-tips">{r.tips.map(([a, b, t]) => <li key={a}><strong>{a}</strong> {b} {t && <Link to={`/drive-day/${t}`}>Open the topic</Link>}</li>)}</ul>
+        <Defend rows={r.rows} />
         <h2>Where your time went</h2>
         <div className="dd-time" role="img" aria-label={`Time for each question. ${r.right} right, ${r.wrong} wrong, ${r.none} left out. The list below has the same numbers.`}>{r.rows.map((x) => <div key={x.i} title={`Question ${x.i + 1}: ${words(x.ms)}`} className={x.ok ? 'ok' : x.none ? 'none' : 'no'}><i style={{ height: `${Math.max(3, (x.ms / max) * 100)}%` }} /><b>{x.ok ? '✓' : x.none ? '–' : '✗'}</b></div>)}</div>
         <p className="dd-soft">One column for each question, in order. The highest is {words(max)}. ✓ right, ✗ wrong, – left out.</p>

@@ -68,6 +68,28 @@ const SOLVE = {
   clk6: ({ t }) => { for (let m = 0; m < 720; m++) if ((360 - (m * 0.5) % 360) % 360 === (t * 0.5) % 360 && (360 - (m * 6) % 360) % 360 === (t * 6) % 360) return `${Math.floor(m / 60) || 12}:${String(m % 60).padStart(2, '0')}`; },
 };
 
+const GO = { father: [1, 0], mother: [1, 0], brother: [1, 1], sister: [1, 1], son: [0, 1], daughter: [0, 1] };
+Object.assign(SOLVE, {
+  pct7: ({ V, a, b }) => solve((x) => (V * a) / 100 / (V - x) - b / 100, 0, V - 1e-6), pct8: ({ a, b, S }) => solve((I) => { const rest = I - (I * a) / 100; return rest - (rest * b) / 100 - S; }),
+  pl7: ({ x, y, S }) => { const c = solve((k) => k - (k * x) / 100 - S); return c + (c * y) / 100; }, pl8: ({ b, f }) => solve((d) => (b + f) * (1 - d / 100) - b, 0, 100),
+  rat7: ({ a, b, c, T }) => { for (let m = 1; ; m++) { let s = 0; for (let i = 0; i < a * m; i++) s += 1; for (let i = 0; i < b * m; i++) s += 2; for (let i = 0; i < c * m; i++) s += 5; if (s === T) return b * m; if (s > T) return 'none'; } }, rat8: ({ a, b, c, d, S }) => solve((I) => (I - S) * d / c - ((I * b) / a - S), S, 1e6),
+  avg7: ({ n, d, s }) => solve((A) => (A - d) * (n - 1) + s - A * n), avg8: ({ n, A: a, T }) => solve((x) => (a * n + x) / (n + 1) - T),
+  tw7: ({ m, w, d, x, y }) => race(() => x / (m * d) + y / (w * d)), tw8: ({ a, b }) => race((t) => (t % 2 ? 1 / b : 1 / a)),
+  sd7: ({ a, b, v }) => solve((w) => { const t = (v * a) / w; return b * w - v * t; }, 1, 1000), sd8: ({ d, x, y, same }) => { for (let t = 1; t < 1e5; t++) if ((same ? x * t - y * t : x * t + y * t) % d === 0) return t; return 0; },
+  int7: ({ T, x, y, I }) => solve((k) => (k * x) / 100 + ((T - k) * y) / 100 - I, 0, T), int8: ({ x, V }) => solve((P) => { let v = P; for (let i = 0; i < 2; i++) v -= (v * x) / 100; return v - V; }),
+  num7: ({ d, a, n }) => Number(BigInt(a) ** BigInt(n) % BigInt(d)), num8: ({ s, d }) => find(10, 99, (n) => { const x = String(n); return +x[0] + +x[1] === s && n - +(x[1] + x[0]) === d; }),
+  cnt7: ({ D, odd }) => { let c = 0; for (let n = 100; n < 1000; n++) { const x = [...String(n)].map(Number); if (new Set(x).size === 3 && x.every((k) => D.includes(k)) && n % 2 === odd) c++; } return c; }, cnt8: ({ a, b }) => { let h = 0; for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) if (!i || !j) h++; return frac(h, a * b); },
+  di7: (p, q) => q.tb.rows.reduce((m, x) => (x[2] * m[1] > m[2] * x[1] ? x : m))[0], di8: (p, q) => { const s = (k) => q.tb.rows.reduce((t, x) => t + x[k], 0); return solve((g) => s(1) * (1 + g / 100) - s(2), 0, 1000); },
+  ser7: ({ s }) => { const f = s.slice(1).map((x, i) => x / s[i]); return f.every((x, i) => !i || x - f[i - 1] === 1) ? s.at(-1) * (f.at(-1) + 1) : 'no rule'; }, ser8: ({ s }) => { const t = s.split(' '), g = next.gaps(t.map((x) => +x.slice(1)).slice(0)), k = t.map((x) => at(x[0])); return `${A[(2 * k[3] - k[2] + (k[3] < k[2] ? 52 : 26)) % 26]}${g}`; },
+  cod7: ({ m, n, w }) => { const S = ['+', '−', '×', '÷'], js = { '+': '+', '−': '-', '×': '*', '÷': '/' }; return Function(`return ${n.map((x, i) => x + (i < 3 ? js[m[S.indexOf(w[i])]] : '')).join('')}`)(); },
+  cod8: ({ l }) => { const T = [(x) => Number.isInteger(Math.sqrt(x)), (x) => Math.round(Math.cbrt(x)) ** 3 === x, (x) => { for (let i = 2; i * i <= x; i++) if (x % i === 0) return false; return true; }, (x) => x % 7 === 0], s = new Set(T.map((f) => l.filter((x) => !f(x))).filter((x) => x.length === 1).map((x) => x[0])); return s.size === 1 ? [...s][0] : `${s.size} answers: ${l}`; },
+  dir7: ({ way, last }) => { let up = 0, down = 0; for (const w of [...way.split('’s '), last]) { const [a, b] = GO[w]; if (a) { if (b) { if (down) throw new Error('way'); up++; down++; } else { if (down) throw new Error('way'); up++; } } else { if (up && !down) throw new Error('two answers'); down++; } } const m = !/daughter|sister|mother/.test(last), W = { 11: ['Brother', 'Sister'], 20: ['Grandfather', 'Grandmother'], 21: ['Uncle', 'Aunt'], 22: ['Cousin', 'Cousin'], 12: ['Nephew', 'Niece'], '02': ['Grandson', 'Granddaughter'], 31: ['Granduncle', 'Grandaunt'], 13: ['Grandnephew', 'Grandniece'] }; return W[`${up}${down}`][m ? 0 : 1]; },
+  dir8: ({ a, b, c, d }) => Math.hypot(b - -d, a - -c),
+  seat7: ({ m, n, k }) => find(5, 80, (N) => N - n + 1 - m - 1 === k), seat8: ({ n, ko }) => { if (!ko) return subsets(Math.min(n, 18), 2) + (n > 18 ? Array.from({ length: n - 18 }, (_, i) => 18 + i).reduce((s, x) => s + x, 0) : 0); let c = 0; while (n > 1) { c += Math.floor(n / 2); n = Math.ceil(n / 2); } return c; },
+  clk7: ({ h }) => { const t = solve((x) => 6 * x - (30 * h + x / 2), 0, 60), w = Math.floor(t + 1e-9), k = Math.round((t - w) * 11); return `${w}${k ? ` ${k}/11` : ''} minutes past ${h}`; },
+  clk8: ({ y }) => { const c = (k) => `${new Date(Date.UTC(k, 0, 1)).getUTCDay()}${new Date(Date.UTC(k, 1, 29)).getUTCMonth()}`; let k = y + 1; while (c(k) !== c(y)) k++; return String(k); },
+});
+
 let n = 0, bad = 0; const fail = (m) => { bad++; if (bad < 25) console.log('✗', m); };
 const value = (t) => { const s = /loss|less/.test(t) && !/^No/.test(t) ? -1 : 1; return /^No (change|profit)/.test(t) ? 0 : s * Number(t.replace('−', '-').replace(/[^\d.-]/g, '')); };
 for (const id of MAKERS.keys()) {

@@ -2,11 +2,13 @@
 // Questions are made in the browser from src/data/drive. Everything the student does stays in this browser.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { PATTERNS, decode, encode, marksOf, newSeed, problems, questions } from '../lib/drive/paper';
-import { APTITUDE, CORE, MAKERS, TOPICS } from '../lib/drive/make';
+import { PATTERNS, analyse, decode, encode, marksOf, newSeed, problems, questions } from '../lib/drive/paper';
+import { add, missed } from '../lib/drive/back';
+import { APTITUDE, CORE, ELEC, MAKERS, TOPICS } from '../lib/drive/make';
 import { trackEvent } from '../utils';
 import Ticket from '../components/drive/Ticket';
 import Quiz from '../components/drive/Quiz';
+import Again from '../components/drive/Again';
 import Drill from '../components/drive/Drill';
 import BackButton from '../components/BackButton';
 import PageFeedback from '../components/PageFeedback';
@@ -14,9 +16,9 @@ import '../components/drive/drive.css';
 
 const K = { now: 'zeroapi:driveday:now', name: 'zeroapi:driveday:name', past: 'zeroapi:driveday:past', set: 'zeroapi:driveday:set' };
 const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, put = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage is blocked */ } };
-const ALL = APTITUDE.map((t) => t.id), TECH = CORE.map((t) => t.id), count = (l) => l.reduce((s, t) => s + t.q.length, 0), fresh = (p) => ({ n: p.n, m: p.m || 0, core: p.core || TECH, sec: p.sec, k: p.k, min: p.min || 0, topics: p.topics || ALL, seed: newSeed() });
+const ALL = APTITUDE.map((t) => t.id), CS = CORE.map((t) => t.id), TECH = [...CORE, ...ELEC], TECHS = TECH.map((t) => t.id), count = (l) => l.reduce((s, t) => s + t.q.length, 0), fresh = (p) => ({ n: p.n, m: p.m || 0, core: p.core || CS, sec: p.sec, k: p.k, min: p.min || 0, topics: p.topics || ALL, seed: newSeed() });
 const fromHash = (h) => { const p = /^#p=([\w-]+)$/.exec(h), o = /^#c=([\w-]+)$/.exec(h); return p ? decode(p[1]) : o ? { n: 0, sec: 0, k: 1, min: 30, topics: ALL, m: 0, seed: 'practice', only: o[1] } : null; };
-const TRY = ['pct1', 'bug-binary', 'osg-lru', 'pl2', 'c-swap', 'cng-network', 'sqg-notin', 'dir5', 'py-default'];
+const TRY = ['pct1', 'bug-binary', 'osg-lru', 'pl2', 'c-swap', 'cng-network', 'sqg-notin', 'dir5', 'py-default', 'dg-race', 'mpg-setbit'];
 const loadCode = () => Promise.all([import('../data/drive/coding'), import('../data/drive/answers.json'), import('../components/drive/Code'), import('../components/drive/Report')]).then(([a, b, C, R]) => ({ all: a.PROBLEMS.map((p) => ({ ...p, want: b.default[p.id] })), Code: C.default, Report: R.default }));
 
 export default function DriveDay() {
@@ -32,7 +34,7 @@ export default function DriveDay() {
   const save = useCallback((r) => { setRun(r); put(K.now, r); }, []);
   const done = useCallback((r) => {
     const x = { ...r, phase: 'done', codeMs: r.phase === 'code' ? Math.min(Date.now() - r.start, r.c.min * 60000) : 0 }; save(x); window.scrollTo(0, 0); trackEvent('driveday_done', { n: r.c.n, k: r.c.k });
-    if (!r.c.only) { const right = r.a.filter((a, i) => a.pick === (r.key || [])[i]).length, m = Object.values(r.code).reduce((s, v) => s + marksOf(v.best), 0), l = [{ t: Date.now(), p: encode(r.c), right, n: r.c.n + (r.c.m || 0), m, k: r.c.k }, ...get(K.past, [])].slice(0, 12); put(K.past, l); setPast(l); }
+    if (!r.c.only) { const right = r.a.filter((a, i) => a.pick === (r.key || [])[i]).length, m = Object.values(r.code).reduce((s, v) => s + marksOf(v.best), 0), l = [{ t: Date.now(), p: encode(r.c), right, n: r.c.n + (r.c.m || 0), m, k: r.c.k }, ...get(K.past, [])].slice(0, 12); put(K.past, l); setPast(l); if (l[0].n) add(missed(analyse(questions(r.c), r.a, r.c).rows)); }
   }, [save]);
   const start = () => { trackEvent('driveday_start', { n: c.n, m: c.m || 0, k: c.k, sec: c.sec, link: Boolean(given) }); const r = { c, phase: qs.length ? 'quiz' : 'code', i: 0, a: [], code: {}, start: Date.now(), key: qs.map((q) => q.answer), lang: get('zeroapi:playground:v2:last', '') === 'java' ? 'java' : 'python' }; save(r); window.scrollTo(0, 0); };
   const leave = () => { put(K.now, null); setRun(null); if (loc.hash) nav('/drive-day', { replace: true }); window.scrollTo(0, 0); };
@@ -70,11 +72,11 @@ export default function DriveDay() {
           <p className="dd-lede">Sit a campus drive before the real one: aptitude and technical questions with a clock on each, then coding with hidden tests. Afterwards you see why you lost each mark, and what to repair first.</p>
           {bad && <p className="dd-note">This link is not complete, so here is a new test instead.</p>}
           {given && !bad ? <div className="dd-note"><p>{c.only ? <>Practice with one problem: <strong>{only || '…'}</strong>. You have {c.min} minutes.</> : <>This link belongs to <strong>paper {c.seed.toUpperCase()}</strong>. Everyone who opens it gets the same questions.</>}</p><button type="button" className="dd-link" onClick={() => nav('/drive-day', { replace: true })}>Choose my own test</button></div> : <>
-            <fieldset className="dd-pats"><legend>Choose your test</legend>{PATTERNS.map((p) => <label key={p.id} className={pat === p.id ? 'on' : ''}><input type="radio" name="pat" checked={pat === p.id} onChange={() => change({ n: p.n, m: p.m || 0, core: TECH, sec: p.sec, k: p.k, min: p.min, topics: ALL }, p.id)} /><span><strong>{p.name}</strong>{p.note}</span></label>)}<label className={pat === 'own' ? 'on' : ''}><input type="radio" name="pat" checked={pat === 'own'} onChange={() => setPat('own')} /><span><strong>Your own</strong>Match the company that is coming</span></label></fieldset>
+            <fieldset className="dd-pats"><legend>Choose your test</legend>{PATTERNS.map((p) => <label key={p.id} className={pat === p.id ? 'on' : ''}><input type="radio" name="pat" checked={pat === p.id} onChange={() => change({ n: p.n, m: p.m || 0, core: p.core || CS, sec: p.sec, k: p.k, min: p.min, topics: ALL }, p.id)} /><span><strong>{p.name}</strong>{p.note}</span></label>)}<label className={pat === 'own' ? 'on' : ''}><input type="radio" name="pat" checked={pat === 'own'} onChange={() => setPat('own')} /><span><strong>Your own</strong>Match the company that is coming</span></label></fieldset>
             {pat === 'own' && <div className="dd-own">
               <div className="grid">{N({ k: 'n', label: 'Aptitude questions', list: [0, 5, 10, 15, 20, 25, 30, 40, 50, 60] })}{N({ k: 'm', label: 'Technical questions', list: [0, 5, 10, 15, 20, 25, 30, 40, 50, 60] })}{(own.n > 0 || own.m > 0) && N({ k: 'sec', label: 'Clock for each question', list: [30, 45, 60, 75, 90, 120, 180, 0], unit: ' seconds' })}{N({ k: 'k', label: 'Coding problems', list: [0, 1, 2, 3, 4, 5] })}{own.k > 0 && N({ k: 'min', label: 'Time for coding', list: [15, 20, 25, 30, 45, 60, 75, 90, 120, 150, 180], unit: ' minutes' })}</div>
               {own.n > 0 && <details><summary>Aptitude topics ({own.topics.length} of {ALL.length})</summary><div className="dd-checks">{APTITUDE.map((t) => <label key={t.id}><input type="checkbox" checked={own.topics.includes(t.id)} disabled={own.topics.length === 1 && own.topics[0] === t.id} onChange={(e) => change({ topics: e.target.checked ? ALL.filter((x) => x === t.id || own.topics.includes(x)) : own.topics.filter((x) => x !== t.id) })} />{t.name}</label>)}</div></details>}
-              {own.m > 0 && <details><summary>Technical subjects ({own.core.length} of {TECH.length})</summary><div className="dd-checks">{CORE.map((t) => <label key={t.id}><input type="checkbox" checked={own.core.includes(t.id)} disabled={own.core.length === 1 && own.core[0] === t.id} onChange={(e) => change({ core: e.target.checked ? TECH.filter((x) => x === t.id || own.core.includes(x)) : own.core.filter((x) => x !== t.id) })} />{t.name}</label>)}</div></details>}
+              {own.m > 0 && <details><summary>Technical subjects ({own.core.length} of {TECH.length})</summary><p className="dd-row"><button type="button" className="dd-link" onClick={() => change({ core: CS })}>Computer science</button><button type="button" className="dd-link" onClick={() => change({ core: ELEC.map((t) => t.id) })}>Electronics</button><button type="button" className="dd-link" onClick={() => change({ core: TECHS })}>Both</button></p><div className="dd-checks">{TECH.map((t) => <label key={t.id}><input type="checkbox" checked={own.core.includes(t.id)} disabled={own.core.length === 1 && own.core[0] === t.id} onChange={(e) => change({ core: e.target.checked ? TECHS.filter((x) => x === t.id || own.core.includes(x)) : own.core.filter((x) => x !== t.id) })} />{t.name}</label>)}</div></details>}
             </div>}
           </>}
           {fail && <p className="dd-no" role="alert">{fail}</p>}
@@ -84,11 +86,12 @@ export default function DriveDay() {
           {!c.only && <p className="dd-soft dd-share"><button type="button" className="dd-link" onClick={share}>Copy the link of this paper</button> <span role="status">{copied || 'For a class or friends: the same paper for all.'}</span></p>}
         </div>
       </div>
-      {past.length > 0 && <section><h2>Your last tests</h2><ul className="dd-past">{past.slice(0, 6).map((x) => <li key={x.t}><span>{new Date(x.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>{x.n > 0 && <span>Aptitude <strong>{x.right}/{x.n}</strong></span>}{x.k > 0 && <span>Coding <strong>{x.m}/{x.k * 10}</strong></span>}<Link to={`/drive-day#p=${x.p}`} onClick={() => window.scrollTo(0, 0)}>Same paper again</Link></li>)}</ul><p className="dd-soft">Kept only in this browser. <button type="button" className="dd-link" onClick={() => { put(K.past, null); setPast([]); }}>Delete</button></p></section>}
+      <Again />
+      {past.length > 0 && <section><h2>Your last tests</h2><ul className="dd-past">{past.slice(0, 6).map((x) => <li key={x.t}><span>{new Date(x.t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>{x.n > 0 && <span>Questions <strong>{x.right}/{x.n}</strong></span>}{x.k > 0 && <span>Coding <strong>{x.m}/{x.k * 10}</strong></span>}<Link to={`/drive-day#p=${x.p}`} onClick={() => window.scrollTo(0, 0)}>Same paper again</Link></li>)}</ul><p className="dd-soft">Kept only in this browser. <button type="button" className="dd-link" onClick={() => { put(K.past, null); setPast([]); }}>Delete</button></p></section>}
       <section className="dd-taste"><div><h2>Try one now</h2><p>Choose a wrong answer on purpose. The options are made from mistakes that students really make, so Drive Day can tell you which one it was.</p></div><Drill ids={TRY} /></section>
-      <section><h2>Practise one topic</h2><p>{MAKERS.size} different questions: {count(APTITUDE)} for aptitude and {count(CORE)} technical ones. Most of those with numbers get new ones every time. Each page has the rules, solved examples and practice.</p>
-        {['Computer science core', 'Reading programs', 'Numerical ability', 'Logical reasoning'].map((part) => <div key={part}><h3>{part}</h3><ul className="dd-links">{TOPICS.filter((t) => t.part === part).map((t) => <li key={t.id}><Link to={`/drive-day/${t.id}`}>{t.name}</Link></li>)}</ul></div>)}
-        <h3>Coding</h3><ul className="dd-links"><li><Link to="/drive-day/coding">30 coding problems with solutions</Link></li></ul></section>
+      <section><h2>Practise one topic</h2><p>{MAKERS.size} different questions: {count(APTITUDE)} for aptitude, {count(CORE)} for computer science and {count(ELEC)} for electronics. Most of those with numbers get new ones every time. Each page has the rules, solved examples and practice.</p>
+        {['Computer science core', 'Reading programs', 'Electronics core', 'Numerical ability', 'Logical reasoning'].map((part) => <div key={part}><h3>{part}</h3><ul className="dd-links">{TOPICS.filter((t) => t.part === part).map((t) => <li key={t.id}><Link to={`/drive-day/${t.id}`}>{t.name}</Link></li>)}</ul></div>)}
+        <h3>Coding</h3><ul className="dd-links"><li><Link to="/drive-day/coding">75 coding problems with solutions</Link></li></ul></section>
       <section><h2>Good to know</h2><ul className="dd-know"><li>Companies change their pattern from year to year. Ask your placement cell for the current one, and set it under “Your own”.</li><li>All questions are written for this site. They are not from any company’s papers.</li><li>It works without AI and without a login. Your answers and results stay in this browser.</li><li>It is for practice. The answers are part of the page, so don’t use it to give marks.</li></ul></section>
       <PageFeedback what="test" />
     </div></div>

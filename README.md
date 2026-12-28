@@ -149,13 +149,18 @@ It gives no rank. It shows why each mark was lost, and what to repair first.
 - **Why the mark was lost.** Sure but wrong, guessed, too quick, out of time, or left out. The student can mark an answer as a guess,
   so a lucky mark is not taken for knowledge.
 - **The wrong options are real mistakes.** So the result says which mistake it was.
-- **287 technical questions**: data structures, algorithms, DBMS, SQL, operating systems, networks, object-oriented programming,
+- **287 computer science questions**: data structures, algorithms, DBMS, SQL, operating systems, networks, object-oriented programming,
   software engineering, the output of C, Java and Python programs, pseudocode, and 30 programs with one wrong line to find.
   Each has the question that an interviewer may ask next, and many open the matching lab with a calculator for the same thing.
-- **90 kinds of aptitude questions** in 15 topics. Most questions with numbers, here and in the technical round, get new ones every time.
+- **100 electronics questions** for EC students: digital and analog electronics, signals and communication, microprocessors and
+  embedded systems, VLSI and Verilog.
+- **Defend your answer.** After the test an interviewer asks about the student's own answers: why, and then the next question.
+  The student speaks or writes, compares with a good answer and judges himself. The comparison is of words only, without AI.
+- **Missed questions come back** after 1, 3 and 7 days, with new numbers where they have numbers.
+- **120 kinds of aptitude questions** in 15 topics. Most questions with numbers, here and in the technical round, get new ones every time.
 - **Checked twice.** `scripts/check-drive.mjs` and `scripts/check-core.mjs` solve the calculated questions a second time in another way,
-  and every program is run with gcc, Java, Python or SQLite.
-- **30 coding problems** in Python, Java, C++ and C. The student writes one function. Part marks count, and the result shows
+  and every program is run with gcc, Java, Python, SQLite or Icarus Verilog.
+- **75 coding problems**, 20 easy, 50 medium and 5 hard, in Python, Java, C++ and C. The student writes one function. Part marks count, and the result shows
   the first input that fails, or that the program is right but too slow.
 - **One link, one paper:** a teacher can give a whole class the same test.
 - **No AI and no login.** Answers and results stay in the browser. It is for practice: the answers are part of the page.
@@ -303,8 +308,8 @@ three places.
 
 **A question for Drive Day:** add a question maker to `src/data/drive/numerical.js` or `reasoning.js` (numbers, answer, and wrong values
 with the mistake behind each), and a second way to solve it in `scripts/check-drive.mjs`. Then run `node scripts/check-drive.mjs`.
-A technical question goes into `src/data/drive/core/`. Then run `node scripts/check-core.mjs`, which needs GCC, Java and Python.
-A coding problem goes into `src/data/drive/coding.js`. Then run `node scripts/check-coding.mjs --write`, which needs Python, Java and GCC.
+A technical question goes into `src/data/drive/core/`. Then run `node scripts/check-core.mjs`, which needs GCC, Java, Python and Icarus Verilog.
+A coding problem goes into `src/data/drive/coding-more.js`, at the end, so that old papers stay the same. Then run `node scripts/check-coding.mjs --write`, which needs Python, Java and GCC.
 
 **The homepage** fills itself. `scripts/gen-catalog.mjs` makes a tile for each lab, tutorial, article, roadmap and tool before every build. An article joins a subject through its category or tags (`src/data/subjects.js`), and carries "New" for two weeks. The search box uses `search.json`, which the build writes from all pages and experiments.
 
