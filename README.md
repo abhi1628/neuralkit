@@ -317,7 +317,7 @@ A coding problem goes into `src/data/drive/coding-more.js`, at the end, so that 
 
 **The look of a page:** start it with `src/components/PageHead.jsx`, show lists as tiles (`src/components/Tile.jsx`), and use the colours and classes of `src/site.css` and `src/appStyles.js`. No fixed greys, no pill badges, and the typewriter font only for code.
 
-**/virtual-labs** lists all labs with their experiments. The labs come from `src/data/labTools.js` and `subjects.js`, the texts from `src/data/virtualLabs.js`, and `scripts/prerender.js` writes the names of the experiments.
+**/virtual-labs** lists all labs with their experiments. The labs come from `src/data/labTools.js` and `subjects.js`, the texts from `src/data/virtualLabs.js`, and `scripts/prerender.js` writes the names of the experiments. Each subject has a page of its own, such as `/virtual-labs/dbms`, with the texts in `src/data/subjectLabs.js`. A new lab needs an entry there.
 
 **The menu and the footer** come from `src/data/siteGroups.js` (Labs, Learn, Placement, For teachers). The build stops if a link in the menu or on the homepage leads nowhere.
 

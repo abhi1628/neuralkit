@@ -1,7 +1,8 @@
 // src/pages/VirtualLabs.jsx: /virtual-labs, all labs by subject with their experiments. The texts are in src/data/virtualLabs.js.
 // The names of the experiments come from /lab-list.json, which scripts/prerender.js writes.
 import { useEffect, useMemo, useState } from 'react';
-import { FIELDS, TEXT, VLABS } from '../data/virtualLabs';
+import { Link } from 'react-router-dom';
+import { FIELDS, SUBJECT_PAGES, TEXT, VLABS } from '../data/virtualLabs';
 import LabArt from '../components/LabArt';
 import PageFeedback from '../components/PageFeedback';
 import SiteLink from '../components/SiteLink';
@@ -26,7 +27,7 @@ export default function VirtualLabs() {
           <li key={l.id} id={l.id} className="box" style={{ '--bg': l.bg, '--ink': l.ink }}>
             <a className="lab-art" href={`/${l.id}/`} tabIndex={-1} aria-hidden="true"><LabArt id={l.id} /></a>
             <div>
-              <h2>{l.subject}</h2><p>{l.about}</p>
+              <h2><Link to={`/virtual-labs/${SUBJECT_PAGES.find((x) => x.id === l.id).slug}`}>{l.subject}</Link></h2><p>{l.about}</p>
               <div className="vl-go"><a className="btn btn-primary" href={`/${l.id}/`}>Open {l.name}</a><a href={`/${l.id}/learn/`}>Chapters</a>{l.more ? <a href={`/${l.id}/solve/`}>{l.more} calculators</a> : null}<a href={`/${l.id}/for-teachers/`}>For teachers</a></div>
               {ex.length > 0 && (w.length ? <ul className="vl-ex">{ex.slice(0, 12).map(([n, i]) => <li key={i}><a href={`/${l.id}/#run-${i}`}>{n}</a></li>)}</ul>
                 : <details open={show} onToggle={(e) => { const o = e.currentTarget.open; setOpen((s) => (Boolean(s[l.id]) === o ? s : { ...s, [l.id]: o })); }}><summary>{l.count.split(',')[0]}</summary>{show && <ul className="vl-ex">{ex.map(([n, i]) => <li key={i}><a href={`/${l.id}/#run-${i}`}>{n}</a></li>)}</ul>}</details>)}

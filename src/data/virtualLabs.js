@@ -1,11 +1,16 @@
 // src/data/virtualLabs.js: the texts of /virtual-labs, for the page (src/pages/VirtualLabs.jsx) and its static version (scripts/prerender.js).
 // The labs, their numbers and links come from labTools.js and subjects.js, so a new lab appears here by itself.
 import { LABS } from './subjects.js';
+import { SUBJECT_LABS } from './subjectLabs.js';
+import { LAB_COUNTS } from './labCounts.js';
 import { LAB_CARDS, LAB_TOOLS } from './labTools.js';
 
 export const FIELDS = [['cs', 'Computer science'], ['electronics', 'Electronics'], ['physics', 'Physics'], ['data', 'AI and data']];
 const FIELD = { circuits: 'electronics', digital: 'electronics', processors: 'electronics', physics: 'physics', data: 'data' };
 export const VLABS = Object.entries(LABS).map(([id, x]) => { const c = LAB_CARDS.find((l) => l.id === id), t = LAB_TOOLS.find((l) => l.id === id); return { ...c, short: x.b, subject: t.subject, about: t.desc, bg: x.bg, ink: x.ink, field: FIELD[x.s[0]] || 'cs' }; });
+const fill = (id, t) => t.replaceAll('{labs}', LAB_COUNTS[id].labs + (LAB_COUNTS[id].puzzles || 0)).replaceAll('{more}', LAB_COUNTS[id].more), short = (t) => (t.length > 172 ? t.replace(/ [^.]*\.$/, '') : t);
+/** The pages /virtual-labs/<subject>. A lab without a text in subjectLabs.js stops the build. */
+export const SUBJECT_PAGES = VLABS.map((l) => { const p = SUBJECT_LABS[l.id]; if (!p) throw new Error(`${l.id} has no text in src/data/subjectLabs.js`); return { ...l, lab: l.name, name: p.name, slug: p.slug, title: p.title, desc: short(fill(l.id, p.desc)), lede: l.about, about: p.about.map((t) => fill(l.id, t)), start: p.start, not: p.not, faq: p.faq }; });
 const N = VLABS.length;
 export const TEXT = {
   title: 'Virtual Labs for Engineering Students: DBMS, Circuits, 8086, Networks, Compiler | ZeroAPI',
