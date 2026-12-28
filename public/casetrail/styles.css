@@ -73,3 +73,4 @@ article .task{border-left:8px solid var(--l1);background:var(--tint);padding:4px
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @page{size:A4;margin:14mm}@media print{#dash .dh button,.ta,.tip{display:none!important}.tile{break-inside:avoid}body,html{height:auto;overflow:visible;display:block}header,#toast,.acts,#nav,.skip,.toc,.runit,.nextprev{display:none!important}.page{overflow:visible}.rec{padding:0;max-width:none}.read{display:block}article{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 #use{flex:none;padding:3px 12px 4px;border-top:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent);color:var(--soft);font-size:13.5px;line-height:1.35;text-align:center}@media(max-width:900px){body[data-page=map] #use{display:none}}@media print{#use{display:none}}
+/* no joined signs: >= and -> look like the keys that you press */*,.cm-editor *{font-variant-ligatures:none!important}

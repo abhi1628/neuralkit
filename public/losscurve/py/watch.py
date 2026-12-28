@@ -1,6 +1,6 @@
 """LossCurve's eyes: runs the student's program, sees every fit, split, prediction and score of scikit-learn (and the
 training steps of the small torch), and then asks whether the score can be trusted and why single guesses are wrong."""
-import sys, io, json, math, time, warnings, functools, inspect, types, traceback
+import sys, io, json, math, time, warnings, functools, inspect, types, traceback, itertools
 MAIN = 'main.py'; KEEP = 2500
 class Run: pass
 class _No:
@@ -100,6 +100,28 @@ def arm():
         if n[0].isupper(): continue
         wrap(Q, n, lambda a, k, out, n=n: note('metric', name=n, a=a[0] if a else k.get('y_true', k.get('X')), b=a[1] if len(a) > 1 else k.get('y_pred', k.get('y_score', k.get('labels'))), out=out))
 
+# ── regular expressions: which pattern was used on which text ──
+def arm_re():
+    import re
+    if hasattr(re, '_lab'): return
+    re._lab = real = re.compile; at = {'sub': 2, 'subn': 2}
+    def hook(n):
+        o = getattr(re, n)
+        @functools.wraps(o)
+        def g(*a, **k):
+            out = o(*a, **k)
+            try:
+                if R.on and len(R.re) < 12 and sys._getframe(1).f_code.co_filename == MAIN:
+                    p = a[0] if a else k.get('pattern'); t = k.get('string') if 'string' in k else a[at.get(n, 1)] if n != 'compile' and len(a) > at.get(n, 1) else ''
+                    c = real(p); p = c.pattern
+                    if isinstance(p, str) and isinstance(t, str) and not any(q['p'] == p for q in R.re):
+                        m = [c.match(t)] if n == 'match' else [c.fullmatch(t)] if n == 'fullmatch' else [c.search(t)] if n == 'search' else c.finditer(t)
+                        R.re.append({'p': p, 'how': n, 'line': line(), 't': t[:1500], 'm': [list(x.span()) for x in itertools.islice((x for x in m if x), 150) if x.end() <= 1500], 'g': c.groups, 'i': bool(c.flags & re.I)})
+            except Exception: pass
+            return out
+        return g
+    for n in ('findall', 'finditer', 'search', 'match', 'fullmatch', 'split', 'sub', 'subn', 'compile'): setattr(re, n, hook(n))
+
 # ── variables, line by line ──
 def kind(v):
     t = type(v); n = t.__name__; m = t.__module__ or ''
@@ -193,7 +215,8 @@ class Keys(io.StringIO):
         l = super().readline(*a); l and R.out.write(l if l.endswith('\n') else l + '\n'); return l
 def run(src, stdin='', files=None, trace=True):
     """Runs one program and returns all that was seen, as JSON"""
-    R.ev = []; R.depth = 0; R.hold = 0; R.out = Out(); R.err = ''; R.errline = 0; R.steps = []; R.shapes = {}; R.cut = False; R.study = None; R.warn = []; R.src = src
+    R.ev = []; R.depth = 0; R.hold = 0; R.out = Out(); R.err = ''; R.errline = 0; R.steps = []; R.shapes = {}; R.cut = False; R.study = None; R.warn = []; R.src = src; R.re = []
+    if 're.' in src: arm_re()
     if 'sklearn' in src: arm()
     if 'torch' in src or 'keras' in src:
         import minitorch
@@ -228,7 +251,7 @@ def run(src, stdin='', files=None, trace=True):
                 except Exception as e: R.warn.append([0, 'Figure', str(e)[:200]])
             plt.close('all')
     seen = set(); W = [w for w in R.warn if not (w[2] in seen or seen.add(w[2]))][:6]
-    res = {'out': R.out.getvalue(), 'err': R.err, 'line': R.errline, 'imgs': imgs, 't': R.t, 'steps': R.steps, 'cut': R.cut, 'shapes': {k: [[a, b] for a, b in v.items()][:3] for k, v in R.shapes.items()}, 'warn': W}
+    res = {'out': R.out.getvalue(), 'err': R.err, 'line': R.errline, 'imgs': imgs, 't': R.t, 'steps': R.steps, 'cut': R.cut, 'shapes': {k: [[a, b] for a, b in v.items()][:3] for k, v in R.shapes.items()}, 'warn': W, 're': R.re}
     R.hold = 1
     try:
         if 'numpy' in sys.modules: import look; res.update(look.report(R))
