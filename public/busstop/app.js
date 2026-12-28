@@ -34,7 +34,7 @@ function diag() { const d = []; if (fatal?.line) { const l = ed.state.doc.line(M
 const ready = () => { if (timer) build(); if (fatal) { goLine(fatal.line); if (phone.matches) go('code'); toast(`Line ${fatal.line}: ${fatal.message}`); return false; } return !!pc; };
 function reset() { if (!ready()) return; hush(); micro = null; asking = null; pc.reset(keys); last = null; lastLog = 0; closeWhy(); checks(); resetVals(); refresh(); }
 function step(quiet) {
-  if (!ready()) return; if (micro) { nextTrip(); return; } if (asking) { $('#ask input')?.focus(); return; } if (pc.err) { toast('The program stopped here. Press Step back or Reset.'); return; } if (pc.done) { toast('The program has ended. Press Reset to run it again.'); return; } if (phone.matches && view === 'code' && !moved) { moved = true; go('map'); }
+  if (!ready()) return; if (micro) { nextTrip(); return; } if (asking) { $('#ask input')?.focus(); return; } if (pc.err) { toast('The program stopped here. Press Step back or Reset.'); return; } if (pc.done) { toast('The program has ended. Press Reset, then Step, to see every instruction at work.'); return; } if (phone.matches && view === 'code' && !moved) { moved = true; go('map'); }
   if (guess.checked && quiet !== true && ask()) return; after(doStep());
 }
 const portAt = a => a >= v51.SF && !(a - v51.SF & 0x4f);
