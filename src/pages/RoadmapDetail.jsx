@@ -16,7 +16,7 @@ export default function RoadmapDetail() {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#ffc933' : '#1746a2';
+  const ac = isDark ? '#8ab4ff' : '#2459b8';
   
   const bgPrimary = 'var(--bg-primary)';
   const bgSecondary = 'var(--bg-secondary)';

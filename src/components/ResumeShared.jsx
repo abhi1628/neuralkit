@@ -27,7 +27,7 @@ export function useTk() {
     card: 'var(--bg-secondary)',
     input: 'var(--bg-secondary)',
     inputLine: 'var(--border-strong)',
-    ac: d ? '#ffc933' : '#1746a2',
+    ac: d ? '#8ab4ff' : '#2459b8',
     acSoft: d ? 'rgba(130,170,255,0.14)' : 'rgba(27,79,160,0.08)',
     acLine: d ? 'rgba(130,170,255,0.4)' : 'rgba(27,79,160,0.35)',
     grad: 'var(--shelf)',

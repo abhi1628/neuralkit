@@ -8,7 +8,7 @@ export default function SiteStats() {
   
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#ffc933' : '#1746a2';
+  const ac = isDark ? '#8ab4ff' : '#2459b8';
 
   // The key is typed by the owner and kept only for this browser tab. It must never be written in this file:
   // everything here is sent to every visitor.
@@ -95,7 +95,7 @@ export default function SiteStats() {
                   <div style={{ 
                     width: '100%', 
                     height: `${(day.runs / maxTrend) * 60}px`,
-                    background: '#ffc933',
+                    background: '#8ab4ff',
                     borderRadius: '0 0 3px 3px',
                     minHeight: day.runs > 0 ? '2px' : '0'
                   }}></div>
@@ -116,7 +116,7 @@ export default function SiteStats() {
               <span style={{ width: '10px', height: '10px', background: ac, borderRadius: '2px' }}></span> Views
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ width: '10px', height: '10px', background: '#ffc933', borderRadius: '2px' }}></span> Runs
+              <span style={{ width: '10px', height: '10px', background: '#8ab4ff', borderRadius: '2px' }}></span> Runs
             </span>
           </div>
         </div>
@@ -137,12 +137,12 @@ export default function SiteStats() {
 
         {/* Model Run Invocations */}
         <div style={{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)', padding: '16px', borderRadius: '12px', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.08)' }}>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.65rem', color: '#ffc933', marginBottom: '10px' }}>MODEL RUN INVOCATIONS</div>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.65rem', color: '#8ab4ff', marginBottom: '10px' }}>MODEL RUN INVOCATIONS</div>
           {Object.entries(metrics.runs || {}).length === 0 ? <span style={{ fontSize: '0.8rem', color: 'gray' }}>No execution logs transmitted.</span> : 
             Object.entries(metrics.runs).map(([key, val]) => (
               <div key={key} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', padding: '4px 0' }}>
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '0.75rem' }}>{key}</span>
-                <span style={{ fontWeight: 700, color: '#ffc933' }}>{val} calls</span>
+                <span style={{ fontWeight: 700, color: '#8ab4ff' }}>{val} calls</span>
               </div>
             ))}
         </div>

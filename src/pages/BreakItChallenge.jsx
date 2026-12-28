@@ -28,7 +28,7 @@ export default function BreakItChallenge({ theme }) {
   const { slug } = useParams();
   const navigate = useNavigate();
   const isDark = theme === "dark";
-  const ac = isDark ? "#ffc933" : "#1746a2";
+  const ac = isDark ? "#8ab4ff" : "#2459b8";
 
   const [hintIndex, setHintIndex] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
@@ -118,7 +118,7 @@ export default function BreakItChallenge({ theme }) {
               </button>
             </div>
           </div>
-          <pre tabIndex={0} style={{ background: "#0f1833", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
+          <pre tabIndex={0} style={{ background: "#1e293b", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
             <code>{challenge.brokenCode}</code>
           </pre>
         </div>
@@ -167,7 +167,7 @@ export default function BreakItChallenge({ theme }) {
             <div style={{ fontFamily: 'inherit', fontSize: "0.82rem", color: "var(--accent)", letterSpacing: 0, textTransform: 'none', marginBottom: "12px" }}>
               The repair
             </div>
-            <pre tabIndex={0} style={{ background: "#0f1833", border: "1px solid rgba(130,170,255,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left", marginBottom: "20px" }}>
+            <pre tabIndex={0} style={{ background: "#1e293b", border: "1px solid rgba(130,170,255,0.2)", borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.9rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left", marginBottom: "20px" }}>
               <code>{challenge.solution}</code>
             </pre>
             
