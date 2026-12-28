@@ -46,6 +46,7 @@ const errors = () => import('./pages/ErrorDoctor');
 export const ErrorHub        = lazyPage(errors, (m) => m.ErrorHub);
 export const ErrorPage       = lazyPage(errors, (m) => m.ErrorPage);
 export const VirtualLabs     = lazyPage(() => import('./pages/VirtualLabs'));
+export const SubjectLab      = lazyPage(() => import('./pages/SubjectLab'));
 export const LabPrograms     = lazyPage(() => import('./pages/LabPrograms'));
 
 // ── Heavy tools (homepage panels + tool pages) ────────────────
@@ -83,6 +84,7 @@ export function preloadForPath(pathname) {
   else if (p.startsWith('/tools/')) jobs.push(ToolDetailView.preload());
   else if (p === '/playground') jobs.push(CodePlayground.preload());
   else if (p === '/virtual-labs') jobs.push(VirtualLabs.preload());
+  else if (p.startsWith('/virtual-labs/')) jobs.push(SubjectLab.preload());
   else if (p === '/lab-programs' || p.startsWith('/lab-programs/')) jobs.push(LabPrograms.preload());
   else if (p === '/drive-day') jobs.push(DriveDay.preload());
   else if (p.startsWith('/drive-day/')) jobs.push(DriveTopic.preload());
