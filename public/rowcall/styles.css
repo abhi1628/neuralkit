@@ -71,3 +71,6 @@ figure text{font:16px Anek,Arial;fill:var(--ink)}figure .bx{fill:#fff;stroke:var
 
 @media(max-width:900px){#runbar button{white-space:nowrap;padding-left:12px;padding-right:12px}#runbar #check{flex:1.5}#dbbar select{max-width:148px}#dbbar{gap:2px 6px}}
 #use{flex:none;padding:3px 12px 4px;border-top:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent);color:var(--soft);font-size:13.5px;line-height:1.35;text-align:center}@media(max-width:900px){body[data-page=sql] #use{display:none}}@media print{#use{display:none}}
+.says{border-left:6px solid #14513b;background:#e8f1ec;color:#12241c;padding:8px 14px 9px;margin:0 0 14px;max-width:82ch}.says h2{font-size:17px;margin:0 0 2px}.says p{margin:0;line-height:1.45}
+.hints{margin:6px 0 4px;padding-left:24px;max-width:100ch}.hints li{padding:3px 0}.hints pre,#job .hints pre{background:#fff;margin:5px 0 2px}.fin h2{font-size:21px;margin:0 0 6px}.fin h3{margin:16px 0 4px}.fin p{max-width:76ch}.sq{background:#fff;border-left:4px solid #14513b;padding:9px 13px;overflow:auto}.sq .df{background:#ffe38a;box-shadow:0 0 0 2px #ffe38a}.says2{max-width:84ch;padding-left:20px}.says2 li{margin:5px 0}.samp{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:start}
+.hints pre,.sq{white-space:pre-wrap;overflow-wrap:anywhere}

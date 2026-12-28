@@ -1320,7 +1320,13 @@ export const labs = [
      "Rows, rows where x is not NULL, and different values of x."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Which join keeps a department even if no student belongs to it? And what is counted then?",
+    "LEFT JOIN from department to student. count(column) doesn't count NULL, count(*) does."
+   ],
+   "shape": "SELECT …, count(…)\nFROM …\nLEFT JOIN … ON … = …\nGROUP BY …;",
+   "ex": "LEFT JOIN keeps each department. An empty one gets a single row with NULL as roll. count(s.roll) leaves out NULL and gives 0."
   },
   "out": {
    "cols": [
@@ -1490,7 +1496,13 @@ export const labs = [
      "How do you notice such a mistake?",
      "Compare the total with a simple sum over one table. If it is larger, rows were doubled by a join."
     ]
-   ]
+   ],
+   "hints": [
+    "An order with 3 items and 2 payments makes 6 rows when joined. What do the sums do then?",
+    "Add up items and payments separately, one row for each order. Join the two finished sums."
+   ],
+   "shape": "SELECT …\nFROM (SELECT …, sum(… * …) FROM … GROUP BY …) …\nJOIN (SELECT …, sum(…) FROM … GROUP BY …) … ON … = …;",
+   "ex": "Both inner queries give exactly one row for each order. When they are joined, nothing is repeated, so no amount counts twice."
   },
   "out": {
    "cols": [
@@ -1641,7 +1653,13 @@ export const labs = [
      "max(sal) OVER (PARTITION BY deptno) next to each row, then compare outside."
     ]
    ],
-   "now": false
+   "now": false,
+   "hints": [
+    "For one employee you would ask: is this the highest salary among the people of the same department?",
+    "Write that question as an inner query with max(sal). It has to use the department of the outer row, so give the table two names."
+   ],
+   "shape": "SELECT …\nFROM …\nWHERE … = (SELECT max(…) FROM … WHERE … = …);",
+   "ex": "For each employee e, the inner query finds the maximum among the rows x with the same deptno. Whoever earns exactly that stays. Two people with the same maximum both stay."
   },
   "out": {
    "cols": [
@@ -1735,7 +1753,13 @@ export const labs = [
      "No. One true comparison is enough for IN. An unknown one next to it does no harm."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Collect the numbers of all managers. Who is not on this list? Then ask what a NULL on the list does.",
+    "The boss at the top has mgr NULL. NOT IN never says yes if the list holds a NULL, so take it out first."
+   ],
+   "shape": "SELECT …\nFROM …\nWHERE … NOT IN (SELECT … FROM … WHERE … IS NOT NULL);",
+   "ex": "The inner query lists everybody who is a manager, without NULL. NOT IN then keeps the employees who are not on the list."
   },
   "out": {
    "cols": [
@@ -1833,7 +1857,13 @@ export const labs = [
      "Division."
     ]
    ],
-   "now": false
+   "now": false,
+   "hints": [
+    "Turn the sentence round: there is no course of department 1 that this student has not taken.",
+    "Two times NOT EXISTS, one inside the other: no course for which there is no enrolment."
+   ],
+   "shape": "SELECT …\nFROM …\nWHERE NOT EXISTS (SELECT … FROM … WHERE … = … AND NOT EXISTS (SELECT … FROM … WHERE … = … AND … = …));",
+   "ex": "For each student, the middle query looks for a course of department 1 without an enrolment of this student. If there is no such course, the student has taken all. No number is written into the query, so it stays right when a course is added."
   },
   "out": {
    "cols": [
@@ -1883,7 +1913,13 @@ export const labs = [
      "After two equal values rank leaves out a number, so there may be no row with rank 3."
     ]
    ],
-   "now": false
+   "now": false,
+   "hints": [
+    "First make a list in which each salary stands only once, with the highest on top.",
+    "DISTINCT removes the repeats. After sorting, OFFSET jumps over lines and LIMIT says how many you want."
+   ],
+   "shape": "SELECT DISTINCT …\nFROM …\nORDER BY … DESC\nLIMIT … OFFSET …;",
+   "ex": "DISTINCT leaves each salary once, ORDER BY sal DESC puts the highest first, OFFSET 2 jumps over two and LIMIT 1 takes the next: the third."
   },
   "out": {
    "cols": [
@@ -1950,7 +1986,13 @@ export const labs = [
      "What stops the recursion?",
      "A round that finds no new row. If the data has a circle, it never stops, so count the levels or remember the way."
     ]
-   ]
+   ],
+   "hints": [
+    "First the people directly under Joseph, then the people under them, and so on until nobody is left.",
+    "WITH RECURSIVE: the first part finds the people whose mgr is Joseph, the second joins emp to those already found."
+   ],
+   "shape": "WITH RECURSIVE …(…) AS (SELECT … FROM … WHERE … = (SELECT … FROM … WHERE … = …) UNION SELECT … FROM … JOIN … ON … = …) SELECT …\nFROM …;",
+   "ex": "The first SELECT finds the direct reports. The second one adds, round by round, everybody whose manager is already in t. It stops when a round finds nobody new."
   },
   "out": {
    "cols": [
@@ -2112,7 +2154,13 @@ export const labs = [
      "row_number: 1, 2, 3, 4. rank: 1, 2, 2, 4. dense_rank: 1, 2, 2, 3."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Each row must stay, and gets a number that depends on the order of the salaries.",
+    "Three functions give numbers: row_number, dense_rank and rank. Only one of them gives 1, 2, 2, 4."
+   ],
+   "shape": "SELECT …, rank() OVER (ORDER BY … DESC)\nFROM …;",
+   "ex": "rank gives equal salaries the same place and then jumps. row_number would give 1, 2, 3, 4, and dense_rank 1, 2, 2, 3."
   },
   "out": {
    "cols": [
@@ -2253,7 +2301,13 @@ export const labs = [
      "Both get the same total, because the default window includes all rows of the same day. Add entry_id."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Every row stays, and gets the sum of all rows up to itself.",
+    "sum(amount) OVER (ORDER BY …) adds up as it goes. If two entries have the same date, entry_id decides."
+   ],
+   "shape": "SELECT …, sum(…) OVER (ORDER BY …)\nFROM …\nWHERE … = …;",
+   "ex": "With ORDER BY in the window, sum takes all rows from the first to the present one. entry_id makes the order clear when two entries have the same date."
   },
   "out": {
    "cols": [
@@ -2555,7 +2609,13 @@ export const labs = [
      "And if the table has no key at all?",
      "Oracle and SQLite have rowid, PostgreSQL has ctid. Or copy the different rows into a new table."
     ]
-   ]
+   ],
+   "hints": [
+    "Decide which row of each pair may stay. All the others go.",
+    "SQLite gives each row a hidden number, rowid. The smallest rowid of each (name, city) stays."
+   ],
+   "shape": "DELETE\nFROM …\nWHERE … NOT IN (SELECT min(…) FROM … GROUP BY …);",
+   "ex": "The inner query finds one rowid for each different pair, the smallest. DELETE removes every row whose rowid is not in that list."
   },
   "answer": "DELETE\nFROM list\nWHERE rowid NOT IN (SELECT min(rowid) FROM list GROUP BY name, city);"
  },
@@ -3268,7 +3328,13 @@ export const labs = [
      "How does it look without CONNECT BY?",
      "WITH RECURSIVE: first the row without a manager with level 1, then everybody whose manager is already found, with level + 1."
     ]
-   ]
+   ],
+   "hints": [
+    "Where does the tree begin, and how do you get from one person to the people below?",
+    "START WITH mgr IS NULL is the top. CONNECT BY PRIOR empno = mgr goes one step down. LEVEL is the depth."
+   ],
+   "shape": "CREATE VIEW … AS SELECT LEVEL, …\nFROM … START WITH … IS NULL CONNECT BY PRIOR … = …;",
+   "ex": "START WITH takes the person without a manager as level 1. CONNECT BY PRIOR empno = mgr finds the people whose mgr is the empno of the row above. LEVEL counts the steps."
   },
   "answer": "CREATE VIEW tree AS SELECT LEVEL AS lv, ename\nFROM emp START WITH mgr IS NULL CONNECT BY PRIOR empno = mgr;"
  },
@@ -3499,7 +3565,13 @@ export const labs = [
      "ON decides who is a partner. WHERE runs afterwards and can drop the rows that LEFT JOIN has kept."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Look at what WHERE does with the rows that LEFT JOIN has filled with NULL.",
+    "A condition on the right table belongs into ON. There it only decides who is a partner."
+   ],
+   "shape": "SELECT …\nFROM …\nLEFT JOIN … ON … = … AND … = …;",
+   "ex": "In ON the condition says: only the marks of CS301 are partners. Students without them stay, with NULL. In WHERE it would remove those rows again."
   },
   "out": {
    "cols": [
@@ -3933,7 +4005,13 @@ export const labs = [
      "An aggregate without GROUP BY always gives exactly one row."
     ]
    ],
-   "now": false
+   "now": false,
+   "hints": [
+    "The second highest salary is the highest one among those that are below the very highest.",
+    "You need max(sal) twice: once inside brackets to find the top, and once outside for what lies below it."
+   ],
+   "shape": "SELECT max(…)\nFROM …\nWHERE … < (SELECT max(…)\n  FROM …);",
+   "ex": "The inner query finds the highest salary. The outer one takes the maximum of everything smaller. max of no rows is NULL, so the case \"there is no second one\" is right too."
   },
   "out": {
    "cols": [
@@ -3974,7 +4052,13 @@ export const labs = [
      "When exactly three rows are wanted, for example three winners. Then a second sort column must decide."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "You need a place number that starts again in each department. Equal salaries must get the same number.",
+    "dense_rank() with PARTITION BY deptno gives that number. It can't be tested in the same WHERE, so put the query into brackets first."
+   ],
+   "shape": "SELECT …\nFROM (SELECT …, dense_rank() OVER (PARTITION BY … ORDER BY … DESC)\n  FROM …\n  WHERE … IS NOT NULL)\nWHERE … <= …;",
+   "ex": "dense_rank numbers the different salaries of each department: 1, 2, 3, without gaps. The outer query keeps the numbers up to 3. Everybody with the same salary has the same number, so nobody is lost."
   },
   "out": {
    "cols": [
@@ -4054,7 +4138,13 @@ export const labs = [
      "boss is NULL, so there is no partner and the row is dropped. That is right here."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Employee and manager stand in the same table. Imagine that you have two copies of it.",
+    "Join staff e with staff m so that m is the boss of e. Then compare the two salaries."
+   ],
+   "shape": "SELECT …\nFROM …\nJOIN … ON … = …\nWHERE … > …;",
+   "ex": "e is the employee, m the manager. The condition m.id = e.boss finds the manager of each employee, and WHERE keeps the rows in which the employee earns more."
   },
   "out": {
    "cols": [
@@ -4098,7 +4188,13 @@ export const labs = [
      "Usually the window function. It goes through the table once. The correlated subquery may run for every row, unless the optimizer turns it into a join."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Each person must be compared with a different number: the average of the own department.",
+    "avg(sal) OVER (PARTITION BY deptno) writes this average beside each person. Compare it one level further out."
+   ],
+   "shape": "SELECT …\nFROM (SELECT …, avg(…) OVER (PARTITION BY …)\n  FROM …\n  WHERE … IS NOT NULL)\nWHERE … > …;",
+   "ex": "The window function puts the average of the department into each row and removes no row. Outside the brackets, WHERE compares the salary with it."
   },
   "out": {
    "cols": [
@@ -4165,7 +4261,13 @@ export const labs = [
      "One very high salary moves the average, but not the median."
     ]
    ],
-   "now": false
+   "now": false,
+   "hints": [
+    "Sort all salaries and give each a number. Which numbers are in the middle if there are n people?",
+    "With whole number division, (n + 1) / 2 and (n + 2) / 2 are the two middle places. If n is odd, both are the same."
+   ],
+   "shape": "SELECT avg(…)\nFROM (SELECT …, row_number() OVER (ORDER BY …), count(*) OVER ()\n  FROM …\n  WHERE … IS NOT NULL)\nWHERE … IN ((… + …) / …, (… + …) / …);",
+   "ex": "row_number gives the places and count(*) OVER () writes the number of people beside each. For 13 people both formulas give 7, for 14 people they give 7 and 8. avg of these rows is the median."
   },
   "out": {
    "cols": [
@@ -4206,7 +4308,13 @@ export const labs = [
      "The inner sum belongs to GROUP BY. The outer one is a window function that runs over the finished groups."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "For each department you need two sums: its own, and the sum over all departments.",
+    "sum(sal) is the sum of the group. sum(sum(sal)) OVER () adds these up again. Multiply by 100.0 before you divide."
+   ],
+   "shape": "SELECT …, round(… * sum(…) / sum(sum(…)) OVER (), …)\nFROM …\nWHERE … IS NOT NULL\nGROUP BY …;",
+   "ex": "GROUP BY makes one row for each department with its sum. The window without a PARTITION adds all these sums, which gives the total. 100.0 with a point makes the division exact."
   },
   "out": {
    "cols": [
@@ -4257,7 +4365,13 @@ export const labs = [
      "A unique index on lower(email). SQLite, PostgreSQL and Oracle can index an expression."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Put equal addresses into one group and look at how big the group is.",
+    "Group by the address in small letters. A condition on a group stands in HAVING, not in WHERE."
+   ],
+   "shape": "SELECT lower(…)\nFROM …\nGROUP BY lower(…)\nHAVING count(*) > …;",
+   "ex": "lower makes Asha@x.in and asha@x.in equal, so they land in one group. HAVING count(*) > 1 keeps the groups with more than one row."
   },
   "out": {
    "cols": [
@@ -4301,7 +4415,13 @@ export const labs = [
      "SELECT DISTINCT ON (user_id) … ORDER BY user_id, day DESC, buy_id DESC."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Sort the purchases of each user with the newest on top, and take only the first one.",
+    "row_number() with PARTITION BY user_id. In its ORDER BY, the day comes first, and buy_id decides if two days are equal."
+   ],
+   "shape": "SELECT …\nFROM (SELECT …, row_number() OVER (PARTITION BY … ORDER BY … DESC, … DESC)\n  FROM …)\nWHERE … = …;",
+   "ex": "Each user gets an own numbering, from the newest purchase to the oldest. Number 1 is the last purchase. Because buy_id decides ties, there is always exactly one number 1."
   },
   "out": {
    "cols": [
@@ -4359,7 +4479,13 @@ export const labs = [
      "All new values are calculated from the old rows. The order of the rows plays no role."
     ]
    ],
-   "now": false
+   "now": false,
+   "hints": [
+    "With two statements the second one can't see what the first one has changed. Both decisions must be made at once.",
+    "SET plan = CASE … END decides for each row by its old value."
+   ],
+   "shape": "UPDATE … SET … = CASE … WHEN … THEN … WHEN … THEN … ELSE … END;",
+   "ex": "CASE looks at the old value of each row: free becomes paid, paid becomes free, everything else stays. All rows are changed in one go, so nothing is changed twice."
   },
   "check": [
    [
@@ -4393,7 +4519,13 @@ export const labs = [
      "With lead(no): a gap goes from no + 1 to the next number - 1, wherever the next one is larger than no + 1."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Make a list of all numbers that should be there, and take away those that are there.",
+    "WITH RECURSIVE can count from min(no) to max(no). After that, NOT IN keeps the numbers without a partner."
+   ],
+   "shape": "WITH RECURSIVE …(…) AS (SELECT min(…)\n  FROM …\n  UNION ALL SELECT … + …\n  FROM …\n  WHERE … < (SELECT max(…) FROM …)) SELECT …\nFROM …\nWHERE … NOT IN (SELECT …\n  FROM …);",
+   "ex": "The recursive part begins with the smallest number and adds 1 until the largest is reached. The last query keeps each number that is not in ticket_no."
   },
   "out": {
    "cols": [
@@ -4438,7 +4570,13 @@ export const labs = [
      "Nobody writes ten lags. Then use the island trick: id minus row_number inside each num is constant within a run."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Look at one row together with the two rows before it.",
+    "lag(num, 1) and lag(num, 2) fetch the earlier values into the same row. All three must be equal."
+   ],
+   "shape": "SELECT DISTINCT …\nFROM (SELECT …, lag(…) OVER (ORDER BY …), lag(…) OVER (ORDER BY …)\n  FROM …)\nWHERE … = … AND … = …;",
+   "ex": "lag puts the value of the row before and of the row two before beside each num. If all three are equal, the number stands three times in a row. DISTINCT shows it once, even in a longer row."
   },
   "out": {
    "cols": [
@@ -4479,7 +4617,13 @@ export const labs = [
      "Then the numbers are not enough. Store the row of the seat, and compare only inside a row."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "A free seat counts if at least one neighbour is free as well. You only have to know whether there is one.",
+    "EXISTS asks \"is there one?\". Neighbours have seat numbers that differ by 1: abs(…) = 1."
+   ],
+   "shape": "SELECT …\nFROM …\nWHERE … = … AND EXISTS (SELECT …\n  FROM …\n  WHERE … = … AND abs(… - …) = …);",
+   "ex": "For each free seat s, EXISTS looks for a free seat x beside it. It only answers yes or no, so a seat with two free neighbours still appears once."
   },
   "out": {
    "cols": [
@@ -4534,7 +4678,13 @@ export const labs = [
      "Take the different days first, with SELECT DISTINCT user_id, day."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "On days in a row, the date and a running number grow together. What happens to their difference?",
+    "Date minus row_number() stays the same as long as no day is missing. Group by it, count, and take the maximum for each user."
+   ],
+   "shape": "SELECT …, max(…)\nFROM (SELECT …, count(*)\n  FROM (SELECT …, julianday(…) - row_number() OVER (PARTITION BY … ORDER BY …)\n    FROM …)\n  GROUP BY …)\nGROUP BY …;",
+   "ex": "julianday(day) minus the running number is one fixed value for each streak, and changes after a gap. The middle query counts the days of each streak, and the outer one takes the longest for each user."
   },
   "out": {
    "cols": [
@@ -4589,7 +4739,13 @@ export const labs = [
      "Gaps and islands. The series are the islands."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Find a value that is the same for all days of one streak and different for the next.",
+    "julianday(day) - row_number() is such a value. Then min(day) and max(day) of each group are the ends."
+   ],
+   "shape": "SELECT …, min(…), max(…)\nFROM (SELECT …, julianday(…) - row_number() OVER (PARTITION BY … ORDER BY …)\n  FROM …)\nGROUP BY …;",
+   "ex": "The inner query gives each day the mark g. All days of one streak share it, because date and number both grow by 1. For each user and g, the smallest and the largest day are start and end."
   },
   "out": {
    "cols": [
@@ -4657,7 +4813,13 @@ export const labs = [
      "Fetch the previous day too, and check that it is date(day, '-1 day')."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Put each day beside the day that really lies one day before, not beside the row before.",
+    "Join temp with itself. The condition uses date(a.day, '-1 day')."
+   ],
+   "shape": "SELECT …\nFROM …\nJOIN … ON … = date(…)\nWHERE … > …;",
+   "ex": "a is the day in question, b the calendar day before it. If that day is missing, there is no partner and the row falls out. WHERE keeps the warmer days."
   },
   "out": {
    "cols": [
@@ -4699,7 +4861,13 @@ export const labs = [
      "A running sum of the new marks: sum(new) OVER (PARTITION BY user_id ORDER BY at)."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Mark each click with 1 if it begins a visit and with 0 if not. Then add the marks up.",
+    "lag(at) fetches the click before. strftime('%s', …) turns a time into seconds, and 30 minutes are 1800."
+   ],
+   "shape": "SELECT …, sum(…)\nFROM (SELECT …, CASE WHEN strftime(…) - strftime(…, lag(…) OVER (PARTITION BY … ORDER BY …)) <= … THEN … ELSE … END\n  FROM …)\nGROUP BY …;",
+   "ex": "CASE gives 0 only if the click before was at most 1800 seconds ago. In all other cases, also for the first click where lag is NULL, ELSE gives 1. The sum of the ones is the number of visits."
   },
   "out": {
    "cols": [
@@ -4751,7 +4919,13 @@ export const labs = [
      "NOT EXISTS. It says what is meant, and NULL does no harm."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Lay the orders beside the customers and keep the customers without an order too. How can you recognise them?",
+    "LEFT JOIN fills missing orders with NULL. Test a column of orders that is otherwise never NULL."
+   ],
+   "shape": "SELECT …\nFROM …\nLEFT JOIN … ON … = …\nWHERE … IS NULL;",
+   "ex": "LEFT JOIN keeps every customer. Whoever has no order gets NULL in all columns of orders. WHERE o.order_id IS NULL keeps exactly those."
   },
   "out": {
    "cols": [
@@ -4792,7 +4966,13 @@ export const labs = [
      "Two managers can have the same name. Their people would be counted together."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Bring each employee together with the manager, then count for each manager.",
+    "Join emp with itself, group by the manager, and test the number with HAVING. \"At least three\" is >= 3."
+   ],
+   "shape": "SELECT …\nFROM …\nJOIN … ON … = …\nGROUP BY …\nHAVING count(*) >= …;",
+   "ex": "m is the manager, e a person who reports to m. Each group holds the direct reports of one manager, and HAVING keeps the groups with three or more. empno is in GROUP BY because two managers can have the same name."
   },
   "out": {
    "cols": [
@@ -4838,7 +5018,13 @@ export const labs = [
      "With NOT EXISTS for this product, or with HAVING sum(p.name = …) = 0 without the WHERE."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "No single row holds both products. Look at all rows of one customer together.",
+    "Keep only the two products, group by customer, and count the different product names."
+   ],
+   "shape": "SELECT …\nFROM …\nJOIN … ON … = …\nJOIN … ON … = …\nJOIN … ON … = …\nWHERE … IN (…)\nGROUP BY …\nHAVING count(DISTINCT …) = …;",
+   "ex": "WHERE leaves the rows with one of the two products. For each customer, count(DISTINCT p.name) says how many different ones were bought. 2 means both. DISTINCT matters if somebody bought two notebooks."
   },
   "out": {
    "cols": [
@@ -4882,7 +5068,13 @@ export const labs = [
      "Only if no CHECK (a <> b) forbids it. The condition a < b leaves such rows out."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "For the row \"1 follows 2\" you look for the row \"2 follows 1\".",
+    "Join follows with itself with the columns crossed. x.a < x.b keeps one of the two orders."
+   ],
+   "shape": "SELECT …\nFROM …\nJOIN … ON … = … AND … = …\nWHERE … < …;",
+   "ex": "The join finds for each row (a, b) the row (b, a). Both rows find each other, so every pair would appear twice. x.a < x.b keeps the one with the smaller number first."
   },
   "out": {
    "cols": [
@@ -4927,7 +5119,13 @@ export const labs = [
      "SQL needs fixed columns. Then the program builds the query, or the table is turned in the report."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "You want one row for each product. The quarter decides into which column an amount goes.",
+    "sum(CASE WHEN quarter = 1 THEN amount ELSE 0 END) is the first column. The others are made the same way."
+   ],
+   "shape": "SELECT …, sum(CASE WHEN … = … THEN … ELSE … END), sum(CASE WHEN … = … THEN … ELSE … END), sum(CASE WHEN … = … THEN … ELSE … END), sum(CASE WHEN … = … THEN … ELSE … END)\nFROM …\nGROUP BY …;",
+   "ex": "Each CASE lets only the amounts of one quarter through and turns the others into 0. GROUP BY product brings the rows together, and sum gives the four numbers in one line."
   },
   "out": {
    "cols": [
@@ -4990,7 +5188,13 @@ export const labs = [
      "It is missing. If it should stay, start from a list of days."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "The average of ones and zeros is a share. Make cancelled rides 1 and the others 0.",
+    "Join the users to leave out the banned ones, group by day, and use avg(CASE …) with 1.0 so that the result has decimals."
+   ],
+   "shape": "SELECT …, round(avg(CASE WHEN … = … THEN … ELSE … END), …)\nFROM …\nJOIN … ON … = …\nWHERE … = …\nGROUP BY …;",
+   "ex": "The join brings the mark banned to each ride, and WHERE leaves out the banned users. CASE makes 1.0 of a cancelled ride and 0 of the others. Their average for each day is the rate."
   },
   "out": {
    "cols": [
@@ -5039,7 +5243,13 @@ export const labs = [
      "LEFT JOIN from a table of all teams, and coalesce(sum(p), 0)."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "Each game gives points to two teams. Make two rows out of one game.",
+    "One query for team_a, one for team_b, joined with UNION ALL. After that, add up for each team."
+   ],
+   "shape": "SELECT …, sum(…)\nFROM (SELECT …, CASE WHEN … > … THEN … WHEN … = … THEN … ELSE … END\n  FROM …\n  UNION ALL SELECT …, CASE WHEN … > … THEN … WHEN … = … THEN … ELSE … END\n  FROM …)\nGROUP BY …;",
+   "ex": "The first part looks at each game from the side of team_a, the second from the side of team_b. UNION ALL keeps equal rows, so two wins count twice. Outside, sum adds the points of each team."
   },
   "out": {
    "cols": [
@@ -5094,7 +5304,13 @@ export const labs = [
      "Window functions run after GROUP BY and HAVING, so the groups are finished."
     ]
    ],
-   "now": false
+   "now": false,
+   "hints": [
+    "Count the votes of each candidate. Then you need the largest of these numbers.",
+    "Compare count(*) in HAVING with the maximum that an inner query finds over the same counts."
+   ],
+   "shape": "SELECT …\nFROM …\nGROUP BY …\nHAVING count(*) = (SELECT max(…)\n  FROM (SELECT count(*) FROM … GROUP BY …));",
+   "ex": "The innermost query counts the votes of each candidate, and max finds the highest number. HAVING keeps every candidate with exactly that number, so a tie shows all winners."
   },
   "out": {
    "cols": [
@@ -5137,7 +5353,13 @@ export const labs = [
      "It is missing, and lag jumps to an older month. Start from a calendar."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "First you need one row for each month with its sum. Only then can you compare a month with the one before.",
+    "Inside: strftime('%Y-%m', day) and sum. Outside: lag(total). Growth is new minus old, divided by old."
+   ],
+   "shape": "SELECT …, round(… * (… - lag(…) OVER (ORDER BY …)) / lag(…) OVER (ORDER BY …), …)\nFROM (SELECT strftime(…), sum(…)\n  FROM …\n  GROUP BY …);",
+   "ex": "The inner query makes one row for each month. Outside, lag fetches the total of the month before. The first month has none, so the result is NULL there, as asked."
   },
   "out": {
    "cols": [
@@ -5190,7 +5412,13 @@ export const labs = [
      "ROWS counts rows. RANGE looks at values, and takes all rows with an equal value together."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "The average is taken over a small window that moves with each row.",
+    "A window can have exact borders: ROWS BETWEEN 2 PRECEDING AND CURRENT ROW."
+   ],
+   "shape": "SELECT …, avg(…) OVER (ORDER BY … ROWS BETWEEN … PRECEDING AND CURRENT ROW)\nFROM …;",
+   "ex": "ROWS BETWEEN 2 PRECEDING AND CURRENT ROW takes the present row and the two before it. At the beginning there are fewer, and avg uses those that exist."
   },
   "out": {
    "cols": [
@@ -5251,7 +5479,13 @@ export const labs = [
      "Day 1 retention."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "First find the first login day of each user. Then ask for each user: is there a login on the day after?",
+    "min(day) for each user in an inner query. EXISTS gives 1 or 0 in SQLite, and the average of these is the share."
+   ],
+   "shape": "SELECT avg(EXISTS (SELECT … FROM … WHERE … = … AND … = date(…)))\nFROM (SELECT …, min(…)\n  FROM …\n  GROUP BY …) …;",
+   "ex": "f holds one row for each user with the first day. EXISTS looks for a login exactly one day later and gives 1 or 0. avg over all users is the share of those who came back."
   },
   "out": {
    "cols": [
@@ -5294,7 +5528,13 @@ export const labs = [
      "PostgreSQL has EXCLUDE constraints, and newer versions have WITHOUT OVERLAPS in a key."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "When do two bookings not overlap? If one is over before the other begins. Turn this round.",
+    "Join booking with itself: same room, x.id < y.id. Each one must begin before the other ends."
+   ],
+   "shape": "SELECT …\nFROM …\nJOIN … ON … = … AND … < …\nWHERE … < … AND … < …;",
+   "ex": "Two bookings overlap if x begins before y ends and y begins before x ends. The sign < and not <= allows one to begin when the other ends. x.id < y.id shows each pair once."
   },
   "out": {
    "cols": [
@@ -5341,7 +5581,13 @@ export const labs = [
      "The number grows only at a start. So the largest value is reached at one of them."
     ]
    ],
-   "now": false
+   "now": false,
+   "hints": [
+    "Think of a counter at the door: +1 when a booking begins, −1 when it ends. When is it highest?",
+    "Make one list of all starts with 1 and all ends with −1 (UNION ALL). Add up in order of time, ends before starts."
+   ],
+   "shape": "SELECT coalesce(max(…), …)\nFROM (SELECT sum(…) OVER (ORDER BY … ROWS UNBOUNDED PRECEDING)\n  FROM (SELECT … FROM … UNION ALL SELECT …, -… FROM …));",
+   "ex": "The innermost query makes two events of each booking: +1 and −1. The running sum in order of time says how many run at that moment. ORDER BY at, d puts −1 before 1 at the same time. The largest value is the peak."
   },
   "out": {
    "cols": [
@@ -5382,7 +5628,13 @@ export const labs = [
      "If any two purchases are close, the ones between them are even closer."
     ]
    ],
-   "now": true
+   "now": true,
+   "hints": [
+    "For each purchase, look for another purchase of the same user that is at most 7 days later.",
+    "Join buy with itself on user_id, with a different buy_id. julianday gives days that you can subtract."
+   ],
+   "shape": "SELECT DISTINCT …\nFROM …\nJOIN … ON … = … AND … <> … AND julianday(…) - julianday(…) BETWEEN … AND …;",
+   "ex": "a is the earlier purchase and b the other one. The condition asks for the same user, another purchase, and 0 to 7 days between them. DISTINCT shows each user once."
   },
   "out": {
    "cols": [

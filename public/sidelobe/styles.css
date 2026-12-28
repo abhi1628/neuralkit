@@ -73,3 +73,4 @@ sub{font-size:.72em;line-height:0}
 @media(max-width:1180px){.two2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){#sky{height:38vh}.ak{grid-template-columns:minmax(0,1fr) 76px 32px}.ak label{grid-column:1/-1;margin-top:4px}.polar{max-height:44vh}.say{min-height:0}}
 .room .an{fill:none;stroke:#e6e2f7;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.room .an2{fill:none;stroke:#ffb86b;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.room .pcb{fill:#1f6b52}.room .pcbl{fill:none;stroke:#3fae87;stroke-width:6}.room .cop2{fill:none;stroke:#f0a46b;stroke-width:9;stroke-linejoin:round}.room .cop3{fill:none;stroke:#f0a46b;stroke-width:5;stroke-linejoin:round}.room .cop4{fill:none;stroke:#f0a46b;stroke-width:7}
+.says{border-left:6px solid #6b46c1;background:#f1ecff;color:#1d1530;padding:8px 14px 9px;margin:0 0 12px;max-width:82ch}.says h2{font-size:17px;margin:0 0 2px}.says p{margin:0;line-height:1.45}
