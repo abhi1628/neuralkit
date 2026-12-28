@@ -58,9 +58,9 @@ TypeScript with custom input, compare against expected output, and share code by
 example from Error Doctor. The Playground uses no AI.
 Python also has a step-by-step visualizer and a **Viva** tab, which asks questions about the code you have just written.
 
-### 2. Virtual labs (10)
+### 2. Virtual labs (13)
 
-Each lab explains *why* something happened, can hide a fault for you to find, and works offline after the first visit.
+Each lab explains *why* something happened, can hide a fault for you to find, and opens without internet after the first visit. Four labs have big parts that are loaded only when they are used: PostgreSQL in RowCall, the Solidity compiler in ChainStitch, the BPMN editor and the real log in CaseTrail, and Python in LossCurve. The button **Save for offline** at the foot of these labs, and on their About page, saves them in advance.
 
 | Lab | What it does | Inside |
 |---|---|---|
@@ -90,7 +90,7 @@ PatchCord is not made or supported by Cisco Systems. Cisco and IOS are trademark
 48 programs with aim, code, sample input and real output: C (13), C++ (12), Java (11) and Python (12).
 39 more pages list the complete code of the Verilog, VHDL, 8086, 8085 and 8051 programs, the network configurations and the SQL queries with their results, topic by topic. Four more show finished software projects from SRS to test report.
 
-**169 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
+**451 calculators with steps**, each on its own page: [computer networks](https://zeroapi.in/patchcord/solve/) (35),
 [computer organization](https://zeroapi.in/busstop/solve/) (17), [signals, control, machines and K-map](https://zeroapi.in/probetip/solve/) (56), [process mining](https://zeroapi.in/casetrail/solve/) (12), [databases](https://zeroapi.in/rowcall/solve/) (24), [operating systems](https://zeroapi.in/lockstep/solve/) (46), [blockchain and cryptography](https://zeroapi.in/chainstitch/solve/) (44), [compiler design](https://zeroapi.in/parsetree/solve/) (53), [machine learning, deep learning and NLP](https://zeroapi.in/losscurve/solve/) (48), [data structures and algorithms](https://zeroapi.in/bigoak/solve/) (48), [theory of computation](https://zeroapi.in/tapehead/solve/) (43), and [software engineering](https://zeroapi.in/pullthread/solve/) (25).
 
 ### 4. Articles ([/learn](https://zeroapi.in/learn))
