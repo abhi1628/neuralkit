@@ -24,7 +24,7 @@ export const TILES = [
 {"k":"practise","u":"/lab-programs/cpp","t":"C++ lab programs","w":"C++","q":"Classes, files, templates, with output","s":["programming"]},
 {"k":"practise","u":"/lab-programs/java","t":"Java lab programs","w":"Java","q":"Threads, files, collections, with output","s":["programming"]},
 {"k":"practise","u":"/lab-programs/python","t":"Python lab programs","w":"Python","q":"Run each one and change it","s":["programming","data"]},
-{"k":"practise","u":"/drive-day","t":"Drive Day","w":"60 seconds","x":"campus placement preparation prepare aptitude mock drive","q":"A campus test: aptitude, then coding","s":["placement","programming"]},
+{"k":"practise","u":"/drive-day","t":"Drive Day","w":"60 seconds","x":"campus placement preparation prepare aptitude mock drive technical interview core cs questions mcq pseudocode find the bug dsa dbms sql os networks oop software engineering","q":"A campus test: aptitude, technical and coding","s":["placement","programming"]},
 {"k":"practise","u":"/rowcall/#interview","t":"SQL interview questions","w":"JOIN","q":"With the usual mistake, and what they ask next","s":["databases","placement"]},
 {"k":"practise","u":"/chainstitch/#run-f-reenter","t":"Save the bank","w":"call{value: x}","x":"solidity reentrancy smart contract attack","q":"The thief is paid again and again. Move one line","s":["theory","programming"]},
 {"k":"practise","u":"/parsetree/#run-b-shift","t":"Break the optimizer","w":"−7 / 2","x":"compiler optimization puzzle undefined behaviour","q":"Find the input that proves it wrong","s":["theory","programming"]},

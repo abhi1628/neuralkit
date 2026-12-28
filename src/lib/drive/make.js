@@ -2,7 +2,11 @@
 import { rng } from './rng.js';
 import { NUMERICAL } from '../../data/drive/numerical.js';
 import { REASONING } from '../../data/drive/reasoning.js';
-export const TOPICS = [...NUMERICAL.map((t) => ({ ...t, part: 'Numerical ability' })), ...REASONING.map((t) => ({ ...t, part: 'Logical reasoning' }))];
+import { CORE } from './core.js';
+/** The topics of the aptitude round. Links of papers count them, so new ones go to the end. */
+export const APTITUDE = [...NUMERICAL.map((t) => ({ ...t, part: 'Numerical ability' })), ...REASONING.map((t) => ({ ...t, part: 'Logical reasoning' }))];
+export { CORE };
+export const TOPICS = [...APTITUDE, ...CORE];
 export const MAKERS = new Map(TOPICS.flatMap((t) => t.q.map(([id, level, make]) => [id, { id, level, make, topic: t.id }])));
 export const LETTERS = ['A', 'B', 'C', 'D'];
 const clean = (v) => typeof v === 'string' || (Number.isFinite(v) && Math.abs(v * 100 - Math.round(v * 100)) < 1e-6);
@@ -10,6 +14,7 @@ const clean = (v) => typeof v === 'string' || (Number.isFinite(v) && Math.abs(v 
 /** → { id, topic, level, q, tb, options: [{ t, why, ok }], answer, steps, short, p } */
 export function makeQuestion(id, seed) {
   const m = MAKERS.get(id), r = rng(`${id}:${seed}`), x = m.make(r), f = x.f || String, right = f(x.a), pos = typeof x.a === 'number' && x.a > 0;
+  if (x.lines) { const why = new Map(x.w), o = x.order.map((t) => (t === right ? { t, ok: true } : { t, why: why.get(t) })); return { id, topic: m.topic, level: m.level, seed, q: x.q, code: x.code, lang: x.lang, lines: true, options: o, answer: o.findIndex((q) => q.ok), steps: x.s, short: x.k, next: x.n, lab: x.lab, fixed: true, p: x.p }; }
   const opts = [{ t: right, ok: true }], add = (v, why) => { if (opts.length > 3 || !clean(v) || (pos && typeof v === 'number' && v <= 0 && x.f !== undefined && !/profit|less|more/.test(right))) return; const t = f(v); if (!opts.some((o) => o.t === t)) opts.push({ t, why }); };
   for (const [v, why] of x.w) add(v, why);
   if (typeof x.a === 'string') for (const o of r.shuffle((x.o || []).filter((o) => o !== right))) if (opts.length < 4 && !opts.some((q) => q.t === o)) opts.push({ t: o, why: '' });
@@ -20,5 +25,5 @@ export function makeQuestion(id, seed) {
     for (let k = 4; opts.length < 4; k++) add(x.a + k * st, '');
   }
   const o = x.fix ? x.fix.map((t) => opts.find((q) => q.t === t)) : r.shuffle(opts);
-  return { id, topic: m.topic, level: m.level, seed, q: x.q, tb: x.tb, options: o, answer: o.findIndex((q) => q.ok), steps: x.s, short: x.k, p: x.p };
+  return { id, topic: m.topic, level: m.level, seed, q: x.q, tb: x.tb, options: o, answer: o.findIndex((q) => q.ok), steps: x.s, short: x.k, p: x.p, code: x.code, lang: x.lang, mono: x.mono, next: x.n, lab: x.lab, fixed: x.fixed, sql: x.sql };
 }

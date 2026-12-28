@@ -26,7 +26,7 @@ junior developer needs in one place:
 - **BreakIt**: short "find the bug" challenges based on realistic production code.
 - **Career roadmaps**: step-by-step learning paths with topics and resources.
 - **Error Doctor**: paste an error message and see its meaning, its usual causes and a repaired example. It works with rules, not with AI.
-- **Drive Day**: a mock campus drive with an aptitude round and a coding round.
+- **Drive Day**: a mock campus drive with aptitude, technical and coding rounds. It shows why each mark was lost.
 - **AI helpers** for summaries, citations, code, question papers and resumes, with no account.
 - **A Code Playground** that runs Python, C, C++, Java, JavaScript and TypeScript in the browser.
 
@@ -143,12 +143,18 @@ PL/SQL (7), Verilog (8), 8086 assembly (6) and Cisco IOS (8). Each one has its o
 
 ### 9. Drive Day ([/drive-day](https://zeroapi.in/drive-day))
 
-A mock test for campus placement: a round of aptitude questions, each with its own clock, and a coding round with hidden tests.
-Ready patterns, or set your own number of questions, seconds, topics and problems.
+A mock test for campus placement: aptitude, technical and coding rounds, with a clock on every question.
+It gives no rank. It shows why each mark was lost, and what to repair first.
 
-- **The wrong options are real mistakes.** So the result says which mistake it was, and offers the same question with new numbers.
-- **90 kinds of aptitude questions** in 15 topics (percentages, time and work, series, seating and more). The numbers are new every time.
-  `scripts/check-drive.mjs` solves 36,000 of them a second time in another way.
+- **Why the mark was lost.** Sure but wrong, guessed, too quick, out of time, or left out. The student can mark an answer as a guess,
+  so a lucky mark is not taken for knowledge.
+- **The wrong options are real mistakes.** So the result says which mistake it was.
+- **287 technical questions**: data structures, algorithms, DBMS, SQL, operating systems, networks, object-oriented programming,
+  software engineering, the output of C, Java and Python programs, pseudocode, and 30 programs with one wrong line to find.
+  Each has the question that an interviewer may ask next, and many open the matching lab with a calculator for the same thing.
+- **90 kinds of aptitude questions** in 15 topics. Most questions with numbers, here and in the technical round, get new ones every time.
+- **Checked twice.** `scripts/check-drive.mjs` and `scripts/check-core.mjs` solve the calculated questions a second time in another way,
+  and every program is run with gcc, Java, Python or SQLite.
 - **30 coding problems** in Python, Java, C++ and C. The student writes one function. Part marks count, and the result shows
   the first input that fails, or that the program is right but too slow.
 - **One link, one paper:** a teacher can give a whole class the same test.
@@ -258,6 +264,7 @@ neuralkit/
 │   ├── check-errors.mjs      Runs every example of Error Doctor and compares the messages
 │   ├── test-error-doctor.mjs Checks that messages from many programs are recognised
 │   ├── check-drive.mjs       Solves the aptitude questions of Drive Day a second time in another way
+│   ├── check-core.mjs        Checks the technical questions of Drive Day and runs their programs (with check-core.py)
 │   ├── check-coding.mjs      Runs the coding problems of Drive Day with real compilers
 │   └── retheme.mjs           One-off palette/font migration helper
 ├── src/
@@ -296,6 +303,7 @@ three places.
 
 **A question for Drive Day:** add a question maker to `src/data/drive/numerical.js` or `reasoning.js` (numbers, answer, and wrong values
 with the mistake behind each), and a second way to solve it in `scripts/check-drive.mjs`. Then run `node scripts/check-drive.mjs`.
+A technical question goes into `src/data/drive/core/`. Then run `node scripts/check-core.mjs`, which needs GCC, Java and Python.
 A coding problem goes into `src/data/drive/coding.js`. Then run `node scripts/check-coding.mjs --write`, which needs Python, Java and GCC.
 
 **The homepage** fills itself. `scripts/gen-catalog.mjs` makes a tile for each lab, tutorial, article, roadmap and tool before every build. An article joins a subject through its category or tags (`src/data/subjects.js`), and carries "New" for two weeks. The search box uses `search.json`, which the build writes from all pages and experiments.

@@ -123,3 +123,31 @@ body.dd-on button[aria-label="Chat with Zer0"] { display: none !important; }
   .dd-quiz .btn { flex: 1 1 100%; } .dd-strip { gap: 12px; margin-bottom: 16px; } .dd-body { padding-left: 0; } .dd-seats li { width: 14px; height: 14px; } .dd-time { gap: 2px; } .dd-time b { font-size: 0.6rem; }
   .dd-past li > a { margin-left: 0; } .dd-code .dd-tabs { order: 3; flex: 1 1 100%; } .dd-code .dd-clock { margin-left: 0; margin-right: auto; }
 }
+
+/* programs in questions */
+.dd-code { background: #0f1833; color: #e8ecf7; border-radius: 4px; margin: 0 0 16px; overflow-x: auto; position: relative; }
+.dd-code > span { position: absolute; right: 12px; top: 8px; font-size: 0.78rem; color: #aab4d4; }
+.dd-code pre { margin: 0; padding: 16px 18px; font: 0.95rem/1.6 var(--font-mono); white-space: pre; background: none; color: inherit; }
+.dd-opts.mono .dd-opt span, .dd-plain.mono li { font-family: var(--font-mono); font-size: 0.98rem; }
+.dd-lines { padding: 34px 0 10px; }
+.dd-lines label, .dd-lines .off { display: grid; grid-template-columns: 44px 1fr; align-items: center; min-height: 34px; padding: 2px 14px 2px 0; position: relative; min-width: max-content; }
+.dd-lines label { cursor: pointer; border-left: 4px solid transparent; } .dd-lines .off { border-left: 4px solid transparent; }
+.dd-lines label:hover { background: #1b2750; } .dd-lines label.on { background: #2a3a72; border-left-color: #ffd23f; }
+.dd-lines label:focus-within { outline: 2px solid #ffd23f; outline-offset: -2px; }
+.dd-lines label.right { background: #14532d; border-left-color: #4ade80; } .dd-lines label.wrong { background: #6b1520; border-left-color: #fda4af; }
+.dd-lines input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+.dd-lines b { text-align: right; padding-right: 12px; font: 600 0.85rem var(--font-mono); color: #aab4d4; } .dd-lines .right b, .dd-lines .wrong b, .dd-lines .on b { color: #fff; }
+.dd .dd-lines code { background: none; color: inherit; white-space: pre; font: 0.95rem/1.6 var(--font-mono); padding: 0; overflow-wrap: normal; }
+
+/* the guess box, and why marks were lost */
+.dd-guess { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 44px; font-weight: 600; cursor: pointer; margin: 4px 0 0; }
+.dd-guess input { width: 20px; height: 20px; accent-color: var(--accent); } .dd-guess span { font-weight: 400; color: var(--text-muted); font-size: 0.9rem; }
+.dd-next { margin: 4px 0 10px; } .dd-next p { margin: 0 0 6px; }
+.dd ul.dd-cause { list-style: none; padding: 0; display: grid; gap: 4px; }
+.dd-cause li { display: grid; grid-template-columns: minmax(280px, 5fr) 7fr; gap: 4px 28px; align-items: center; border-bottom: 1px solid var(--border-strong); padding: 10px 0; }
+.dd-cause p { margin: 0; }
+.dd-cause button { display: grid; grid-template-columns: 48px 1fr; gap: 0 12px; align-items: center; text-align: left; background: none; border: 0; padding: 4px 0; font: inherit; color: inherit; cursor: pointer; min-height: 48px; }
+.dd-cause button b { font-size: 1.9rem; line-height: 1; text-align: right; grid-row: span 2; } .dd-cause button:hover strong { text-decoration: underline; }
+.dd-cause button > i { display: block; height: 8px; background: var(--bg-tertiary); border-radius: 2px; overflow: hidden; } .dd-cause button > i i { display: block; height: 100%; background: #1d3f9e; }
+.dd-cause .sure i i { background: #c8102e; } .dd-cause .guess i i { background: #e0a100; } .dd-cause .late i i { background: #6d28d9; }
+@media (max-width: 760px) { .dd-cause li { grid-template-columns: 1fr; } }
