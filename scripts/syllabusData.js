@@ -11,6 +11,7 @@ const A = (i, n) => ['tapehead', 'run', i, n], AC = (s, n) => C('tapehead', s, n
 const K = (i, n) => ['bigoak', 'run', i, n], KC = (s, n) => C('bigoak', s, n);
 const XT = (i, n) => ['chainstitch', 'run', i, n], XC = (s, n) => C('chainstitch', s, n);
 const LC = (i, n) => ['leastcount', 'run', i, n], LQ = (s, n) => C('leastcount', s, n);
+const SL = (i, n) => ['sidelobe', 'run', i, n], SQ = (s, n) => C('sidelobe', s, n);
 const PT = (i, n) => ['parsetree', 'run', i, n], PC = (s, n) => C('parsetree', s, n);
 const G = (i, n) => ['losscurve', 'run', i, n], GC = (s, n) => C('losscurve', s, n);
 const Y = 'yes', H = 'part', X = 'no';
@@ -193,6 +194,34 @@ export const RGPV = [
       ['AGC and AVC with the multiplier MPY634', Y, [P('avc', 'Automatic volume control')], ''],
       ['PLL with the MPY634: free frequency, capture and lock range', Y, [P('pll', 'The loop'), P('pllrange', 'Both ranges'), S('pll-565-lock-range-capture-range', 'Calculator for the 565')], 'The VCO is one ready part, not built from op-amps'],
       ['Low-dropout regulator with op-amps, compared with TPS7250', Y, [P('ldo', 'With an op-amp'), P('ldoic', 'TPS7250 and 7805')], ''],
+    ] },
+  { name: 'Microwave and digital communication lab', code: 'EC804', when: 'ECE, eighth semester', tool: 'SideLobe and ProbeTip', learn: 'sidelobe',
+    items: [
+      ['Amplitude-shift keying', Y, [P('ask', 'ASK and its detector')], ''],
+      ['FSK, BPSK, DPSK and QPSK', X, [], 'Not in the labs yet'],
+      ['Time-division multiplexing', X, [], 'Not in the labs yet'],
+      ['Fibre-optic link, Manchester coding', X, [], 'Not in the labs yet'],
+      ['Microwave test bench: frequency and guide wavelength', Y, [SL('guide-wavelength', 'Slotted line'), SQ('rectangular-waveguide-cutoff-frequency-calculator', 'By hand')], ''],
+      ['VSWR and impedance', Y, [SL('vswr', 'VSWR'), SL('double-minimum', 'High VSWR'), SL('impedance', 'Smith chart'), SQ('unknown-impedance-slotted-line-calculator', 'By hand')], ''],
+      ['Reflex klystron and Gunn diode', Y, [SL('klystron', 'Modes'), SL('gunn', 'V-I curve'), SL('square-law', 'Detector')], ''],
+      ['Radiation pattern of a dipole', Y, [SL('p-dipole', 'Turntable'), SL('dipole', 'Change the antenna')], ''],
+      ['Radiation pattern and gain of Yagi and patch antennas', Y, [SL('p-yagi3', 'Yagi'), SL('p-patch', 'Patch'), SL('horn-gain', 'Gain with two equal antennas')], 'The gain measurement uses horns'],
+      ['Directional coupler: coupling, directivity, isolation', Y, [SL('coupler', 'Coupler'), SQ('directional-coupler-calculator', 'By hand')], ''],
+      ['3 dB power divider in microstrip', Y, [SL('divider', 'Divider'), SQ('wilkinson-power-divider-calculator', 'Design')], ''],
+      ['Ring resonator', Y, [SL('ring', 'Effective dielectric constant')], ''],
+    ] },
+  { name: 'Antenna lab', code: 'Antenna lab', when: 'ECE, list of ten experiments', tool: 'SideLobe', learn: 'sidelobe',
+    items: [
+      ['Omnidirectional pattern', Y, [SL('collinear', 'Collinear'), SL('turnstile', 'Turnstile'), SL('p-collinear', 'Measure it')], ''],
+      ['Directional pattern', Y, [SL('yagi3', 'Yagi'), SL('p-yagi3', 'Measure it')], ''],
+      ['Parabolic reflector', Y, [SL('dish', 'Change it'), SL('p-dish', 'Measure it')], ''],
+      ['Log-periodic antenna', Y, [SL('log-periodic', 'Change it'), SL('p-logper', 'Measure it')], ''],
+      ['Microstrip patch', Y, [SL('patch', 'Change it'), SL('p-patch', 'Measure it')], ''],
+      ['Half-wave and folded dipole', Y, [SL('dipole', 'Dipole'), SL('folded', 'Folded dipole'), SL('p-folded', 'Measure it')], ''],
+      ['Yagi with three and four elements', Y, [SL('p-yagi3', '3 elements'), SL('p-yagi4', '4 elements')], ''],
+      ['Monopole, whip and collinear antenna', Y, [SL('monopole', 'Monopole'), SL('whip', 'Whip'), SL('p-collinear', 'Collinear')], ''],
+      ['Broadside array', Y, [SL('broadside', 'Change it'), SL('p-broadside', 'Measure it')], ''],
+      ['Square loop', Y, [SL('square-loop', 'Change it'), SL('p-loop', 'Measure it')], ''],
     ] },
   { name: 'Operating Systems', code: 'CS405, CD405 and AD405', when: 'CSE, Data Science and AI, fourth semester', tool: 'LockStep', learn: 'lockstep',
     units: [

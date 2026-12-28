@@ -1,4 +1,4 @@
-// scripts/solvers.js: gives every solver inside BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep, TapeHead, BigOak, LossCurve, ParseTree, LeastCount and ChainStitch its own page, e.g. /patchcord/solve/crc-calculator.html
+// scripts/solvers.js: gives every solver inside BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep, TapeHead, BigOak, LossCurve, ParseTree, LeastCount, SideLobe and ChainStitch its own page, e.g. /patchcord/solve/crc-calculator.html
 // The page runs the tool's own solver, and below it stands an example that the same solver calculated at build time.
 // Texts: scripts/solverText.js. Called by scripts/tools.js.
 import fs from 'fs';
@@ -13,6 +13,7 @@ const KIND = {
   rowcall: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'DBMS Calculators' },
   lockstep: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Operating System Calculators' },
   chainstitch: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Blockchain and Cryptography Calculators' },
+  sidelobe: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Antenna and Microwave Calculators' },
   leastcount: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Physics Calculators' },
   parsetree: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Compiler Design Calculators' },
   losscurve: { math: 'machines/math.js', ui: 'machines/ui.js', fn: 'drawMachine', title: 'Machine Learning, Deep Learning and NLP Calculators' },

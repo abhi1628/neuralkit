@@ -1,5 +1,11 @@
 // Titles and introductions of the pages in src/data/programPages.js. {n} is replaced by the number of programs.
 export const TEXT = {
+  'dipole-monopole-loop-helix-antenna-dimensions-gain': ["Dipole, Monopole, Loop and Helix Antenna: Dimensions, Gain, Impedance", "{n} antennas made of one wire or a loop, with dimensions, calculated gain, beamwidth and impedance. Each one can be opened and changed."],
+  'yagi-log-periodic-horn-dish-patch-antenna-design': ["Yagi, Log-Periodic, Patch, Horn and Dish Antenna: Worked Examples", "{n} directional antennas with dimensions and calculated gain, beamwidth, side lobes and impedance."],
+  'antenna-array-examples-broadside-phased-collinear': ["Antenna Arrays: Two Masts, Phased, Broadside and Collinear Examples", "{n} arrays with distances, phases and calculated patterns."],
+  'radiation-pattern-experiments-with-readings': ["Radiation Pattern Experiments: Dipole, Yagi, Horn, Dish with Readings", "{n} antenna practicals with procedure, sample readings, half-power beamwidth and viva questions."],
+  'microwave-lab-klystron-gunn-slotted-line-readings': ["Microwave Lab: Klystron, Gunn Diode, Slotted Line, VSWR with Readings", "{n} microwave practicals with formula, procedure, sample readings, calculation, result and viva questions."],
+  'directional-coupler-magic-tee-isolator-power-divider-readings': ["Directional Coupler, Magic Tee, Isolator, 3 dB Divider: Readings", "{n} practicals on waveguide parts and microstrip circuits with sample readings and results."],
   'newtons-rings-grating-laser-practical-readings': ["Newton's Rings, Grating, Laser and Optical Fibre: Observations and Calculation", "{n} experiments of wave optics with formula, procedure, sample readings, calculation, result and viva questions."],
   'lens-mirror-prism-practical-readings': ["Lens, Mirror and Prism Practicals with Readings, Graph and Viva", "{n} practicals on focal length, minimum deviation and refractive index, with sample observation tables and results."],
   'metre-bridge-potentiometer-galvanometer-practical-readings': ["Metre Bridge, Potentiometer and Galvanometer Practicals with Readings", "{n} electricity practicals with sample readings: resistivity, bridge, potentiometer, half deflection, AC mains, calibration of an ammeter."],
