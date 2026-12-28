@@ -10,11 +10,31 @@ const O = (i, n) => ['lockstep', 'run', i, n], OC = (s, n) => C('lockstep', s, n
 const A = (i, n) => ['tapehead', 'run', i, n], AC = (s, n) => C('tapehead', s, n);
 const K = (i, n) => ['bigoak', 'run', i, n], KC = (s, n) => C('bigoak', s, n);
 const XT = (i, n) => ['chainstitch', 'run', i, n], XC = (s, n) => C('chainstitch', s, n);
+const LC = (i, n) => ['leastcount', 'run', i, n], LQ = (s, n) => C('leastcount', s, n);
 const PT = (i, n) => ['parsetree', 'run', i, n], PC = (s, n) => C('parsetree', s, n);
 const G = (i, n) => ['losscurve', 'run', i, n], GC = (s, n) => C('losscurve', s, n);
 const Y = 'yes', H = 'part', X = 'no';
 
 export const RGPV = [
+  { name: 'Engineering Physics', code: 'BT201', when: 'B.Tech. first year, all branches', tool: 'LeastCount', learn: 'leastcount',
+    units: [['1', 'Wave nature of particles, Schrödinger equation', [['matter-waves', 'Matter waves'], ['uncertainty', 'Uncertainty'], ['schrodinger', 'Schrödinger'], ['particle-in-a-box', 'Particle in a box']]], ['2', 'Wave optics', [['interference', 'Young'], ['thin-films-newton', "Newton's rings"], ['michelson-mach-zehnder', 'Michelson, Mach-Zehnder'], ['diffraction', 'Diffraction'], ['gratings', 'Gratings'], ['resolving-power', 'Rayleigh']]], ['3', 'Introduction to solids', [['free-electrons', 'Free electrons, Fermi level'], ['bands', 'Bands, Kronig-Penney'], ['pn-zener', 'PN junction, Zener'], ['solar-hall', 'Solar cell, Hall effect']]], ['4', 'Lasers and fibre optics', [['lasers', 'Lasers'], ['optical-fibre', 'Optical fibre']]], ['5', 'Electrostatics in vacuum, Maxwell', [['vector-fields', 'Gradient, divergence, curl'], ['maxwell', "Maxwell's equations"], ['poynting', 'Poynting vector']]]],
+    items: [
+      ['Dispersive power of a prism', Y, [LC('dispersive-power', 'Dispersive power'), LC('prism-angle', 'Angle of the prism')], ''],
+      ["Wavelength of sodium light with Newton's rings", Y, [LC('newton-rings', "Newton's rings"), LQ('newtons-rings-wavelength-calculator', 'By hand')], ''],
+      ['Resolving power of a telescope', Y, [LC('telescope-resolving', 'Telescope')], ''],
+      ["Young's double slit", Y, [LC('double-slit', 'Double slit')], ''],
+      ['Frequency of the AC mains', Y, [LC('ac-mains', 'Sonometer')], ''],
+      ['V-I characteristics of a PN junction', Y, [LC('pn-junction', 'PN junction'), P('diode', 'As a circuit')], ''],
+      ['Wavelength of a diode laser with a single slit', Y, [LC('single-slit', 'Single slit')], ''],
+      ["Planck's constant with a photocell", Y, [LC('planck', 'Photocell')], ''],
+      ['Hall effect', Y, [LC('hall-effect', 'Hall effect'), LQ('hall-effect-calculator-carrier-concentration', 'By hand')], ''],
+      ['Calibration of an ammeter with a reference Zener diode', Y, [LC('ammeter-calibration', 'Potentiometer')], ''],
+      ['Reverse saturation current and temperature, band gap', Y, [LC('band-gap', 'Band gap')], ''],
+      ['Wavelength of sodium light with a plane transmission grating', Y, [LC('sodium-grating', 'Sodium lamp')], ''],
+      ['Lines of mercury light with a grating', Y, [LC('mercury-grating', 'Mercury lamp')], ''],
+      ['Numerical aperture of an optical fibre', Y, [LC('fibre-na', 'Fibre')], ''],
+      ['Wavelength of a laser with a grating', Y, [LC('laser-grating', 'Laser and grating')], ''],
+    ], more: 'Also from the modules: the Michelson interferometer, the solar cell and the Zener diode.' },
   { name: 'Basic Electrical and Electronics Engineering', code: 'BT104', when: 'B.Tech. first year, all branches', tool: 'ProbeTip',
     units: [['I', 'DC circuits', [['basics', 'Voltage, current and resistance'], ['theorems', 'Network theorems']]], ['II', 'AC circuits, one and three phases', [['ac', 'AC and resonance'], ['power', 'Three phases']]], ['III', 'Magnetic circuits and transformers', [['power', 'Transformers']]], ['IV', 'Electrical machines', [['machines', 'Electrical machines']]], ['V', 'Basic electronics', [['logic', 'Gates'], ['combinational', 'Adders'], ['sequential', 'Flip-flops'], ['diodes', 'Diodes'], ['bjt', 'The transistor']]]],
     items: [
@@ -721,4 +741,52 @@ export const IOE = [
       ['Scrum: backlog, sprints, velocity', H, [EC('sprint-velocity-calculator', 'Velocity')], 'The page Sprint is a team game over six sprints'],
       ['Maintenance effort', Y, [EC('software-maintenance-effort-calculator', 'Boehm')], ''],
     ], more: 'The first six lines are the practicals of the syllabus. The others follow its chapters.' },
+];
+
+/** CBSE physics, code 042, lists of experiments of the syllabus 2026-27, without the activities */
+const cb = (name, code, when, items) => ({ name, code, when, tool: 'LeastCount', learn: 'leastcount', items });
+export const CBSE = [
+  cb('Class XI, Section A', '11A', 'physics (042)', [
+    ['Diameter and volume with vernier calipers', H, [LC('vernier-calipers', 'Cylinder')], 'Inner diameter and depth of a beaker need the real calipers'],
+    ['Diameter of a wire and thickness of a sheet with a screw gauge', Y, [LC('screw-gauge', 'Wire'), LC('lamina', 'Sheet')], ''],
+    ['Volume of an irregular lamina with a screw gauge', Y, [LC('lamina', 'Lamina')], ''],
+    ['Radius of curvature with a spherometer', Y, [LC('spherometer', 'Spherometer')], ''],
+    ['Mass of two objects with a beam balance', Y, [LC('beam-balance', 'Beam balance')], ''],
+    ['Weight of a body with the parallelogram law', Y, [LC('vectors', 'Parallelogram of forces')], ''],
+    ['Simple pendulum: L-T² graph, seconds pendulum', Y, [LC('pendulum', 'Pendulum')], ''],
+    ['Pendulum with bobs of equal size and different mass', Y, [LC('pendulum', 'Change the bob')], ''],
+    ['Limiting friction and normal reaction', Y, [LC('friction', 'Friction')], ''],
+    ['Force on a roller on an inclined plane against sin θ', Y, [LC('inclined-plane', 'Inclined plane')], ''],
+  ]),
+  cb('Class XI, Section B', '11B', 'physics (042)', [
+    ["Young's modulus of a wire", Y, [LC('youngs-modulus', "Searle's apparatus")], ''],
+    ['Force constant of a helical spring', Y, [LC('spring-constant', 'Spring')], ''],
+    ['Volume and pressure of air at constant temperature', Y, [LC('boyle', "Boyle's law")], ''],
+    ['Surface tension of water by capillary rise', Y, [LC('capillary', 'Capillary rise')], ''],
+    ['Viscosity from the terminal velocity of a ball', Y, [LC('stokes', 'Falling balls')], ''],
+    ['Cooling curve of a hot body', Y, [LC('cooling', 'Cooling')], ''],
+    ['Specific heat of a solid by the method of mixtures', Y, [LC('specific-heat', 'Mixtures')], ''],
+    ['Sonometer: frequency and length at constant tension', Y, [LC('sonometer', 'Tuning forks')], ''],
+    ['Sonometer: length and tension at constant frequency', Y, [LC('ac-mains', 'Constant frequency')], 'Here the frequency is that of the mains'],
+    ['Speed of sound with a resonance tube', Y, [LC('resonance-tube', 'Resonance tube')], ''],
+  ]),
+  cb('Class XII, Section A', '12A', 'physics (042)', [
+    ['Resistivity of wires from a V-I graph', Y, [LC('resistivity', 'Resistivity')], 'Another roll number gives another wire'],
+    ['Resistance with a metre bridge', Y, [LC('metre-bridge', 'Metre bridge')], ''],
+    ['Resistances in series and parallel with a metre bridge', Y, [LC('series-parallel', 'Both laws')], ''],
+    ['Galvanometer: half deflection and figure of merit', Y, [LC('half-deflection', 'Half deflection')], ''],
+    ['Galvanometer as a voltmeter', Y, [LC('galvanometer-voltmeter', 'Range of 3 V')], ''],
+    ['Frequency of the AC mains with a sonometer', Y, [LC('ac-mains', 'AC mains')], ''],
+  ]),
+  cb('Class XII, Section B', '12B', 'physics (042)', [
+    ['Concave mirror: v for different u, focal length', Y, [LC('concave-mirror', 'Concave mirror')], ''],
+    ['Focal length of a convex mirror with a convex lens', Y, [LC('convex-mirror', 'Convex mirror')], ''],
+    ['Focal length of a convex lens with graphs of u and v', Y, [LC('convex-lens', 'Convex lens')], ''],
+    ['Focal length of a concave lens with a convex lens', Y, [LC('concave-lens', 'Concave lens')], ''],
+    ['Angle of minimum deviation of a prism', Y, [LC('prism-id', 'i–δ curve')], ''],
+    ['Refractive index of a glass slab with a travelling microscope', Y, [LC('glass-slab', 'Glass slab')], ''],
+    ['Refractive index of a liquid with convex lens and plane mirror', Y, [LC('liquid-lens', 'Lens and mirror')], ''],
+    ['Refractive index of a liquid with a concave mirror', Y, [LC('liquid-mirror', 'Concave mirror')], ''],
+    ['I-V characteristic of a p-n junction, forward and reverse', Y, [LC('pn-junction', 'Forward'), LC('zener', 'Reverse, up to breakdown')], ''],
+  ]),
 ];

@@ -1,0 +1,4 @@
+// "New example": the numbers of a calculator, changed a little at random
+import { DEFS } from './defs.js';
+const vary = s => { const t = String(s).trim(), x = Number(t); if (!Number.isFinite(x) || x === 0) return t; const q = x * (.7 + Math.random() * .7); if (/e/i.test(t)) return q.toExponential(1).replace('+', ''); const d = (t.split('.')[1] || '').length; if (!d && Math.abs(x) < 10) return String(Math.max(1, Math.round(Math.abs(x) + Math.random() * 3 - 1)) * Math.sign(x)); return q.toFixed(d); };
+export const RND = Object.fromEntries(DEFS.map(m => [m.id, () => Object.fromEntries(m.in.map(([k, , def, opt]) => [k, Array.isArray(opt) ? opt[Math.floor(Math.random() * opt.length)] : m.id === 'propagate' || m.id === 'bestline' && k === 'x' ? def : /[\s]/.test(def) ? def.split(/\s+/).map(vary).join(' ') : vary(def)]))]));
