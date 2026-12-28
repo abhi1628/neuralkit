@@ -21,7 +21,7 @@ export default function SiteStats() {
     let live = true;
     fetch('/api/analytics-stats', { headers: { 'X-Admin-Secret': key } })
       .then((res) => { if (!res.ok) throw new Error(res.status === 401 ? 'That key is not right.' : 'The numbers could not be loaded.'); return res.json(); })
-      .then((data) => { if (!live) return; try { sessionStorage.setItem('zeroapi-stats', key); } catch { /* private mode */ } setMetrics(data); setProblem(''); setLoading(false); })
+      .then((data) => { if (!live) return; try { sessionStorage.setItem('zeroapi-stats', key); localStorage.setItem('zeroapi-owner', '1'); } catch { /* private mode */ } setMetrics(data); setProblem(''); setLoading(false); })
       .catch((e) => { if (!live) return; try { sessionStorage.removeItem('zeroapi-stats'); } catch { /* private mode */ } setProblem(e.message); setKey(''); setLoading(false); });
     return () => { live = false; };
   }, [key]);
@@ -177,6 +177,19 @@ export default function SiteStats() {
             </div>
           ))}
         </div>
+      )}
+
+      {metrics.virtualLabs && (
+        <section>
+          <h3 style={{ margin: '0 0 6px' }}>Virtual labs</h3>
+          <p style={{ margin: '0 0 10px' }}><b>{metrics.virtualLabs.runs.toLocaleString('en-IN')}</b> experiments tried, labs opened {metrics.virtualLabs.opens.toLocaleString('en-IN')} times{metrics.virtualLabs.since ? ` since ${metrics.virtualLabs.since}` : ''}. {metrics.virtualLabs.runs >= metrics.virtualLabs.showFrom ? 'The number is public on the labs page.' : `The labs page shows the number from ${metrics.virtualLabs.showFrom.toLocaleString('en-IN')} on.`} Your own use in this browser isn't counted.</p>
+          <div style={{ overflowX: 'auto', display: 'flex', flexWrap: 'wrap', gap: '16px 48px' }}>
+            {[['Lab', metrics.virtualLabs.labs.map((l) => [l.id, l.runs, l.opens]), ['Tried', 'Opened']], ['Day', metrics.virtualLabs.days.filter((d) => d.runs || d.opens).reverse().map((d) => [d.date, d.runs, d.opens, d.devices]), ['Tried', 'Opened', 'Devices, at least']]].map(([name, rows, cols]) => (
+              <table key={name} style={{ borderCollapse: 'collapse', fontVariantNumeric: 'tabular-nums' }}><thead><tr>{[name, ...cols].map((c) => <th key={c} scope="col" style={{ textAlign: c === name ? 'left' : 'right', padding: '4px 14px 4px 0' }}>{c}</th>)}</tr></thead>
+                <tbody>{rows.map((r) => <tr key={r[0]}>{r.map((x, i) => <td key={i} style={{ textAlign: i ? 'right' : 'left', padding: '4px 14px 4px 0' }}>{i ? x.toLocaleString('en-IN') : x}</td>)}</tr>)}</tbody></table>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* Totals Footer */}

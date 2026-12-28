@@ -1,5 +1,6 @@
 // api/analytics-stats.js
 import { Redis } from '@upstash/redis';
+import { labStats } from './lab-use.js';
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
@@ -114,8 +115,11 @@ export default async function handler(req, res) {
       }
     });
 
+    let virtualLabs = null; try { virtualLabs = await labStats(redis); } catch (e) { console.error('Lab numbers:', e.message); }
+
     return res.status(200).json({
       ...stats,
+      virtualLabs,
       dailyTrends,
       liveUsers,
       toolBreakdown

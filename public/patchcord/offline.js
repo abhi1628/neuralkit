@@ -40,6 +40,8 @@ async function open() {
 }
 const button = a => { const b = el('button', { type: 'button', ...a, onclick: () => open() }, 'Save for offline'); buttons.add(b); label(); return b; };
 /** The part on the About page */
-export const offlinePart = () => shown ? el('div', {}, el('h2', {}, 'Without internet'), el('p', {}, `After the first visit ${NAME} also opens without internet, in the same browser. ${WHAT}`), el('p', {}, button({ class: 'btn' }))) : '';
+export const offlinePart = () => shown ? el('div', {}, el('h2', {}, 'Without internet'), el('p', {}, `After the first visit ${NAME} also opens without internet, in the same browser. ${WHAT}`), el('p', {}, button({ class: 'btn' })), el('p', {}, 'The website counts how often a lab is opened and how many experiments are tried. What you write or open here is never sent.')) : '';
 if (can) navigator.serviceWorker.ready.then(label);
 if (shown) document.getElementById('use')?.append(' ', button({ style: 'font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:2px 6px;min-height:24px;text-decoration:underline;cursor:pointer' }));
+// counts real use, only on the website itself
+if (location.hostname.endsWith('zeroapi.in')) import('/lab-use.js').catch(() => { });
