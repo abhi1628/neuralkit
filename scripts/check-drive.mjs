@@ -1,7 +1,8 @@
 // scripts/check-drive.mjs: solves every aptitude question of Drive Day a second time, in another way than the question maker
 // (by trying values, by simulating day by day, or by counting all cases), and checks the options and the texts.
 // Run: node scripts/check-drive.mjs [seeds per question, default 400]
-import { MAKERS, makeQuestion } from '../src/lib/drive/make.js';
+import { APTITUDE, MAKERS as EVERY, makeQuestion } from '../src/lib/drive/make.js';
+const own = new Set(APTITUDE.map((t) => t.id)), MAKERS = new Map([...EVERY].filter(([, m]) => own.has(m.topic))); // the technical round has scripts/check-core.mjs
 const N = +process.argv[2] || 400, near = (a, b) => Math.abs(a - b) < 0.006 * Math.max(1, Math.abs(b) / 100);
 const find = (lo, hi, ok, step = 1) => { const l = []; for (let x = lo; x <= hi + 1e-9; x = Math.round((x + step) * 1e6) / 1e6) if (ok(x)) l.push(x); return l.length === 1 ? l[0] : `found ${l.length}: ${l.slice(0, 4)}`; };
 const eq = (a, b) => Math.abs(a - b) < 1e-7, solve = (f, lo = 0, hi = 1e7) => { const s = f(lo) < 0 ? 1 : -1; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (f(m) * s < 0) lo = m; else hi = m; } return (lo + hi) / 2; }; // bisection
