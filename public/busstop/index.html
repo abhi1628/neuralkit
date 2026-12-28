@@ -26,11 +26,12 @@
   <button id="save" class="quiet">Download</button>
 </header>
 <section id="board" aria-label="What is happening">
-  <div id="no" role="img" aria-label="Step number">0</div>
+  <div id="no" role="img" aria-label="Step number" title="How many instructions have run">0</div>
   <div id="led"><p id="now">READY</p><p id="say" aria-live="polite"></p></div>
   <div id="ctl"><button id="reset">Reset</button><button id="back">Step back</button><button id="step" class="go">Step</button><button id="run">Run</button></div>
 </section>
 <div id="job" role="region" aria-label="Current program"></div>
+<div id="res" role="status"></div>
 <main id="main" data-view="code">
   <h1 class="sr">BusStop: 8086, 8085, 8051 and computer organization lab</h1>
   <section id="code" aria-label="Program"><div id="ed"></div><p class="leave"><kbd>Tab</kbd> indents the line. To leave the editor, press <kbd>Esc</kbd>, then <kbd>Tab</kbd>. <kbd>F9</kbd> makes Run stop at this line.</p><div id="keys" role="group" aria-label="Keys"></div><div id="checks" aria-live="polite"></div></section>

@@ -44,7 +44,7 @@
     <div id="output" class="pane" hidden></div>
   </section>
   <section id="waves" aria-label="Waveform">
-    <div class="bar"><strong>Waveform</strong><div class="seg" id="src"><button data-s="board" aria-pressed="true">Board</button><button data-s="tb" aria-pressed="false">Testbench</button></div><span class="grow"></span><output id="curt"></output><button id="zo" class="sq" aria-label="Zoom out">−</button><button id="fit" class="sq wide">Fit</button><button id="zi" class="sq" aria-label="Zoom in">+</button></div>
+    <div class="bar"><strong>Waveform</strong><div class="seg" id="src"><button data-s="board" aria-pressed="true">Board</button><button data-s="tb" aria-pressed="false">Testbench</button></div><span class="lgd">High is 1, low is 0, red X is not known yet. Press a line to ask why.</span><span class="grow"></span><output id="curt"></output><button id="zo" class="sq" aria-label="Zoom out">−</button><button id="fit" class="sq wide">Fit</button><button id="zi" class="sq" aria-label="Zoom in">+</button></div>
     <div id="wv"><div id="names" role="group" aria-label="Signals and their values at the cursor"></div><canvas id="cv" tabindex="0" role="application" aria-label="Waveform. Up and down choose a signal. Left and right go to its next change and explain it. The signal list before this drawing gives every value as text."></canvas></div>
   </section>
   <aside id="why" aria-label="Why" aria-live="polite"></aside>

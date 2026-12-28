@@ -108,3 +108,4 @@ figure .fd{fill:var(--tint);stroke:var(--ink);stroke-width:2}figure .k0{fill:var
 #use{flex:none;padding:3px 12px 4px;border-top:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent);color:var(--soft);font-size:13.5px;line-height:1.35;text-align:center}@media(max-width:900px){body[data-page=lab] #use,body[data-page=editor] #use{display:none}}@media print{#use{display:none}}
 
 dialog.dl{border:2px solid currentColor;border-radius:8px;padding:18px 20px;max-width:min(360px,92vw);background:var(--paper);color:var(--ink)}dialog.dl h2{margin:0 0 12px}dialog.dl p{margin:5px 0 16px;font-size:15px}dialog.dl::backdrop{background:#0009}
+#out .mean{color:#fff;background:#24323c;border-left:5px solid #ffb35c;white-space:pre-wrap;font-family:Archivo,sans-serif;font-size:14.5px;line-height:1.45;padding:6px 12px 7px;margin:5px 0 9px;max-width:78ch}#out .mean::before{content:"What this says";display:block;font-weight:600;color:#ffcf96}
