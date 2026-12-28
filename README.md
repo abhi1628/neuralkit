@@ -60,7 +60,7 @@ Python also has a step-by-step visualizer and a **Viva** tab, which asks questio
 
 ### 2. Virtual labs (13)
 
-Each lab explains *why* something happened, can hide a fault for you to find, and opens without internet after the first visit. Four labs have big parts that are loaded only when they are used: PostgreSQL in RowCall, the Solidity compiler in ChainStitch, the BPMN editor and the real log in CaseTrail, and Python in LossCurve. The button **Save for offline** at the foot of these labs, and on their About page, saves them in advance.
+Each lab explains *why* something happened, can hide a fault for you to find, and opens without internet after the first visit. The foot of every lab shows whether this browser has kept it (**Saved for offline**). The labs work in Chrome, Edge and Firefox. Four labs have big parts that are loaded only when they are used: PostgreSQL in RowCall, the Solidity compiler in ChainStitch, the BPMN editor and the real log in CaseTrail, and Python in LossCurve. The button **Save for offline** at the foot of these labs, and on their About page, saves them in advance.
 
 | Lab | What it does | Inside |
 |---|---|---|
