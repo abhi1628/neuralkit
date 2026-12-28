@@ -33,7 +33,7 @@ function renderContent(block, i, theme) {
   const isDark = theme === "dark";
   const text   = "var(--text-secondary)";
   const muted  = "var(--text-secondary)";
-  const ac = isDark ? "#ffc933" : "#1746a2";
+  const ac = isDark ? "#8ab4ff" : "#2459b8";
   const border = "var(--border-medium)";
 
   switch (block.type) {
@@ -53,7 +53,7 @@ function renderContent(block, i, theme) {
             {Array.isArray(block.headers) && (
               <thead>
                 <tr>{block.headers.map((h, k) => (
-                  <th key={k} style={{ padding: "10px 12px", textAlign: "left", background: isDark ? "rgba(255,255,255,0.04)" : "#e9eef8", color: isDark ? "#e8ecf7" : "#0d1430", borderBottom: `2px solid ${border}`, fontWeight: 600 }}>{h}</th>
+                  <th key={k} style={{ padding: "10px 12px", textAlign: "left", background: isDark ? "rgba(255,255,255,0.04)" : "#e6ebf4", color: isDark ? "#e8edf6" : "#1c2638", borderBottom: `2px solid ${border}`, fontWeight: 600 }}>{h}</th>
                 ))}</tr>
               </thead>
             )}
@@ -75,7 +75,7 @@ function renderContent(block, i, theme) {
             <thead>
               <tr>
                 {(block.headers || ["Version","Released","Status","Key Highlights"]).map(h => (
-                  <th key={h} style={{ padding: "10px 14px", textAlign: "left", background: isDark ? "#1f2937" : "#e8eefb", color: ac, borderBottom: `2px solid ${ac}33`, whiteSpace: "nowrap" }}>{h}</th>
+                  <th key={h} style={{ padding: "10px 14px", textAlign: "left", background: isDark ? "#1f2937" : "#e5edfb", color: ac, borderBottom: `2px solid ${ac}33`, whiteSpace: "nowrap" }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -105,11 +105,11 @@ function renderContent(block, i, theme) {
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <div style={{ minWidth: 0 }}>
               <div style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", borderRadius: "4px 4px 0 0", padding: "7px 14px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", color: "var(--error)" }}>✗ {block.before.version}</div>
-              <pre tabIndex={0} style={{ background: "#0f1833", border: "1px solid rgba(248,113,113,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.before.code}</code></pre>
+              <pre tabIndex={0} style={{ background: "#1e293b", border: "1px solid rgba(248,113,113,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.before.code}</code></pre>
             </div>
             <div style={{ minWidth: 0 }}>
               <div style={{ background: "rgba(130,170,255,0.08)", border: "1px solid rgba(130,170,255,0.2)", borderRadius: "4px 4px 0 0", padding: "7px 14px", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.82rem", color: "var(--accent)" }}>✓ {block.after.version}</div>
-              <pre tabIndex={0} style={{ background: "#0f1833", border: "1px solid rgba(130,170,255,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.after.code}</code></pre>
+              <pre tabIndex={0} style={{ background: "#1e293b", border: "1px solid rgba(130,170,255,0.15)", borderTop: "none", borderRadius: "0 0 8px 8px", padding: "16px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.75, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}><code>{block.after.code}</code></pre>
             </div>
           </div>
         </div>
@@ -251,7 +251,7 @@ function renderContent(block, i, theme) {
 function BlogComments({ slug, theme }) {
   const isDark = theme === "dark";
   const LIKE_KEY = `zeroapi_liked_${slug}`;
-  const ac       = isDark ? "#ffc933" : "#1746a2";
+  const ac       = isDark ? "#8ab4ff" : "#2459b8";
 
   // Init liked from localStorage instantly — no flash on refresh
   const [liked, setLiked] = useState(() => {

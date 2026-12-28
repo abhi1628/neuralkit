@@ -43,7 +43,7 @@ if (!fs.existsSync(dataFile)) {
   console.error('❌ dist-ssr/prerender-data.js not found. Run `npm run build` (it builds it first).');
   process.exit(1);
 }
-const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES, ERRORS, ERROR_LANGS, ERROR_RUNS, ERROR_TABLES, checkedWith, errorTitle, errorMeaning, errorReasons, DRIVE_TOPICS, DRIVE_CORE, DRIVE_ELEC, DRIVE_MAKERS, makeQuestion, TOPIC_TEXT, CODING_TEXT, DRIVE_PROBLEMS, driveSolution, DRIVE_ANSWERS, driveShow, driveResult } = await import(pathToFileURL(dataFile).href);
+const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES, ERRORS, ERROR_LANGS, ERROR_RUNS, ERROR_TABLES, checkedWith, errorTitle, errorMeaning, errorReasons, DRIVE_TOPICS, DRIVE_CORE, DRIVE_ELEC, VLAB_TEXT, VLABS, DRIVE_MAKERS, makeQuestion, TOPIC_TEXT, CODING_TEXT, DRIVE_PROBLEMS, driveSolution, DRIVE_ANSWERS, driveShow, driveResult } = await import(pathToFileURL(dataFile).href);
 if (!Array.isArray(BLOG_POSTS) || BLOG_POSTS.length === 0) {
   console.error('❌ BLOG_POSTS is empty — refusing to publish a site with no articles.');
   process.exit(1);
@@ -164,17 +164,17 @@ function write(urlPath, html) {
 // Readable styling for the static HTML (what crawlers and no-JS readers see, and the split second
 // before React takes over). Same palette as the site.
 const STATIC_CSS = [
-  '.pr .reader-feedback blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #1746a2;background:#f2f5fb}.pr .reader-feedback footer{font-size:.8rem;color:#57607c;margin-top:4px}',
-  '.pr{max-width:760px;margin:0 auto;padding:96px 24px 80px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#0d1430;line-height:1.7}',
-  '.pr a{color:#1746a2}.pr h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px}',
+  '.pr .reader-feedback blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #2459b8;background:#f2f5fb}.pr .reader-feedback footer{font-size:.8rem;color:#5b667c;margin-top:4px}',
+  '.pr{max-width:760px;margin:0 auto;padding:96px 24px 80px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#1c2638;line-height:1.7}',
+  '.pr a{color:#2459b8}.pr h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px}',
   '.pr h2{font-size:1.35rem;line-height:1.3;margin:40px 0 12px}.pr h3{font-size:1.05rem;margin:20px 0 6px}',
-  '.pr .meta{font-size:.85rem;color:#57607c}.pr .lede{font-size:1.1rem;color:#36405c}',
-  '.pr pre{background:#0f1833;color:#e8ecf7;padding:16px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.6}',
-  '.pr table{border-collapse:collapse;width:100%;font-size:.9rem}.pr th,.pr td{border:1px solid #d8ddeb;padding:8px 10px;text-align:left;vertical-align:top}',
-  '.pr aside,.pr .box{border:1px solid #d8ddeb;border-radius:8px;padding:14px 16px;margin:20px 0;background:#fff}',
+  '.pr .meta{font-size:.85rem;color:#5b667c}.pr .lede{font-size:1.1rem;color:#455168}',
+  '.pr pre{background:#1e293b;color:#e8edf6;padding:16px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.6}',
+  '.pr table{border-collapse:collapse;width:100%;font-size:.9rem}.pr th,.pr td{border:1px solid #d9dfe9;padding:8px 10px;text-align:left;vertical-align:top}',
+  '.pr aside,.pr .box{border:1px solid #d9dfe9;border-radius:8px;padding:14px 16px;margin:20px 0;background:#fff}',
   '.pr .list a{display:block;font-weight:600}.pr .list li{margin-bottom:18px}',
-  '.pr-foot{padding-top:0;padding-bottom:40px;border-top:1px solid #d8ddeb;font-size:.9rem}',
-  '[data-theme="dark"] .pr{color:#e8ecf7}[data-theme="dark"] .pr .lede{color:#c2cae0}',
+  '.pr-foot{padding-top:0;padding-bottom:40px;border-top:1px solid #d9dfe9;font-size:.9rem}',
+  '[data-theme="dark"] .pr{color:#e8edf6}[data-theme="dark"] .pr .lede{color:#c3ccdb}',
 ].join('');
 
 /* ───────── article blocks → HTML (mirrors renderContent in Blog.jsx) ───────── */
@@ -563,6 +563,27 @@ extraUrls.push(...await publishTools(DIST, SITE));
 extraUrls.push(...await publishSyllabus(DIST)); // /rgpv-labs/ and /ioe-labs/: labs matched to a syllabus
 console.log(`✓ /lab-programs + ${LABS.length} languages`);
 
+/* ───────── /virtual-labs: all labs with their experiments (same texts as src/pages/VirtualLabs.jsx) ───────── */
+{
+  const by = {}; for (const [n, u, , g] of LAB_ROWS) { const [, id, run] = /^\/([a-z]+)\/#run-(.+)$/.exec(u); (by[id] ||= []).push([n, run, g.split(' ')[0]]); }
+  for (const l of VLABS) if (!by[l.id]?.length) throw new Error(`/virtual-labs: no experiments for ${l.id}`);
+  fs.writeFileSync(path.join(DIST, 'lab-list.json'), JSON.stringify(by));
+  const t = VLAB_TEXT, urlPath = '/virtual-labs';
+  write(urlPath, page({
+    urlPath, title: t.title, description: t.description,
+    body: `<main class="pr"><h1>${esc(t.h1)}</h1><p class="lede">${esc(t.lede)}</p>
+${VLABS.map((l) => `<h2 id="${l.id}">${esc(l.short)} virtual lab</h2><p><a href="/${l.id}/">${esc(l.name)}: ${esc(l.subject)}</a>. ${esc(l.about)} ${esc(l.count)}.</p><p><a href="/${l.id}/learn/">${esc(l.learn)}</a>${l.more ? `, <a href="/${l.id}/solve/">calculators with steps</a>` : ''}, <a href="/${l.id}/for-teachers/">for teachers</a></p><ul>${by[l.id].map(([n, run]) => `<li><a href="/${l.id}/#run-${esc(run)}">${esc(n)}</a></li>`).join('')}</ul>`).join('\n')}
+<h2>By syllabus</h2><p>${esc(t.sylLede)}</p><ul class="list">${t.syl.map(([u, a, b]) => `<li><a href="${u}">${esc(a)}</a>${esc(b)}</li>`).join('')}</ul>
+<h2>For your college</h2><p>${esc(t.college)}</p>
+<h2>Questions</h2>${t.faq.map(([a, b]) => `<h3>${esc(a)}</h3><p>${esc(b)}</p>`).join('')}
+<p class="meta">${esc(t.own)}</p></main>`,
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t.h1, url: `${SITE}${urlPath}`, itemListElement: VLABS.map((l, k) => ({ '@type': 'ListItem', position: k + 1, name: `${l.short} virtual lab`, url: `${SITE}/${l.id}/` })) },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Virtual labs', urlPath]].map(([n, u], k) => ({ '@type': 'ListItem', position: k + 1, name: n, item: SITE + u })) }],
+  }));
+  extraUrls.push({ loc: `${SITE}${urlPath}`, lastmod: null, priority: '0.9' });
+  console.log(`✓ /virtual-labs + ${VLABS.length} labs, ${LAB_ROWS.length} experiments`);
+}
+
 /* ───────── /errors: Error Doctor (same content as src/pages/ErrorDoctor.jsx) ───────── */
 {
   const name = Object.fromEntries(ERROR_LANGS), rich = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>'), pre = (label, t) => (t ? `<p><strong>${esc(label)}</strong></p><pre><code>${esc(t)}</code></pre>` : '');
@@ -729,9 +750,9 @@ const homeHtml = page({
   urlPath: '/', title: 'ZeroAPI: Free Virtual Labs, Tutorials & Placement Tests',
   description: 'Free virtual labs for circuits, Verilog, 8086, networks, operating systems and SQL, plus tutorials and a campus placement mock test. No signup, no installation.',
   body: `<main class="pr">
-<h1>The engineering lab that never closes</h1>
+<h1>Hands-on engineering labs. Zero login.</h1>
 <p class="lede">Free virtual labs, tutorials and placement tests for engineering students. Everything opens in the browser, without login. Built and run by ${esc(AUTHOR)}, computer science faculty in Jabalpur, India.</p>
-<h2 id="labs">Virtual labs</h2>
+<h2 id="labs"><a href="/virtual-labs">Virtual labs</a></h2>
 <ul class="list">${LAB_TOOLS.map((t) => `<li><a href="/${t.id}/">${esc(t.name)}: ${esc(t.subject)}</a>${esc(t.desc)} ${esc(t.count)}.</li>`).join('')}</ul>
 ${SUBJECTS.map((x) => `<h2>${esc(x.name)}</h2><ul class="list">${TILES.filter((t) => t.k !== 'labs' && t.s[0] === x.id).map((t) => `<li><a href="${esc(t.u)}">${esc(t.t)}</a>${esc(t.q)}</li>`).join('')}</ul>`).join('\n')}
 <h2 id="tools">More tools</h2>
@@ -764,7 +785,7 @@ const kept = [...existing.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0])
     const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
     if (!loc) return false;
     if (loc.startsWith(`${SITE}/learn`) || (BREAKIT && loc.startsWith(`${SITE}/breakit`))) return false;
-    return !['/tools', '/tutorials', '/roadmaps', '/playground', '/lab-programs', '/errors', '/drive-day'].some((p) => loc === `${SITE}${p}` || loc.startsWith(`${SITE}${p}/`));
+    return !['/tools', '/tutorials', '/roadmaps', '/playground', '/virtual-labs', '/lab-programs', '/errors', '/drive-day'].some((p) => loc === `${SITE}${p}` || loc.startsWith(`${SITE}${p}/`));
   });
 const today = new Date().toISOString().slice(0, 10);
 const newest = learnUrls.map((u) => u.lastmod).filter(Boolean).sort().pop() || today;
@@ -786,7 +807,7 @@ console.log(`\n✅ Prerender complete${warnings ? ` with ${warnings} warning(s) 
 /* ───────── search.json: every page of the sitemap, for the search box of the homepage ───────── */
 {
   const plain = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;/g, "'");
-  const kind = (u) => { const lab = LAB_TOOLS.find((t) => u.startsWith(`/${t.id}/`)); const p = u.split('/')[1]; return lab ? `${lab.name}, ${u.includes('/solve/') ? 'calculator' : u.includes('/learn/') ? 'chapter' : 'lab'}` : { errors: 'Error message', learn: 'Article', tutorials: 'Tutorial', breakit: 'BreakIt', roadmaps: 'Roadmap', tools: 'Tool', 'drive-day': 'Placement test', 'lab-programs': 'Lab programs' }[p] || 'Page'; };
+  const kind = (u) => { const lab = LAB_TOOLS.find((t) => u.startsWith(`/${t.id}/`)); const p = u.split('/')[1]; return lab ? `${lab.name}, ${u.includes('/solve/') ? 'calculator' : u.includes('/learn/') ? 'chapter' : 'lab'}` : { errors: 'Error message', learn: 'Article', tutorials: 'Tutorial', breakit: 'BreakIt', roadmaps: 'Roadmap', tools: 'Tool', 'drive-day': 'Placement test', 'virtual-labs': 'All labs', 'lab-programs': 'Lab programs' }[p] || 'Page'; };
   const rows = [...fs.readFileSync(sitemapPath, 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => {
     const u = loc.replace(SITE, '') || '/', f = path.join(DIST, ...u.split('/').filter(Boolean));
     const file = [f, `${f}.html`, `${f}/index.html`].find((x) => fs.existsSync(x) && fs.statSync(x).isFile()); if (!file || u === '/') return null;

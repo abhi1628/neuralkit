@@ -249,6 +249,31 @@
       "source": "/tutorials/oop-cpp-mastery/part-6-previous-year-solved-papers",
       "destination": "/tutorials/oop-cpp-mastery/part-6-cpp-java-python-interview-prep",
       "permanent": true
+    },
+    {
+      "source": "/virtuallabs",
+      "destination": "/virtual-labs",
+      "permanent": true
+    },
+    {
+      "source": "/virtualabs",
+      "destination": "/virtual-labs",
+      "permanent": true
+    },
+    {
+      "source": "/virtual-lab",
+      "destination": "/virtual-labs",
+      "permanent": true
+    },
+    {
+      "source": "/virtuallab",
+      "destination": "/virtual-labs",
+      "permanent": true
+    },
+    {
+      "source": "/vlabs",
+      "destination": "/virtual-labs",
+      "permanent": true
     }
   ],
   "rewrites": [

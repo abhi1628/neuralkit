@@ -42,7 +42,7 @@ export default function CodeBlock({ code, label, accent, isDark, lang: forcedLan
           )}
         </div>
       </div>
-      <pre tabIndex={0} style={{ background: "#0f1833", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
+      <pre tabIndex={0} style={{ background: "#1e293b", border: `1px solid var(--border-medium)`, borderRadius: "4px", padding: "20px", margin: 0, overflowX: "auto", fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.86rem", lineHeight: 1.8, color: "#e6edf3", whiteSpace: "pre", textAlign: "left" }}>
         {html ? <code className="zc" dangerouslySetInnerHTML={{ __html: html }} /> : <code>{code}</code>}
       </pre>
     </div>

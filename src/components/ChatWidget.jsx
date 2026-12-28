@@ -51,7 +51,7 @@ export default function ChatWidget() {
 
   const handleQuickReply = (text) => { if (isLoading || isLimited) return; sendMessage(text); };
 
-  const ac = isDark ? '#ffc933' : '#1746a2';
+  const ac = isDark ? '#8ab4ff' : '#2459b8';
   const bg = isDark ? '#0f0f1a' : '#ffffff';
   const border = 'var(--border-medium)';
   const text = 'var(--text-primary)';

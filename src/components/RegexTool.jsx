@@ -82,7 +82,7 @@ async function selfValidate(pattern, flags, testCases) {
 export default function RegexTool() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#ffc933' : '#1746a2';
+  const ac = isDark ? '#8ab4ff' : '#2459b8';
 
   // ── Tabs ──
   const [tab, setTab] = useState('generate'); // 'generate' | 'test'
@@ -416,7 +416,7 @@ CRITICAL RULES:
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: '0.9rem', fontWeight: 700, color: isDark ? '#e8ecf7' : '#0f337c', marginBottom: '3px', lineHeight: 1.4 }}>
+        <div style={{ fontSize: '0.9rem', fontWeight: 700, color: isDark ? '#e8edf6' : '#1b468f', marginBottom: '3px', lineHeight: 1.4 }}>
           Want to master regex deeply?
         </div>
         <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>

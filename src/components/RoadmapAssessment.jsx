@@ -6,7 +6,7 @@ import { trackEvent } from '../utils';
 export default function RoadmapAssessment({ roadmap, onComplete }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#ffc933' : '#1746a2';
+  const ac = isDark ? '#8ab4ff' : '#2459b8';
   
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState({});

@@ -34,7 +34,7 @@ const COLLAPSED_HEIGHT = 640;
 export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicClick, highlightedTopic = null }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ac = isDark ? '#ffc933' : '#1746a2';
+  const ac = isDark ? '#8ab4ff' : '#2459b8';
   
   const svgRef = useRef(null);
   const containerRef = useRef(null);
@@ -252,7 +252,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
         overflow: 'hidden', 
         borderRadius: '4px', 
         border: `1px solid var(--border-medium)`,
-        background: isDark ? '#0a1024' : '#f5f7fc'
+        background: isDark ? '#141b28' : '#f3f5f9'
       }}
     >
       {/* Top Bar - Controls & Progress */}
@@ -593,7 +593,7 @@ export default function RoadmapGraph({ roadmap, completedTopics = [], onTopicCli
         <div style={{
           position: 'absolute', left: 0, right: 0, bottom: 0, height: '120px',
           display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: '14px',
-          background: `linear-gradient(to bottom, rgba(0,0,0,0), ${isDark ? '#0a1024' : '#f5f7fc'} 70%)`
+          background: `linear-gradient(to bottom, rgba(0,0,0,0), ${isDark ? '#141b28' : '#f3f5f9'} 70%)`
         }}>
           <button
             type="button"

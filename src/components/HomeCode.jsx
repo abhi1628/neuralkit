@@ -22,7 +22,7 @@ export default function HomeCode() {
   const [lang, setLang] = useState(() => { const l = get(LAST); return ORDER.includes(l) ? l : 'python'; });
   const [prog, setProg] = useState(() => open(lang)), [run, setRun] = useState({ state: 'idle' }), [status, setStatus] = useState('');
   const ta = useRef(null), turn = useRef(0);
-  const tk = useMemo(() => ({ d: dark, text: dark ? '#ffffff' : '#0d1430', mute: dark ? '#98a3c2' : '#57607c', line: dark ? '#3a4980' : '#d5ddd9', editor: dark ? '#0e1630' : '#ffffff', mono: 'var(--font-mono)' }), [dark]);
+  const tk = useMemo(() => ({ d: dark, text: dark ? '#ffffff' : '#1c2638', mute: dark ? '#9ca8bc' : '#5b667c', line: dark ? '#4a5a75' : '#d5ddd9', editor: dark ? '#141b28' : '#fbfcfe', mono: 'var(--font-mono)' }), [dark]);
   const name = LANGUAGES.find((x) => x.value === lang).label;
 
   const save = (p) => { put(KEY(lang), { cases: [], ...get(KEY(lang)), code: p.code, stdin: p.stdin }); put(LAST, lang); };
@@ -38,7 +38,7 @@ export default function HomeCode() {
   const full = () => { save(prog); navigate('/playground'); };
 
   return (
-    <div className="hd-w hc-in">
+    <div className="hc-in">
       <div className="hc-head">
         <h2 id="hc-t">Write a program. Run it here.</h2>
         <Link to="/playground" onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); full(); } }}>Open the full playground</Link>

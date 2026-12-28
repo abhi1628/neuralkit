@@ -31,7 +31,7 @@ function useColors() {
   const isDark = theme === 'dark';
   return {
     isDark,
-    ac: isDark ? '#ffc933' : '#1746a2',
+    ac: isDark ? '#8ab4ff' : '#2459b8',
     bg: 'var(--bg-primary)',
     fg: 'var(--text-primary)',
     text: 'var(--text-secondary)',

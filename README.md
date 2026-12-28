@@ -7,7 +7,7 @@
 **Free virtual labs, tutorials and placement tests for engineering students and their teachers.**
 No signup. No API key. No paywall.
 
-[zeroapi.in](https://zeroapi.in) · [Tools](https://zeroapi.in/#tools) · [Labs](https://zeroapi.in/lab-programs) · [Articles](https://zeroapi.in/learn) · [Tutorials](https://zeroapi.in/tutorials) · [BreakIt](https://zeroapi.in/breakit) · [Roadmaps](https://zeroapi.in/roadmaps) · [Drive Day](https://zeroapi.in/drive-day) · [Error Doctor](https://zeroapi.in/errors) · [About](https://zeroapi.in/about)
+[zeroapi.in](https://zeroapi.in) · [Tools](https://zeroapi.in/#tools) · [Virtual labs](https://zeroapi.in/virtual-labs) · [Articles](https://zeroapi.in/learn) · [Tutorials](https://zeroapi.in/tutorials) · [BreakIt](https://zeroapi.in/breakit) · [Roadmaps](https://zeroapi.in/roadmaps) · [Drive Day](https://zeroapi.in/drive-day) · [Error Doctor](https://zeroapi.in/errors) · [About](https://zeroapi.in/about)
 
 </div>
 
@@ -311,11 +311,13 @@ with the mistake behind each), and a second way to solve it in `scripts/check-dr
 A technical question goes into `src/data/drive/core/`. Then run `node scripts/check-core.mjs`, which needs GCC, Java, Python and Icarus Verilog.
 A coding problem goes into `src/data/drive/coding-more.js`, at the end, so that old papers stay the same. Then run `node scripts/check-coding.mjs --write`, which needs Python, Java and GCC.
 
-**The homepage** fills itself. `scripts/gen-catalog.mjs` makes a tile for each lab, tutorial, article, roadmap and tool before every build. An article joins a subject through its category or tags (`src/data/subjects.js`), and carries "New" for two weeks. The search box uses `search.json`, which the build writes from all pages and experiments.
+**The homepage** has one box for each thing a visitor may have come for: labs, an error message, a campus drive, the editor, tutorials, teachers, tools. It fills itself. `scripts/gen-catalog.mjs` makes a tile for each lab, tutorial, article, roadmap and tool before every build. An article joins a subject through its category or tags (`src/data/subjects.js`), and carries "New" for two weeks. The search box uses `search.json`, which the build writes from all pages and experiments.
 
 **The editor on the homepage** shares its programs with the Playground (one per language, kept in the browser); both run code through `src/lib/runProgram.js`. The Ask box may recommend every tile of the homepage and what stands in `src/data/authorKnowledge.js`. Extra search words of a lab stand in `src/data/subjects.js` (`x`).
 
 **The look of a page:** start it with `src/components/PageHead.jsx`, show lists as tiles (`src/components/Tile.jsx`), and use the colours and classes of `src/site.css` and `src/appStyles.js`. No fixed greys, no pill badges, and the typewriter font only for code.
+
+**/virtual-labs** lists all labs with their experiments. The labs come from `src/data/labTools.js` and `subjects.js`, the texts from `src/data/virtualLabs.js`, and `scripts/prerender.js` writes the names of the experiments.
 
 **The menu and the footer** come from `src/data/siteGroups.js` (Labs, Learn, Placement, For teachers). The build stops if a link in the menu or on the homepage leads nowhere.
 
