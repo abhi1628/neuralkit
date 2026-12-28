@@ -4,7 +4,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { RGPV, IOE } from './syllabusData.js';
+import { RGPV, IOE, CBSE } from './syllabusData.js';
 import { SOLVERS } from './solverText.js';
 import { LAB_COUNTS } from '../src/data/labCounts.js';
 
@@ -15,15 +15,20 @@ const slug = (c) => c.toLowerCase().replace(/[()]/g, '').split(' ')[0] + (c.incl
 const href = ([t, k, i]) => (k === 'solve' ? `${SITE}/${t}/solve/${i}.html` : `${SITE}/${t}/#run-${i}`);
 
 const PAGES = [
-  { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, CS304, CS403, CS502, EC303 to EC405 | ZeroAPI',
-    desc: 'Free browser labs matched to thirteen RGPV subjects: electrical, digital, DBMS, operating systems, software engineering, devices, networks, signals, communication, control.',
-    intro: 'This page matches the experiments of fourteen subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
+  { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, BT201, CS304, CS403, CS502, EC303 to EC405 | ZeroAPI',
+    desc: 'Free browser labs matched to fifteen RGPV subjects: physics, electrical, digital, DBMS, operating systems, software engineering, devices, networks, signals, communication, control.',
+    intro: 'This page matches the experiments of fifteen subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
     after: `<p>Four more subjects are matched topic by topic: <a href="${SITE}/busstop/learn/syllabus.html">Computer Organization and Architecture, CD504 (C)</a> and <a href="${SITE}/patchcord/learn/syllabus.html">Computer Networks, Cyber Security CS-503 (C) and Cyber Security Operations</a>.</p>`,
     who: 'Compared with the syllabus documents of the AICTE-based scheme published by RGPV, December 2026. ZeroAPI is not connected with RGPV. Check the current scheme of your branch before you plan a course.' },
   { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Labs Online (BCT, BEI): Digital Logic, Networks, 8085, 8086 | ZeroAPI',
     desc: `Free browser labs matched to the practicals of ${IOE.length} subjects in the IOE (Tribhuvan University) computer and electronics engineering syllabus.`,
     intro: `This page matches the practicals in ${IOE.length} subjects of the Institute of Engineering (Tribhuvan University) syllabus with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.`,
     after: '', who: 'Lab tests and project presentations are left out of the count, except in Computer Networks. Compared with the syllabus documents published by Tribhuvan University, December 2026. ZeroAPI is not connected with Tribhuvan University or the Institute of Engineering.' },
+  { dir: 'cbse-physics-labs', data: CBSE, h1: 'CBSE physics practicals for Classes 11 and 12, in the browser', title: 'CBSE Physics Practicals Class 11 and 12 Online: Virtual Lab | ZeroAPI',
+    desc: 'All experiments of the CBSE physics practical lists for Classes 11 and 12, matched with a free virtual lab. Read the scales yourself and find out why your result is off.',
+    intro: 'This page matches the experiments in the CBSE physics syllabus (code 042) with LeastCount, a free lab in the browser. Click an experiment and it opens. No installation or login is needed, and after the first visit it also works offline.',
+    after: `<p>Sample readings with calculation: <a href="${SITE}/leastcount/programs/metre-bridge-potentiometer-galvanometer-practical-readings.html">electricity</a>, <a href="${SITE}/leastcount/programs/lens-mirror-prism-practical-readings.html">lenses and mirrors</a>, <a href="${SITE}/leastcount/programs/vernier-screw-gauge-spherometer-practical-readings.html">length, mass and forces</a>, <a href="${SITE}/leastcount/programs/youngs-modulus-viscosity-surface-tension-practical-readings.html">elasticity and liquids</a>, <a href="${SITE}/leastcount/programs/pendulum-sonometer-resonance-tube-heat-practical-readings.html">sound and heat</a>.</p>`,
+    who: 'Compared with the list of experiments in the CBSE syllabus 2026-27. Activities and projects are left out. ZeroAPI is not connected with CBSE. The practicals must be done with real instruments. The lab prepares for them.' },
 ];
 /** One line of the list can stand for several practicals: "(practicals 2 to 6)". */
 const weight = (t) => { const m = /practicals (\d+) to (\d+)/.exec(t); return m ? m[2] - m[1] + 1 : 1; };
@@ -47,7 +52,7 @@ function html(p) {
     rows += `<tr><td><a href="#${slug(s.code)}">${e(s.name)}</a></td><td>${e(s.code)}</td><td>${e(s.tool)}</td>${cells(k)}</tr>`;
     body += `<section id="${slug(s.code)}"><h2>${e(s.name)}</h2><p class="m">${e(s.code)}, ${e(s.when)}. Tool: ${e(s.tool)}.${s.url ? ` <a href="${s.url}">Official syllabus</a>` : ''}</p>`
       + (s.units ? `<table><thead><tr><th>Unit</th><th>Topic</th><th>Read</th></tr></thead><tbody>${s.units.map(([u, t, l]) => `<tr><td>${u}</td><td>${e(t)}</td><td>${l.map(([c, name]) => `<a href="${SITE}/${s.learn || 'probetip'}/learn/${c}.html">${e(name)}</a>`).join(', ') || '<span class="k">Not covered</span>'}</td></tr>`).join('')}</tbody></table>` : '')
-      + `<table class="x"><thead><tr><th>No.</th><th>${s.topics ? 'Topic' : p.dir === 'rgpv-labs' ? 'Experiment' : 'Practical in the syllabus'}</th><th>Match</th><th>Open the lab</th></tr></thead><tbody>${s.items.map(([t, m, l, note]) => { const w = weight(t), no = w > 1 ? `${n + 1}-${n + w}` : n + 1; n += w; return `<tr><td>${no}</td><td>${e(t.replace(/ \(practicals.*\)/, ''))}</td><td><b class="${m}">${WORD[m]}</b></td><td>${l.map((x) => `<a href="${href(x)}">${e(x[3])}</a>`).join(', ')}${l.length && note ? '<br>' : ''}${note ? `<span class="k">${e(note)}</span>` : ''}</td></tr>`; }).join('')}</tbody></table>${s.more ? `<p class="k">${e(s.more)}</p>` : ''}</section>`;
+      + `<table class="x"><thead><tr><th>No.</th><th>${s.topics ? 'Topic' : p.dir !== 'ioe-labs' ? 'Experiment' : 'Practical in the syllabus'}</th><th>Match</th><th>Open the lab</th></tr></thead><tbody>${s.items.map(([t, m, l, note]) => { const w = weight(t), no = w > 1 ? `${n + 1}-${n + w}` : n + 1; n += w; return `<tr><td>${no}</td><td>${e(t.replace(/ \(practicals.*\)/, ''))}</td><td><b class="${m}">${WORD[m]}</b></td><td>${l.map((x) => `<a href="${href(x)}">${e(x[3])}</a>`).join(', ')}${l.length && note ? '<br>' : ''}${note ? `<span class="k">${e(note)}</span>` : ''}</td></tr>`; }).join('')}</tbody></table>${s.more ? `<p class="k">${e(s.more)}</p>` : ''}</section>`;
   }
   const url = `${SITE}/${p.dir}/`, ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: p.h1, description: p.desc, url, inLanguage: 'en', author: { '@type': 'Person', name: 'Prof. Abhishek Singh', url: `${SITE}/about` } };
   return { total, html: `<!DOCTYPE html>
@@ -60,7 +65,7 @@ function html(p) {
 <h1>${e(p.h1)}</h1>
 <p>${e(p.intro)}</p>
 <div class="sum"><table><thead><tr><th>Subject</th><th>Code</th><th>Tool</th><th class="n">Ready</th><th class="n">Partly</th><th class="n">Not covered</th></tr></thead><tbody>${rows}<tr><td><b>Total</b></td><td></td><td></td>${total.map((x) => `<td class="n">${x}</td>`).join('')}</tr></tbody></table></div>${p.after}
-<div class="box"><p><b>What the labs add</b></p><p>They explain why a voltage, signal or ping has its result. They can also hide one fault for students to find. BusStop, PatchCord, ProbeTip, RowCall, PullThread, LockStep, TapeHead, BigOak, LossCurve, ParseTree and ChainStitch print a lab record. The labs support practical work, but they don't replace real instruments.</p><p>For teachers: <a href="${SITE}/probetip/for-teachers/">ProbeTip</a>, <a href="${SITE}/regwire/for-teachers/">RegWire</a>, <a href="${SITE}/busstop/for-teachers/">BusStop</a>, <a href="${SITE}/patchcord/for-teachers/">PatchCord</a>, <a href="${SITE}/casetrail/for-teachers/">CaseTrail</a>, <a href="${SITE}/rowcall/for-teachers/">RowCall</a>, <a href="${SITE}/pullthread/for-teachers/">PullThread</a>, <a href="${SITE}/lockstep/for-teachers/">LockStep</a>, <a href="${SITE}/losscurve/for-teachers/">LossCurve</a>, <a href="${SITE}/parsetree/for-teachers/">ParseTree</a>, <a href="${SITE}/chainstitch/for-teachers/">ChainStitch</a></p></div>
+<div class="box"><p><b>What the labs add</b></p><p>They explain why a voltage, signal or ping has its result. They can also hide one fault for students to find. BusStop, PatchCord, ProbeTip, RowCall, PullThread, LockStep, TapeHead, BigOak, LossCurve, ParseTree, LeastCount and ChainStitch print a lab record. The labs support practical work, but they don't replace real instruments.</p><p>For teachers: <a href="${SITE}/probetip/for-teachers/">ProbeTip</a>, <a href="${SITE}/regwire/for-teachers/">RegWire</a>, <a href="${SITE}/busstop/for-teachers/">BusStop</a>, <a href="${SITE}/patchcord/for-teachers/">PatchCord</a>, <a href="${SITE}/casetrail/for-teachers/">CaseTrail</a>, <a href="${SITE}/rowcall/for-teachers/">RowCall</a>, <a href="${SITE}/pullthread/for-teachers/">PullThread</a>, <a href="${SITE}/lockstep/for-teachers/">LockStep</a>, <a href="${SITE}/losscurve/for-teachers/">LossCurve</a>, <a href="${SITE}/parsetree/for-teachers/">ParseTree</a>, <a href="${SITE}/leastcount/for-teachers/">LeastCount</a>, <a href="${SITE}/chainstitch/for-teachers/">ChainStitch</a></p></div>
 ${body}
 <h2>Something missing?</h2><p>Tell me which practical matters most to your class, and I will try to add it: <a href="${SITE}/contact">zeroapi.in/contact</a>.</p>
 <footer>Made by Abhishek Singh, Assistant Professor of Computer Science, Jabalpur, India. ${e(p.who)}<br><a href="${SITE}/">ZeroAPI</a> &nbsp; <a href="${SITE}/lab-programs">All Labs</a> &nbsp; <a href="${SITE}/${p.dir === 'rgpv-labs' ? 'ioe-labs/">IOE (Nepal)' : 'rgpv-labs/">RGPV'}</a> &nbsp; <a href="${SITE}/about">About</a> &nbsp; <a href="${SITE}/privacy">Privacy Policy</a></footer>
@@ -68,7 +73,7 @@ ${body}
 }
 
 /* ───────── checking ───────── */
-const DATA = { regwire: 'programs.js', busstop: 'programs.js', patchcord: 'labs.js', probetip: 'labs.js', casetrail: 'labs.js', rowcall: 'labs.js', pullthread: 'labs.js', lockstep: 'labs.js', tapehead: 'labs.js', bigoak: 'labs.js', losscurve: 'labs.js', parsetree: 'labs.js', chainstitch: 'labs.js' };
+const DATA = { regwire: 'programs.js', busstop: 'programs.js', patchcord: 'labs.js', probetip: 'labs.js', casetrail: 'labs.js', rowcall: 'labs.js', pullthread: 'labs.js', lockstep: 'labs.js', tapehead: 'labs.js', bigoak: 'labs.js', losscurve: 'labs.js', parsetree: 'labs.js', leastcount: 'labs.js', chainstitch: 'labs.js' };
 async function known(root) {
   const o = {};
   for (const [t, f] of Object.entries(DATA)) {
@@ -78,8 +83,8 @@ async function known(root) {
   return o;
 }
 function check(k) {
-  for (const s of [...RGPV, ...IOE]) for (const [t, , l] of s.items) for (const [tool, kind, id] of l) if (kind === 'run' ? !k[tool].labs.some((x) => x.id === id) : !k[tool].pages.has(id)) throw new Error(`syllabus ${s.code}, "${t}": ${tool} has no ${id}`);
-  for (const s of RGPV) for (const u of s.units || []) for (const [c] of u[2]) if (!k[s.learn || 'probetip'].lessons.some((x) => x.id === c)) throw new Error(`syllabus ${s.code}: no chapter ${c}`);
+  for (const s of [...RGPV, ...IOE, ...CBSE]) for (const [t, , l] of s.items) for (const [tool, kind, id] of l) if (kind === 'run' ? !k[tool].labs.some((x) => x.id === id) : !k[tool].pages.has(id)) throw new Error(`syllabus ${s.code}, "${t}": ${tool} has no ${id}`);
+  for (const s of [...RGPV, ...CBSE]) for (const u of s.units || []) for (const [c] of u[2]) if (!k[s.learn || 'probetip'].lessons.some((x) => x.id === c)) throw new Error(`syllabus ${s.code}: no chapter ${c}`);
 }
 
 /** How many experiments and calculators each tool has. The website shows these numbers. */
@@ -97,6 +102,7 @@ const SUBJECT = {
   probetip: { 'Basic electrical': 'Basic Electrical Engineering', 'Diodes and transistors': 'Electronic Devices and Circuits', 'Op-amps, filters and timers': 'Analog Circuits', 'Digital circuits': 'Digital Electronics', 'Circuits for signals and control': 'Control Systems', 'Real parts and their limits': 'Electronic Devices and Circuits', 'Measurements and sensors': 'Electronic Measurements', 'Communication': 'Communication Systems', 'Power electronics': 'Power Electronics' },
   regwire: 'Digital System Design', busstop: { '8085 programs': 'Microprocessors', '8051 programs': 'Microcontrollers', '8051 timers, serial port and devices': 'Microcontrollers', '*': 'Computer Organization and 8086' }, patchcord: { 'Network security': 'Cyber Security', '*': 'Computer Networks' }, casetrail: 'Process mining', rowcall: 'Database Management Systems', pullthread: 'Software Engineering', lockstep: 'Operating Systems', tapehead: 'Theory of Computation', bigoak: 'Data Structures and Algorithms',
   chainstitch: 'Blockchain',
+  leastcount: 'Physics',
   parsetree: 'Compiler Design',
   losscurve: { Python: 'Python', 'NumPy, pandas and charts': 'Python for data', 'Statistics and probability': 'Statistics', 'Data mining': 'Data Mining', 'Neural networks from scratch': 'Deep Learning', PyTorch: 'Deep Learning', Keras: 'Deep Learning', 'Autoencoders and generative models': 'Deep Learning', 'Text: words and sentences': 'Natural Language Processing', 'Language models': 'Natural Language Processing', 'Spelling and tagging': 'Natural Language Processing', 'Parsing and meaning': 'Natural Language Processing', 'Classify and translate texts': 'Natural Language Processing', '*': 'Machine Learning' },
 };
@@ -126,7 +132,7 @@ const A = (h, href, t) => h('a', { href, target: '_blank', rel: 'noopener' }, t)
 /** "Electronic Devices: diodes. RGPV EC304 experiment 1" */
 export const syllabusLine = (h, id) => { const x = T[id]; if (!x) return ''; return h('span', { class: 'syl' }, x[0] + '. ', ...x[1].flatMap(([c, n, s], i) => [i ? ', ' : 'RGPV ', A(h, S + '#' + s, \`\${c.replace('EC302 and ', '')} experiment \${n.join(', ')}\`)])); };
 /** For the page with all labs */
-export const teachLine = h => h('p', { class: 'teach' }, 'Teaching a class? ', h('a', { href: 'for-teachers/' }, 'Page for teachers')${t === 'casetrail' ? '' : ", ', and labs by syllabus: ', A(h, S, 'RGPV'), ', ', A(h, 'https://zeroapi.in/ioe-labs/', 'IOE Nepal')"}, '.');
+export const teachLine = h => h('p', { class: 'teach' }, 'Teaching a class? ', h('a', { href: 'for-teachers/' }, 'Page for teachers')${t === 'casetrail' ? '' : ", ', and labs by syllabus: ', A(h, S, 'RGPV'), ', ', A(h, 'https://zeroapi.in/ioe-labs/', 'IOE Nepal')"}${t === 'leastcount' ? ", ', ', A(h, 'https://zeroapi.in/cbse-physics-labs/', 'CBSE')" : ''}, '.');
 `);
     console.log(`${t}: ${Object.keys(o).length} labs, ${Object.values(o).filter((x) => x[1].length).length} in the RGPV list`);
   }

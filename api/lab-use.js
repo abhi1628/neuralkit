@@ -4,7 +4,7 @@
 // Kept: totals per lab and per day, and the number of different devices per day (a code that changes daily). No names, no cookies, no IP.
 import { isBot, fromOurSite, visitorHash, clientIp } from './visitors.js';
 
-export const LABS = ['regwire', 'busstop', 'patchcord', 'probetip', 'casetrail', 'rowcall', 'pullthread', 'bigoak', 'lockstep', 'tapehead', 'parsetree', 'chainstitch', 'losscurve'];
+export const LABS = ['regwire', 'busstop', 'patchcord', 'probetip', 'casetrail', 'rowcall', 'pullthread', 'bigoak', 'lockstep', 'tapehead', 'parsetree', 'chainstitch', 'losscurve', 'leastcount'];
 export const SHOW_FROM = 1000;       // the public number stays hidden until it says something
 export const MAX_RUNS = 20;          // for one message
 const PER_MIN = 240, PER_DAY = 4000; // for one network address: a whole college often shares one

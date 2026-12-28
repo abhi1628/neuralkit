@@ -4,6 +4,7 @@
 export const GROUPS = [
   { id: 'labs', name: 'Labs', say: 'Virtual labs that run in the browser', cols: [
     { name: 'Virtual labs', links: [
+      { href: '/leastcount/', label: 'Physics', note: 'LeastCount' },
       { href: '/chainstitch/', label: 'Blockchain, Solidity', note: 'ChainStitch' },
       { href: '/parsetree/', label: 'Compiler design, Lex, Yacc', note: 'ParseTree' },
       { href: '/losscurve/', label: 'ML, deep learning, NLP, Python', note: 'LossCurve' },
@@ -54,6 +55,7 @@ export const GROUPS = [
   ] },
   { id: 'teachers', name: 'For teachers', say: 'Labs for your class, at any university', cols: [
     { name: 'A lab for your class', links: [
+      { href: '/leastcount/for-teachers/', label: 'Physics' },
       { href: '/chainstitch/for-teachers/', label: 'Blockchain' },
       { href: '/parsetree/for-teachers/', label: 'Compiler design' },
       { href: '/losscurve/for-teachers/', label: 'Machine learning' },
@@ -73,6 +75,7 @@ export const GROUPS = [
       { to: '/contact', label: 'Ask for a lab' },
       { href: '/ioe-labs/', label: 'Syllabus: IOE, Nepal' },
       { href: '/rgpv-labs/', label: 'Syllabus: RGPV, Bhopal' },
+      { href: '/cbse-physics-labs/', label: 'Syllabus: CBSE physics, 11 and 12' },
     ] },
   ] },
 ];
