@@ -11,6 +11,6 @@ if (self === top && !navigator.webdriver && !mine()) {
   addEventListener('pointerdown', e => { if (!e.isTrusted) return; first(); const t = e.target instanceof Element ? e.target : null; if (!RUN && fresh && t?.closest('#main') && !t.closest('a, nav')) { fresh = false; tried(); } }, true);
   addEventListener('click', e => { if (!e.isTrusted) return; first(); const b = RUN && e.target instanceof Element && e.target.closest('#run'); if (b && !/stop/i.test(b.textContent)) tried(); }, true);
   addEventListener('keydown', e => { if (!e.isTrusted) return; first(); if (RUN && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) tried(); }, true);
-  addEventListener('hashchange', () => { if (/^#(run|show|log|open)-/.test(location.hash)) fresh = true; });
+  addEventListener('hashchange', () => { if (/^#(run|show|ant|log|open)-/.test(location.hash)) fresh = true; });
   addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') send(); }); addEventListener('pagehide', send);
 }

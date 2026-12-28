@@ -4,6 +4,7 @@
 export const GROUPS = [
   { id: 'labs', name: 'Labs', say: 'Virtual labs that run in the browser', cols: [
     { name: 'Virtual labs', links: [
+      { href: '/sidelobe/', label: 'Antennas, microwaves', note: 'SideLobe' },
       { href: '/leastcount/', label: 'Physics', note: 'LeastCount' },
       { href: '/chainstitch/', label: 'Blockchain, Solidity', note: 'ChainStitch' },
       { href: '/parsetree/', label: 'Compiler design, Lex, Yacc', note: 'ParseTree' },
@@ -55,6 +56,7 @@ export const GROUPS = [
   ] },
   { id: 'teachers', name: 'For teachers', say: 'Labs for your class, at any university', cols: [
     { name: 'A lab for your class', links: [
+      { href: '/sidelobe/for-teachers/', label: 'Antennas, microwaves' },
       { href: '/leastcount/for-teachers/', label: 'Physics' },
       { href: '/chainstitch/for-teachers/', label: 'Blockchain' },
       { href: '/parsetree/for-teachers/', label: 'Compiler design' },
