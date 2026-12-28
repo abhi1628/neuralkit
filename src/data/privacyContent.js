@@ -3,7 +3,7 @@
 // so the page people see and the HTML search engines read are always the same.
 // Keep it TRUE: update it whenever you add a service that receives visitor data.
 
-export const UPDATED = "December 25, 2026";
+export const UPDATED = "December 28, 2026";
 export const CONTACT = "abhi16.2007@gmail.com";
 
 export const SUMMARY = [
@@ -31,11 +31,12 @@ export const SECTIONS = [
     title: "3. Cookies and similar storage",
     body: [
       "Our own site stores a few settings in your browser (for example light or dark theme, and code you typed in the Playground) so they are there next time. These never leave your device.",
-      "The lab tools RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep and TapeHead run entirely in your browser. What you build there is saved only in your browser. Files that you open in CaseTrail, RowCall, PullThread or TapeHead are read in your browser and are never uploaded. CaseTrail stores them only if you press Save. RowCall keeps your databases in your browser until you delete them under My databases. Nothing leaves your device. If you use Share, your work is placed inside the link itself, so anyone you give the link to can open it.",
+      "The lab tools RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, BigOak, LockStep, TapeHead, ParseTree, ChainStitch and LossCurve run entirely in your browser. What you build there is saved only in your browser. Files that you open in CaseTrail, RowCall, PullThread or TapeHead are read in your browser and are never uploaded. CaseTrail stores them only if you press Save. RowCall keeps your databases in your browser until you delete them under My databases. Nothing leaves your device. If you use Share, your work is placed inside the link itself, so anyone you give the link to can open it.",
       "Error Doctor, also when it appears in the Playground, reads your error message and your program in your browser. Only the name of a known error, or the type of an unknown one, is counted. If you run a C, C++ or Java example under Repair it yourself, that code goes to the same runner as the Code Playground.",
       "Drive Day makes its questions in your browser. Your name on the hall ticket, your answers and your results are kept only in your browser. In the coding round, Python runs on your device. Programs in Java, C++ and C go to the same runner as the Code Playground.",
       "Google Analytics uses cookies to count visits and see which pages are used, from which countries, on which devices. We use these numbers only in aggregate to improve the site.",
       "Our visitor counter does not use cookies and does not store your IP address. It keeps a daily-changing, one-way code so a refresh isn't counted twice.",
+      "In the virtual labs we count how often a lab is opened and how many experiments are tried, and roughly how many devices are used on a day. Only the name of the lab and these numbers are sent, without cookies. What you write or open there is never sent.",
     ],
   },
   {

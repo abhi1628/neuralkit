@@ -44,7 +44,7 @@ const BOT_RE = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|quora
 
 export const isBot = (ua) => !ua || ua.length < 10 || BOT_RE.test(ua);
 
-function clientIp(req) {
+export function clientIp(req) {
   return req.headers['x-vercel-forwarded-for']?.split(',')[0]?.trim()
     || req.headers['cf-connecting-ip']
     || req.headers['x-real-ip']
