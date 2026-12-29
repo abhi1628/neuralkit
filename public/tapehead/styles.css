@@ -61,3 +61,4 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,54fr) minma
 #use{flex:none;padding:3px 12px 4px;border-top:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent);color:var(--soft);font-size:13.5px;line-height:1.35;text-align:center}@media(max-width:900px){body[data-page=lab] #use{display:none}}@media print{#use{display:none}}
 /* no joined signs: >= and -> look like the keys that you press */*,.cm-editor *{font-variant-ligatures:none!important}
 .ends{font-weight:600;margin-top:4px}.vdp{font-weight:400}
+@media (max-width:700px){#use{font-size:12px;line-height:1.25;padding:2px 8px 3px}}
