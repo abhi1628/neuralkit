@@ -94,3 +94,5 @@ body[data-page=pcb] #pcb{overflow:hidden}.pcb0{height:100%;overflow-y:auto}.pcb0
 .hvc{background:#c4001a;color:#fff;padding:10px 16px;line-height:1.45;font-size:16px}.trk1{border-bottom:2px solid var(--rule);padding-bottom:12px;margin-bottom:14px}.ck{display:block;padding:6px 0;min-height:32px}.ck input{width:20px;height:20px;vertical-align:-4px}.tk1 svg{display:block;margin:10mm auto}@media print{.hvc{background:none;color:#000;border:.6mm solid #000;margin:6mm}}
 @media(min-width:901px) and (max-height:900px){main{grid-template-rows:minmax(0,2.3fr) minmax(0,1fr)}.says{padding:5px 12px 6px;margin:5px 0 7px;font-size:15px}.says h2{font-size:15px;display:inline;margin-right:7px}.says h2::after{content:":"}.says p:first-of-type{display:inline}.says p{line-height:1.36}}
 @media (max-width:700px){#use{font-size:12px;line-height:1.25;padding:2px 8px 3px}}
+@media (min-width:901px){:is(#pane,#npane,#ipane,#stage,#side,#left,#mid,#write,#tables){position:relative}}
+@media (min-width:901px){main{grid-template-rows:minmax(0,1.9fr) minmax(0,1fr)}#ipane .osc0{margin-top:0}#ipane .osc0+.more{margin-top:8px}}

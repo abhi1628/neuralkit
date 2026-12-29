@@ -88,3 +88,4 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,44fr) m
 .nw{white-space:nowrap;overflow-wrap:normal}
 /* no joined signs: >= and -> look like the keys that you press */*,.cm-editor *{font-variant-ligatures:none!important}
 @media (max-width:700px){#use{font-size:12px;line-height:1.25;padding:2px 8px 3px}}
+@media (min-width:901px){:is(#pane,#npane,#ipane,#stage,#side,#left,#mid,#write,#tables){position:relative}}

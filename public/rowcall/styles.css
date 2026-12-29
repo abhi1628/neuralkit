@@ -75,3 +75,4 @@ figure text{font:16px Anek,Arial;fill:var(--ink)}figure .bx{fill:#fff;stroke:var
 .hints{margin:6px 0 4px;padding-left:24px;max-width:100ch}.hints li{padding:3px 0}.hints pre,#job .hints pre{background:#fff;margin:5px 0 2px}.fin h2{font-size:21px;margin:0 0 6px}.fin h3{margin:16px 0 4px}.fin p{max-width:76ch}.sq{background:#fff;border-left:4px solid #14513b;padding:9px 13px;overflow:auto}.sq .df{background:#ffe38a;box-shadow:0 0 0 2px #ffe38a}.says2{max-width:84ch;padding-left:20px}.says2 li{margin:5px 0}.samp{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:start}
 .hints pre,.sq{white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:700px){#use{font-size:12px;line-height:1.25;padding:2px 8px 3px}}
+@media (min-width:901px){:is(#pane,#npane,#ipane,#stage,#side,#left,#mid,#write,#tables){position:relative}}
