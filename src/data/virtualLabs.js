@@ -18,7 +18,7 @@ export const TEXT = {
   h1: 'Virtual labs for engineering and science students',
   lede: `${N} free labs with their experiments. They run in your browser, without login, and offline after the first visit.`,
   sylLede: 'The practicals of your syllabus, each with the lab that covers it.',
-  syl: [['/rgpv-labs/', 'RGPV, Bhopal', 'B.Tech'], ['/ioe-labs/', 'IOE, Nepal', 'Computer and electronics engineering'], ['/cbse-physics-labs/', 'CBSE physics', 'Classes 11 and 12'], ['/contact', 'Another university?', 'Ask me to match your syllabus']],
+  syl: [['/rgpv-labs/', 'RGPV, Bhopal', 'B.Tech'], ['/ioe-labs/', 'IOE, Nepal', 'Computer and electronics engineering'], ['/cbse-physics-labs/', 'CBSE physics', 'Classes 10, 11 and 12'], ['/contact', 'Another university?', 'Ask me to match your syllabus']],
   college: 'Give your class a link. There is nothing to install on the lab computers, and students need no accounts. Each lab has a page for teachers with a first class of 20 minutes, the syllabus it covers and what it can’t do.',
   faq: [
     ['Are these virtual labs free?', 'Yes. All labs, experiments and calculators are free, without login and without a trial period.'],

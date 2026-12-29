@@ -1,4 +1,4 @@
-// Pieces for the drawings of the apparatus. Everything stands in a dark room, only light has strong colours.
+// Pieces for the drawings of the apparatus. The colours come from styles.css: one bench colour for each area, night for light.
 export const f1 = v => (Math.round(v * 10) / 10).toString();
 export const t = (x, y, s, c = '', a = 'middle') => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${s}</text>`;
 export const l = (a, b, c, d, k = 'st', o = '') => `<path d="M${f1(a)} ${f1(b)}L${f1(c)} ${f1(d)}" class="${k}" ${o}/>`;
@@ -6,7 +6,7 @@ export const r = (x, y, w, h, k = 'mt', o = '') => `<rect x="${f1(x)}" y="${f1(y
 export const c = (x, y, q, k = 'mt', o = '') => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(q)}" class="${k}" ${o}/>`;
 export const p = (d, k = 'st', o = '') => `<path d="${d}" class="${k}" ${o}/>`;
 export const room = (b, o = {}) => `<svg viewBox="0 0 640 ${o.h || 280}" class="room" role="img" aria-label="${o.label || 'The apparatus'}">${b}</svg>`;
-export const table = y => r(0, y, 640, 8, 'wd') + r(0, y + 8, 640, 90, 'wd2');
+export const table = y => r(-900, y, 2440, 8, 'wd') + r(-900, y + 8, 2440, 90, 'wd2');
 /** The colour of light with this wavelength in nm */
 export function wl(n) { const g = (a, b) => (n - a) / (b - a); let R = 0, G = 0, B = 0; if (n < 440) { R = Math.max(0, .55 * (1 - g(380, 440)) + .15); B = 1; } else if (n < 490) { G = g(440, 490); B = 1; } else if (n < 510) { G = 1; B = 1 - g(490, 510); } else if (n < 580) { R = g(510, 580); G = 1; } else if (n < 645) { R = 1; G = 1 - g(580, 645); } else R = 1; const q = v => Math.round(255 * Math.min(1, .1 + .92 * v) ** .8); return `rgb(${q(R)},${q(G)},${q(B)})`; }
 export const ray = (a, b, x, y, col, w = 2.4, o = 1) => `<path d="M${f1(a)} ${f1(b)}L${f1(x)} ${f1(y)}" stroke="${col}" stroke-width="${w}" opacity="${o.toFixed ? o.toFixed(2) : o}" fill="none" stroke-linecap="round"/>`;

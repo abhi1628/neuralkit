@@ -759,8 +759,7 @@ export const labs = [
   "id": "concave-mirror",
   "group": "Prisms and lenses",
   "for": [
-   "12",
-   "10"
+   "12"
   ],
   "name": "Focal length of a concave mirror",
   "note": "Find the image of a needle without parallax and calculate the focal length from u and v.",
@@ -861,8 +860,7 @@ export const labs = [
   "id": "convex-lens",
   "group": "Prisms and lenses",
   "for": [
-   "12",
-   "10"
+   "12"
   ],
   "name": "Focal length of a convex lens (u–v method)",
   "note": "Find the focal length of a convex lens from the positions of a needle and its image.",
@@ -1630,6 +1628,315 @@ export const labs = [
   ]
  },
  {
+  "id": "mirror-distant-object",
+  "group": "Prisms and lenses",
+  "for": [
+   "10"
+  ],
+  "name": "Focal length of a concave mirror with a distant object",
+  "note": "Catch the sharp image of a distant object on a screen and measure its distance from the mirror.",
+  "formula": "f = distance from the mirror to the sharp image",
+  "given": [],
+  "ins": [
+   "Scale at the screen, least count 0.05 cm"
+  ],
+  "steps": [
+   "Turn the mirror towards a distant tree or building, never towards the sun.",
+   "Move the screen in front of it until the upside-down picture is sharp.",
+   "Read the places of mirror and screen. Their distance is f.",
+   "Repeat with the mirror at other places and take the mean."
+  ],
+  "once": [],
+  "cols": [
+   "No.",
+   "Mirror at (cm)",
+   "Screen at (cm)",
+   "f (cm)"
+  ],
+  "rows": [
+   [
+    "1",
+    "5.0",
+    "18.10",
+    "13.10"
+   ],
+   [
+    "2",
+    "15.0",
+    "28.05",
+    "13.05"
+   ],
+   [
+    "3",
+    "25.0",
+    "38.05",
+    "13.05"
+   ]
+  ],
+  "calc": [
+   "f = distance of the sharp image in each row",
+   "Mean of 3 rows = 13.07 cm"
+  ],
+  "result": "Focal length f = 13.067 ± 0.014 cm",
+  "viva": [
+   [
+    "Why must the object be far away?",
+    "Its rays then arrive almost parallel, and parallel rays meet at the focus."
+   ],
+   [
+    "What kind of image is it?",
+    "Real, inverted and much smaller than the object."
+   ],
+   [
+    "How is f related to the radius of curvature?",
+    "f = R / 2."
+   ],
+   [
+    "What sign has f of a concave mirror?",
+    "Negative in the Cartesian sign convention."
+   ]
+  ]
+ },
+ {
+  "id": "lens-distant-object",
+  "group": "Prisms and lenses",
+  "for": [
+   "10"
+  ],
+  "name": "Focal length of a convex lens with a distant object",
+  "note": "Catch the sharp image of a distant object on a screen and measure its distance from the lens.",
+  "formula": "f = distance from the lens to the sharp image",
+  "given": [],
+  "ins": [
+   "Scale at the screen, least count 0.05 cm"
+  ],
+  "steps": [
+   "Turn the lens towards a distant tree or building, never towards the sun.",
+   "Move the screen behind it until the upside-down picture is sharp.",
+   "Read the places of lens and screen. Their distance is f.",
+   "Repeat with the lens at other places and take the mean."
+  ],
+  "once": [],
+  "cols": [
+   "No.",
+   "Lens at (cm)",
+   "Screen at (cm)",
+   "f (cm)"
+  ],
+  "rows": [
+   [
+    "1",
+    "30.0",
+    "50.40",
+    "20.40"
+   ],
+   [
+    "2",
+    "40.0",
+    "60.40",
+    "20.40"
+   ],
+   [
+    "3",
+    "50.0",
+    "70.40",
+    "20.40"
+   ]
+  ],
+  "calc": [
+   "f = distance of the sharp image in each row",
+   "Mean of 3 rows = 20.40 cm"
+  ],
+  "result": "Focal length f = 20.400 ± 0.014 cm",
+  "viva": [
+   [
+    "Why is it dangerous to do this with the sun?",
+    "All its light and heat meet in one small spot. It can burn paper and blind an eye."
+   ],
+   [
+    "What is the power of this lens?",
+    "P = 1 / f with f in metres. A lens of 20 cm has 5 dioptres."
+   ],
+   [
+    "How can you know a convex lens by touch?",
+    "It is thicker in the middle than at the edge."
+   ],
+   [
+    "What do you see when half of the lens is covered?",
+    "The whole image, but darker."
+   ]
+  ]
+ },
+ {
+  "id": "slab-ray",
+  "group": "Prisms and lenses",
+  "for": [
+   "10"
+  ],
+  "name": "Path of a ray through a glass slab",
+  "note": "Trace a ray through a rectangular glass slab for several angles of incidence. Measure the angles of incidence, refraction and emergence.",
+  "formula": "e = i, n = sin i / sin r",
+  "given": [],
+  "ins": [
+   "Protractor, least count 0.5 °"
+  ],
+  "steps": [
+   "Draw the outline of the slab and a normal. Draw the incident ray at the angle i and put the pins P₁ and P₂ on it.",
+   "Look through the slab from the other side. Put P₃ and P₄ so that all four pins seem to stand in one line.",
+   "Take the slab away, join the points, and measure r and e with the protractor.",
+   "Repeat for four angles from 30° to 60°."
+  ],
+  "once": [],
+  "cols": [
+   "No.",
+   "i (°)",
+   "r (°)",
+   "e (°)",
+   "sin i / sin r"
+  ],
+  "rows": [
+   [
+    "1",
+    "30",
+    "19.5",
+    "30.0",
+    "1.498"
+   ],
+   [
+    "2",
+    "40",
+    "25.5",
+    "40.0",
+    "1.493"
+   ],
+   [
+    "3",
+    "50",
+    "31.0",
+    "50.0",
+    "1.487"
+   ],
+   [
+    "4",
+    "60",
+    "35.5",
+    "60.0",
+    "1.491"
+   ]
+  ],
+  "calc": [
+   "e − i in the rows: 0.0, 0.0, 0.0, 0.0°. The ray leaves parallel to the one that came.",
+   "Mean of sin i / sin r = 1.492"
+  ],
+  "result": "Refractive index n = 1.4924 ± 0.0067",
+  "viva": [
+   [
+    "Why does the ray leave parallel to the incident ray?",
+    "The two faces are parallel. What the first bends, the second bends back."
+   ],
+   [
+    "What is lateral displacement?",
+    "The distance between the emergent ray and the line of the incident ray. It grows with i, with the thickness and with n."
+   ],
+   [
+    "Towards which side does the ray bend in glass?",
+    "Towards the normal, because light is slower in glass."
+   ],
+   [
+    "What happens at i = 0?",
+    "The ray goes straight through without bending."
+   ]
+  ]
+ },
+ {
+  "id": "prism-ray",
+  "group": "Prisms and lenses",
+  "for": [
+   "10"
+  ],
+  "name": "Path of a ray through a glass prism",
+  "note": "Trace rays through a prism with pins, measure the angles of emergence and deviation, and find the angle of the prism from them.",
+  "formula": "i + e = A + δ, so A = i + e − δ",
+  "given": [],
+  "ins": [
+   "Protractor, least count 0.5 °"
+  ],
+  "steps": [
+   "Draw the outline of the prism, a normal, and the incident ray at the angle i. Put the pins P₁ and P₂ on it.",
+   "Look through the other face. Put P₃ and P₄ so that all four pins seem to stand in one line.",
+   "Take the prism away and join the points. Lengthen the incident ray: its angle with the emergent ray is δ.",
+   "Measure e and δ for four or five angles. i + e − δ must be the same each time."
+  ],
+  "once": [],
+  "cols": [
+   "No.",
+   "i (°)",
+   "e (°)",
+   "δ (°)",
+   "i + e − δ (°)"
+  ],
+  "rows": [
+   [
+    "1",
+    "35",
+    "64.0",
+    "41.0",
+    "58.0"
+   ],
+   [
+    "2",
+    "40",
+    "57.0",
+    "39.0",
+    "58.0"
+   ],
+   [
+    "3",
+    "45",
+    "51.0",
+    "38.0",
+    "58.0"
+   ],
+   [
+    "4",
+    "50",
+    "46.0",
+    "38.0",
+    "58.0"
+   ],
+   [
+    "5",
+    "60",
+    "37.5",
+    "39.5",
+    "58.0"
+   ]
+  ],
+  "calc": [
+   "i + e − δ in the rows: 58.0, 58.0, 58.0, 58.0, 58.0°",
+   "Mean A = 58.00°"
+  ],
+  "result": "Angle of the prism A = 58.00 ± 0.16 °",
+  "viva": [
+   [
+    "Towards which side does a prism bend the light?",
+    "Towards its base."
+   ],
+   [
+    "Why are the emergent and the incident ray not parallel, as with a slab?",
+    "The two faces of the prism are inclined to each other."
+   ],
+   [
+    "What happens to δ when i grows from 35°?",
+    "It falls to a smallest value and then rises again."
+   ],
+   [
+    "Why does white light come out in colours?",
+    "n is a little different for each colour. Violet is bent most and red least."
+   ]
+  ]
+ },
+ {
   "id": "fibre-na",
   "group": "Lasers and fibre",
   "for": [
@@ -1911,8 +2218,7 @@ export const labs = [
   "id": "resistivity",
   "group": "Electricity",
   "for": [
-   "12",
-   "10"
+   "12"
   ],
   "name": "Resistivity of a wire",
   "note": "Find the resistance of a wire from V and I and calculate the resistivity.",
@@ -2101,8 +2407,7 @@ export const labs = [
   "id": "series-parallel",
   "group": "Electricity",
   "for": [
-   "12",
-   "10"
+   "12"
   ],
   "name": "Resistances in series and in parallel",
   "note": "Test the laws of combination with a metre bridge.",
@@ -2493,6 +2798,276 @@ export const labs = [
    [
     "Why does a car battery need a small r?",
     "The starter takes some hundred ampere."
+   ]
+  ]
+ },
+ {
+  "id": "ohms-law",
+  "group": "Electricity",
+  "for": [
+   "10"
+  ],
+  "name": "Ohm's law: V–I graph of a resistor",
+  "note": "See how the potential difference across a resistor depends on the current, and find the resistance from the graph.",
+  "formula": "V = I R, R = slope of V against I",
+  "given": [
+   [
+    "Battery",
+    "3 cells, 4.5 V"
+   ]
+  ],
+  "ins": [
+   "Voltmeter, least count 0.05 V",
+   "Ammeter, least count 0.01 A"
+  ],
+  "steps": [
+   "Join battery, key, rheostat, ammeter and resistor in one loop. Put the voltmeter across the resistor.",
+   "With the key open, look whether the ammeter stands on zero.",
+   "Close the key, read V and I, and move the rheostat. Take five or six pairs.",
+   "Draw V against I. The points lie on a straight line through zero, and its slope is R."
+  ],
+  "once": [
+   [
+    "Ammeter without current",
+    "0.03 A"
+   ]
+  ],
+  "cols": [
+   "No.",
+   "V (V)",
+   "I (A)",
+   "I corrected (A)",
+   "V / I (Ω)"
+  ],
+  "rows": [
+   [
+    "1",
+    "0.80",
+    "0.13",
+    "0.100",
+    "8.00"
+   ],
+   [
+    "2",
+    "1.40",
+    "0.21",
+    "0.180",
+    "7.78"
+   ],
+   [
+    "3",
+    "2.00",
+    "0.29",
+    "0.260",
+    "7.69"
+   ],
+   [
+    "4",
+    "2.60",
+    "0.37",
+    "0.340",
+    "7.65"
+   ],
+   [
+    "5",
+    "3.25",
+    "0.45",
+    "0.420",
+    "7.74"
+   ],
+   [
+    "6",
+    "4.00",
+    "0.55",
+    "0.520",
+    "7.69"
+   ]
+  ],
+  "calc": [
+   "V / I stays almost the same: 8.0, 7.8, 7.7, 7.6, 7.7, 7.7 Ω",
+   "R = slope of V against I = 7.639 Ω"
+  ],
+  "result": "Resistance R = 7.64 ± 0.13 Ω",
+  "viva": [
+   [
+    "State Ohm's law.",
+    "At constant temperature the current through a conductor is proportional to the potential difference across its ends."
+   ],
+   [
+    "Why is the ammeter in series and the voltmeter in parallel?",
+    "The whole current must pass through the ammeter. The voltmeter must touch both ends of the resistor."
+   ],
+   [
+    "What does the slope mean if I is drawn against V?",
+    "Then the slope is 1/R."
+   ],
+   [
+    "Why is the key opened between readings?",
+    "A long current warms the resistor, and its resistance changes."
+   ]
+  ]
+ },
+ {
+  "id": "resistors-in-series",
+  "group": "Electricity",
+  "for": [
+   "10"
+  ],
+  "name": "Two resistors in series",
+  "note": "Measure two resistors and then both in series, and compare with the sum.",
+  "formula": "R_s = R₁ + R₂",
+  "given": [
+   [
+    "Battery",
+    "3 cells, 4.5 V"
+   ]
+  ],
+  "ins": [
+   "Voltmeter, least count 0.05 V",
+   "Ammeter, least count 0.01 A"
+  ],
+  "steps": [
+   "Read the ammeter with the key open.",
+   "Put R₁ between the nodes, close the key, read V and I.",
+   "Do the same with R₂, then with both one behind the other.",
+   "Calculate each R and compare the last with R₁ + R₂."
+  ],
+  "once": [
+   [
+    "Ammeter without current",
+    "0.02 A"
+   ]
+  ],
+  "cols": [
+   "What",
+   "V (V)",
+   "I (A)",
+   "I corrected (A)",
+   "R = V / I (Ω)"
+  ],
+  "rows": [
+   [
+    "R₁ alone",
+    "3.60",
+    "0.90",
+    "0.880",
+    "4.09"
+   ],
+   [
+    "R₂ alone",
+    "4.10",
+    "0.43",
+    "0.410",
+    "10.00"
+   ],
+   [
+    "in series",
+    "4.20",
+    "0.32",
+    "0.300",
+    "14.00"
+   ]
+  ],
+  "calc": [
+   "R₁ = 4.09 Ω, R₂ = 10.00 Ω",
+   "Measured in series: 14.00 Ω",
+   "Calculated R₁ + R₂ = 14.09 Ω"
+  ],
+  "result": "Resistance in series Rₛ = 14.00 ± 0.34 Ω",
+  "viva": [
+   [
+    "What is equal in both resistors in series?",
+    "The current. The potential differences add up."
+   ],
+   [
+    "Is the total larger or smaller than each resistor?",
+    "Larger than the largest of them."
+   ],
+   [
+    "What happens when one of them breaks?",
+    "The current stops everywhere, as in an old chain of lights."
+   ]
+  ]
+ },
+ {
+  "id": "resistors-in-parallel",
+  "group": "Electricity",
+  "for": [
+   "10"
+  ],
+  "name": "Two resistors in parallel",
+  "note": "Measure two resistors and then both in parallel, and compare with the law.",
+  "formula": "1/R_p = 1/R₁ + 1/R₂",
+  "given": [
+   [
+    "Battery",
+    "3 cells, 4.5 V"
+   ]
+  ],
+  "ins": [
+   "Voltmeter, least count 0.05 V",
+   "Ammeter, least count 0.01 A"
+  ],
+  "steps": [
+   "Read the ammeter with the key open.",
+   "Put R₁ between the nodes, close the key, read V and I.",
+   "Do the same with R₂, then with both side by side.",
+   "Calculate each R and compare the last with the law."
+  ],
+  "once": [
+   [
+    "Ammeter without current",
+    "−0.03 A"
+   ]
+  ],
+  "cols": [
+   "What",
+   "V (V)",
+   "I (A)",
+   "I corrected (A)",
+   "R = V / I (Ω)"
+  ],
+  "rows": [
+   [
+    "R₁ alone",
+    "3.60",
+    "0.85",
+    "0.880",
+    "4.09"
+   ],
+   [
+    "R₂ alone",
+    "4.05",
+    "0.40",
+    "0.430",
+    "9.42"
+   ],
+   [
+    "in parallel",
+    "2.65",
+    "0.90",
+    "0.930",
+    "2.85"
+   ]
+  ],
+  "calc": [
+   "R₁ = 4.09 Ω, R₂ = 9.42 Ω",
+   "Measured in parallel: 2.85 Ω",
+   "Calculated R₁R₂ / (R₁ + R₂) = 2.85 Ω"
+  ],
+  "result": "Resistance in parallel Rₚ = 2.849 ± 0.035 Ω",
+  "viva": [
+   [
+    "What is equal at both resistors in parallel?",
+    "The potential difference. The currents add up."
+   ],
+   [
+    "Is the total larger or smaller than each resistor?",
+    "Smaller than the smallest of them, because the current has two ways."
+   ],
+   [
+    "How are the lamps at home connected?",
+    "In parallel. Each gets the full voltage and has its own switch."
    ]
   ]
  },
@@ -3527,6 +4102,74 @@ export const labs = [
    [
     "Why are the weights held with forceps?",
     "Sweat and dirt of the fingers change their mass."
+   ]
+  ]
+ },
+ {
+  "id": "beaker",
+  "group": "Length and mass",
+  "for": [
+   "11"
+  ],
+  "name": "Volume of a beaker: inner diameter and depth",
+  "note": "Measure the inner diameter and the depth of a beaker with vernier calipers and calculate its volume.",
+  "formula": "V = π D² h / 4",
+  "given": [],
+  "ins": [
+   "Vernier calipers, least count 0.1 mm"
+  ],
+  "steps": [
+   "Close the calipers and read the zero error.",
+   "Put the small upper jaws inside the mouth, open them until they touch the glass, and read. Repeat at three places.",
+   "Stand the end of the scale on the rim, push the depth rod down to the bottom, and read. Repeat at three places.",
+   "Subtract the zero error from both and calculate the volume."
+  ],
+  "once": [
+   [
+    "Jaws closed (zero error)",
+    "0.2 mm"
+   ]
+  ],
+  "cols": [
+   "No.",
+   "Inner diameter (mm)",
+   "Depth (mm)"
+  ],
+  "rows": [
+   [
+    "1",
+    "49.4",
+    "89.7"
+   ],
+   [
+    "2",
+    "49.4",
+    "89.7"
+   ],
+   [
+    "3",
+    "49.4",
+    "89.7"
+   ]
+  ],
+  "calc": [
+   "D = 49.40 − (0.2) = 49.20 mm",
+   "h = 89.70 − (0.2) = 89.50 mm",
+   "V = π × 4.920² × 8.950 / 4 cm³"
+  ],
+  "result": "Volume up to the rim = 170.15 ± 0.49 cm³",
+  "viva": [
+   [
+    "Why not use the large jaws?",
+    "They measure the outside. The wall counts twice, and the diameter is squared in the formula."
+   ],
+   [
+    "Why does the measured volume differ from the number printed on the beaker?",
+    "The number is for the mark, not for the rim, and beakers are only roughly calibrated."
+   ],
+   [
+    "How can you check the result?",
+    "Fill the beaker to the rim and pour the water into a measuring cylinder."
    ]
   ]
  },

@@ -79,7 +79,7 @@ export const GROUPS = [
       { to: '/contact', label: 'Ask for a lab' },
       { href: '/ioe-labs/', label: 'Syllabus: IOE, Nepal' },
       { href: '/rgpv-labs/', label: 'Syllabus: RGPV, Bhopal' },
-      { href: '/cbse-physics-labs/', label: 'Syllabus: CBSE physics, 11 and 12' },
+      { href: '/cbse-physics-labs/', label: 'Syllabus: CBSE physics, 10 to 12' },
     ] },
   ] },
 ];
