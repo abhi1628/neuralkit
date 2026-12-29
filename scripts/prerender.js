@@ -565,7 +565,7 @@ console.log(`✓ /lab-programs + ${LABS.length} languages`);
 
 /* ───────── /virtual-labs: all labs with their experiments (same texts as src/pages/VirtualLabs.jsx) ───────── */
 {
-  const by = {}; for (const [n, u, , g] of LAB_ROWS) { const [, id, run] = /^\/([a-z]+)\/#run-(.+)$/.exec(u); (by[id] ||= []).push([n, run, g.split(' ')[0]]); }
+  const by = Object.fromEntries(Object.entries(LAB_FULL).map(([id, g]) => [id, g.flatMap(([k, l]) => l.map(([n, run]) => [n, run, k]))]));
   for (const l of VLABS) if (!by[l.id]?.length) throw new Error(`/virtual-labs: no experiments for ${l.id}`);
   fs.writeFileSync(path.join(DIST, 'lab-list.json'), JSON.stringify(by));
   const t = VLAB_TEXT, urlPath = '/virtual-labs';

@@ -171,9 +171,11 @@ export async function publishTools(DIST, SITE) {
   const urls = [];
   for (const t of TOOLS) {
     const dir = path.join(DIST, t.id), base = `${SITE}/${t.id}/`, load = (f) => import(pathToFileURL(path.join(dir, f)).href);
-    const { lessons } = await load('lessons.js');
+    const { lessons, practicals } = await load('lessons.js');
     const labs = rows(await load(t.data), t.data);
     for (const x of labs) { const g = LAB_FULL[t.id] ||= [], k = x.group || 'Experiments'; let l = g.find((y) => y[0] === k); if (!l) g.push(l = [k, []]); l[1].push([x.name, x.id, x.note || '']); }
+    // DSP, control and communication in ProbeTip are practicals too. The lab opens them with #run- as well.
+    if (t.id === 'probetip') for (const x of practicals) { const k = x.unit === 'Digital' ? 'Karnaugh map' : x.unit; let l = LAB_FULL[t.id].find((y) => y[0] === k); if (!l) LAB_FULL[t.id].push(l = [k, []]); l[1].push([x.name, labs.some((y) => y.id === x.id) ? `prac-${x.id}` : x.id, x.note || '']); }
     for (const x of labs) LAB_ROWS.push([x.name, `/${t.id}/#run-${x.id}`, `${t.name}, experiment`, `${x.group || ''} ${x.note || ''}`.trim().slice(0, 160)]);
     const extra = t.extra ? rows(await load(t.extra), t.extra) : [];
 
