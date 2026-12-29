@@ -16,5 +16,7 @@ export function drawMachine(m, box, h, toast) {
     out.replaceChildren(...[g, say && h('p', { class: 'saying', 'aria-live': 'polite' }, say), acts, n >= last && h('p', { class: 'result' }, r.result)].filter(Boolean)); if (fill && ins[0] && n) ins[0][0].focus({ preventScroll: true }); net(p, n >= last);
   }
   async function net(p, full) { if (!r.net || m.id === 'alpha' && !full || m.id === 'inductive' && !full) { pic.replaceChildren(); return; } const q = r.rows[Math.max(0, p)], my = r; try { const d = await drawNet(r.net, String, m.id === 'replay' ? { marked: q.m?.length || q.left ? [...(q.m || []), ...(q.left || [])] : [], odd: q.odd, hot: q.hot } : {}); if (my !== r) return; const s = el('svg', { viewBox: `0 0 ${d.w} ${d.h}`, width: d.w, height: d.h, role: 'img', 'aria-label': 'Petri net of the model' }); s.append(d.g); pic.replaceChildren(h('h2', {}, m.id === 'alpha' || m.id === 'inductive' ? 'The Petri net' : 'The model'), h('p', {}, m.id === 'replay' ? 'Pink dots are tokens. A dashed place had no token when it was needed.' : 'Circles are places, boxes are steps, black bars are silent steps.'), h('div', { class: 'pic' }, s)); } catch (e) { console.error(e); } }
+  // a shorter table must not leave the reader below the end of it
+  box.addEventListener('click', e => { if (e.target.closest('.acts')) requestAnimationFrame(() => { const a = box.querySelector('.acts') || box; if (a.getBoundingClientRect().top < 90) box.scrollIntoView({ block: 'start' }); }); });
   go();
 }
