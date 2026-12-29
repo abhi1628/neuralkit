@@ -406,6 +406,41 @@ Vfire|voltage at which the protection fires
 Vafter|voltage that is left after that
 Ishort|current that then blows the fuse
 tclip|time at which the clipped voltage is full
-tfire|time from the start of the half wave to the pulse`;
+tfire|time from the start of the half wave to the pulse
+samplehold:N|samples taken in each period
+Vheld|the input at the moment the switch opened
+tacq|time the capacitor needs to come within 0.1 % of the input
+fN|half the sampling frequency: the highest one that survives
+falias|frequency that comes out: the distance to the nearest multiple of the clock
+Vwanted|size of the wanted signal behind the filter
+antialias:Vleft|size of the whistle behind the filter
+Valias|size of the wrong 100 Hz wave in the output
+rebuild:x|half the angle that the signal turns in one clock
+Vsignal|size of the signal in the steps
+Vimage|size of the first image in the steps
+rebuild:Vleft|size of this image behind the filter
+scres:Q|charge that moves on each clock
+scres:Req|the resistor that would pass the same current
+scres:Vout|average of the output
+scfilter:a|part of the difference that is carried over on each clock
+scfilter:fc|cut-off frequency, set by the clock and two capacitors
+scfilter:w|angle that the signal turns in one clock
+scfilter:Vout|size of the output
+movavg:x|half the angle that the signal turns in one clock
+movavg:H|size of the output compared with the samples
+fzero|the first frequency that disappears completely
+firdiff:x|half the angle that the signal turns in one clock
+firdiff:H|size of the output compared with the samples
+firdiff:Vdc|what is left of the steady part of the input
+iir1:a|weight of the new input
+y1|output after the first clock behind the step
+y2|output after the second clock
+y4|output after the fourth clock
+digsine:f|frequency of the sine
+V7|size of the 7th harmonic in the steps
+digsine:fc|cut-off frequency of the low-pass
+Vre|real part: the average behind U1
+Vim|imaginary part: the average behind U2
+dftbin:A|size of the input, found from both parts`;
 const M = new Map(T.split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
 export const wordsOf = (lab, n) => M.get(lab + ':' + n) || M.get(n) || ''; export const ALL = M;

@@ -15,6 +15,9 @@ export const OPS = { 741: { a: 2e5, gbw: 1e6, sr: .5e6, ro: 75, ri: 2e6, head: 1
 const reg = (s, v, x = {}) => ({ s, v, d: 1.8, ro: .015, lr: 1.5e-4 * Math.max(1, v / 5), im: 2.2, iq: 5e-3, ir: 1, vm: 35, pa: 1.5, pm: 15, ...x });
 export const REGS = { 7805: reg(1, 5), 7806: reg(1, 6), 7808: reg(1, 8), 7809: reg(1, 9), 7812: reg(1, 12), 7815: reg(1, 15), LM317: reg(1, 1.25, { ro: .005, lr: 1.2e-4, iq: 50e-6, ir: 1.5, adj: 1, vm: 40 }), TPS7250: reg(1, 5, { d: .08, ro: .02, im: .6, iq: 180e-6, ir: .25, vm: 10, pa: .7, pm: 1 }), 7905: reg(-1, 5, { d: 1.5 }), 7912: reg(-1, 12, { d: 1.5 }), 7915: reg(-1, 15, { d: 1.5 }) };
 // analog multipliers: out = X × Y / 10 + Z. lim: the most the output reaches
+// Analog switches: a logic voltage on C joins A and B. on: the logic level that closes it, ron: what is left between A and B, vth: where the control input changes, lim: largest signal
+export const ASWS = { DG412: { on: 1, ron: 25, vth: 1.4, lim: 15 }, DG411: { on: 0, ron: 25, vth: 1.4, lim: 15 } };
+export const aswG = (m, vc) => { const z = Math.max(0, Math.min(1, ((m.on ? vc - m.vth : m.vth - vc) + .3) / .6)), s = z * z * (3 - 2 * z), lo = Math.log(1e-11), w = Math.log(1 / m.ron) - lo, G = Math.exp(lo + w * s); return [G, z > 0 && z < 1 ? (m.on ? 1 : -1) * G * w * 6 * z * (1 - z) / .6 : 0]; };
 export const MULS = { MPY634: { sf: 10, lim: 12 }, AD633: { sf: 10, lim: 11 } };
 // voltage-controlled oscillator "10k 2k": 10 kHz with 0 V at the input, and 2 kHz more for each volt. The second output runs 90° ahead.
 export const vco = p => { const w = String(p.v).trim().split(/\s+/); return { f: num(w[0]), k: num(w[1] ?? '1k'), a: 5, sq: w[2] === 'sq' }; };
@@ -57,7 +60,7 @@ export const PARTS = {
   GND: { nm: 'Ground', pins: [['0', 0, 0]] }, N: { nm: 'Named point', pins: [['p', 0, 0]], v: 'out' },
   Q: { nm: 'Transistor (BJT)', v: 'BC547', pins: [['B', 0, 0], ['C', 2, -2], ['E', 2, 2]] }, M: { nm: 'MOSFET', v: 'NMOS', pins: [['G', 0, 0], ['D', 2, -2], ['S', 2, 2]] }, J: { nm: 'JFET', v: 'BFW10', pins: [['G', 0, 0], ['D', 2, -2], ['S', 2, 2]] },
   OP: { nm: 'Op-amp', v: '741', vcc: '15', pins: [['-', 0, -1], ['+', 0, 1], ['out', 5, 0]] },
-  MUL: { nm: 'Analog multiplier', v: 'MPY634', pins: [['X', 0, -1], ['Y', 0, 1], ['Z', 2, 3], ['out', 5, 0]] }, VCO: { nm: 'Voltage-controlled oscillator', v: '10k 1k', pins: [['in', 0, 0], ['out', 6, 0], ['q', 6, 2]] },
+  ASW: { nm: 'Analog switch', v: 'DG412', pins: [['A', 0, 0], ['B', 4, 0], ['C', 2, 2]] }, MUL: { nm: 'Analog multiplier', v: 'MPY634', pins: [['X', 0, -1], ['Y', 0, 1], ['Z', 2, 3], ['out', 5, 0]] }, VCO: { nm: 'Voltage-controlled oscillator', v: '10k 1k', pins: [['in', 0, 0], ['out', 6, 0], ['q', 6, 2]] },
   REG: { nm: 'Voltage regulator', v: '7805', pins: [['IN', 0, 0], ['OUT', 6, 0], ['GND', 3, 3]] },
   T: { nm: 'Transformer', v: '10', pins: [['P1', 0, 0], ['P2', 0, 4], ['S1', 4, 0], ['S2', 4, 4]] }, TC: { nm: 'Centre-tapped transformer', v: '10', pins: [['P1', 0, 0], ['P2', 0, 4], ['S1', 4, 0], ['CT', 4, 2], ['S2', 4, 4]] },
   WM: { nm: 'Wattmeter', v: '', pins: [['M', 0, 0], ['L', 4, 0], ['C', 1, 2], ['V', 3, 2]] },
