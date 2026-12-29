@@ -74,3 +74,4 @@ sub{font-size:.72em;line-height:0}
 .hw{background:var(--btn);color:var(--tx);border:1.5px solid var(--bd);min-height:32px;padding:2px 11px;font-weight:600;font-size:14.5px}.hw[aria-expanded=true]{background:var(--tx);color:var(--sc)}.todo{border-left:5px solid var(--leaf)}@media print{.hw{display:none}}
 @media (max-width:700px){#use{font-size:12px;line-height:1.25;padding:2px 8px 3px}}
 .ot .cin{display:block;width:84px;height:38px;border:2.5px solid var(--ink);background:#fff9c9;color:#14111f;font:inherit;padding:0 7px;margin:0;border-radius:0;box-sizing:border-box}.ot .cin:focus{outline:3px solid #ffb000;outline-offset:0}
+@media (min-width:901px){:is(#pane,#npane,#ipane,#stage,#side,#left,#mid,#write,#tables){position:relative}}

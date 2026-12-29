@@ -45,7 +45,7 @@ export function scope(o) { // o: h, b, ch, sig, unitOf, nice, sc, tcur, moment(t
   if (!on.includes(sc.pick)) sc.pick = on[0]; const pick = sc.pick, one = !sep && on.every(i => un[i] === un[on[0]] && Q[i].d === Q[on[0]].d && Q[i].c === Q[on[0]].c && Q[i].up === Q[on[0]].up);
 
   /* the screen */
-  const L = o.phone ? 44 : 54, RR = 10, Tp = 8, B = 24, sx = W - L - RR, dy = sep ? (o.phone ? 32 : 36) : (o.phone ? 30 : 33), sy = rows * dy, H = Tp + sy + B, X = t => L + sx * (t - va) / win, Y = (i, v) => Tp + (Q[i].mid - Q[i].up - (v - Q[i].c) / Q[i].d) * dy, cy = y => Math.max(-999, Math.min(H + 999, y));
+  const L = o.phone ? 44 : 54, RR = 10, Tp = 8, B = 24, sx = W - L - RR, dy = o.Hp ? Math.max(20, Math.min(64, (o.Hp - 246) / rows)) : sep ? (o.phone ? 32 : 36) : (o.phone ? 30 : 33), sy = rows * dy, H = Tp + sy + B, X = t => L + sx * (t - va) / win, Y = (i, v) => Tp + (Q[i].mid - Q[i].up - (v - Q[i].c) / Q[i].d) * dy, cy = y => Math.max(-999, Math.min(H + 999, y));
   const words = `Oscilloscope. ${tick(va / pre(vb)[0], td / pre(vb)[0])} to ${u(vb, 's')}. ` + on.map(i => `${o.nice(ch[i])}: from ${u(R[i].lo, un[i])} to ${u(R[i].hi, un[i])}, ${u(Q[i].d, un[i])} per division`).join('. ');
   const id = 'sc' + ++loopId, g = S('svg', { viewBox: `0 0 ${W} ${H}`, class: 'plot osc', role: 'group', 'aria-label': words }), T0 = (x, y, s, a = 'middle', c = 'ax') => { const e = S('text', { x, y, 'text-anchor': a, class: c }); e.textContent = s; g.append(e); return e; };
   const clip = S('rect', { x: L, y: Tp, width: sx, height: sy }), sweep = S('rect', { x: L, y: Tp, width: run ? 0 : sx, height: sy }); g.append(S('defs', {}, S('clipPath', { id }, clip), S('clipPath', { id: id + 's' }, sweep)));

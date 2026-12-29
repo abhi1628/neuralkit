@@ -127,3 +127,4 @@ pre{font:400 14.5px/1.6 "Overpass Mono",monospace;background:var(--tint);padding
 #res{flex:none;background:var(--band);color:#17191d;padding:7px 16px 9px;max-height:30vh;overflow:auto}#res:empty{display:none}#res h2{font-size:16px;margin:0 14px 0 0;display:inline}#res p{display:inline;margin:0;line-height:1.5}.rv{display:inline-block;margin-right:14px}.rv b{font-family:"Overpass Mono",ui-monospace,monospace}#res small{color:inherit;font-size:14.5px}#res .txt{background:none;border:0;padding:0 0 0 6px;color:inherit;text-decoration:underline;font:inherit;min-height:24px;cursor:pointer}
 @media(max-width:900px){#res{padding:6px 12px;font-size:15px}#res h2{display:block}}
 @media (max-width:700px){#use{font-size:12px;line-height:1.25;padding:2px 8px 3px}}
+@media (min-width:901px){:is(#pane,#npane,#ipane,#stage,#side,#left,#mid,#write,#tables){position:relative}}
