@@ -78,3 +78,4 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,44fr) m
 .sofar{margin:10px 0;max-height:30vh;overflow:auto;white-space:pre-wrap}#oh .txt{padding-left:0;padding-right:0}
 @media (max-width:700px){#use{font-size:12px;line-height:1.25;padding:2px 8px 3px}}
 @media (min-width:901px){:is(#pane,#npane,#ipane,#stage,#side,#left,#mid,#write,#tables){position:relative}}
+@media (min-width:1180px){.gridw:has(td .in){width:max-content;min-width:100%;max-width:calc(100vw - 370px)}.gridw td .in{padding-left:7px;padding-right:7px}}
