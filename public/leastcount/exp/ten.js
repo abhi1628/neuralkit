@@ -1,5 +1,5 @@
 // The beaker with the inner jaws (Class 11) and the physics practicals of Class 10: V-I graph, series, parallel, distant object, slab, prism
-import { V, RU, M, K, OPT, rad, deg } from '../eng/ins.js'; import { fit, mean } from '../eng/core.js'; import { t, l, r, c, p, room, ray, field, f1, wire, dot, res, met, cellh } from '../eng/art.js'; import { X, bar, rider, lens } from './bench.js';
+import { V, RU, M, K, OPT, rad, deg } from '../eng/ins.js'; import { fit, mean } from '../eng/core.js'; import { t, l, r, c, p, room, ray, field, f1, wire, dot, res, met, cellh, amps } from '../eng/art.js'; import { X, bar, rider, lens } from './bench.js';
 const n3 = v => +v.toPrecision(4), asin = Math.asin, sin = Math.sin;
 /* ── circuit of three cells, key, rheostat, ammeter and one resistor or two ── */
 const E = 4.5, ri = 1, comb = (T, w) => [T.a, T.b, T.a + T.b, T.a * T.b / (T.a + T.b)][w], cur = (S, R) => S.key ? E / (R + ri + S.Rh) : 0;
@@ -10,7 +10,7 @@ const aim = (R, i) => Math.max(0, Math.min(40, Math.round((E / i - R - ri) * 2) 
 const circuit = (S, k, label) => { const two = k.length > 1, par = k[2]; return room(
   wire('M150 190H70V56H116M134 56H138M156 56H160M178 56H226M' + (S.key ? '226 56H276' : '276 56H270') + 'M276 56H298M362 56H441M479 56H570V190H490') + [125, 147, 169].map(x => cellh(x, 56, '')).join('') + t(147, 32, '4.5 V', 'lb') + (S.key ? '' : l(226, 56, 264, 38, 'cu')) + dot(226, 56) + dot(276, 56) + t(251, 82, S.key ? 'key closed' : 'key open', 'lb') + res(330, 56, '') + p('M330 86V67M325 74l5 -8 5 8', 'cu') + t(330, 38, 'rheostat', 'lb') + met(460, 56, 'A')
   + (par ? wire('M150 190V164H288M352 164H490V190M150 190V216H288M352 216H490V190') + res(320, 164, k[0]) + res(320, 216, '') + t(320, 201, k[1], 'lb') : two ? wire('M150 190H198M262 190H378M442 190H490') + res(230, 190, k[0]) + res(410, 190, k[1]) : wire('M150 190H288M352 190H490') + res(320, 190, k[0]))
-  + wire('M150 190V256H301M339 256H490V190') + met(320, 256, 'V') + dot(150, 190) + dot(490, 190), { h: 284, label }); };
+  + wire('M150 190V256H301M339 256H490V190') + met(320, 256, 'V') + (par ? amps('M116 56H70V190H150V164H490V190H570V56H178', S.key) + amps('M150 190V216H490V190', S.key) : amps('M116 56H70V190H570V56H178', S.key)) + dot(150, 190) + dot(490, 190), { h: 284, label }); };
 const names = ['R₁ alone', 'R₂ alone'], what = ['R₁', 'R₂', 'R₁ and R₂ in series', 'R₁ and R₂ in parallel'];
 const pair = (id, w, o) => { const I = (S, T, u, n) => cur({ ...S, key: 1 }, comb(T, n === 2 ? w : n)), wrong = (S, T, d, n) => S.w !== (n === 2 ? w : n) ? `${what[S.w]} was in the circuit at this reading.` : 'The key was open.'; return {
   id, group: 'Electricity', for: ['10'], unit: 'Ω', names: [...names, w === 2 ? 'in series' : 'in parallel'], given: () => [['Battery', '3 cells, 4.5 V']], make: q => ({ a: q.in(3, 7, .1), b: q.in(5, 10, .1), za: q.pick([.02, -.02, .03, -.03]) }), truth: T => comb(T, w), ctl: () => [OPT('w', 'Between the nodes', [[0, 'R₁ alone'], [1, 'R₂ alone'], [w, `both in ${w === 2 ? 'series' : 'parallel'}`]]), KEY, RH], ins: meters((S, T) => comb(T, S.w)), once: [ZA], rough: 3,

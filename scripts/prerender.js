@@ -554,7 +554,7 @@ write('/lab-programs', page({
   description: 'Free lab programs for C, C++ (OOP), Java and Python with aim, code, sample input and real output. Open any program in the online playground and run it.',
   body: `<main class="pr"><h1>Labs and lab programs with output</h1>
 <p class="lede">Programs from typical university lab syllabuses for C, C++ (OOP), Java and Python, each with its aim, full code, sample input and the output it really prints.</p>
-<p>Fifteen free virtual labs: no login, nothing to install, and they work offline. With 62 physics experiments, 23 antennas with a solver, 264 finished circuit boards, 572 calculators with steps, and 181 machine learning programs with the output explained.</p>
+<p>Sixteen free virtual labs: no login, nothing to install, and they work offline. With 62 physics experiments, 54 unknown salts, 23 antennas with a solver, 264 finished circuit boards, 606 calculators with steps, and 181 machine learning programs with the output explained.</p>
 <ul class="list">${LABS.map((L) => `<li><a href="/lab-programs/${esc(L.lang)}">${esc(L.label)} lab programs (${L.programs.length})</a>${esc(L.programs.map((p) => p.title).join(' · '))}</li>`).join('')}${LAB_CARDS.map((L) => { const code = PROGRAM_PAGES.filter((p) => p.tool === L.id); return `<li><a href="/${L.id}/">${esc(L.title)} (${L.count})</a>${esc(L.desc)} <a href="/${L.id}/learn/">${esc(L.learn)}</a>${L.more ? `, <a href="/${L.id}/solve/">${L.more} calculators with steps</a>` : ''}, <a href="/${L.id}/for-teachers/">for teachers</a>${code.length ? `. Read the code: ${code.map((p) => `<a href="/${p.tool}/${p.dir}/${p.slug}.html">${esc(p.label.replace(/^[^:]*: /, ''))}</a>`).join(', ')}` : ''}</li>`; }).join('')}</ul><p>Labs by syllabus: <a href="/rgpv-labs/">RGPV, Bhopal</a>, <a href="/ioe-labs/">IOE, Nepal</a></p></main>`,
 }));
 extraUrls.push({ loc: `${SITE}/lab-programs`, lastmod: null, priority: '0.8' });
@@ -598,7 +598,7 @@ ${code.length ? `<h2>Read instead of run</h2><ul>${code.map((x) => `<li><a href=
 <h2>What it can’t do</h2><p>${esc(p.not)}</p>
 <h2>Questions</h2>${p.faq.map(([a, b]) => `<h3>${esc(a)}</h3><p>${esc(b)}</p>`).join('')}
 <h2>Other subjects</h2><ul>${SUBJECT_PAGES.filter((x) => x !== p).map((x) => `<li><a href="/virtual-labs/${x.slug}">${esc(x.name)}</a></li>`).join('')}</ul></article></main>`,
-      jsonLd: [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: p.name, description: p.desc, url: SITE + u, learningResourceType: 'Virtual lab', educationalLevel: p.id === 'leastcount' ? 'Higher secondary and undergraduate' : 'Undergraduate', inLanguage: 'en', isAccessibleForFree: true, author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` }, image: `${SITE}/images/tools/${p.id}.jpg` },
+      jsonLd: [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: p.name, description: p.desc, url: SITE + u, learningResourceType: 'Virtual lab', educationalLevel: ['leastcount', 'lastdrop'].includes(p.id) ? 'Higher secondary and undergraduate' : 'Undergraduate', inLanguage: 'en', isAccessibleForFree: true, author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/about` }, image: `${SITE}/images/tools/${p.id}.jpg` },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Virtual labs', '/virtual-labs'], [p.name, u]].map(([n, x], k) => ({ '@type': 'ListItem', position: k + 1, name: n, item: SITE + x })) }],
     }));
     extraUrls.push({ loc: SITE + u, lastmod: null, priority: '0.9' });
