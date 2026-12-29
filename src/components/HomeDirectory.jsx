@@ -106,7 +106,7 @@ export default function HomeDirectory({ visitorStats, onAsk, children }) {
       ) : (
         <div className="hd-w hd-grid">
           <section className="box g-labs" id="labs" aria-labelledby="g-l">
-            <div className="box-h"><h2 id="g-l">Virtual labs</h2><Link to="/virtual-labs">All {LABS.length} labs and their experiments</Link></div>
+            <div className="box-h"><h2 id="g-l">Virtual labs</h2><span><Link to="/virtual-labs/how-they-are-checked">How they are checked</Link><Link to="/virtual-labs">All {LABS.length} labs and their experiments</Link></span></div>
             {chips}
             <ul className="lab-grid">{LABS.map((t) => <li key={t.id}><a href={t.u} style={{ '--bg': t.bg, '--ink': t.ink }} onClick={() => trackEvent('tool_selected', { tool_name: t.t })}><span className="lab-art"><LabArt id={t.id} /></span><strong>{t.b}</strong><span>{t.t}</span></a></li>)}</ul>
           </section>

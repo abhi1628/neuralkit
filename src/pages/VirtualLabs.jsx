@@ -40,6 +40,7 @@ export default function VirtualLabs() {
           <section className="box"><h2>For your college</h2><p>{TEXT.college}</p><p>Choose “For teachers” at a lab above, or <a href="/contact">write to me</a>.</p></section>
         </div>
         <section className="vl-faq"><h2>Questions</h2>{TEXT.faq.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</section>
+        <p className="vl-own">Each lab was compared with a tool that engineers use, such as ngspice, gcc or PyTorch: <Link to="/virtual-labs/how-they-are-checked">how these labs are checked</Link>.</p>
         <p className="vl-own">{TEXT.own}</p>
         <PageFeedback what="page" />
       </div>

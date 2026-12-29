@@ -25,4 +25,5 @@ export { PROBLEMS as DRIVE_PROBLEMS, solution as driveSolution } from './data/dr
 export { default as DRIVE_ANSWERS } from './data/drive/answers.json';
 export { show as driveShow, showResult as driveResult } from './lib/drive/run.js';
 export { LAB_LANGUAGES } from './data/labPrograms.js';
+export { CHECKS, CHECK_PAGE } from './data/labChecks.js';
 export { TEXT as VLAB_TEXT, VLABS, SUBJECT_PAGES } from './data/virtualLabs.js';

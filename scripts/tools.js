@@ -80,7 +80,7 @@ const HEAD = `<meta name="google-adsense-account" content="${CLIENT}">
 const PUSH = `<script>if(/^(www\\.)?zeroapi\\.in$/.test(location.hostname))document.querySelectorAll('ins.adsbygoogle').forEach(function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}});else document.querySelectorAll('.zx-ad').forEach(function(e){e.remove()})</script>`;
 export const LAB_FULL = {}; // { lab: [[group, [[name, id, note]]]] }
 export const LAB_ROWS = []; // every experiment, for the search box of the homepage
-const FOOT = '<nav class="sitefoot" aria-label="Site"><a href="./">All chapters and labs</a><a href="/">ZeroAPI</a><a href="/learn">Articles</a><a href="/virtual-labs">All virtual labs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a></nav>';
+const FOOT = '<nav class="sitefoot" aria-label="Site"><a href="./">All chapters and labs</a><a href="/">ZeroAPI</a><a href="/learn">Articles</a><a href="/virtual-labs">All virtual labs</a><a href="/virtual-labs/how-they-are-checked">How the labs are checked</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a></nav>';
 
 /** One unit before a heading near the middle, but only after plain text: never beside an "Open it" button or a clickable diagram. */
 function middle(article) {
