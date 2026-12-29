@@ -1,5 +1,6 @@
 // Turns one module into boxes and wires for the circuit view.
 const GATE = { '&': 'and', '|': 'or', '^': 'xor', '~^': 'xnor', '&&': 'and', '||': 'or' };
+import { SWITCHES, TRANS } from './switch.js';
 export function graph(sim, sc) {
   const nodes = [], edges = [], driver = new Map(); let id = 0; const B = g => g.alias || g;
   const node = o => { const n = { id: 'n' + id++, ins: [], outs: [], ...o }; nodes.push(n); return n; }; const pin = (n, side, o) => { const p = { id: `${n.id}_${side}${n[side].length}`, ...o }; n[side].push(p); return p; };
@@ -27,6 +28,7 @@ export function graph(sim, sc) {
   for (const s of scopes) {
     for (const c of s.nodes) {
       const it = c.it; if (it.k === 'port') continue; const tgt = c.r.map(r => [r.sig, r.whole ? '' : `${r.lo}`]);
+      if (SWITCHES.has(it.type)) { const n = node({ t: 'gate', gate: it.type, mos: true, label: it.name, line: it.line, file: it.file }), two = TRANS.has(it.type); let [x, y] = two ? [it.args[0], it.args[1]] : [it.args[1], it.args[0]]; if (two && !sim.rootSig(x, s).drv.length && (sim.rootSig(y, s).drv.length || sim.rootSig(y, s).dir === 'input')) [x, y] = [y, x]; feed(x, s, n, pin(n, 'ins', {}), 0); it.args.slice(2).forEach((e, i) => feed(e, s, n, pin(n, 'ins', { ctl: i ? 'top' : 'low' }), 0)); drive(sim.rootSig(y, s), n, pin(n, 'outs', {})); continue; }
       if (it.k === 'gate') { const n = node({ t: 'gate', gate: it.type, label: it.name, line: it.line, file: it.file }); const ins = ['not', 'buf'].includes(it.type) ? [it.args.at(-1)] : it.args.slice(1); ins.forEach(e => feed(e, s, n, pin(n, 'ins', {}), 0)); tgt.forEach(([g]) => drive(g, n, pin(n, 'outs', {}))); continue; }
       const e = it.rhs; let r; if (['id', 'index', 'range', 'irange'].includes(e.k) || sim.isConst(e, s)) { const n = node({ t: 'gate', gate: 'buf', line: it.line, file: it.file, pass: true }); feed(e, s, n, pin(n, 'ins', {}), 0); r = { n, p: pin(n, 'outs', {}) }; } else r = expr(e, s, 0); tgt.forEach(([g]) => drive(g, r.n, r.p));
     }
@@ -38,6 +40,6 @@ export function graph(sim, sc) {
     }
     for (const { it, ch } of s.insts) { const n = node({ t: 'inst', label: ch.def.name, sub: it.name, line: it.line, file: it.file, child: ch }); for (const pn of ch.ports) { const g = ch.syms.get(pn), c = ch.conn.get(pn); if (!c?.e) continue; if (g.dir === 'output') { const p = pin(n, 'outs', { label: pn }); const go = e => { if (e.k === 'cat') return e.parts.forEach(go); const g = sim.rootSig(e, s); if (g) drive(g, n, p); }; go(c.e); } else feed(c.e, s, n, pin(n, 'ins', { label: pn }), 0); } }
   }
-  for (const w of wants) { const ds = driver.get(B(w.g).full); if (!ds) { let n = nodes.find(q => q.t === 'float' && q.g === B(w.g)); if (!n) { n = node({ t: 'float', label: w.g.name, g: B(w.g) }); pin(n, 'outs', {}); } edges.push({ from: n, fp: n.outs[0], to: w.n, tp: w.p, g: w.g, sel: w.sel }); continue; } const seen = new Set(); for (const d of ds) { if (seen.has(d.p.id)) continue; seen.add(d.p.id); edges.push({ from: d.n, fp: d.p, to: w.n, tp: w.p, g: w.g, sel: w.sel }); } }
+  for (const w of wants) { const sup = B(w.g).kind; if (sup === 'supply0' || sup === 'supply1') { const c = node({ t: 'const', label: w.g.name, rail: sup === 'supply1' ? 1 : 0 }); edges.push({ from: c, fp: pin(c, 'outs', {}), to: w.n, tp: w.p, g: w.g, sel: w.sel }); continue; } const ds = driver.get(B(w.g).full); if (!ds) { let n = nodes.find(q => q.t === 'float' && q.g === B(w.g)); if (!n) { n = node({ t: 'float', label: w.g.name, g: B(w.g) }); pin(n, 'outs', {}); } edges.push({ from: n, fp: n.outs[0], to: w.n, tp: w.p, g: w.g, sel: w.sel }); continue; } const seen = new Set(); for (const d of ds) { if (seen.has(d.p.id)) continue; seen.add(d.p.id); edges.push({ from: d.n, fp: d.p, to: w.n, tp: w.p, g: w.g, sel: w.sel }); } }
   return { nodes, edges };
 }

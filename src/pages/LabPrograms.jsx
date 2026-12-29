@@ -57,7 +57,7 @@ function Hub() {
   useEffect(() => { document.title = LAB_META.hub.title; }, []);
   return (
     <main className="pg">
-      <PageHead title="Labs and lab programs with output" wide facts={['No login, nothing to install', 'Work offline', '54 physics experiments', '23 antennas with a solver', '230 finished circuit boards', '572 calculators with steps', '181 machine learning programs with the output explained', <LabCount key="n" />]}>Fifteen virtual labs that run in the browser, and programs for C, C++, Java and Python with their aim, code, input and real output. Every program opens in the Playground with one press.</PageHead>
+      <PageHead title="Labs and lab programs with output" wide facts={['No login, nothing to install', 'Work offline', '54 physics experiments', '23 antennas with a solver', '264 finished circuit boards', '572 calculators with steps', '181 machine learning programs with the output explained', <LabCount key="n" />]}>Fifteen virtual labs that run in the browser, and programs for C, C++, Java and Python with their aim, code, input and real output. Every program opens in the Playground with one press.</PageHead>
       <div className="pg-in pg-wide">
         <section><h2>Programs with output</h2><ul className="tiles">
           {LAB_LANGUAGES.map((L) => <Tile key={L.lang} t={{ k: 'practise', u: `/lab-programs/${L.lang}`, t: `${L.label} lab programs`, w: `${L.programs.length} programs`, q: `${L.programs.slice(0, 3).map((p) => p.title).join(', ')} and more`, s: ['programming'] }} foot={L.course} />)}
