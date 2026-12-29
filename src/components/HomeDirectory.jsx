@@ -112,7 +112,7 @@ export default function HomeDirectory({ visitorStats, onAsk, children }) {
           </section>
 
           <section className="box g-game" aria-labelledby="g-py">
-            <h2 id="g-py">Learn Python around the world</h2><p>PyCompass is a game for Class 7 to college: 60 places, 360 real programs, and one spoiled line in each.</p>
+            <h2 id="g-py">Learn Python around the world</h2><p>PyCompass is a game for everyone, from first steps to college level: 60 places, 360 real programs, and one spoiled line in each.</p>
             <p><a className="go" href="/pycompass/" onClick={() => trackEvent('tool_selected', { tool_name: 'PyCompass' })}>Play PyCompass</a><a href="/pycompass/lessons/">The 60 lessons</a></p>
             <img src="/images/pycompass-sisters.svg" alt="" width="250" height="170" />
           </section>
