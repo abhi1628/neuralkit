@@ -791,6 +791,59 @@ export const IOE = [
 
 /** CBSE: the physics practicals of Class 10 Science (086) and physics (042), lists of experiments of the syllabus 2026-27, without the activities */
 const cb = (name, code, when, items) => ({ name, code, when, tool: 'LeastCount', learn: 'leastcount', items });
+const LD = (id, label) => ['lastdrop', 'run', id, label], LS = (s, n) => ['lastdrop', 'solve', s, n], ch = (name, code, when, items, o = {}) => ({ name, code, when, tool: 'LastDrop', learn: 'lastdrop', items, ...o });
+const IONS13 = 'Pb²⁺, Cu²⁺, Al³⁺, Fe³⁺, Mn²⁺, Ni²⁺, Zn²⁺, Co²⁺, Ca²⁺, Sr²⁺, Ba²⁺, Mg²⁺, NH₄⁺';
+/** CBSE: the chemistry practicals of Class 10 Science (086) and chemistry (043), syllabus 2026-27 */
+export const CBSECHEM = [
+  ch('Class X, chemistry part', 'C10', 'science (086)', [
+    ['pH of dilute HCl, NaOH, ethanoic acid, lemon juice, water and hydrogen carbonate', Y, [LD('w-ph-samples', 'pH samples'), LD('u-acids-bases', 'Unknown solution')], ''],
+    ['HCl and NaOH with litmus, zinc and solid sodium carbonate', Y, [LD('u-acids-bases', 'Acids and bases')], ''],
+    ['Combination, decomposition, displacement and double displacement', Y, [LD('w-reaction-types', 'Four types')], ''],
+    ['Action of Zn, Fe, Cu and Al on salt solutions, reactivity series', Y, [LD('u-metals', 'Reactivity of metals')], ''],
+    ['Ethanoic acid: smell, solubility, litmus, sodium hydrogen carbonate', H, [LD('u-acids-bases', 'Acids and bases'), LD('u-groups', 'Carboxylic acid')], 'Solubility is not shown'],
+    ['Cleaning capacity of soap in soft and hard water', Y, [LD('w-soap', 'Soap and hard water')], ''],
+  ], { more: 'The biology practicals are not covered. The physics practicals are on the page for CBSE physics.' }),
+  ch('Class XI', '11', 'chemistry (043)', [
+    ['Cutting and bending glass, drawing a jet, boring a cork', X, [], 'This must be done by hand'],
+    ['Melting point of an organic compound', Y, [LD('melting-point', 'Melting point')], ''],
+    ['Boiling point of an organic compound', Y, [LD('boiling-point', 'Boiling point')], ''],
+    ['Crystallization of alum, copper sulphate or benzoic acid', H, [LD('w-crystallization', 'Alum, step by step')], 'As a series of decisions'],
+    ['pH of fruit juices, acids, bases and salts', Y, [LD('w-ph-samples', 'pH samples'), LD('u-acids-bases', 'Unknown solution')], ''],
+    ['pH of strong and weak acids of the same concentration', Y, [LD('strong-weak-acid', 'Strong and weak acid')], ''],
+    ['pH change in the titration of a strong acid and a strong base', Y, [LD('ph-curve', 'pH curve')], ''],
+    ['pH change by a common ion: weak acid and weak base', Y, [LD('common-ion-acid', 'Acetic acid'), LD('common-ion-base', 'Ammonia')], ''],
+    ['Shift of the equilibrium between Fe³⁺ and SCN⁻', Y, [LD('w-iron-scn', 'Step by step'), LD('iron-thiocyanate', 'Measure K')], ''],
+    ['Shift of the equilibrium between [Co(H₂O)₆]²⁺ and Cl⁻', Y, [LD('w-cobalt-cl', 'Step by step')], ''],
+    ['Standard solution of oxalic acid', Y, [LD('standard-oxalic', 'Weighing and filling')], ''],
+    ['Strength of NaOH with standard oxalic acid', Y, [LD('naoh-oxalic', 'Titration')], ''],
+    ['Standard solution of sodium carbonate', Y, [LD('standard-carbonate', 'Weighing and filling')], ''],
+    ['Strength of HCl with standard sodium carbonate', Y, [LD('hcl-carbonate', 'Titration')], ''],
+    [`One cation and one anion in a salt (${IONS13})`, Y, [LD('u-salt', 'Unknown salt')], 'All listed cations and anions'],
+    ['Nitrogen, sulphur and chlorine in an organic compound', Y, [LD('u-elements', "Lassaigne's test")], ''],
+  ]),
+  ch('Class XII', '12', 'chemistry (043)', [
+    ['One lyophilic and one lyophobic sol', H, [LD('w-sols', 'Starch and iron hydroxide')], 'As a series of steps'],
+    ['Dialysis of the sol', H, [LD('w-sols', 'Last step')], 'One step only'],
+    ['Emulsifying agents with different oils', H, [LD('w-emulsions', 'Emulsions')], 'As a series of steps'],
+    ['Thiosulphate and HCl: effect of concentration and temperature', Y, [LD('thiosulphate-concentration', 'Concentration'), LD('thiosulphate-temperature', 'Temperature')], ''],
+    ['Iodide ions with hydrogen peroxide', Y, [LD('iodide-peroxide', 'Clock with thiosulphate')], ''],
+    ['Potassium iodate with sodium sulphite (clock reaction)', Y, [LD('iodate-clock', 'Clock reaction')], ''],
+    ['Enthalpy of dissolution of copper sulphate or potassium nitrate', Y, [LD('enthalpy-cuso4', 'CuSO₄'), LD('enthalpy-kno3', 'KNO₃')], ''],
+    ['Enthalpy of neutralization of HCl and NaOH', Y, [LD('enthalpy-neutralization', 'Neutralization')], ''],
+    ['Hydrogen bonds between acetone and chloroform', Y, [LD('acetone-chloroform', 'Mixing')], ''],
+    ['Cell potential of Zn | Zn²⁺ ‖ Cu²⁺ | Cu', Y, [LD('daniell-cell', 'Daniell cell'), LS('nernst-equation-calculator', 'Nernst')], ''],
+    ['Paper chromatography of leaf or flower pigments, Rf', Y, [LD('leaf-pigments', 'Leaf pigments')], ''],
+    ['Paper chromatography of two cations', Y, [LD('cation-chromatography', 'Two cations')], ''],
+    ["Preparation of Mohr's salt or potash alum", H, [LD('w-mohr-salt', "Mohr's salt"), LD('w-potash-alum', 'Potash alum')], 'As a series of decisions'],
+    ['Preparation of potassium ferric oxalate', H, [LD('w-ferric-oxalate', 'Step by step')], 'As a series of decisions'],
+    ['Preparation of an organic compound: acetanilide and others', H, [LD('w-acetanilide', 'Acetanilide')], 'Only acetanilide'],
+    ['Functional groups: C=C, alcohol, phenol, aldehyde, ketone, acid, amine', Y, [LD('u-groups', 'Unknown compound')], ''],
+    ['Carbohydrates, fats and proteins in foodstuffs', H, [LD('u-food', 'Food tests')], 'Pure samples only, no mixtures'],
+    ['Molarity of KMnO₄ with standard oxalic acid', Y, [LD('standard-oxalic', 'Standard solution'), LD('kmno4-oxalic', 'Titration')], ''],
+    ["Molarity of KMnO₄ with standard Mohr's salt", Y, [LD('standard-mohr', 'Standard solution'), LD('kmno4-mohr', 'Titration')], ''],
+    [`One cation and one anion in a salt (${IONS13})`, Y, [LD('u-salt', 'Unknown salt')], 'With oxalate'],
+  ]),
+];
 export const CBSE = [
   { ...cb('Class X, physics part', '10', 'science (086)', [
     ['Focal length of a concave mirror and of a convex lens with a distant object', Y, [LC('mirror-distant-object', 'Mirror'), LC('lens-distant-object', 'Lens')], ''],
@@ -798,7 +851,7 @@ export const CBSE = [
     ['Path of a ray through a glass prism', Y, [LC('prism-ray', 'Prism')], ''],
     ['Potential difference and current: resistance and V-I graph', Y, [LC('ohms-law', "Ohm's law")], ''],
     ['Equivalent resistance of two resistors in series and in parallel', Y, [LC('resistors-in-series', 'Series'), LC('resistors-in-parallel', 'Parallel')], ''],
-  ]), more: 'These are the physics practicals of the Science syllabus. Its chemistry and biology practicals are not on this page.' },
+  ]), more: 'These are the physics practicals of the Science syllabus. The chemistry practicals have their own page. The biology practicals are not covered.' },
   cb('Class XI, Section A', '11A', 'physics (042)', [
     ['Diameter and volume with vernier calipers, inner diameter and depth of a beaker', Y, [LC('vernier-calipers', 'Cylinder'), LC('beaker', 'Beaker')], ''],
     ['Diameter of a wire and thickness of a sheet with a screw gauge', Y, [LC('screw-gauge', 'Wire'), LC('lamina', 'Sheet')], ''],

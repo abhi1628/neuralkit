@@ -5,6 +5,7 @@ export const GROUPS = [
   { id: 'labs', name: 'Labs', say: 'Virtual labs that run in the browser', cols: [
     { name: 'Virtual labs', links: [
       { href: '/sidelobe/', label: 'Antennas, microwaves', note: 'SideLobe' },
+      { href: '/lastdrop/', label: 'Chemistry', note: 'LastDrop' },
       { href: '/leastcount/', label: 'Physics', note: 'LeastCount' },
       { href: '/chainstitch/', label: 'Blockchain, Solidity', note: 'ChainStitch' },
       { href: '/parsetree/', label: 'Compiler design, Lex, Yacc', note: 'ParseTree' },
@@ -59,6 +60,7 @@ export const GROUPS = [
   { id: 'teachers', name: 'For teachers', say: 'Labs for your class, at any university', cols: [
     { name: 'A lab for your class', links: [
       { href: '/sidelobe/for-teachers/', label: 'Antennas, microwaves' },
+      { href: '/lastdrop/for-teachers/', label: 'Chemistry' },
       { href: '/leastcount/for-teachers/', label: 'Physics' },
       { href: '/chainstitch/for-teachers/', label: 'Blockchain' },
       { href: '/parsetree/for-teachers/', label: 'Compiler design' },
@@ -80,6 +82,7 @@ export const GROUPS = [
       { href: '/ioe-labs/', label: 'Syllabus: IOE, Nepal' },
       { href: '/rgpv-labs/', label: 'Syllabus: RGPV, Bhopal' },
       { href: '/cbse-physics-labs/', label: 'Syllabus: CBSE physics, 10 to 12' },
+      { href: '/cbse-chemistry-labs/', label: 'Syllabus: CBSE chemistry, 10 to 12' },
     ] },
   ] },
 ];
