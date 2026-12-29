@@ -34,6 +34,7 @@ export const GROUPS = [
   ] },
   { id: 'learn', name: 'Learn', say: 'Tutorials, articles and help with errors', cols: [
     { name: 'Read and practise', links: [
+      { href: '/pycompass/', label: 'PyCompass, the Python game' },
       { to: '/tutorials', label: 'Tutorials' },
       { to: '/learn', label: 'Articles' },
       { to: '/roadmaps', label: 'Roadmaps' },
