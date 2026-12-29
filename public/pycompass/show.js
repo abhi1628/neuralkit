@@ -2,7 +2,7 @@
 import { paint } from './scenes.js'; import * as A from './art.js'; import { List, Tup, Dict, PSet, Obj, Func, Cls, Fl, text } from './py.js';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-export const AGE = [[0.22, 0.02], [0.45, 0.2], [0.75, 0.5], [1, 0.8]];
+export const AGE = [[0.4, 0.26], [0.62, 0.46], [0.82, 0.66], [1, 0.86]];
 const PAL = ['leo', 'mia', 'kofi', 'kenji'];
 export const friend = (n, i) => PAL[(n + i) % 4];
 
