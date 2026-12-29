@@ -1,5 +1,5 @@
 // Answers "why does this signal have this value?" from what the simulator recorded.
-import { valueAt, fmt, isVar } from './sim.js';
+import { valueAt, fmt, isVar } from './sim.js'; import { SWITCHES } from './switch.js';
 
 const base = g => g.alias || g;
 const RST = /^(n?a?rst|n?reset|clr|clear|init|por)|(rst|reset|clear)(_?[nb]i?)?$/i;
@@ -31,7 +31,7 @@ function describe(sim, c, G) {
   const o = { it: c.it, k: c.k, line: c.it?.line, file: c.it?.file, code: c.it ? text(sim, c.it) : '', reads: uniq(sim, c).filter(r => r.v).map(r => ({ ...r, shown: show(r.g, r.v) })) };
   if (c.k === 'board') { o.say = 'You set it on the board'; return o; } if (c.k === 'init') { o.say = 'This is its starting value'; return o; }
   if (c.k === 'port') { o.say = c.it.child.ports && base(G).scope === c.it.child ? `It comes in through port ${c.it.port}` : `It comes out of ${c.it.child.name} (${c.it.child.def.name}), port ${c.it.port}`; return o; }
-  o.say = c.k === 'nba' ? 'This line set it' : c.k === 'gate' ? `This ${c.it.type} gate drives it` : c.k === 'assign' ? 'This line always drives it' : 'This line set it';
+  o.say = c.k === 'nba' ? 'This line set it' : c.k === 'gate' ? SWITCHES.has(c.it.type) ? /tran/.test(c.it.type) ? `This ${c.it.type} joins it to another wire` : `This ${/cmos/.test(c.it.type) ? 'transmission gate' : `${c.it.type} transistor`} was the last to change it` : `This ${c.it.type} gate drives it` : c.k === 'assign' ? 'This line always drives it' : 'This line set it';
   if (c.trig) { const { sig, edge } = c.trig; o.trig = { g: sig, edge, line: c.trig.line, say: edge ? `${sig.name} went ${edge === 'posedge' ? 'from 0 to 1' : 'from 1 to 0'}` : `${sig.name} changed` }; }
   o.conds = []; for (let q = c.cond; q; q = q.up) o.conds.unshift(condSay(sim, q)); return o;
 }
@@ -67,7 +67,7 @@ function rootSelf(sim, g, c) {
 }
 function rootNone(sim, g, el, z) {
   const G = base(g), n = nm(g, el);
-  if (!isVar(G.kind)) { if (!G.drv.length) return { kind: 'open', say: G.dir === 'input' ? `Nothing is connected to the input ${n}.` : `Nothing drives the wire ${n}.`, fix: G.dir === 'input' ? 'Connect it where the module is used.' : G.scope?.root?.().def?.vh ? `Add "${g.name} <= ...;", or connect it to an output. Check the spelling too.` : `Add an "assign ${g.name} = ...;", or connect it to a module's output. Check the spelling too.`, line: G.line, file: G.file }; return { say: `${n} has no value yet.`, fix: '' }; }
+  if (!isVar(G.kind)) { if (!G.drv.length && !G.tr) return { kind: 'open', say: G.dir === 'input' ? `Nothing is connected to the input ${n}.` : `Nothing drives the wire ${n}.`, fix: G.dir === 'input' ? 'Connect it where the module is used.' : G.scope?.root?.().def?.vh ? `Add "${g.name} <= ...;", or connect it to an output. Check the spelling too.` : `Add an "assign ${g.name} = ...;", or connect it to a module's output. Check the spelling too.`, line: G.line, file: G.file }; return { say: `${n} has no value yet.`, fix: '' }; }
   if (!G.writers.length) return { kind: 'never', say: `No line in the code ever gives ${n} a value.`, fix: 'Assign it, or check the spelling of the name.', line: G.line, file: G.file };
   const r = resetOf(sim, G), w = G.writers[0]; if (el != null) return { kind: 'mem', say: `${n} is being read, but nothing has been written there yet.`, fix: 'Write to that address first, or fill the memory at the start.', line: w.line, file: w.file };
   if (r) return { kind: 'notyet', say: `${n} has no value yet, because ${r.r.name} hasn't been used.`, fix: `Turn ${r.r.name} on${/n$|_b$/i.test(r.r.name) ? ' (set it to 0)' : ''}, give one clock pulse, then turn it off.`, line: r.w.line, file: r.w.file };

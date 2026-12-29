@@ -1603,5 +1603,395 @@ export const examples = [
   "lang": "sv",
   "design": "module pick (\n  input  logic [1:0] sel,\n  input  logic       a, b, c,\n  output logic       y\n);\n\n  always_comb\n    case (sel)\n      2'd0: y = a;\n      2'd1: y = b;\n      2'd2: y = c;\n    endcase\n\nendmodule\n",
   "testbench": "// Made from the ports of pick. It tries all 32 input combinations.\n// It shows what the design does. It can't know what is right, so check the answers yourself.\nmodule tb;\n  reg  [1:0] sel;\n  reg  a;\n  reg  b;\n  reg  c;\n  wire y;\n  integer i;\n\n  pick dut (\n    .sel(sel),\n    .a  (a),\n    .b  (b),\n    .c  (c),\n    .y  (y)\n  );\n\n  initial begin\n    $dumpfile(\"wave.vcd\");\n    $dumpvars(0, tb);\n    $monitor(\"t=%0t  sel=%0d a=%b b=%b c=%b y=%b\", $time, sel, a, b, c, y);\n    for (i = 0; i < 32; i = i + 1) begin\n      {sel, a, b, c} = i;\n      #10;\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-switches",
+  "group": "Transistors (CMOS)",
+  "name": "NMOS and PMOS as switches",
+  "note": "Set in to 1 and move the switch g. The NMOS connects at 1, the PMOS at 0. An open switch gives Z, not 0.",
+  "try": "Write rnmos instead of nmos. The value stays, but %v in the testbench shows a weaker strength.",
+  "viva": [
+   "Why are there two kinds of transistors?",
+   "An NMOS closes when its gate is 1, a PMOS when it is 0. Used together, one of them is always open, so no current flows from the supply to ground."
+  ],
+  "design": "// A transistor in Verilog: type name (output, input, gate);\nmodule switches (\n  input  g,        // the gate opens and closes both\n  input  in,\n  output n, p\n);\n\n  nmos t1 (n, in, g);   // closed when g is 1\n  pmos t2 (p, in, g);   // closed when g is 0\n\nendmodule\n",
+  "testbench": "module tb;\n  reg g, in;\n  wire n, p;\n  integer i;\n\n  switches dut (.g(g), .in(in), .n(n), .p(p));\n\n  initial begin\n    $display(\"g in | nmos pmos   strengths\");\n    for (i = 0; i < 4; i = i + 1) begin\n      {g, in} = i; #5;\n      $display(\"%b  %b |  %b    %b     %v %v\", g, in, n, p, n, p);   // %v shows strength and value\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-inverter",
+  "group": "Transistors (CMOS)",
+  "name": "CMOS inverter",
+  "note": "Two transistors and nothing else. Switch a and see which one connects y to its rail. In the Circuit tab both are drawn.",
+  "try": "Swap vdd and gnd. The circuit no longer inverts. What does it do in a real chip? Its output only reaches VDD minus a threshold.",
+  "viva": [
+   "Why does a CMOS inverter need almost no power at rest?",
+   "One of the two transistors is always open, so there is no path from VDD to ground."
+  ],
+  "design": "module inverter (\n  input  a,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n\n  pmos p1 (y, vdd, a);   // a = 0: y is joined to vdd\n  nmos n1 (y, gnd, a);   // a = 1: y is joined to ground\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a;\n  wire y;\n  integer i, wrong;\n\n  inverter dut (.a(a), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a | y\");\n    for (i = 0; i < 2; i = i + 1) begin\n      a = i; #5;\n      $display(\"%b | %b\", a, y);\n      if (y !== ~a) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-inverter-loads",
+  "group": "Transistors (CMOS)",
+  "name": "Inverter with three kinds of load",
+  "note": "All three invert. But set a to 1: in the first two the load still pulls up while the transistor pulls down, so current flows all the time. The transistor wins because it is stronger.",
+  "try": "Write nmos instead of rnmos for the load. Both are now equally strong, and y_nmos becomes X at a = 1.",
+  "viva": [
+   "What is a ratioed circuit?",
+   "One whose output depends on which side is stronger, as in the NMOS inverter. CMOS is ratioless, because only one side pulls."
+  ],
+  "design": "module inverter_loads (\n  input  a,\n  output y_res,    // load: a resistor\n  output y_nmos,   // load: a weak NMOS that is always on\n  output y_cmos    // load: a PMOS that is switched off when it isn't needed\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n\n  pullup      (y_res);               // a resistor to vdd, strength \"pull\"\n  nmos  n1    (y_res, gnd, a);\n\n  rnmos load  (y_nmos, vdd, vdd);    // r stands for resistive, so it is weaker\n  nmos  n2    (y_nmos, gnd, a);\n\n  pmos  p3    (y_cmos, vdd, a);\n  nmos  n3    (y_cmos, gnd, a);\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a;\n  wire y_res, y_nmos, y_cmos;\n\n  inverter_loads dut (.a(a), .y_res(y_res), .y_nmos(y_nmos), .y_cmos(y_cmos));\n\n  initial begin\n    $display(\"a | resistor nmos cmos\");\n    a = 0; #5 $display(\"%b |   %v    %v  %v\", a, dut.y_res, dut.y_nmos, dut.y_cmos);\n    a = 1; #5 $display(\"%b |   %v    %v  %v\", a, dut.y_res, dut.y_nmos, dut.y_cmos);\n    $display(\"Pu: pull, St: strong. Only CMOS is strong on both sides.\");\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-nand2",
+  "group": "Transistors (CMOS)",
+  "name": "NAND gate with 4 transistors",
+  "note": "Two PMOS side by side, two NMOS in a row. y reaches ground only when both a and b are 1.",
+  "try": "Take p2 away. For which inputs is y now Z?",
+  "viva": [
+   "Why are the PMOS in parallel and the NMOS in series?",
+   "The output must go low only when all inputs are 1, so the NMOS stand in a row. The PMOS network is always the opposite, so that exactly one side conducts."
+  ],
+  "design": "module nand2 (\n  input  a, b,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire m;        // the point between the two NMOS\n\n  // pull-up: joins y to vdd\n  pmos p1 (y, vdd, a);\n  pmos p2 (y, vdd, b);\n\n  // pull-down: joins y to ground\n  nmos n1 (y, m, a);\n  nmos n2 (m, gnd, b);\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b;\n  wire y;\n  integer i, wrong;\n\n  nand2 dut (.a(a), .b(b), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b | y\");\n    for (i = 0; i < 4; i = i + 1) begin\n      {a, b} = i; #5;\n      $display(\"%b %b | %b\", a, b, y);\n      if (y !== ~(a & b)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-nand3",
+  "group": "Transistors (CMOS)",
+  "name": "NAND gate with 3 inputs",
+  "note": "Every extra input costs one PMOS in parallel and one NMOS in series.",
+  "try": "Make it a NAND with 4 inputs. In a real chip long rows of NMOS are slow, so more than 4 are rare.",
+  "viva": [
+   "Why are the NMOS of a 3-input NAND made three times as wide?",
+   "Three in a row have three times the resistance. Making them wider brings it back to that of an inverter."
+  ],
+  "design": "module nand3 (\n  input  a, b, c,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire m1, m2;\n\n  // pull-up: joins y to vdd\n  pmos p1 (y, vdd, a);\n  pmos p2 (y, vdd, b);\n  pmos p3 (y, vdd, c);\n\n  // pull-down: joins y to ground\n  nmos n1 (y,  m1,  a);\n  nmos n2 (m1, m2,  b);\n  nmos n3 (m2, gnd, c);\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b, c;\n  wire y;\n  integer i, wrong;\n\n  nand3 dut (.a(a), .b(b), .c(c), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b c | y\");\n    for (i = 0; i < 8; i = i + 1) begin\n      {a, b, c} = i; #5;\n      $display(\"%b %b %b | %b\", a, b, c, y);\n      if (y !== ~(a & b & c)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-nor2",
+  "group": "Transistors (CMOS)",
+  "name": "NOR gate with 4 transistors",
+  "note": "The NAND turned upside down: the PMOS stand in a row, the NMOS side by side.",
+  "try": "Compare it with the NAND in the Circuit tab. Which transistors changed their places?",
+  "viva": [
+   "Why do chip designers prefer NAND to NOR?",
+   "In a NOR the PMOS are in series, and PMOS conduct worse than NMOS. So a NOR of the same speed needs more area."
+  ],
+  "design": "module nor2 (\n  input  a, b,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire m;\n\n  // pull-up: joins y to vdd\n  pmos p1 (m, vdd, a);\n  pmos p2 (y, m,   b);\n\n  // pull-down: joins y to ground\n  nmos n1 (y, gnd, a);\n  nmos n2 (y, gnd, b);\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b;\n  wire y;\n  integer i, wrong;\n\n  nor2 dut (.a(a), .b(b), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b | y\");\n    for (i = 0; i < 4; i = i + 1) begin\n      {a, b} = i; #5;\n      $display(\"%b %b | %b\", a, b, y);\n      if (y !== ~(a | b)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-nor3",
+  "group": "Transistors (CMOS)",
+  "name": "NOR gate with 3 inputs",
+  "note": "Three PMOS in a row and three NMOS side by side. A single 1 at any input pulls y low.",
+  "try": "Give c the value X on the board and set a to 1. Why is y still known?",
+  "viva": [
+   "How many transistors does a CMOS gate with n inputs have?",
+   "2n: one PMOS and one NMOS for each input."
+  ],
+  "design": "module nor3 (\n  input  a, b, c,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire m1, m2;\n\n  // pull-up: joins y to vdd\n  pmos p1 (m1, vdd, a);\n  pmos p2 (m2, m1,  b);\n  pmos p3 (y,  m2,  c);\n\n  // pull-down: joins y to ground\n  nmos n1 (y, gnd, a);\n  nmos n2 (y, gnd, b);\n  nmos n3 (y, gnd, c);\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b, c;\n  wire y;\n  integer i, wrong;\n\n  nor3 dut (.a(a), .b(b), .c(c), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b c | y\");\n    for (i = 0; i < 8; i = i + 1) begin\n      {a, b, c} = i; #5;\n      $display(\"%b %b %b | %b\", a, b, c, y);\n      if (y !== ~(a | b | c)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-and-or",
+  "group": "Transistors (CMOS)",
+  "name": "AND and OR need an inverter",
+  "note": "A single CMOS stage always inverts. So AND is a NAND with an inverter behind it, and OR is a NOR with an inverter: 6 transistors each.",
+  "try": "Look at n_and and n_or in the waveform. The gate is finished there. The inverter only turns it round.",
+  "viva": [
+   "Why can't one CMOS stage make an AND?",
+   "A 1 at an input switches an NMOS on, and that pulls the output down. So one stage can only go from 1 at the input to 0 at the output."
+  ],
+  "design": "module inv (input a, output y);\n  supply1 vdd; supply0 gnd;\n  pmos (y, vdd, a);\n  nmos (y, gnd, a);\nendmodule\n\nmodule and_or (\n  input  a, b,\n  output y_and, y_or\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire n_and, n_or, m1, m2;\n\n  // NAND\n  pmos (n_and, vdd, a);\n  pmos (n_and, vdd, b);\n  nmos (n_and, m1,  a);\n  nmos (m1,    gnd, b);\n\n  // NOR\n  pmos (m2,   vdd, a);\n  pmos (n_or, m2,  b);\n  nmos (n_or, gnd, a);\n  nmos (n_or, gnd, b);\n\n  inv i1 (.a(n_and), .y(y_and));\n  inv i2 (.a(n_or),  .y(y_or));\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b;\n  wire y_and, y_or;\n  integer i, wrong;\n\n  and_or dut (.a(a), .b(b), .y_and(y_and), .y_or(y_or));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b | y_and y_or\");\n    for (i = 0; i < 4; i = i + 1) begin\n      {a, b} = i; #5;\n      $display(\"%b %b | %b %b\", a, b, y_and, y_or);\n      if ({y_and, y_or} !== {a & b, a | b}) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-xor",
+  "group": "Transistors (CMOS)",
+  "name": "XOR gate with 12 transistors",
+  "note": "The gate needs each input and its opposite. Two rows of NMOS pull down when a and b are equal, two rows of PMOS pull up when they differ.",
+  "try": "Set a and b to 1 and follow the way from y to ground.",
+  "viva": [
+   "Why is XOR larger than NAND?",
+   "Its result can't be found with one row of transistors. It needs both inputs also inverted: 8 transistors and 2 inverters, 12 in all."
+  ],
+  "design": "module xor_cmos (\n  input  a, b,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire na, nb, m1, m2, m3, m4;\n\n  pmos (na, vdd, a);   nmos (na, gnd, a);    // na = not a\n  pmos (nb, vdd, b);   nmos (nb, gnd, b);    // nb = not b\n\n  // y = 1 when the inputs differ\n  pmos (m1, vdd, a);   pmos (y, m1, nb);     // a = 0 and b = 1\n  pmos (m2, vdd, na);  pmos (y, m2, b);      // a = 1 and b = 0\n\n  // y = 0 when they are equal\n  nmos (y, m3, a);     nmos (m3, gnd, b);    // both 1\n  nmos (y, m4, na);    nmos (m4, gnd, nb);   // both 0\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b;\n  wire y;\n  integer i, wrong;\n\n  xor_cmos dut (.a(a), .b(b), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b | y\");\n    for (i = 0; i < 4; i = i + 1) begin\n      {a, b} = i; #5;\n      $display(\"%b %b | %b\", a, b, y);\n      if (y !== (a ^ b)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-xnor",
+  "group": "Transistors (CMOS)",
+  "name": "XNOR gate with 12 transistors",
+  "note": "The same 12 transistors as the XOR. Only b and nb have changed their places.",
+  "try": "Swap b and nb everywhere. You get the XOR back.",
+  "viva": [
+   "What is an XNOR used for?",
+   "It is 1 when two bits are equal. A row of them with an AND behind it compares two numbers."
+  ],
+  "design": "module xnor_cmos (\n  input  a, b,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire na, nb, m1, m2, m3, m4;\n\n  pmos (na, vdd, a);   nmos (na, gnd, a);    // na = not a\n  pmos (nb, vdd, b);   nmos (nb, gnd, b);    // nb = not b\n\n  // y = 1 when the inputs are equal\n  pmos (m1, vdd, a);   pmos (y, m1, b);      // both 0\n  pmos (m2, vdd, na);  pmos (y, m2, nb);     // both 1\n\n  // y = 0 when they differ\n  nmos (y, m3, a);     nmos (m3, gnd, nb);   // a = 1 and b = 0\n  nmos (y, m4, na);    nmos (m4, gnd, b);    // a = 0 and b = 1\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b;\n  wire y;\n  integer i, wrong;\n\n  xnor_cmos dut (.a(a), .b(b), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b | y\");\n    for (i = 0; i < 4; i = i + 1) begin\n      {a, b} = i; #5;\n      $display(\"%b %b | %b\", a, b, y);\n      if (y !== ~(a ^ b)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-aoi21",
+  "group": "Transistors (CMOS)",
+  "name": "AOI21: AND, OR and NOT in one stage",
+  "note": "y = ~((a & b) | c) with only 6 transistors. Made from separate gates it would need 10.",
+  "try": "Draw the pull-up from the pull-down: each row becomes a pair side by side, and the other way round.",
+  "viva": [
+   "What does AOI21 mean?",
+   "AND-OR-INVERT. The digits say: one AND with 2 inputs, and one single input that goes straight to the OR."
+  ],
+  "design": "module aoi21 (\n  input  a, b, c,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire m1, m2;\n\n  // pull-up: joins y to vdd\n  pmos p1 (m1, vdd, a);\n  pmos p2 (m1, vdd, b);     // a and b side by side\n  pmos p3 (y,  m1,  c);     // in a row with c\n\n  // pull-down: joins y to ground\n  nmos n1 (y,  m2,  a);\n  nmos n2 (m2, gnd, b);     // a and b in a row\n  nmos n3 (y,  gnd, c);     // beside them c\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b, c;\n  wire y;\n  integer i, wrong;\n\n  aoi21 dut (.a(a), .b(b), .c(c), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b c | y\");\n    for (i = 0; i < 8; i = i + 1) begin\n      {a, b, c} = i; #5;\n      $display(\"%b %b %b | %b\", a, b, c, y);\n      if (y !== ~((a & b) | c)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-oai21",
+  "group": "Transistors (CMOS)",
+  "name": "OAI21: OR, AND and NOT in one stage",
+  "note": "y = ~((a | b) & c). It is the AOI21 with series and parallel exchanged.",
+  "try": "Which input should be next to the output if c arrives last? In a real chip the late signal is placed there.",
+  "viva": [
+   "What is the rule for the pull-up network?",
+   "It is the dual of the pull-down network: series becomes parallel and parallel becomes series."
+  ],
+  "design": "module oai21 (\n  input  a, b, c,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire m1, m2;\n\n  // pull-up: joins y to vdd\n  pmos p1 (m1, vdd, a);\n  pmos p2 (y,  m1,  b);     // a and b in a row\n  pmos p3 (y,  vdd, c);     // beside them c\n\n  // pull-down: joins y to ground\n  nmos n1 (m2, gnd, a);\n  nmos n2 (m2, gnd, b);     // a and b side by side\n  nmos n3 (y,  m2,  c);     // in a row with c\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b, c;\n  wire y;\n  integer i, wrong;\n\n  oai21 dut (.a(a), .b(b), .c(c), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b c | y\");\n    for (i = 0; i < 8; i = i + 1) begin\n      {a, b, c} = i; #5;\n      $display(\"%b %b %b | %b\", a, b, c, y);\n      if (y !== ~((a | b) & c)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-pass",
+  "group": "Transistors (CMOS)",
+  "name": "Pass transistor and transmission gate",
+  "note": "Close the switch with en and send in through both. In Verilog they look the same. In silicon a single NMOS passes only a weak 1. ProbeTip shows this loss in volts.",
+  "try": "Set en to 0. Both outputs are Z: the wire is cut, and nobody drives it.",
+  "viva": [
+   "Why does a single NMOS pass a poor 1?",
+   "It turns itself off when its output comes within one threshold voltage of the gate. So the output stops at VDD minus VT. The PMOS beside it carries the last part."
+  ],
+  "design": "module pass_gates (\n  input  in, en,\n  output y_nmos,    // one transistor\n  output y_tg       // transmission gate: NMOS and PMOS side by side\n);\n\n  wire en_n;\n  not (en_n, en);\n\n  nmos t1 (y_nmos, in, en);\n  cmos t2 (y_tg, in, en, en_n);   // output, input, gate of the NMOS, gate of the PMOS\n\nendmodule\n",
+  "testbench": "module tb;\n  reg in, en;\n  wire y_nmos, y_tg;\n  integer i, wrong;\n\n  pass_gates dut (.in(in), .en(en), .y_nmos(y_nmos), .y_tg(y_tg));\n\n  initial begin\n    wrong = 0;\n    $display(\"in en | y_nmos y_tg\");\n    for (i = 0; i < 4; i = i + 1) begin\n      {in, en} = i; #5;\n      $display(\"%b %b | %b %b\", in, en, y_nmos, y_tg);\n      if ({y_nmos, y_tg} !== (en ? {in, in} : 2'bzz)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-mux2",
+  "group": "Transistors (CMOS)",
+  "name": "2-to-1 multiplexer from transmission gates",
+  "note": "Two transmission gates share one output. The select signal closes one and opens the other. That takes 6 transistors, with the inverter.",
+  "try": "Connect sel to both gates in the same way. With a and b different, y becomes X: two sources fight.",
+  "viva": [
+   "What is the advantage over a multiplexer from NAND gates?",
+   "It needs 6 transistors instead of 14 and is fast. But it doesn't amplify, so a long chain of them gets slow."
+  ],
+  "design": "module mux2_tg (\n  input  a, b, sel,\n  output y\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire sel_n;\n\n  pmos (sel_n, vdd, sel);\n  nmos (sel_n, gnd, sel);\n\n  cmos t0 (y, a, sel_n, sel);   // closed when sel is 0\n  cmos t1 (y, b, sel, sel_n);   // closed when sel is 1\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b, sel;\n  wire y;\n  integer i, wrong;\n\n  mux2_tg dut (.a(a), .b(b), .sel(sel), .y(y));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b sel | y\");\n    for (i = 0; i < 8; i = i + 1) begin\n      {a, b, sel} = i; #5;\n      $display(\"%b %b %b | %b\", a, b, sel, y);\n      if (y !== (sel ? b : a)) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-mux4",
+  "group": "Transistors (CMOS)",
+  "name": "4-to-1 multiplexer from transmission gates",
+  "note": "A tree: s[0] chooses inside each pair, s[1] chooses the pair. Each signal passes through two gates.",
+  "try": "Count the transistors: 6 gates with 2 each and 2 inverters give 16.",
+  "viva": [
+   "Why is an inverter or buffer often placed behind such a tree?",
+   "Every transmission gate adds resistance. A buffer makes the edges steep again."
+  ],
+  "design": "module mux4_tg (\n  input  [3:0] d,\n  input  [1:0] s,\n  output       y\n);\n\n  wire [1:0] sn;      // the opposite of s\n  wire low, high;\n\n  not (sn[0], s[0]);\n  not (sn[1], s[1]);\n\n  cmos (low,  d[0], sn[0], s[0]);\n  cmos (low,  d[1], s[0],  sn[0]);\n  cmos (high, d[2], sn[0], s[0]);\n  cmos (high, d[3], s[0],  sn[0]);\n\n  cmos (y, low,  sn[1], s[1]);\n  cmos (y, high, s[1],  sn[1]);\n\nendmodule\n",
+  "testbench": "module tb;\n  reg  [3:0] d;\n  reg  [1:0] s;\n  wire       y;\n  integer i, wrong;\n\n  mux4_tg dut (.d(d), .s(s), .y(y));\n\n  initial begin\n    wrong = 0;\n    for (i = 0; i < 64; i = i + 1) begin\n      {d, s} = i; #5;\n      if (y !== d[s]) wrong = wrong + 1;\n      if (i % 9 == 0) $display(\"d=%b s=%d y=%b\", d, s, y);\n    end\n    $display(\"64 cases, %0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-tristate",
+  "group": "Transistors (CMOS)",
+  "name": "Tri-state inverter and a shared bus",
+  "note": "Two tri-state inverters share the wire bus. Each has two transistors for the data and two that cut it off. Turn on only one at a time.",
+  "try": "Turn on both with different inputs. The bus becomes X. Press it and ask why.",
+  "viva": [
+   "What is the high-impedance state?",
+   "Both ways, to VDD and to ground, are open. The output is not connected, so another circuit may use the wire."
+  ],
+  "design": "module tri_inv (\n  input  a, en,\n  output y\n);\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire en_n, m1, m2;\n\n  pmos (en_n, vdd, en);\n  nmos (en_n, gnd, en);\n\n  pmos (m1, vdd, a);\n  pmos (y,  m1,  en_n);    // cuts the way to vdd when en is 0\n  nmos (y,  m2,  en);      // cuts the way to ground when en is 0\n  nmos (m2, gnd, a);\nendmodule\n\nmodule shared_bus (\n  input  a, en_a, b, en_b,\n  output bus\n);\n\n  tri_inv t1 (.a(a), .en(en_a), .y(bus));\n  tri_inv t2 (.a(b), .en(en_b), .y(bus));\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, en_a, b, en_b;\n  wire bus;\n\n  shared_bus dut (.a(a), .en_a(en_a), .b(b), .en_b(en_b), .bus(bus));\n\n  initial begin\n    $monitor(\"%2d  a=%b en_a=%b  b=%b en_b=%b  bus=%b\", $time, a, en_a, b, en_b, bus);\n    a = 0; b = 1; en_a = 0; en_b = 0;\n    #10 en_a = 1;\n    #10 en_a = 0; en_b = 1;\n    #10 en_a = 1;             // both talk at once\n    #10 $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-half-adder",
+  "group": "Transistors (CMOS)",
+  "name": "Half adder from transistors",
+  "note": "The carry is a NAND with an inverter. The sum uses the NAND again: a OR b, but not both. That saves transistors.",
+  "try": "Find the NAND that serves both outputs. Remove its second use and count what a separate XOR would cost.",
+  "viva": [
+   "How many transistors are in this half adder?",
+   "14: 4 for the NAND, 2 for the inverter of the carry, 6 for the OAI gate and 2 for the inverter behind it."
+  ],
+  "design": "module half_adder_cmos (\n  input  a, b,\n  output sum, carry\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire n, m, u, v, sum_n;\n\n  // n = ~(a & b)\n  pmos (n, vdd, a);\n  pmos (n, vdd, b);\n  nmos (n, m,   a);\n  nmos (m, gnd, b);\n\n  // carry = ~n\n  pmos (carry, vdd, n);\n  nmos (carry, gnd, n);\n\n  // sum_n = ~((a | b) & n)\n  pmos (u,     vdd, a);\n  pmos (sum_n, u,   b);\n  pmos (sum_n, vdd, n);\n  nmos (sum_n, v,   n);\n  nmos (v,     gnd, a);\n  nmos (v,     gnd, b);\n\n  // sum = ~sum_n\n  pmos (sum, vdd, sum_n);\n  nmos (sum, gnd, sum_n);\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b;\n  wire sum, carry;\n  integer i, wrong;\n\n  half_adder_cmos dut (.a(a), .b(b), .sum(sum), .carry(carry));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b | sum carry\");\n    for (i = 0; i < 4; i = i + 1) begin\n      {a, b} = i; #5;\n      $display(\"%b %b | %b %b\", a, b, sum, carry);\n      if ({sum, carry} !== {a ^ b, a & b}) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-full-adder",
+  "group": "Transistors (CMOS)",
+  "name": "Full adder with 28 transistors",
+  "note": "The classic CMOS full adder. The carry is made first. The sum then uses the inverted carry, which saves an XOR.",
+  "try": "Set a, b and c to 1. Which three transistors pull sum_n down?",
+  "viva": [
+   "How does the sum use the carry?",
+   "sum = a·b·c + (a + b + c)·cout_n. If there is a carry, all three must be 1. If there is none, a single 1 is enough."
+  ],
+  "design": "module full_adder_28t (\n  input  a, b, c,\n  output sum, cout\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire cout_n, sum_n;\n  wire n1, n2, n3, n4, n5, p1, p2, p3, p4, p5;\n\n  // cout_n = ~(a & b | c & (a | b))\n  nmos (cout_n, n1, c);\n  nmos (n1, gnd, a);\n  nmos (n1, gnd, b);\n  nmos (cout_n, n2, b);\n  nmos (n2, gnd, a);\n  pmos (p1, vdd, a);\n  pmos (p1, vdd, b);\n  pmos (cout_n, p1, c);\n  pmos (p2, p1, b);\n  pmos (cout_n, p2, a);\n\n  // sum_n = ~(a & b & c | cout_n & (a | b | c))\n  nmos (sum_n, n3, cout_n);\n  nmos (n3, gnd, a);\n  nmos (n3, gnd, b);\n  nmos (n3, gnd, c);\n  nmos (sum_n, n4, c);\n  nmos (n4, n5, b);\n  nmos (n5, gnd, a);\n  pmos (p3, vdd, a);\n  pmos (p3, vdd, b);\n  pmos (p3, vdd, c);\n  pmos (sum_n, p3, cout_n);\n  pmos (p4, p3, a);\n  pmos (p5, p4, b);\n  pmos (sum_n, p5, c);\n\n  // the two inverters\n  pmos (cout, vdd, cout_n);   nmos (cout, gnd, cout_n);\n  pmos (sum,  vdd, sum_n);    nmos (sum,  gnd, sum_n);\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b, c;\n  wire cout, sum;\n  integer i, wrong;\n\n  full_adder_28t dut (.a(a), .b(b), .c(c), .cout(cout), .sum(sum));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b c | cout sum\");\n    for (i = 0; i < 8; i = i + 1) begin\n      {a, b, c} = i; #5;\n      $display(\"%b %b %b | %b %b\", a, b, c, cout, sum);\n      if ({cout, sum} !== {1'b0, a} + b + c) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-mirror-adder",
+  "group": "Transistors (CMOS)",
+  "name": "Mirror adder",
+  "note": "Also 28 transistors, but the pull-up is an exact mirror of the pull-down. That works because a full adder with all inputs inverted gives inverted outputs. So no row has more than two PMOS in the carry.",
+  "try": "Compare the pull-up lines with the pull-down lines one by one: only vdd and gnd are exchanged.",
+  "viva": [
+   "Why is the mirror adder faster than the usual full adder?",
+   "Its carry stage has at most two transistors in a row, both up and down. The carry decides the speed of a long adder."
+  ],
+  "design": "module mirror_adder (\n  input  a, b, c,\n  output sum, cout\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire cout_n, sum_n;\n  wire n1, n2, n3, n4, n5, p1, p2, p3, p4, p5;\n\n  // cout_n = ~(a & b | c & (a | b))\n  nmos (cout_n, n1, c);\n  nmos (n1, gnd, a);\n  nmos (n1, gnd, b);\n  nmos (cout_n, n2, b);\n  nmos (n2, gnd, a);\n  // the mirror image\n  pmos (cout_n, p1, c);\n  pmos (p1, vdd, a);\n  pmos (p1, vdd, b);\n  pmos (cout_n, p2, b);\n  pmos (p2, vdd, a);\n\n  // sum_n = ~(a & b & c | cout_n & (a | b | c))\n  nmos (sum_n, n3, cout_n);\n  nmos (n3, gnd, a);\n  nmos (n3, gnd, b);\n  nmos (n3, gnd, c);\n  nmos (sum_n, n4, c);\n  nmos (n4, n5, b);\n  nmos (n5, gnd, a);\n  // the mirror image\n  pmos (sum_n, p3, cout_n);\n  pmos (p3, vdd, a);\n  pmos (p3, vdd, b);\n  pmos (p3, vdd, c);\n  pmos (sum_n, p4, c);\n  pmos (p4, p5, b);\n  pmos (p5, vdd, a);\n\n  // the two inverters\n  pmos (cout, vdd, cout_n);   nmos (cout, gnd, cout_n);\n  pmos (sum,  vdd, sum_n);    nmos (sum,  gnd, sum_n);\n\nendmodule\n",
+  "testbench": "module tb;\n  reg a, b, c;\n  wire cout, sum;\n  integer i, wrong;\n\n  mirror_adder dut (.a(a), .b(b), .c(c), .cout(cout), .sum(sum));\n\n  initial begin\n    wrong = 0;\n    $display(\"a b c | cout sum\");\n    for (i = 0; i < 8; i = i + 1) begin\n      {a, b, c} = i; #5;\n      $display(\"%b %b %b | %b %b\", a, b, c, cout, sum);\n      if ({cout, sum} !== {1'b0, a} + b + c) wrong = wrong + 1;\n    end\n    $display(\"%0d wrong\", wrong);\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-sr-latch",
+  "group": "Transistors (CMOS)",
+  "name": "SR latch from 8 transistors",
+  "note": "Two NOR gates, each fed by the other. Set s to 1 for a moment, then back to 0. q stays 1.",
+  "try": "Set s and r to 1 together. Both outputs go to 0, which is why this input is forbidden.",
+  "viva": [
+   "How does a latch remember?",
+   "Each gate holds the input of the other. After s goes back to 0, the feedback keeps the state."
+  ],
+  "design": "module nor2 (input a, b, output y);\n  supply1 vdd; supply0 gnd; wire m;\n  pmos (m, vdd, a);\n  pmos (y, m, b);\n  nmos (y, gnd, a);\n  nmos (y, gnd, b);\nendmodule\n\nmodule sr_latch (\n  input  s, r,\n  output q, q_n\n);\n\n  nor2 g1 (.a(r), .b(q_n), .y(q));     // the output of one ...\n  nor2 g2 (.a(s), .b(q),   .y(q_n));   // ... is an input of the other\n\nendmodule\n",
+  "testbench": "module tb;\n  reg s, r;\n  wire q, q_n;\n\n  sr_latch dut (.s(s), .r(r), .q(q), .q_n(q_n));\n\n  initial begin\n    $monitor(\"%2d  s=%b r=%b  q=%b q_n=%b\", $time, s, r, q, q_n);\n    s = 0; r = 1;\n    #10 r = 0;    // it remembers 0\n    #10 s = 1;\n    #10 s = 0;    // it remembers 1\n    #10 r = 1;\n    #10 $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-d-latch",
+  "group": "Transistors (CMOS)",
+  "name": "D latch with a transmission gate",
+  "note": "While en is 1, q follows d: the input is stronger than the weak inverter in the loop. When en goes to 0, the loop alone holds the value.",
+  "try": "Remove the line with rpmos and rnmos. The value is then held by nothing, and q becomes X.",
+  "viva": [
+   "What is a transparent latch?",
+   "One whose output follows the input as long as the enable is active."
+  ],
+  "design": "module d_latch (\n  input  d, en,\n  output q\n);\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire en_n, x, q_n;\n\n  pmos (en_n, vdd, en);   nmos (en_n, gnd, en);\n\n  cmos (x, d, en, en_n);              // en = 1: the input comes in\n\n  pmos (q_n, vdd, x);     nmos (q_n, gnd, x);\n  rpmos (x, vdd, q_n);    rnmos (x, gnd, q_n);    // a weak inverter goes back: it holds x\n  pmos (q, vdd, q_n);     nmos (q, gnd, q_n);\nendmodule\n",
+  "testbench": "module tb;\n  reg d, en;\n  wire q;\n\n  d_latch dut (.d(d), .en(en), .q(q));\n\n  initial begin\n    $monitor(\"%2d  en=%b d=%b  q=%b\", $time, en, d, q);\n    en = 1; d = 0;\n    #10 d = 1;\n    #10 en = 0;\n    #10 d = 0;     // q doesn't care\n    #10 en = 1;    // now it does\n    #10 $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-dff",
+  "group": "Transistors (CMOS)",
+  "name": "D flip-flop from two latches",
+  "note": "Master and slave: the first latch listens while clk is 0, the second one passes its value on when clk goes to 1. So q changes only at the rising edge. 22 transistors in all.",
+  "try": "Look at m in the waveform. It follows d while clk is 0 and freezes at the edge.",
+  "viva": [
+   "What is the difference between a latch and a flip-flop?",
+   "A latch is open for a whole level of the enable. A flip-flop takes its value only at an edge of the clock."
+  ],
+  "design": "module d_latch (\n  input  d, en,\n  output q\n);\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire en_n, x, q_n;\n\n  pmos (en_n, vdd, en);   nmos (en_n, gnd, en);\n\n  cmos (x, d, en, en_n);              // en = 1: the input comes in\n\n  pmos (q_n, vdd, x);     nmos (q_n, gnd, x);\n  rpmos (x, vdd, q_n);    rnmos (x, gnd, q_n);    // a weak inverter goes back: it holds x\n  pmos (q, vdd, q_n);     nmos (q, gnd, q_n);\nendmodule\n\nmodule dff_cmos (\n  input  clk, d,\n  output q\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire clk_n, m;\n\n  pmos (clk_n, vdd, clk);\n  nmos (clk_n, gnd, clk);\n\n  d_latch master (.d(d), .en(clk_n), .q(m));   // open while clk is 0\n  d_latch slave  (.d(m), .en(clk),   .q(q));   // open while clk is 1\n\nendmodule\n",
+  "testbench": "module tb;\n  reg clk, d;\n  wire q;\n\n  dff_cmos dut (.clk(clk), .d(d), .q(q));\n\n  always #5 clk = ~clk;\n\n  initial begin\n    $monitor(\"%2d  clk=%b d=%b  q=%b\", $time, clk, d, q);\n    clk = 0; d = 1;\n    #12 d = 0;       // after the edge: q keeps 1\n    #10 d = 1;\n    #2  d = 0;       // a short pulse between two edges is not seen\n    #12 $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-sram",
+  "group": "Transistors (CMOS)",
+  "name": "SRAM cell with 6 transistors",
+  "note": "Two weak inverters hold one bit. The word line wl opens two switches to the bit lines. To write, the bit lines push harder than the cell. To read, let them go with drive = 0.",
+  "try": "Write rnmos and rpmos as nmos and pmos. The cell is then as strong as the bit lines, and writing gives X.",
+  "viva": [
+   "Why must the transistors of an SRAM cell have different sizes?",
+   "For writing, the bit lines must overpower the cell. For reading, the cell must not be flipped by the bit lines."
+  ],
+  "design": "module sram_cell (\n  inout bl, bl_n,     // bit lines, used in both directions\n  input wl            // word line\n);\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire q, q_n;\n\n  rpmos (q,   vdd, q_n);     // two weak inverters in a ring\n  rnmos (q,   gnd, q_n);\n  rpmos (q_n, vdd, q);\n  rnmos (q_n, gnd, q);\n\n  tranif1 a1 (bl,   q,   wl);   // tran conducts in both directions\n  tranif1 a2 (bl_n, q_n, wl);\nendmodule\n\nmodule sram_bit (\n  input  wl, drive, din,\n  output dout\n);\n\n  wire bl, bl_n;\n\n  bufif1 (bl,   din,  drive);   // writes when drive is 1, else lets go\n  notif1 (bl_n, din,  drive);\n\n  sram_cell c0 (.bl(bl), .bl_n(bl_n), .wl(wl));\n  assign dout = bl;\n\nendmodule\n",
+  "testbench": "module tb;\n  reg wl, drive, din;\n  wire dout;\n\n  sram_bit dut (.wl(wl), .drive(drive), .din(din), .dout(dout));\n\n  initial begin\n    $monitor(\"%2d  wl=%b drive=%b din=%b  dout=%b\", $time, wl, drive, din, dout);\n    wl = 0; drive = 1; din = 1;\n    #10 wl = 1;                // write 1\n    #10 wl = 0; drive = 0;     // the cell keeps it\n    #10 wl = 1;                // read\n    #10 wl = 0; drive = 1; din = 0;\n    #10 wl = 1;                // write 0\n    #10 wl = 0; drive = 0;\n    #10 wl = 1;                // read\n    #10 $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-dram",
+  "group": "Transistors (CMOS)",
+  "name": "DRAM cell: one transistor and a capacitor",
+  "note": "The bit is only a charge. In Verilog a wire that keeps its charge is called trireg. Write with wl = 1, close the word line, and read later.",
+  "try": "Set the size of the charge to (large). In a real DRAM the bit line is the larger capacitor, so reading destroys the bit, and it must be written back.",
+  "viva": [
+   "Why must a DRAM be refreshed?",
+   "The charge leaks away within some milliseconds. So every row is read and written back in time."
+  ],
+  "design": "module dram_bit (\n  input  wl, drive, din,\n  output bl\n);\n\n  trireg (small) cell_q;        // the storage capacitor\n\n  bufif1  (bl, din, drive);     // writes when drive is 1, else lets go\n  tranif1 (bl, cell_q, wl);     // the only transistor of the cell\n\nendmodule\n",
+  "testbench": "module tb;\n  reg wl, drive, din;\n  wire bl;\n\n  dram_bit dut (.wl(wl), .drive(drive), .din(din), .bl(bl));\n\n  initial begin\n    $monitor(\"%2d  wl=%b drive=%b din=%b  bl=%b\", $time, wl, drive, din, bl);\n    wl = 1; drive = 1; din = 1;     // write 1\n    #10 wl = 0;\n    #10 drive = 0;                  // the bit line floats\n    #10 wl = 1;                     // the charge comes back\n    #10 $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-dynamic",
+  "group": "Transistors (CMOS)",
+  "name": "Dynamic NAND: precharge and evaluate",
+  "note": "While clk is 0, the PMOS charges y to 1. While clk is 1, the NMOS row may pull it down. If it doesn't, only the charge holds y at 1.",
+  "try": "Let a go from 1 to 0 while clk is 1. y doesn't come back: once the charge is gone, it is gone until the next precharge.",
+  "viva": [
+   "What are the advantages and dangers of dynamic logic?",
+   "It needs only one PMOS and is fast. But the output is held by a charge that can leak, and the inputs may only rise during evaluation."
+  ],
+  "design": "module dynamic_nand (\n  input  clk, a, b,\n  output out\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  trireg y;              // keeps its charge when nothing drives it\n  wire m1, m2;\n\n  pmos (y,  vdd, clk);   // precharge\n  nmos (y,  m1,  a);\n  nmos (m1, m2,  b);\n  nmos (m2, gnd, clk);   // foot: opens the way only during evaluation\n\n  assign out = y;\n\nendmodule\n",
+  "testbench": "module tb;\n  reg clk, a, b;\n  wire out;\n\n  dynamic_nand dut (.clk(clk), .a(a), .b(b), .out(out));\n\n  initial begin\n    $monitor(\"%2d  clk=%b a=%b b=%b  out=%b\", $time, clk, a, b, out);\n    clk = 0; a = 0; b = 1;    // precharge\n    #10 clk = 1;              // out stays 1, held by its charge\n    #10 a = 1;                // now the row conducts\n    #10 a = 0;                // too late: the charge is gone\n    #10 clk = 0;              // precharge again\n    #10 $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-domino",
+  "group": "Transistors (CMOS)",
+  "name": "Domino logic",
+  "note": "A static inverter behind each dynamic gate. All outputs start at 0 and can only rise, so one stage sets off the next, like dominoes.",
+  "try": "Look at x and y in the waveform while clk is 1. y falls after x has risen.",
+  "viva": [
+   "Why does domino logic need an inverter between the stages?",
+   "A dynamic gate may only see rising inputs during evaluation. Its own output falls, so the inverter turns the fall into a rise."
+  ],
+  "design": "module domino_and (\n  input  clk, a, b,\n  output y\n);\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  trireg d;              // the dynamic node\n  wire m1, m2;\n\n  pmos (d,  vdd, clk);\n  nmos (d,  m1,  a);\n  nmos (m1, m2,  b);\n  nmos (m2, gnd, clk);\n\n  pmos (y, vdd, d);      // the static inverter\n  nmos (y, gnd, d);\nendmodule\n\nmodule domino (\n  input  clk, a, b, c,\n  output x, y\n);\n\n  domino_and s1 (.clk(clk), .a(a), .b(b), .y(x));\n  domino_and s2 (.clk(clk), .a(x), .b(c), .y(y));   // y = a & b & c\n\nendmodule\n",
+  "testbench": "module tb;\n  reg clk, a, b, c;\n  wire x, y;\n  integer i;\n\n  domino dut (.clk(clk), .a(a), .b(b), .c(c), .x(x), .y(y));\n\n  initial begin\n    for (i = 0; i < 8; i = i + 1) begin\n      clk = 0; {a, b, c} = 0; #5;      // precharge\n      {a, b, c} = i; #5;\n      clk = 1; #5;                     // evaluate\n      $display(\"a=%b b=%b c=%b  x=%b y=%b\", a, b, c, x, y);\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-charge-sharing",
+  "group": "Transistors (CMOS)",
+  "name": "Charge sharing",
+  "note": "First both capacitors are filled with opposite values. Then share joins them, with nobody driving. The larger one wins, and its value goes into the smaller one.",
+  "try": "Make both (medium). Two equal charges that disagree give X: the voltage ends up in the middle.",
+  "viva": [
+   "What is charge sharing in dynamic logic?",
+   "The charge of the output spreads to a point inside the transistor row. The voltage drops, and a 1 can turn into a 0. A weak keeper transistor prevents it."
+  ],
+  "design": "module charge_sharing (\n  input  load, share, d,\n  output small_q, large_q\n);\n\n  trireg (small) s;\n  trireg (large) l;\n  wire dn;\n\n  not  (dn, d);\n  nmos (s, d,  load);      // the small one gets d\n  nmos (l, dn, load);      // the large one gets the opposite\n  tranif1 (s, l, share);   // joins them\n\n  assign small_q = s;\n  assign large_q = l;\n\nendmodule\n",
+  "testbench": "module tb;\n  reg load, share, d;\n  wire small_q, large_q;\n\n  charge_sharing dut (.load(load), .share(share), .d(d), .small_q(small_q), .large_q(large_q));\n\n  initial begin\n    $monitor(\"%2d  load=%b share=%b d=%b  small=%b large=%b\", $time, load, share, d, small_q, large_q);\n    load = 1; share = 0; d = 1;\n    #10 load = 0;               // both keep their charge\n    #10 share = 1;              // the large one wins\n    #10 share = 0;\n    #10 $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-ring-oscillator",
+  "group": "Transistors (CMOS)",
+  "name": "Ring oscillator",
+  "note": "Five stages in a ring, each 2 ns late. An odd number of inversions never comes to rest. Run the testbench to see it swing.",
+  "try": "Use seven stages. The period grows from 20 ns to 28 ns.",
+  "viva": [
+   "What is the frequency of a ring oscillator?",
+   "f = 1 / (2 · n · t), with n stages and the delay t of one stage. Chip makers use it to measure how fast their process is."
+  ],
+  "design": "`timescale 1ns/1ns\nmodule inv (input a, output y);\n  supply1 vdd; supply0 gnd;\n  pmos #2 (y, vdd, a);      // #2: this transistor needs 2 ns\n  nmos #2 (y, gnd, a);\nendmodule\n\nmodule ring_osc (\n  input  run,               // 0 holds the ring still\n  output out\n);\n\n  supply1 vdd;   // the supply, always 1\n  supply0 gnd;   // ground, always 0\n  wire w1, w2, w3, w4, m;\n\n  // the first stage is a NAND, so that the ring can be stopped\n  pmos #2 (w1, vdd, run);\n  pmos #2 (w1, vdd, out);\n  nmos    (m,  gnd, run);\n  nmos #2 (w1, m,   out);\n\n  inv i2 (.a(w1), .y(w2));\n  inv i3 (.a(w2), .y(w3));\n  inv i4 (.a(w3), .y(w4));\n  inv i5 (.a(w4), .y(out));\n\nendmodule\n",
+  "testbench": "`timescale 1ns/1ns\nmodule tb;\n  reg run;\n  wire out;\n  integer last;\n\n  ring_osc dut (.run(run), .out(out));\n\n  always @(posedge out) begin\n    if (last > 0) $display(\"%0t ns: rises, period %0d ns\", $time, $time - last);\n    last = $time;\n  end\n\n  initial begin\n    last = 0; run = 0;\n    #20 run = 1;\n    #100 $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-buffer-chain",
+  "group": "Transistors (CMOS)",
+  "name": "Buffer chain for a heavy load",
+  "note": "A small gate can't drive a long wire quickly. In the chain each inverter is about three times as large as the one before, so every stage has the same small delay.",
+  "try": "Change the delays to 3, 3, 3. When does the chain stop being worth it?",
+  "viva": [
+   "By how much should each inverter of a chain grow?",
+   "In theory by e = 2.7, in practice by 3 to 4. The number of stages is about the logarithm of load over input capacitance."
+  ],
+  "design": "`timescale 1ns/1ns\nmodule inv #(parameter T = 1) (input a, output y);\n  supply1 vdd; supply0 gnd;\n  pmos #T (y, vdd, a);\n  nmos #T (y, gnd, a);\nendmodule\n\nmodule buffer_chain (\n  input  a,\n  output y_direct,      // one small inverter drives the load alone\n  output y_chain        // three inverters: size 1, 3 and 9\n);\n\n  wire s1, s2;\n\n  inv #(.T(9)) d1 (.a(a),  .y(y_direct));\n\n  inv #(.T(1)) c1 (.a(a),  .y(s1));\n  inv #(.T(1)) c2 (.a(s1), .y(s2));\n  inv #(.T(1)) c3 (.a(s2), .y(y_chain));\n\nendmodule\n",
+  "testbench": "`timescale 1ns/1ns\nmodule tb;\n  reg a;\n  wire y_direct, y_chain;\n  integer i;\n\n  buffer_chain dut (.a(a), .y_direct(y_direct), .y_chain(y_chain));\n\n  initial begin\n    a = 0;\n    #20 a = 1;\n    for (i = 0; i < 12; i = i + 1) begin\n      $strobe(\"%2d ns after the edge: direct=%b chain=%b\", i, y_direct, y_chain);\n      #1;\n    end\n    $finish;\n  end\nendmodule\n"
+ },
+ {
+  "id": "t-schmitt",
+  "group": "Transistors (CMOS)",
+  "name": "Schmitt trigger with two thresholds",
+  "note": "Verilog has no voltages, so v is a number in tenths of a volt. The output changes above 3.0 V and below 2.0 V. In between it keeps its value.",
+  "try": "Set both limits to 25. The noise in the testbench now switches the output several times.",
+  "viva": [
+   "What is hysteresis good for?",
+   "A noisy or slow input crosses a single threshold many times. With two thresholds the output switches only once."
+  ],
+  "design": "// ProbeTip has the same circuit with 6 transistors and real voltages.\nmodule schmitt (\n  input            clk,\n  input      [5:0] v,      // 0 to 50, in tenths of a volt\n  output reg       y\n);\n\n  parameter HIGH = 30, LOW = 20;\n\n  initial y = 1;\n\n  always @(posedge clk)\n    if      (v > HIGH) y <= 0;     // it inverts, like the CMOS circuit\n    else if (v < LOW)  y <= 1;     // between the two, y keeps its value\n\nendmodule\n",
+  "testbench": "module tb;\n  reg clk;\n  reg [5:0] v;\n  wire y;\n  integer i, changes;\n\n  schmitt dut (.clk(clk), .v(v), .y(y));\n\n  always #5 clk = ~clk;\n  always @(y) changes = changes + 1;\n\n  initial begin\n    clk = 0; v = 10; changes = 0;\n    for (i = 0; i < 12; i = i + 1) begin\n      @(negedge clk) v = 16 + 2 * i + (i % 2 ? 4 : 0);   // rises, with noise\n      @(posedge clk) #1 $display(\"v = %0d.%0d V  y = %b\", v / 10, v % 10, y);\n    end\n    $display(\"changes: %0d\", changes);\n    $finish;\n  end\nendmodule\n"
  }
 ];

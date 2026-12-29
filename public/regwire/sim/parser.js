@@ -100,8 +100,9 @@ export function tokenize(src, file) {
 
 const BIN = [['||'], ['&&'], ['|'], ['^', '~^', '^~'], ['&'], ['==', '!=', '===', '!=='], ['<', '<=', '>', '>='], ['<<', '>>', '<<<', '>>>'], ['+', '-'], ['*', '/', '%'], ['**']];
 const PREC = new Map(BIN.flatMap((ops, i) => ops.map(o => [o, i])));
-const TYPES = new Set(['wire', 'tri', 'tri0', 'tri1', 'supply0', 'supply1', 'wand', 'wor', 'reg', 'logic', 'bit', 'byte', 'int', 'integer', 'time', 'event', 'enum', 'shortint', 'longint', 'struct', 'union']);
-const GATES = new Set(['and', 'nand', 'or', 'nor', 'xor', 'xnor', 'not', 'buf', 'bufif0', 'bufif1', 'notif0', 'notif1']);
+const TYPES = new Set(['wire', 'tri', 'tri0', 'tri1', 'trireg', 'supply0', 'supply1', 'wand', 'wor', 'reg', 'logic', 'bit', 'byte', 'int', 'integer', 'time', 'event', 'enum', 'shortint', 'longint', 'struct', 'union']);
+const GATES = new Set(['and', 'nand', 'or', 'nor', 'xor', 'xnor', 'not', 'buf', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'cmos', 'rnmos', 'rpmos', 'rcmos', 'tran', 'tranif0', 'tranif1', 'rtran', 'rtranif0', 'rtranif1']);
+const LEVELS = { highz: 0, small: 1, medium: 2, weak: 3, large: 4, pull: 5, strong: 6, supply: 7 }, STR = /^(supply|strong|pull|weak|highz)([01])$/;
 
 export function parse(src, file = 'design', lib = {}) {
   const T = tokenize(src, file); let p = 0; const types = lib.types ||= new Map(), ifaces = lib.ifaces ||= new Set(), packs = lib.packs ||= new Map(), mods = []; for (let i = 0; i < T.length - 1; i++) if (T[i].t === 'kw' && T[i].v === 'interface' && T[i + 1].t === 'id') ifaces.add(T[i + 1].v);
@@ -183,6 +184,9 @@ export function parse(src, file = 'design', lib = {}) {
   function lvalue() { const s = tk(); if (eat('{')) { const parts = [lvalue()]; while (eat(',')) parts.push(lvalue()); need('}'); return mk('cat', s, { parts }); } if (s.t !== 'id') fail(`Expected a signal name but found ${show(s)}`); return selects(name(), s); }
 
   // ---- timing
+  function strengths() { // (strong1, weak0) in front of an output
+    if (!is('(') || !STR.test(T[p + 1]?.v || '')) return {}; p++; const o = {}; do { const m = STR.exec(T[p++].v || ''); if (!m) fail('Two strengths belong here, one for 0 and one for 1', 'For example (strong0, weak1).'); o['s' + m[2]] = LEVELS[m[1]]; } while (eat(',')); need(')'); return o;
+  }
   function delayVal() { const s = tk(); if (s.t === 'real') { p++; return { k: 'real', v: s.v, unit: s.unit, line: s.line }; } if (s.t === 'num') { p++; return mk('num', s, { ...s.num, text: s.v, unit: s.unit }); } if (eat('(')) { let e; if (tk().t === 'real') e = delayVal(); else e = expr(); while (eat(':') || eat(',')) expr(); need(')'); return e; } if (s.t === 'id') return name(); if (s.t === 'sys') return primary(); fail(`Expected a delay after # but found ${show(s)}`); }
   function evctl() {
     const s = need('@'); if (eat('*')) return mk('star', s, {});
@@ -280,7 +284,7 @@ export function parse(src, file = 'design', lib = {}) {
     const s = tk(); let kind = null, signed = null, rng = null, enm = null;
     if (s.t === 'id' && types.has(s.v)) { p++; const t = types.get(s.v), pk = is('[') && !t.pk ? range() : t.pk; return { ...t, pk, enumDef: null, typed: true, ty: s.v, orig: t.orig || t }; }
     if (is('struct') || is('union')) { const union = s.v === 'union'; p++; eat('packed'); eat('tagged'); if (eat('signed')) signed = true; else eat('unsigned'); need('{'); const struct = []; while (!is('}')) { if (tk().t === 'eof') fail(`This ${s.v} is never closed`, 'Add }', s); if (!isType()) fail(`Expected a type but found ${show(tk())}`); const t = typeSpec(); do { const n = ident('a field name'); if (struct.some(q => q.name === n.v)) fail(`The field "${n.v}" is there twice`, '', n); const dims = []; while (is('[')) dims.push(range()); struct.push({ name: n.v, t, dims, line: n.line, pos: n.pos, end: n.end, file }); } while (eat(',')); need(';'); } p++; const pk = is('[') ? range() : null; return { kind: 'logic', signed, rng: null, struct, union, pk }; }
-    if (s.t === 'kw' && TYPES.has(s.v)) { kind = s.v; p++; if (kind === 'enum') { const base = isType() ? typeSpec() : { kind: 'int' }; if (is('[')) base.rng = range(); need('{'); enm = []; do { const n = ident('a state name'); enm.push({ name: n.v, line: n.line, val: eat('=') ? expr() : null }); } while (eat(',')); need('}'); return { kind: 'logic', signed: base.signed, rng: base.rng || (base.kind === 'int' ? { hi: num(31), lo: num(0) } : null), enumDef: enm, enumNames: enm }; } if (['wire', 'tri'].includes(kind) && (is('logic') || is('reg'))) p++; }
+    if (s.t === 'kw' && TYPES.has(s.v)) { kind = s.v; p++; if (kind === 'enum') { const base = isType() ? typeSpec() : { kind: 'int' }; if (is('[')) base.rng = range(); need('{'); enm = []; do { const n = ident('a state name'); enm.push({ name: n.v, line: n.line, val: eat('=') ? expr() : null }); } while (eat(',')); need('}'); return { kind: 'logic', signed: base.signed, rng: base.rng || (base.kind === 'int' ? { hi: num(31), lo: num(0) } : null), enumDef: enm, enumNames: enm }; } if (['wire', 'tri'].includes(kind) && (is('logic') || is('reg'))) p++; if (kind === 'trireg' && eat('(')) { const z = T[p++]; if (!['small', 'medium', 'large'].includes(z.v)) fail('The size of the charge is small, medium or large', '', z); need(')'); if (z.v !== 'medium') kind = 'trireg-' + z.v; } }
     if (eat('signed')) signed = true; else if (eat('unsigned')) signed = false; rng = range(); let pk = null; if (is('[')) { const s2 = tk(); if (kind === 'reg' || kind === 'wire' || !kind) fail('A signal can\'t have two sizes in front of its name', 'For a memory, write the second size after the name: reg [7:0] mem [0:15];', s2); pk = rng; rng = range(); if (is('[')) fail('More than two sizes in front of a name are not supported', '', tk()); }
     return { kind, signed, rng, pk };
   }
@@ -314,7 +318,7 @@ export function parse(src, file = 'design', lib = {}) {
     if (s.t === 'kw') switch (s.v) {
       case 'input': case 'output': case 'inout': { p++; const t = isType() || is('signed') || is('[') ? typeSpec() : { kind: null, rng: null, signed: null }; const n = names(); need(';'); return [mk('portdecl', s, { dir: s.v, ...t, names: n })]; }
       case 'parameter': case 'localparam': return params();
-      case 'assign': { p++; if (is('(')) { while (!eat(')')) { if (tk().t === 'eof') need(')'); p++; } } let d = null; if (eat('#')) d = delayVal(); const o = []; do { const q = tk(), lhs = lvalue(); if (is('<=')) fail('"assign" uses =, not <=', '<= belongs inside a clocked always block.'); need('='); const rhs = expr(); o.push(mk('assign', o.length ? q : s, { lhs, rhs, d })); } while (eat(',')); need(';'); return o; }
+      case 'assign': { p++; const str = strengths(); let d = null; if (eat('#')) d = delayVal(); const o = []; do { const q = tk(), lhs = lvalue(); if (is('<=')) fail('"assign" uses =, not <=', '<= belongs inside a clocked always block.'); need('='); const rhs = expr(); o.push(mk('assign', o.length ? q : s, { lhs, rhs, d, ...str })); } while (eat(',')); need(';'); return o; }
       case 'always': case 'always_ff': case 'always_comb': case 'always_latch': { p++; const h = mk('always', s, { type: s.v }); h.body = stmt(); h.stop = T[p - 1].end; return [h]; }
       case 'final': case 'initial': { p++; const h = mk(s.v, s, {}); h.body = stmt(); return [h]; }
       case 'function': return [func('func')];
@@ -332,11 +336,11 @@ export function parse(src, file = 'design', lib = {}) {
       case 'modport': { p++; do { const n = ident('a name').v, mp = new Map(); need('('); let d = null; do { if (is('input') || is('output') || is('inout') || is('ref') || is('import')) d = T[p++].v; mp.set(ident('a signal name').v, d); } while (eat(',')); need(')'); (m.modports ||= new Map()).set(n, mp); } while (eat(',')); need(';'); return []; }
       case 'interface': fail('An interface can\'t start inside a module', 'Write it above the module.');
       case 'typedef': { p++; const t = typeSpec(); const n = ident('a type name'); while (is('[')) (t.dims ||= []).push(range()); need(';'); t.ty = n.v; types.set(n.v, t); return t.enumDef ? [mk('enumdef', s, { ...t })] : []; }
-      case 'pullup': case 'pulldown': { p++; if (tk().t === 'id') p++; need('('); const e = lvalue(); need(')'); need(';'); return [mk('pull', s, { e, v: s.v === 'pullup' ? 1 : 0 })]; }
+      case 'pullup': case 'pulldown': { p++; const str = strengths(); if (tk().t === 'id') p++; need('('); const e = lvalue(); need(')'); need(';'); return [mk('pull', s, { e, v: s.v === 'pullup' ? 1 : 0, ...str })]; }
       case 'module': fail('A module can\'t start inside another module', `"endmodule" is probably missing for "${m.name}".`);
       case 'end': fail('This "end" doesn\'t match any "begin"', 'Remove it, or check the begin/end pairs above.');
       default:
-        if (GATES.has(s.v)) { p++; let d = null; if (eat('#')) d = delayVal(); const o = []; do { const n = tk().t === 'id' ? T[p++] : null; if (is('[')) range(); need('('); const a = [expr()]; while (eat(',')) a.push(expr()); need(')'); o.push(mk('gate', n || s, { type: s.v, args: a, name: n?.v, d })); } while (eat(',')); need(';'); return o; }
+        if (GATES.has(s.v)) { p++; const str = /mos$|^r?tran/.test(s.v) ? {} : strengths(); let d = null; if (eat('#')) d = delayVal(); const o = []; do { const n = tk().t === 'id' ? T[p++] : null; if (is('[')) range(); need('('); const a = [expr()]; while (eat(',')) a.push(expr()); need(')'); o.push(mk('gate', n || s, { type: s.v, args: a, name: n?.v, d, ...str })); } while (eat(',')); need(';'); return o; }
         if (isType()) return decl();
         if (UNSUPPORTED[s.v]) fail(`${UNSUPPORTED[s.v]} can't be used here yet`);
         if (['begin', 'while', 'repeat', 'else'].includes(s.v)) fail(`"${s.v}" must be inside an always or initial block`);

@@ -441,6 +441,39 @@ V7|size of the 7th harmonic in the steps
 digsine:fc|cut-off frequency of the low-pass
 Vre|real part: the average behind U1
 Vim|imaginary part: the average behind U2
-dftbin:A|size of the input, found from both parts`;
+dftbin:A|size of the input, found from both parts
+nmosout:Vsat|above this voltage the transistor is saturated
+Ilin|current at VDS = 1 V, where it acts like a resistor
+nmosout:ID|current in saturation, at VDS = 5 V
+pmostransfer:ID|current at VSG = 3 V
+invloads:Vhigh|the best 1 that the NMOS load can give
+Ires|current that the resistor load wastes while the output is 0
+tHL|time until the output has fallen to the half
+passgate:Vmax|the best 1 that a single NMOS lets through
+Vtg|the transmission gate loses nothing
+Vset|Q after the pulse at S
+Vreset|Q after the pulse at R
+cmosdlatch:Vq|Q keeps this value after EN has gone low
+Vone|Q after a 1 was stored
+Vzero|Q after a 0 was stored
+Vcell|voltage of the cell after writing a 1
+Vread|what is left of it on the bit line when it is read
+Vpre|output after the precharge
+domino:Vhigh|the static inverter gives the full supply voltage
+Vdrop|voltage when the charge has spread over both capacitors
+tdirect|delay of the small inverter that drives the load alone
+VH|a rising input must reach this
+VL|a falling input must reach this
+Vhys|distance between the two thresholds
+mosmirror:Vgs|gate voltage that belongs to the reference current
+mosdiffpair:Vov|gate voltage above the threshold
+mosdiffpair:Av|gain at one output
+opamp2:Vgs|gate voltage of M8, M5 and M7
+I5|current of the tail transistor M5
+opamp2:SR|slew rate: how fast the output can rise
+ringosc:tp|delay of one stage, if its input had a sharp edge
+fsharp|frequency if every edge were sharp: an upper limit
+tstage|the real delay of one stage
+Vend|the follower ends at the voltage of the input`;
 const M = new Map(T.split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
 export const wordsOf = (lab, n) => M.get(lab + ':' + n) || M.get(n) || ''; export const ALL = M;
