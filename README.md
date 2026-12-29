@@ -20,6 +20,7 @@ Computer Science in Jabalpur, India. It brings together the things a computer sc
 junior developer needs in one place:
 
 - **Sixteen virtual labs** for Verilog and VHDL, 8086, 8085 and 8051 assembly, computer networks, cyber security, electronics, antennas, physics, chemistry, machine learning, compiler design, blockchain, process mining, SQL databases, data structures and algorithms, operating systems, theory of computation and software engineering, which run entirely in the browser.
+- **PyCompass**: a story game that teaches Python from Class 7 to college, with 60 places and 360 programs to repair.
 - **Lab programs** with code and real output for C, C++, Java and Python.
 - **Long-form articles** on interview preparation, AI engineering, systems and career topics.
 - **Structured tutorials**: multi-part courses with full text, code and exercises.
@@ -174,6 +175,19 @@ It gives no rank. It shows why each mark was lost, and what to repair first.
 
 ---
 
+### 11. PyCompass ([/pycompass](https://zeroapi.in/pycompass/))
+
+A game that teaches Python on a journey around the world. Two sisters, Anika and Avnika, travel to 60 places with their
+grandfather's compass. In every place a little creature, the Glitch, has spoiled one line of code.
+
+- **Four parts:** Class 7 and 8, Class 9 and 10, Class 11 and 12, and college. All stops are open from the start.
+- **Three ways to solve a mission:** put the lines in order, repair the wrong line, or write the program yourself.
+- **The program moves the scene.** It runs line by line: Anika walks, the pen draws, towers are sorted, and a shelf shows what Python remembers.
+- **A small Python of its own** (`public/pycompass/py.js`), so nothing has to be downloaded and it works offline. It was compared with CPython on
+  more than 1,200 programs, including the error messages.
+- **Spell book:** all 60 ideas with a program and its output, readable without JavaScript, at [/pycompass/lessons](https://zeroapi.in/pycompass/lessons/).
+- Word cards, stamps, a passport and a certificate for each part. Progress stays in the browser.
+
 ## Privacy in one paragraph
 
 ZeroAPI does not store the text you paste into a tool or the files you upload. That input is sent to the AI
@@ -252,6 +266,7 @@ neuralkit/
 │   ├── rowcall/              SQL and database lab
 │   ├── lockstep/             Operating systems lab
 │   ├── tapehead/             Theory of computation lab
+│   ├── pycompass/           PyCompass, the Python game
 │   ├── chainstitch/          Blockchain lab: chain, consensus, Solidity, cryptography
 │   ├── sidelobe/             Antenna and microwave lab with its own field solver
 │   ├── lastdrop/             Chemistry lab: titrations, unknown substances, rates, heats

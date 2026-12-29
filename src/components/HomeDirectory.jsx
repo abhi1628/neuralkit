@@ -40,7 +40,7 @@ function find(q, pages) {
 export default function HomeDirectory({ visitorStats, onAsk, children }) {
   const [params] = useSearchParams(), navigate = useNavigate();
   const subject = SUBJECTS.find((s) => s.id === params.get('subject'));
-  const [q, setQ] = useState(''), [pages, setPages] = useState([]), [open, setOpen] = useState({}), [pasted, setPasted] = useState(''), [bug, setBug] = useState('');
+  const [q, setQ] = useState(''), [pages, setPages] = useState([]), [open, setOpen] = useState({}), [pasted, setPasted] = useState('');
   const need = () => { if (!pages.length) loadPages().then(setPages); };
   useEffect(() => { if (subject) loadPages().then(setPages); }, [subject]);
 
@@ -111,9 +111,10 @@ export default function HomeDirectory({ visitorStats, onAsk, children }) {
             <ul className="lab-grid">{LABS.map((t) => <li key={t.id}><a href={t.u} style={{ '--bg': t.bg, '--ink': t.ink }} onClick={() => trackEvent('tool_selected', { tool_name: t.t })}><span className="lab-art"><LabArt id={t.id} /></span><strong>{t.b}</strong><span>{t.t}</span></a></li>)}</ul>
           </section>
 
-          <section className="box g-bug" aria-labelledby="g-b">
-            <h2 id="g-b">Stuck on a bug?</h2><p id="g-bp">Paste the error. You see the cause and the repair.</p>
-            <form onSubmit={(e) => { e.preventDefault(); navigate('/errors', { state: { text: bug } }); }}><textarea aria-labelledby="g-b" aria-describedby="g-bp" rows={3} value={bug} onChange={(e) => setBug(e.target.value)} placeholder="IndexError: list index out of range" spellCheck={false} /><button type="submit" className="btn btn-primary">Find the cause</button></form>
+          <section className="box g-game" aria-labelledby="g-py">
+            <h2 id="g-py">Learn Python around the world</h2><p>PyCompass is a game for Class 7 to college: 60 places, 360 real programs, and one spoiled line in each.</p>
+            <p><a className="go" href="/pycompass/" onClick={() => trackEvent('tool_selected', { tool_name: 'PyCompass' })}>Play PyCompass</a><a href="/pycompass/lessons/">The 60 lessons</a></p>
+            <img src="/images/pycompass-sisters.svg" alt="" width="250" height="170" />
           </section>
 
           <section className="box g-drive" id="placement" aria-labelledby="g-d">

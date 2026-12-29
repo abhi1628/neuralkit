@@ -772,6 +772,7 @@ write('/roadmaps', page({
   body: `<main class="pr"><h1>Career roadmaps</h1><p class="lede">Step-by-step learning paths with topics, resources and an estimate of the time each one takes.</p>
 <ul class="list">${RM.map((r) => `<li><a href="/roadmaps/${esc(r.slug)}">${esc(r.title)}</a>${esc(r.description)}</li>`).join('')}</ul></main>`,
 }));
+for (const u of ['/pycompass/', '/pycompass/lessons/']) extraUrls.push({ loc: SITE + u, lastmod: null, priority: '0.9' }); // the Python game, a plain folder in public/
 extraUrls.push({ loc: `${SITE}/roadmaps`, lastmod: null, priority: '0.8' });
 console.log(`✓ /roadmaps + ${RM.length} roadmaps`);
 
@@ -839,7 +840,7 @@ console.log(`\n✅ Prerender complete${warnings ? ` with ${warnings} warning(s) 
 /* ───────── search.json: every page of the sitemap, for the search box of the homepage ───────── */
 {
   const plain = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;/g, "'");
-  const kind = (u) => { const lab = LAB_TOOLS.find((t) => u.startsWith(`/${t.id}/`)); const p = u.split('/')[1]; return lab ? `${lab.name}, ${u.includes('/solve/') ? 'calculator' : u.includes('/learn/') ? 'chapter' : 'lab'}` : { errors: 'Error message', learn: 'Article', tutorials: 'Tutorial', breakit: 'BreakIt', roadmaps: 'Roadmap', tools: 'Tool', 'drive-day': 'Placement test', 'virtual-labs': 'All labs', 'lab-programs': 'Lab programs' }[p] || 'Page'; };
+  const kind = (u) => { const lab = LAB_TOOLS.find((t) => u.startsWith(`/${t.id}/`)); const p = u.split('/')[1]; return lab ? `${lab.name}, ${u.includes('/solve/') ? 'calculator' : u.includes('/learn/') ? 'chapter' : 'lab'}` : { errors: 'Error message', pycompass: 'Python game', learn: 'Article', tutorials: 'Tutorial', breakit: 'BreakIt', roadmaps: 'Roadmap', tools: 'Tool', 'drive-day': 'Placement test', 'virtual-labs': 'All labs', 'lab-programs': 'Lab programs' }[p] || 'Page'; };
   const rows = [...fs.readFileSync(sitemapPath, 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => {
     const u = loc.replace(SITE, '') || '/', f = path.join(DIST, ...u.split('/').filter(Boolean));
     const file = [f, `${f}.html`, `${f}/index.html`].find((x) => fs.existsSync(x) && fs.statSync(x).isFile()); if (!file || u === '/') return null;

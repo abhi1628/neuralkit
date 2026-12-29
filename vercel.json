@@ -278,7 +278,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|learn/|breakit/|errors/|drive-day/|tools/|tutorials/|roadmaps/|lab-programs/|regwire/|busstop/|patchcord/|probetip/|casetrail/|rowcall/|pullthread/|lockstep/|tapehead/|bigoak/|losscurve/|parsetree/|leastcount/|lastdrop/|sidelobe/|chainstitch/|ioe-labs/).*)",
+      "source": "/((?!api/|assets/|images/|learn/|breakit/|errors/|drive-day/|tools/|tutorials/|roadmaps/|lab-programs/|regwire/|busstop/|patchcord/|probetip/|casetrail/|rowcall/|pullthread/|lockstep/|tapehead/|bigoak/|losscurve/|parsetree/|leastcount/|lastdrop/|pycompass/|sidelobe/|chainstitch/|ioe-labs/).*)",
       "destination": "/app.html"
     }
   ],

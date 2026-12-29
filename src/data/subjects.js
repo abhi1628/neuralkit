@@ -41,6 +41,7 @@ export const LABS = {
 
 // k: practise, read or tools. w: the word on the tile. q: one line. {errors} and {bugs} are counted by the script.
 export const PAGES = [
+  { k: 'practise', u: '/pycompass/', t: 'PyCompass', w: 'Python game', x: 'learn python game kids children class 7 class 8 class 9 class 10 class 11 class 12 school beginner print loop if else function list dictionary recursion class object generator decorator', q: 'Repair programs in 60 places around the world', s: ['programming'] },
   { k: 'practise', u: '/sidelobe/#run-f-yagi3-0', t: 'Find the faulty rod', w: 'Antenna', x: 'antenna fault puzzle Yagi', q: 'A Yagi sends backwards. Which part is wrong?', s: ['circuits'] },
   { k: 'practise', u: '/sidelobe/#run-g-cardioid', t: 'Silence behind', w: 'Two masts', x: 'array phase cardioid', q: 'Two masts, nothing to the back', s: ['circuits'] },
   { k: 'practise', u: '/lastdrop/#run-u-salt', t: 'Name the salt', w: 'Pb²⁺?', x: 'salt analysis cation anion unknown chemistry', q: 'One cation, one anion, 36 tests. Prove it', s: ['chemistry'] },
