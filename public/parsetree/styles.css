@@ -87,3 +87,4 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,44fr) m
 @media(max-width:900px){.cd .now{font-size:16px}#topbar .pick{flex:1 1 150px!important}}
 /* what the result says */
 #says h2{font-size:16px;border-top:1px solid var(--rule);padding:8px 14px 0}.says{list-style:none;margin:0;padding:2px 14px 12px}.says li{padding:4px 0;max-width:78ch;line-height:1.45}.says code{font:600 14.5px/1.4 var(--mono);background:var(--now);padding:1px 6px;margin-right:4px;overflow-wrap:anywhere}@media(min-width:901px){#left:has(#oute.sv) .ed{flex:1 1 0;min-height:96px}#oute.sv{flex:1.2 1 0;min-height:0;overflow:auto}#oute.sv #out{flex:none;max-height:132px}}#left:has(#oute.sv) textarea.in{max-height:56px}@media(max-width:900px){body[data-view=out] #oute.sv #out{flex:none}}
+@media (max-width:700px){#use{font-size:12px;line-height:1.25;padding:2px 8px 3px}}

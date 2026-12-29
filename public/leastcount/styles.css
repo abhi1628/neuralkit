@@ -72,3 +72,4 @@ sub{font-size:.72em;line-height:0}
 @keyframes flow{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}@keyframes amp{from{stroke-dashoffset:22.1}to{stroke-dashoffset:0}}@keyframes glow{0%,100%{opacity:.11}50%{opacity:.24}}@keyframes stm{0%,100%{transform:translateY(3px);stroke-opacity:.5}50%{transform:translateY(-4px);stroke-opacity:1}}@keyframes snd{0%,100%{transform:translateX(-2px)}50%{transform:translateX(5px)}}@keyframes vib{from{transform:scaleY(.72)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.room .flow,.room .amp{display:none}.room :is(.glow,.stm,.snd,.vib){animation:none}}
 .hw{background:var(--btn);color:var(--tx);border:1.5px solid var(--bd);min-height:32px;padding:2px 11px;font-weight:600;font-size:14.5px}.hw[aria-expanded=true]{background:var(--tx);color:var(--sc)}.todo{border-left:5px solid var(--leaf)}@media print{.hw{display:none}}
+@media (max-width:700px){#use{font-size:12px;line-height:1.25;padding:2px 8px 3px}}
