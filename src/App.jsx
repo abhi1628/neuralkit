@@ -9,7 +9,7 @@ import './site.css';
 // ── Pages and heavy tools are code-split (see lazyPages.jsx) ──
 import {
   BlogList, BlogPost, Privacy, Contact, About, BreakIt, BreakItChallenge, RoadmapList, RoadmapDetail,
-  TutorialList, TutorialSeries, TutorialPost, ErrorHub, ErrorPage, DriveDay, DriveTopic, ToolDetailView, CodePlayground, LabPrograms, VirtualLabs, SubjectLab, AnalyticsDashboard, HomeCode,
+  TutorialList, TutorialSeries, TutorialPost, ErrorHub, ErrorPage, DriveDay, DriveTopic, ToolDetailView, CodePlayground, LabPrograms, VirtualLabs, SubjectLab, LabChecks, AnalyticsDashboard, HomeCode,
 } from './lazyPages';
 import RouteTracker from './components/RouteTracker';
 import SiteFooter from './components/SiteFooter';
@@ -113,6 +113,7 @@ export default function App() {
           <Route path="/about"       element={<PageWrapper><AboutPage /></PageWrapper>} />
           <Route path="/playground"  element={<PageWrapper><CodePlayground /></PageWrapper>} />
           <Route path="/virtual-labs" element={<PageWrapper><VirtualLabs /></PageWrapper>} />
+          <Route path="/virtual-labs/how-they-are-checked" element={<PageWrapper><LabChecks /></PageWrapper>} />
           <Route path="/virtual-labs/:subject" element={<PageWrapper><SubjectLab /></PageWrapper>} />
           <Route path="/lab-programs" element={<PageWrapper><LabPrograms /></PageWrapper>} />
           <Route path="/lab-programs/:lang" element={<PageWrapper><LabPrograms /></PageWrapper>} />

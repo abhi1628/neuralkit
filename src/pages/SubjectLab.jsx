@@ -2,6 +2,7 @@
 // The experiments come from /lab-list/<lab>.json, which scripts/prerender.js writes.
 import { useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
+import { CHECKS } from '../data/labChecks';
 import { SUBJECT_LABS } from '../data/subjectLabs';
 import { SUBJECT_PAGES } from '../data/virtualLabs';
 import { PROGRAM_PAGES } from '../data/programPages';
@@ -29,6 +30,7 @@ export default function SubjectLab() {
         <section><h2>Good to begin with</h2><ol className="sl-first">{(first.length ? first : p.start.map((n) => [n])).map(([n, run, note]) => <li key={n}>{run ? <a href={`/${id}/#run-${run}`}>{n}</a> : n}{note && <span>{note}</span>}</li>)}</ol></section>
         {groups.length > 0 && <section><h2>All experiments</h2>{groups.map(([g, l]) => <div key={g} className="sl-g"><h3>{g}</h3><ul>{l.map(([n, run]) => <li key={run}><a href={`/${id}/#run-${run}`}>{n}</a></li>)}</ul></div>)}</section>}
         {code.length > 0 && <section><h2>Read instead of run</h2><ul className="sl-code">{code.map((x) => <li key={x.slug}><a href={`/${id}/${x.dir}/${x.slug}.html`}>{x.label}</a></li>)}</ul></section>}
+        <section><h2>How it was checked</h2>{CHECKS[id].text.map((t) => <p key={t}>{t}</p>)}<p>{CHECKS[id].not} <Link to="/virtual-labs/how-they-are-checked">How all labs are checked</Link>.</p></section>
         <section><h2>What it can’t do</h2><p>{p.not}</p></section>
         <section><h2>Questions</h2>{p.faq.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</section>
         <section><h2>Other subjects</h2><ul className="pills">{SUBJECT_PAGES.filter((x) => x.id !== id).map((x) => <li key={x.id}><Link to={`/virtual-labs/${x.slug}`}>{x.short}</Link></li>)}</ul></section>

@@ -28,6 +28,7 @@ export const GROUPS = [
       { to: '/lab-programs/python', label: 'Python programs' },
       { to: '/lab-programs', label: 'All lab programs' },
       { to: '/virtual-labs', label: 'All virtual labs' },
+      { to: '/virtual-labs/how-they-are-checked', label: 'How the labs are checked' },
     ] },
   ] },
   { id: 'learn', name: 'Learn', say: 'Tutorials, articles and help with errors', cols: [

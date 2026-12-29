@@ -43,7 +43,7 @@ if (!fs.existsSync(dataFile)) {
   console.error('❌ dist-ssr/prerender-data.js not found. Run `npm run build` (it builds it first).');
   process.exit(1);
 }
-const { BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES, ERRORS, ERROR_LANGS, ERROR_RUNS, ERROR_TABLES, checkedWith, errorTitle, errorMeaning, errorReasons, DRIVE_TOPICS, DRIVE_CORE, DRIVE_ELEC, VLAB_TEXT, VLABS, SUBJECT_PAGES, DRIVE_MAKERS, makeQuestion, TOPIC_TEXT, CODING_TEXT, DRIVE_PROBLEMS, driveSolution, DRIVE_ANSWERS, driveShow, driveResult } = await import(pathToFileURL(dataFile).href);
+const { CHECKS, CHECK_PAGE, BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES, ERRORS, ERROR_LANGS, ERROR_RUNS, ERROR_TABLES, checkedWith, errorTitle, errorMeaning, errorReasons, DRIVE_TOPICS, DRIVE_CORE, DRIVE_ELEC, VLAB_TEXT, VLABS, SUBJECT_PAGES, DRIVE_MAKERS, makeQuestion, TOPIC_TEXT, CODING_TEXT, DRIVE_PROBLEMS, driveSolution, DRIVE_ANSWERS, driveShow, driveResult } = await import(pathToFileURL(dataFile).href);
 if (!Array.isArray(BLOG_POSTS) || BLOG_POSTS.length === 0) {
   console.error('❌ BLOG_POSTS is empty — refusing to publish a site with no articles.');
   process.exit(1);
@@ -565,7 +565,7 @@ console.log(`✓ /lab-programs + ${LABS.length} languages`);
 
 /* ───────── /virtual-labs: all labs with their experiments (same texts as src/pages/VirtualLabs.jsx) ───────── */
 {
-  const by = {}; for (const [n, u, , g] of LAB_ROWS) { const [, id, run] = /^\/([a-z]+)\/#run-(.+)$/.exec(u); (by[id] ||= []).push([n, run, g.split(' ')[0]]); }
+  const by = Object.fromEntries(Object.entries(LAB_FULL).map(([id, g]) => [id, g.flatMap(([k, l]) => l.map(([n, run]) => [n, run, k]))]));
   for (const l of VLABS) if (!by[l.id]?.length) throw new Error(`/virtual-labs: no experiments for ${l.id}`);
   fs.writeFileSync(path.join(DIST, 'lab-list.json'), JSON.stringify(by));
   const t = VLAB_TEXT, urlPath = '/virtual-labs';
@@ -576,7 +576,7 @@ ${VLABS.map((l) => `<h2 id="${l.id}"><a href="/virtual-labs/${SUBJECT_PAGES.find
 <h2>By syllabus</h2><p>${esc(t.sylLede)}</p><ul class="list">${t.syl.map(([u, a, b]) => `<li><a href="${u}">${esc(a)}</a>${esc(b)}</li>`).join('')}</ul>
 <h2>For your college</h2><p>${esc(t.college)}</p>
 <h2>Questions</h2>${t.faq.map(([a, b]) => `<h3>${esc(a)}</h3><p>${esc(b)}</p>`).join('')}
-<p class="meta">${esc(t.own)}</p></main>`,
+<p><a href="${CHECK_PAGE.path}">How these labs are checked</a></p><p class="meta">${esc(t.own)}</p></main>`,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t.h1, url: `${SITE}${urlPath}`, itemListElement: VLABS.map((l, k) => ({ '@type': 'ListItem', position: k + 1, name: `${l.short} virtual lab`, url: `${SITE}/${l.id}/` })) },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Virtual labs', urlPath]].map(([n, u], k) => ({ '@type': 'ListItem', position: k + 1, name: n, item: SITE + u })) }],
   }));
@@ -594,6 +594,7 @@ ${VLABS.map((l) => `<h2 id="${l.id}"><a href="/virtual-labs/${SUBJECT_PAGES.find
 <h2>Good to begin with</h2><ol>${first.map(([n, i, note]) => `<li><a href="${run(i)}">${esc(n)}</a>. ${esc(note)}</li>`).join('')}</ol>
 <h2>All experiments</h2>${g.map(([k, l]) => `<h3>${esc(k)}</h3><ul>${l.map(([n, i]) => `<li><a href="${run(i)}">${esc(n)}</a></li>`).join('')}</ul>`).join('')}
 ${code.length ? `<h2>Read instead of run</h2><ul>${code.map((x) => `<li><a href="/${p.id}/${x.dir}/${x.slug}.html">${esc(x.label)}</a></li>`).join('')}</ul>` : ''}
+<h2>How it was checked</h2>${CHECKS[p.id].text.map((x) => `<p>${esc(x)}</p>`).join('')}<p>${esc(CHECKS[p.id].not)} <a href="${CHECK_PAGE.path}">How all labs are checked</a>.</p>
 <h2>What it can’t do</h2><p>${esc(p.not)}</p>
 <h2>Questions</h2>${p.faq.map(([a, b]) => `<h3>${esc(a)}</h3><p>${esc(b)}</p>`).join('')}
 <h2>Other subjects</h2><ul>${SUBJECT_PAGES.filter((x) => x !== p).map((x) => `<li><a href="/virtual-labs/${x.slug}">${esc(x.name)}</a></li>`).join('')}</ul></article></main>`,
@@ -602,6 +603,16 @@ ${code.length ? `<h2>Read instead of run</h2><ul>${code.map((x) => `<li><a href=
     }));
     extraUrls.push({ loc: SITE + u, lastmod: null, priority: '0.9' });
   }
+  for (const l of VLABS) if (!CHECKS[l.id]) throw new Error(`${l.id} has no text in src/data/labChecks.js`);
+  const ck = CHECK_PAGE, sub = (id) => SUBJECT_PAGES.find((x) => x.id === id);
+  write(ck.path, page({
+    urlPath: ck.path, title: ck.title, description: ck.description,
+    body: `<main class="pr"><article><p class="meta"><a href="/virtual-labs">All virtual labs</a></p><h1>${esc(ck.h1)}</h1><p class="lede">${esc(ck.lede)}</p><h2>How a comparison works</h2>${ck.how.map((x) => `<p>${esc(x)}</p>`).join('')}<h2>Lab by lab</h2>
+${Object.entries(CHECKS).map(([id, c]) => `<h3 id="${id}"><a href="/virtual-labs/${sub(id).slug}">${esc(sub(id).lab)}</a>, compared with ${esc(c.with)}</h3>${c.text.map((x) => `<p>${esc(x)}</p>`).join('')}<p>Not compared or not included: ${esc(c.not)}</p>`).join('\n')}
+<h2>Found a mistake?</h2><p>${esc(ck.wrong)} <a href="/contact">Write to me</a>.</p></article></main>`,
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Virtual labs', '/virtual-labs'], [ck.h1, ck.path]].map(([n, x], k) => ({ '@type': 'ListItem', position: k + 1, name: n, item: SITE + x })) }],
+  }));
+  extraUrls.push({ loc: SITE + ck.path, lastmod: null, priority: '0.8' });
   console.log(`✓ /virtual-labs + ${VLABS.length} labs, ${LAB_ROWS.length} experiments`);
 }
 
