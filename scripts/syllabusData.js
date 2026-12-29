@@ -789,11 +789,18 @@ export const IOE = [
     ], more: 'The first six lines are the practicals of the syllabus. The others follow its chapters.' },
 ];
 
-/** CBSE physics, code 042, lists of experiments of the syllabus 2026-27, without the activities */
+/** CBSE: the physics practicals of Class 10 Science (086) and physics (042), lists of experiments of the syllabus 2026-27, without the activities */
 const cb = (name, code, when, items) => ({ name, code, when, tool: 'LeastCount', learn: 'leastcount', items });
 export const CBSE = [
+  { ...cb('Class X, physics part', '10', 'science (086)', [
+    ['Focal length of a concave mirror and of a convex lens with a distant object', Y, [LC('mirror-distant-object', 'Mirror'), LC('lens-distant-object', 'Lens')], ''],
+    ['Path of a ray through a rectangular glass slab: angles of incidence, refraction and emergence', Y, [LC('slab-ray', 'Glass slab')], ''],
+    ['Path of a ray through a glass prism', Y, [LC('prism-ray', 'Prism')], ''],
+    ['Potential difference and current: resistance and V-I graph', Y, [LC('ohms-law', "Ohm's law")], ''],
+    ['Equivalent resistance of two resistors in series and in parallel', Y, [LC('resistors-in-series', 'Series'), LC('resistors-in-parallel', 'Parallel')], ''],
+  ]), more: 'These are the physics practicals of the Science syllabus. Its chemistry and biology practicals are not on this page.' },
   cb('Class XI, Section A', '11A', 'physics (042)', [
-    ['Diameter and volume with vernier calipers', H, [LC('vernier-calipers', 'Cylinder')], 'Inner diameter and depth of a beaker need the real calipers'],
+    ['Diameter and volume with vernier calipers, inner diameter and depth of a beaker', Y, [LC('vernier-calipers', 'Cylinder'), LC('beaker', 'Beaker')], ''],
     ['Diameter of a wire and thickness of a sheet with a screw gauge', Y, [LC('screw-gauge', 'Wire'), LC('lamina', 'Sheet')], ''],
     ['Volume of an irregular lamina with a screw gauge', Y, [LC('lamina', 'Lamina')], ''],
     ['Radius of curvature with a spherometer', Y, [LC('spherometer', 'Spherometer')], ''],
