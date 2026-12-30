@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FIELDS, SUBJECT_PAGES, TEXT, VLABS } from '../data/virtualLabs';
+import { INTRO, VIDEOS } from '../data/labVideos';
 import LabArt from '../components/LabArt';
 import PageFeedback from '../components/PageFeedback';
 import SiteLink from '../components/SiteLink';
@@ -17,7 +18,7 @@ export default function VirtualLabs() {
   return (
     <main className="pg vl">
       <section className="hd-top hd-w" aria-labelledby="vl-t">
-        <h1 id="vl-t">{TEXT.h1}</h1><p>{TEXT.lede}</p>
+        <h1 id="vl-t">{TEXT.h1}</h1><p>{TEXT.lede} <a className="vl-vid" href={`https://www.youtube.com/watch?v=${INTRO.id}`} target="_blank" rel="noopener">See them all in one video ({INTRO.time})</a></p>
         <form role="search" className="hd-search" onSubmit={(e) => { e.preventDefault(); document.getElementById('vl-list')?.scrollIntoView({ block: 'start' }); }}><input type="search" aria-label="Find an experiment" placeholder="Search an experiment: half adder, join, TCP" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false} /><button type="submit">Search</button></form>
       </section>
       <div className="hd-w" id="vl-list">
@@ -28,7 +29,7 @@ export default function VirtualLabs() {
             <a className="lab-art" href={`/${l.id}/`} tabIndex={-1} aria-hidden="true"><LabArt id={l.id} /></a>
             <div>
               <h2><Link to={`/virtual-labs/${SUBJECT_PAGES.find((x) => x.id === l.id).slug}`}>{l.subject}</Link></h2><p>{l.about}</p>
-              <div className="vl-go"><a className="btn btn-primary" href={`/${l.id}/`}>Open {l.name}</a><a href={`/${l.id}/learn/`}>Chapters</a>{l.more ? <a href={`/${l.id}/solve/`}>{l.more} calculators</a> : null}<a href={`/${l.id}/for-teachers/`}>For teachers</a></div>
+              <div className="vl-go"><a className="btn btn-primary" href={`/${l.id}/`}>Open {l.name}</a><a href={`/${l.id}/learn/`}>Chapters</a>{l.more ? <a href={`/${l.id}/solve/`}>{l.more} calculators</a> : null}{VIDEOS[l.id] ? <a href={`/${l.id}/#videos`}>{VIDEOS[l.id].v.length} videos</a> : null}<a href={`/${l.id}/for-teachers/`}>For teachers</a></div>
               {ex.length > 0 && (w.length ? <ul className="vl-ex">{ex.slice(0, 12).map(([n, i]) => <li key={i}><a href={`/${l.id}/#run-${i}`}>{n}</a></li>)}</ul>
                 : <details open={show} onToggle={(e) => { const o = e.currentTarget.open; setOpen((s) => (Boolean(s[l.id]) === o ? s : { ...s, [l.id]: o })); }}><summary>{l.count.split(',')[0]}</summary>{show && <ul className="vl-ex">{ex.map(([n, i]) => <li key={i}><a href={`/${l.id}/#run-${i}`}>{n}</a></li>)}</ul>}</details>)}
               {w.length > 0 && ex.length > 12 && <p className="vl-say">And {ex.length - 12} more in {l.name}.</p>}

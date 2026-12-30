@@ -6,6 +6,7 @@ import { CHECKS } from '../data/labChecks';
 import { SUBJECT_LABS } from '../data/subjectLabs';
 import { SUBJECT_PAGES } from '../data/virtualLabs';
 import { PROGRAM_PAGES } from '../data/programPages';
+import { VIDEOS } from '../data/labVideos';
 import LabArt from '../components/LabArt';
 import PageFeedback from '../components/PageFeedback';
 import PageHead from '../components/PageHead';
@@ -25,7 +26,7 @@ export default function SubjectLab() {
     <main className="pg vl sl">
       <PageHead back={[{ to: '/virtual-labs', label: 'All virtual labs' }]} title={p.name} color={p.bg} facts={[p.count, 'Free, no login', 'Offline after the first visit']}>{p.lede}</PageHead>
       <div className="pg-in">
-        <div className="sl-open" style={{ '--bg': p.bg, '--ink': p.ink }}><a className="lab-art" href={`/${id}/`} tabIndex={-1} aria-hidden="true"><LabArt id={id} /></a><div className="vl-go"><a className="btn btn-primary" href={`/${id}/`}>Open the lab</a><a href={`/${id}/learn/`}>Chapters</a>{p.more ? <a href={`/${id}/solve/`}>{p.more} calculators</a> : null}<a href={`/${id}/for-teachers/`}>For teachers</a></div></div>
+        <div className="sl-open" style={{ '--bg': p.bg, '--ink': p.ink }}><a className="lab-art" href={`/${id}/`} tabIndex={-1} aria-hidden="true"><LabArt id={id} /></a><div className="vl-go"><a className="btn btn-primary" href={`/${id}/`}>Open the lab</a><a href={`/${id}/learn/`}>Chapters</a>{p.more ? <a href={`/${id}/solve/`}>{p.more} calculators</a> : null}{VIDEOS[id] ? <a href={`/${id}/#videos`}>{VIDEOS[id].v.length} videos</a> : null}<a href={`/${id}/for-teachers/`}>For teachers</a></div></div>
         <section><h2>What you do in this lab</h2>{p.about.map((t) => <p key={t}>{t}</p>)}<p>The lab is called {p.lab}.</p></section>
         <section><h2>Good to begin with</h2><ol className="sl-first">{(first.length ? first : p.start.map((n) => [n])).map(([n, run, note]) => <li key={n}>{run ? <a href={`/${id}/#run-${run}`}>{n}</a> : n}{note && <span>{note}</span>}</li>)}</ol></section>
         {groups.length > 0 && <section><h2>All experiments</h2>{groups.map(([g, l]) => <div key={g} className="sl-g"><h3>{g}</h3><ul>{l.map(([n, run]) => <li key={run}><a href={`/${id}/#run-${run}`}>{n}</a></li>)}</ul></div>)}</section>}
