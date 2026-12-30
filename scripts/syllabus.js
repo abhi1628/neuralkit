@@ -16,8 +16,8 @@ const href = ([t, k, i]) => (k === 'solve' ? `${SITE}/${t}/solve/${i}.html` : `$
 
 const PAGES = [
   { dir: 'rgpv-labs', data: RGPV, h1: 'RGPV practicals that students can do in the browser', title: 'RGPV Lab Experiments Online: BT104, BT201, CS304, CS403, CS502, EC303 to EC405 | ZeroAPI',
-    desc: 'Free browser labs matched to eighteen RGPV subjects: physics, antennas, microwaves, DSP, electrical, digital, DBMS, operating systems, software engineering, devices, networks, signals, communication, control.',
-    intro: 'This page matches the experiments of eighteen subjects of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
+    desc: 'Free browser labs matched to thirty RGPV subjects and labs: physics, antennas, microwaves, DSP, electrical, digital, DBMS, operating systems, software engineering, devices, networks, signals, communication, control.',
+    intro: 'This page matches the experiments of thirty subjects and labs of Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal, with free labs on ZeroAPI. Click a lab and it opens, ready to run. No installation or login is needed, and after the first visit the labs also work offline.',
     after: `<p>Four more subjects are matched topic by topic: <a href="${SITE}/busstop/learn/syllabus.html">Computer Organization and Architecture, CD504 (C)</a> and <a href="${SITE}/patchcord/learn/syllabus.html">Computer Networks, Cyber Security CS-503 (C) and Cyber Security Operations</a>.</p>`,
     who: 'Compared with the syllabus documents of the AICTE-based scheme published by RGPV, December 2026. ZeroAPI is not connected with RGPV. Check the current scheme of your branch before you plan a course.' },
   { dir: 'ioe-labs', data: IOE, h1: 'IOE practicals that students can do in the browser', title: 'IOE Labs Online (BCT, BEI): Digital Logic, Networks, 8085, 8086 | ZeroAPI',
