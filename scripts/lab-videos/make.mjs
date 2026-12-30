@@ -1,0 +1,4 @@
+// Writes videos.js and the styles into each lab that has videos: node scripts/lab-videos/make.mjs
+import fs from 'node:fs'; import { VIDEOS } from '../../src/data/labVideos.js';
+const D = new URL('.', import.meta.url), core = fs.readFileSync(new URL('core.js', D), 'utf8'), css = fs.readFileSync(new URL('videos.css', D), 'utf8').trim();
+for (const [lab, d] of Object.entries(VIDEOS)) { const P = new URL(`../../public/${lab}/`, D); fs.writeFileSync(new URL('videos.js', P), core.replace('/*DATA*/null', () => JSON.stringify(d))); const f = new URL('styles.css', P), s = fs.readFileSync(f, 'utf8').replace(/\n*\/\* videos \*\/[\s\S]*?\/\* end videos \*\//, '').trimEnd(); fs.writeFileSync(f, `${s}\n${css}\n`); d.v.forEach((_, i) => { if (!fs.existsSync(new URL(`videos/${i + 1}.jpg`, P))) throw new Error(`${lab}: videos/${i + 1}.jpg is missing`); }); console.log(lab, d.v.length); }

@@ -43,6 +43,7 @@ if (!fs.existsSync(dataFile)) {
   console.error('❌ dist-ssr/prerender-data.js not found. Run `npm run build` (it builds it first).');
   process.exit(1);
 }
+const { VIDEOS } = await import('../src/data/labVideos.js');
 const { CHECKS, CHECK_PAGE, BLOG_POSTS, PRIVACY, ABOUT, BREAKIT, TOOL_PAGES, TUTORIAL_SERIES, ROADMAPS, LAB_LANGUAGES, ERRORS, ERROR_LANGS, ERROR_RUNS, ERROR_TABLES, checkedWith, errorTitle, errorMeaning, errorReasons, DRIVE_TOPICS, DRIVE_CORE, DRIVE_ELEC, VLAB_TEXT, VLABS, SUBJECT_PAGES, DRIVE_MAKERS, makeQuestion, TOPIC_TEXT, CODING_TEXT, DRIVE_PROBLEMS, driveSolution, DRIVE_ANSWERS, driveShow, driveResult } = await import(pathToFileURL(dataFile).href);
 if (!Array.isArray(BLOG_POSTS) || BLOG_POSTS.length === 0) {
   console.error('❌ BLOG_POSTS is empty — refusing to publish a site with no articles.');
@@ -572,7 +573,7 @@ console.log(`✓ /lab-programs + ${LABS.length} languages`);
   write(urlPath, page({
     urlPath, title: t.title, description: t.description,
     body: `<main class="pr"><h1>${esc(t.h1)}</h1><p class="lede">${esc(t.lede)}</p>
-${VLABS.map((l) => `<h2 id="${l.id}"><a href="/virtual-labs/${SUBJECT_PAGES.find((x) => x.id === l.id).slug}">${esc(l.short)} virtual lab</a></h2><p><a href="/${l.id}/">${esc(l.name)}: ${esc(l.subject)}</a>. ${esc(l.about)} ${esc(l.count)}.</p><p><a href="/${l.id}/learn/">${esc(l.learn)}</a>${l.more ? `, <a href="/${l.id}/solve/">calculators with steps</a>` : ''}, <a href="/${l.id}/for-teachers/">for teachers</a></p><ul>${by[l.id].map(([n, run]) => `<li><a href="/${l.id}/#run-${esc(run)}">${esc(n)}</a></li>`).join('')}</ul>`).join('\n')}
+${VLABS.map((l) => `<h2 id="${l.id}"><a href="/virtual-labs/${SUBJECT_PAGES.find((x) => x.id === l.id).slug}">${esc(l.short)} virtual lab</a></h2><p><a href="/${l.id}/">${esc(l.name)}: ${esc(l.subject)}</a>. ${esc(l.about)} ${esc(l.count)}.</p><p><a href="/${l.id}/learn/">${esc(l.learn)}</a>${l.more ? `, <a href="/${l.id}/solve/">calculators with steps</a>` : ''}${VIDEOS[l.id] ? `, <a href="/${l.id}/#videos">video tutorials</a>` : ''}, <a href="/${l.id}/for-teachers/">for teachers</a></p><ul>${by[l.id].map(([n, run]) => `<li><a href="/${l.id}/#run-${esc(run)}">${esc(n)}</a></li>`).join('')}</ul>`).join('\n')}
 <h2>By syllabus</h2><p>${esc(t.sylLede)}</p><ul class="list">${t.syl.map(([u, a, b]) => `<li><a href="${u}">${esc(a)}</a>${esc(b)}</li>`).join('')}</ul>
 <h2>For your college</h2><p>${esc(t.college)}</p>
 <h2>Questions</h2>${t.faq.map(([a, b]) => `<h3>${esc(a)}</h3><p>${esc(b)}</p>`).join('')}
@@ -589,7 +590,7 @@ ${VLABS.map((l) => `<h2 id="${l.id}"><a href="/virtual-labs/${SUBJECT_PAGES.find
     write(u, page({
       urlPath: u, title: `${p.title} | ZeroAPI`, description: p.desc, type: 'article',
       body: `<main class="pr"><article><p class="meta"><a href="/virtual-labs">All virtual labs</a></p><h1>${esc(p.name)}</h1><p class="lede">${esc(p.lede)}</p>
-<p><a href="/${p.id}/">Open the lab</a>, <a href="/${p.id}/learn/">chapters</a>${p.more ? `, <a href="/${p.id}/solve/">${p.more} calculators with steps</a>` : ''}, <a href="/${p.id}/for-teachers/">for teachers</a>. ${esc(p.count)}. Free, no login, and offline after the first visit.</p>
+<p><a href="/${p.id}/">Open the lab</a>, <a href="/${p.id}/learn/">chapters</a>${p.more ? `, <a href="/${p.id}/solve/">${p.more} calculators with steps</a>` : ''}${VIDEOS[p.id] ? `, <a href="/${p.id}/#videos">video tutorials</a>` : ''}, <a href="/${p.id}/for-teachers/">for teachers</a>. ${esc(p.count)}. Free, no login, and offline after the first visit.</p>
 <h2>What you do in this lab</h2>${p.about.map((t) => `<p>${esc(t)}</p>`).join('')}<p>The lab is called ${esc(p.lab)}.</p>
 <h2>Good to begin with</h2><ol>${first.map(([n, i, note]) => `<li><a href="${run(i)}">${esc(n)}</a>. ${esc(note)}</li>`).join('')}</ol>
 <h2>All experiments</h2>${g.map(([k, l]) => `<h3>${esc(k)}</h3><ul>${l.map(([n, i]) => `<li><a href="${run(i)}">${esc(n)}</a></li>`).join('')}</ul>`).join('')}
