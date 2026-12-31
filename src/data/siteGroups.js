@@ -80,6 +80,7 @@ export const GROUPS = [
     { name: 'For the course', links: [
       { to: '/tools/mcq-generator', label: 'MCQ generator' },
       { to: '/contact', label: 'Ask for a lab' },
+      { to: '/academic-collaboration', label: 'Academic collaboration' },
       { href: '/ioe-labs/', label: 'Syllabus: IOE, Nepal' },
       { href: '/rgpv-labs/', label: 'Syllabus: RGPV, Bhopal' },
       { href: '/cbse-physics-labs/', label: 'Syllabus: CBSE physics, 10 to 12' },
