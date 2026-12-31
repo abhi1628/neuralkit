@@ -24,6 +24,16 @@ import ChatWidget from './components/ChatWidget';
 import PageWrapper from './components/PageWrapper';
 import UserFeedback from './components/UserFeedback';
 
+// Start each new page at the top instead of carrying over the previous page's scroll position.
+// Leave hash navigation alone; AppInner handles intentional homepage anchor links.
+function RouteScrollReset() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 // ── Home page (AppInner) ──────────────────────────────────────
 function AppInner() {
   const [visitorStats, setVisitorStats] = useState(null), [ask, setAsk] = useState(null); // ask: a question from the search box
@@ -90,6 +100,7 @@ export default function App() {
           (tool pages, playground) had no colours defined. */}
       <style dangerouslySetInnerHTML={{ __html: appStyles }} />
       <RouteTracker />
+      <RouteScrollReset />
       <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/"            element={<AppInner />} />
