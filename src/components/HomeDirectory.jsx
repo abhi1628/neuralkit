@@ -109,6 +109,10 @@ export default function HomeDirectory({ visitorStats, onAsk, children }) {
             <div className="box-h"><h2 id="g-l">Virtual labs</h2><span><Link to="/virtual-labs/how-they-are-checked">How they are checked</Link><Link to="/virtual-labs">All {LABS.length} labs and their experiments</Link></span></div>
             {chips}
             <ul className="lab-grid">{LABS.map((t) => <li key={t.id}><a href={t.u} style={{ '--bg': t.bg, '--ink': t.ink }} onClick={() => trackEvent('tool_selected', { tool_name: t.t })}><span className="lab-art"><LabArt id={t.id} /></span><strong>{t.b}</strong><span>{t.t}</span></a></li>)}</ul>
+            <div className="hd-academic">
+              <div><strong>For universities, colleges and educators</strong><p>Explore institutional evaluation, classroom pilots and academic feedback for ZeroAPI’s 16 free virtual laboratories.</p></div>
+              <Link to="/academic-collaboration">Explore academic collaboration <span aria-hidden="true">→</span></Link>
+            </div>
           </section>
 
           <section className="box g-game" aria-labelledby="g-py">
