@@ -9,7 +9,7 @@ import './site.css';
 // ── Pages and heavy tools are code-split (see lazyPages.jsx) ──
 import {
   BlogList, BlogPost, Privacy, Contact, About, BreakIt, BreakItChallenge, RoadmapList, RoadmapDetail,
-  TutorialList, TutorialSeries, TutorialPost, ErrorHub, ErrorPage, DriveDay, DriveTopic, ToolDetailView, CodePlayground, LabPrograms, VirtualLabs, SubjectLab, LabChecks, AnalyticsDashboard, HomeCode,
+  TutorialList, TutorialSeries, TutorialPost, AcademicCollaboration, ErrorHub, ErrorPage, DriveDay, DriveTopic, ToolDetailView, CodePlayground, LabPrograms, VirtualLabs, SubjectLab, LabChecks, AnalyticsDashboard, HomeCode,
 } from './lazyPages';
 import RouteTracker from './components/RouteTracker';
 import SiteFooter from './components/SiteFooter';
@@ -73,6 +73,7 @@ function BlogPostPage()  { const { theme } = useTheme(); return <BlogPost  theme
 function PrivacyPage()   { const { theme } = useTheme(); return <Privacy   theme={theme} />; }
 function ContactPage()   { const { theme } = useTheme(); return <Contact   theme={theme} />; }
 function AboutPage()     { const { theme } = useTheme(); return <About     theme={theme} />; }
+function AcademicCollaborationPage() { const { theme } = useTheme(); return <AcademicCollaboration theme={theme} />; }
 function BreakItPage()   { const { theme } = useTheme(); return <BreakIt theme={theme} />; }
 function BreakItChallengePage() { const { theme } = useTheme(); return <BreakItChallenge theme={theme} />; }
 function RoadmapListPage() { const { theme } = useTheme(); return <RoadmapList theme={theme} />; }
@@ -111,6 +112,7 @@ export default function App() {
           <Route path="/privacy"     element={<PageWrapper><PrivacyPage /></PageWrapper>} />
           <Route path="/contact"     element={<PageWrapper><ContactPage /></PageWrapper>} />
           <Route path="/about"       element={<PageWrapper><AboutPage /></PageWrapper>} />
+          <Route path="/academic-collaboration" element={<PageWrapper><AcademicCollaborationPage /></PageWrapper>} />
           <Route path="/playground"  element={<PageWrapper><CodePlayground /></PageWrapper>} />
           <Route path="/virtual-labs" element={<PageWrapper><VirtualLabs /></PageWrapper>} />
           <Route path="/virtual-labs/how-they-are-checked" element={<PageWrapper><LabChecks /></PageWrapper>} />

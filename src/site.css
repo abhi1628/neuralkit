@@ -153,3 +153,46 @@ h2 { font-family: var(--display) !important; font-stretch: 104%; font-weight: 75
 @media (max-width: 640px) { .ck > li { grid-template-columns: minmax(0, 1fr); gap: 12px; } .ck .lab-art { height: 54px; width: 98px; } }
 
 .vl-vid{display:block;width:max-content;max-width:100%;margin:6px auto 0;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* Academic collaboration page */
+.academic-in { max-width: 940px; }
+.academic-in > section { padding-top: 30px; }
+.academic-in > section > h2 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.4vw, 1.7rem); letter-spacing: -.02em; }
+.academic-in p, .academic-in li { color: var(--text-secondary); line-height: 1.7; }
+.academic-in p + p { margin-top: 12px; }
+.academic-kicker { color: var(--accent) !important; font-size: .72rem; font-weight: 700; letter-spacing: .1em; }
+.academic-intro > h2 { margin: 8px 0 12px; font-size: clamp(1.6rem, 3.3vw, 2.2rem); letter-spacing: -.035em; }
+.academic-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 24px; }
+.academic-stats > div { padding: 16px; border: 1px solid var(--border-medium); border-radius: 12px; background: var(--bg-secondary); }
+.academic-stats strong, .academic-stats span { display: block; }
+.academic-stats strong { color: var(--accent); font-size: 1.35rem; }
+.academic-stats span { margin-top: 3px; color: var(--text-secondary); font-size: .78rem; }
+.academic-muted { margin-bottom: 16px; }
+.academic-labs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin-top: 16px; }
+.academic-lab { position: relative; display: flex; flex-direction: column; gap: 3px; min-height: 76px; padding: 13px 38px 12px 14px; border: 1px solid var(--border-medium); border-radius: 10px; color: var(--text-primary); text-decoration: none; background: var(--bg-secondary); transition: border-color .15s, transform .15s; }
+.academic-lab:hover { border-color: var(--accent); transform: translateY(-1px); }
+.academic-lab strong { color: var(--accent); }
+.academic-lab span:not(.academic-arrow) { color: var(--text-secondary); font-size: .82rem; line-height: 1.4; }
+.academic-arrow { position: absolute; right: 14px; top: 14px; color: var(--text-tertiary); }
+.academic-all { margin-top: 14px; font-weight: 650; }
+.academic-all a, .academic-links a { color: var(--accent); text-underline-offset: 3px; }
+.academic-list { padding-left: 22px; }
+.academic-list li { margin: 0 0 10px; }
+.academic-list strong { color: var(--text-primary); }
+.academic-steps { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 16px 0; }
+.academic-step { display: flex; gap: 13px; padding: 15px; border: 1px solid var(--border-medium); border-radius: 10px; background: var(--bg-secondary); }
+.academic-step-no { color: var(--accent); font: 600 1.05rem 'IBM Plex Mono', monospace; }
+.academic-step h3, .academic-policy h3 { margin: 0 0 5px; font-size: 1rem; color: var(--text-primary); }
+.academic-step p { font-size: .88rem; }
+.academic-policy { padding: 18px; border: 1px solid var(--border-medium); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--bg-secondary); }
+.academic-policy h3:not(:first-child) { margin-top: 18px; }
+.academic-policy p { font-size: .92rem; }
+.academic-contact { padding: 22px !important; border: 1px solid var(--border-medium); border-radius: 14px; background: var(--bg-secondary); }
+.academic-email { display: inline-block; margin-top: 15px; color: var(--accent); font-size: clamp(1.1rem, 3vw, 1.45rem); font-weight: 700; overflow-wrap: anywhere; }
+.academic-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 18px; font-size: .9rem; }
+.academic-signature { margin-top: 22px !important; padding-top: 16px; border-top: 1px solid var(--border-medium); font-size: .9rem; }
+@media (max-width: 640px) {
+  .academic-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .academic-labs, .academic-steps { grid-template-columns: 1fr; }
+  .academic-contact { padding: 17px !important; }
+}

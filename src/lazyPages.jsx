@@ -32,6 +32,7 @@ export const BlogPost        = lazyPage(blog, (m) => m.BlogPost);
 export const Privacy         = lazyPage(() => import('./pages/Privacy'));
 export const Contact         = lazyPage(() => import('./pages/Contact'));
 export const About           = lazyPage(() => import('./pages/About'));
+export const AcademicCollaboration = lazyPage(() => import('./pages/AcademicCollaboration'));
 export const BreakIt         = lazyPage(() => import('./pages/BreakIt'));
 export const BreakItChallenge = lazyPage(() => import('./pages/BreakItChallenge'));
 export const RoadmapList     = lazyPage(() => import('./pages/RoadmapList'));
@@ -71,6 +72,7 @@ export function preloadForPath(pathname) {
   else if (p === '/privacy') jobs.push(Privacy.preload());
   else if (p === '/contact') jobs.push(Contact.preload());
   else if (p === '/about') jobs.push(About.preload());
+  else if (p === '/academic-collaboration') jobs.push(AcademicCollaboration.preload());
   else if (p === '/breakit') jobs.push(BreakIt.preload());
   else if (p.startsWith('/breakit/')) jobs.push(BreakItChallenge.preload());
   else if (p === '/roadmaps') jobs.push(RoadmapList.preload());
