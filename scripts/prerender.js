@@ -379,6 +379,30 @@ ${ABOUT.INTRO.map((t) => `<p>${esc(t)}</p>`).join('')}
   console.log('✓ /about');
 }
 
+/* ───────── /dossier: public platform record ───────── */
+write('/dossier', page({
+  urlPath: '/dossier',
+  title: 'ZeroAPI Dossier | Platform, Virtual Laboratories and Academic Approach',
+  description: 'An evidence-led overview of ZeroAPI: its mission, 16 browser-based virtual laboratories, learning approach, platform capabilities, limitations and development priorities.',
+  body: `<main class="pr"><h1>ZeroAPI Dossier</h1>
+<p class="lede">A considered record of ZeroAPI: the platform, its virtual laboratories, the educational thinking behind them, and the work still ahead.</p>
+<h2>01. Overview</h2><p>ZeroAPI is an independently developed educational platform that brings interactive virtual laboratories and learning tools into the browser. It is intended to make practical exploration easier to access, repeat and connect with classroom learning.</p>
+<p>The public catalogue currently presents 16 virtual laboratories. The public labs are free to use and do not require account registration or a separate desktop application.</p>
+<h2>02. Virtual laboratories</h2><p>The catalogue spans computing, electronics, engineering and STEM subjects. Each laboratory has its own subject focus, learning activities and interface.</p>
+<ul>${[['RegWire','Verilog, SystemVerilog and VHDL'],['BusStop','8086, 8085 and 8051 assembly'],['PatchCord','Computer networks and network security'],['ProbeTip','Circuits, electronics and signals'],['CaseTrail','Process mining'],['RowCall','SQL and database systems'],['TapeHead','Automata and theory of computation'],['ChainStitch','Blockchain and Solidity'],['SideLobe','Antennas and microwave engineering'],['LastDrop','Chemistry practicals'],['LeastCount','Engineering physics and measurement'],['ParseTree','Compiler design'],['LossCurve','Machine learning, deep learning and NLP'],['BigOak','Data structures and algorithms'],['LockStep','Operating systems'],['PullThread','Software engineering']].map(([n,d])=>`<li><a href="/${n.toLowerCase()}/">${esc(n)}</a> — ${esc(d)}</li>`).join('')}</ul>
+<p><a href="/virtual-labs">Explore the complete virtual-lab catalogue</a>.</p>
+<h2>03. Educational approach</h2><p>ZeroAPI is built around active exploration: learners change inputs, inspect systems, run programs and connect observed outcomes with underlying concepts. Virtual practice can prepare students for laboratory work, but it does not replace hands-on work with real instruments, materials or supervision.</p>
+<h2>04. Platform capabilities</h2><ul><li>Interactive experiments and subject-specific learning activities.</li><li>Calculators and guided working in selected laboratories.</li><li>Code and system exploration in programming, compiler, database and networking labs.</li><li>Teacher-facing material and syllabus-oriented explanations in many labs.</li><li>Offline use after the first visit for supported labs; behaviour varies by lab and browser.</li><li>Responsive browser access, with a laptop or desktop better suited to some complex tasks.</li></ul>
+<h2>05. Quality and responsibility</h2><p>ZeroAPI publishes information about how its laboratories are checked. The methods and degree of comparison are specific to each laboratory; this is not a blanket independent certification. Some activities use idealised models, simplified assumptions or software-based representations and should not be mistaken for direct physical measurements.</p>
+<p>Security hardening, dependency maintenance, abuse prevention and operational reliability require continuing work. This dossier does not claim a completed independent penetration test or formal security certification. Syllabus references or public availability do not by themselves establish institutional adoption, endorsement or accreditation.</p>
+<p><a href="/virtual-labs/how-they-are-checked">Read how the laboratories are checked</a>.</p>
+<h2>06. Development</h2><p><strong>Available now:</strong> the published virtual-lab catalogue and supporting learning material.</p><p><strong>Ongoing:</strong> content refinement, interface improvements, accessibility, compatibility, reliability and security hardening.</p><p><strong>Proposed:</strong> additional subject coverage and deeper experiment experiences, including CiviLab and MechBench. These remain planned initiatives until published in the live catalogue.</p>
+<h2>Origin and stewardship</h2><p>ZeroAPI is developed by Prof. Abhishek Singh, Assistant Professor of Computer Science &amp; Engineering at Baderia Global Institute of Engineering and Management, Jabalpur, India. It is independently operated and is not the Ministry of Education's Virtual Labs project.</p>
+<p><a href="/about">About the developer</a> · <a href="/academic-collaboration">Academic collaboration</a> · <a href="/contact">Contact</a></p></main>`,
+  jsonLd: { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'ZeroAPI Dossier', url: `${SITE}/dossier`, description: 'Public platform overview, virtual laboratory catalogue, educational approach and development priorities for ZeroAPI.', about: { '@type': 'EducationalOrganization', name: 'ZeroAPI', url: SITE }, author: { '@type': 'Person', name: AUTHOR } },
+}));
+console.log('✓ /dossier');
+
 /* ───────── /academic-collaboration ───────── */
 write('/academic-collaboration', page({
   urlPath: '/academic-collaboration',
