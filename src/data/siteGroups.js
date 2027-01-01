@@ -81,6 +81,7 @@ export const GROUPS = [
       { to: '/tools/mcq-generator', label: 'MCQ generator' },
       { to: '/contact', label: 'Ask for a lab' },
       { to: '/academic-collaboration', label: 'Academic collaboration' },
+      { to: '/dossier', label: 'ZeroAPI dossier', note: 'Platform overview' },
       { href: '/ioe-labs/', label: 'Syllabus: IOE, Nepal' },
       { href: '/rgpv-labs/', label: 'Syllabus: RGPV, Bhopal' },
       { href: '/cbse-physics-labs/', label: 'Syllabus: CBSE physics, 10 to 12' },
@@ -88,5 +89,5 @@ export const GROUPS = [
     ] },
   ] },
 ];
-export const SITE_LINKS = [{ to: '/about', label: 'About' }, { to: '/contact', label: 'Contact' }, { to: '/privacy', label: 'Privacy Policy' }];
+export const SITE_LINKS = [{ to: '/about', label: 'About' }, { to: '/dossier', label: 'Dossier' }, { to: '/contact', label: 'Contact' }, { to: '/privacy', label: 'Privacy Policy' }];
 export const allLinks = () => [...GROUPS.flatMap((g) => g.cols.flatMap((c) => c.links)), ...SITE_LINKS];
