@@ -22,6 +22,7 @@ import HomeAbout from './components/HomeAbout';
 import AskAuthor from './components/AskAuthor';
 import ChatWidget from './components/ChatWidget';
 import PageWrapper from './components/PageWrapper';
+import Dossier from './pages/Dossier';
 import UserFeedback from './components/UserFeedback';
 
 // Start each new page at the top instead of carrying over the previous page's scroll position.
@@ -123,6 +124,7 @@ export default function App() {
           <Route path="/privacy"     element={<PageWrapper><PrivacyPage /></PageWrapper>} />
           <Route path="/contact"     element={<PageWrapper><ContactPage /></PageWrapper>} />
           <Route path="/about"       element={<PageWrapper><AboutPage /></PageWrapper>} />
+          <Route path="/dossier"     element={<PageWrapper><Dossier /></PageWrapper>} />
           <Route path="/academic-collaboration" element={<PageWrapper><AcademicCollaborationPage /></PageWrapper>} />
           <Route path="/playground"  element={<PageWrapper><CodePlayground /></PageWrapper>} />
           <Route path="/virtual-labs" element={<PageWrapper><VirtualLabs /></PageWrapper>} />
