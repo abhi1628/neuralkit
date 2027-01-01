@@ -56,5 +56,60 @@
 @media(max-width:640px){.dos-hero-compact{grid-template-columns:1fr}.dos-hero-compact .dos-hero-inner{padding:18px 18px 22px}.dos-hero-copy{padding:24px 0 0}.dos-hero-compact h1{font-size:clamp(2.45rem,11vw,3.55rem);max-width:560px}.dos-hero-compact h1 em{display:block}.dos-hero-graphic{min-height:190px;border-left:0;border-top:1px solid #263a55}.dos-hero-orbit{width:190px;height:110px}.dos-hero-orbit.orbit-two{width:150px;height:180px}.dos-hero-orbit.orbit-three{width:230px;height:80px}.dos-hero-logo{width:100px;height:100px}.dos-hero-logo svg{width:58px!important;height:58px!important}.dos-hero-coord.coord-a{top:12px;right:14px}.dos-hero-coord.coord-b{bottom:12px;left:14px;font-size:.48rem}.dos-arch-summary{grid-template-columns:1fr 1fr}.dos-arch-summary>div{min-height:100px;padding:12px}.dos-arch-panel{padding:18px 12px 14px}.dos-arch-topline{padding:12px;font-size:.5rem}.dos-arch-tabs{padding:8px}.dos-arch-tabs button{font-size:.57rem;padding:9px}.dos-arch-canvas{padding:14px 10px 14px 27px}.dos-arch-node{grid-template-columns:30px minmax(0,1fr) 12px;gap:8px;padding:10px;min-height:70px}.dos-arch-node-no{width:28px;height:28px;font-size:.55rem}.dos-arch-node-main strong{font-size:.83rem}.dos-arch-node-main small{font-size:.64rem}.dos-arch-connector:before{left:14px}.dos-arch-connector i{left:10px}.dos-arch-detail{grid-template-columns:32px 1fr;padding:12px;gap:9px}.dos-arch-detail-mark{width:30px;height:30px}.dos-arch-detail-mark svg{width:21px!important;height:21px!important}.dos-arch-legend{padding:0 12px 16px;gap:9px 13px;font-size:.51rem}.dos-arch-inventory,.dos-trust-zones{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.dos-arch-tabs button{transition:none}}
 
-/* Technical FAQ and PDF distribution */
-.dos-pdf-download{display:inline-flex;align-items:center;gap:.65rem;padding:.72rem 1rem;border:1px solid rgba(143,180,244,.48);border-radius:999px;color:#f4f7fc;text-decoration:none;font:600 .72rem/1.2 var(--font-mono,monospace);letter-spacing:.02em;background:rgba(143,180,244,.10);transition:background .2s,border-color .2s,transform .2s}.dos-pdf-download:hover{background:rgba(143,180,244,.2);border-color:#8fb4f4;transform:translateY(-1px)}.dos-pdf-download b{color:#9bbcff}.dos-faq{display:grid;gap:.7rem;margin-top:1.5rem}.dos-faq details{border:1px solid var(--dos-line,#d7deea);border-radius:12px;background:var(--dos-card,rgba(255,255,255,.025));overflow:hidden}.dos-faq summary{cursor:pointer;list-style:none;padding:1.1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:650;color:var(--dos-ink,inherit)}.dos-faq summary::-webkit-details-marker{display:none}.dos-faq summary:after{content:'+';font:500 1.35rem/1 var(--font-mono,monospace);color:var(--dos-accent,#3985d6)}.dos-faq details[open] summary:after{content:'−'}.dos-faq-answer{padding:0 1.25rem 1.2rem;color:var(--dos-muted,inherit);line-height:1.75}.dos-faq-answer p{margin:.6rem 0}.dos-faq-answer ul{padding-left:1.25rem}.dos-faq-answer li{margin:.4rem 0}.dos-faq-answer code{font-family:var(--font-mono,monospace);font-size:.88em;color:var(--dos-accent,#3985d6);overflow-wrap:anywhere}@media(max-width:640px){.dos-pdf-download{width:100%;justify-content:center;margin-top:.35rem}.dos-faq summary{padding:1rem;font-size:.94rem}.dos-faq-answer{padding:0 1rem 1rem;font-size:.92rem}}
+
+/* Visual refinement: separate the architecture layers chromatically and elevate the stack inventory. */
+.dos-pdf-cta{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:11px 15px;border:1px solid #6bd0bd;border-radius:10px;background:linear-gradient(110deg,#17695f,#174a52);color:#f7fffd!important;text-decoration:none!important;box-shadow:0 8px 24px #061a1b55;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.dos-pdf-cta:hover{transform:translateY(-2px);border-color:#a2f1df;box-shadow:0 12px 30px #061a1b77}
+.dos-pdf-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:#f2b66d;color:#182334;font:800 .72rem var(--font-mono);letter-spacing:.04em;box-shadow:inset 0 0 0 1px #ffd39a}
+.dos-pdf-cta>span:nth-child(2){display:grid;gap:3px}.dos-pdf-cta b{font:700 .78rem var(--display);letter-spacing:.01em}.dos-pdf-cta small{font:500 .58rem var(--font-mono);letter-spacing:.04em;color:#bfe9df}.dos-pdf-cta i{font-style:normal;color:#f6c987;font-size:1.05rem;margin-left:8px}
+
+/* Architecture explorer: neutral graphite surfaces with distinct layer identities. */
+.dos-arch-explorer{background:radial-gradient(ellipse at 50% 0%,#1c2b3b 0,#101a27 48%,#0c1521 100%);border-color:#40505d;box-shadow:0 24px 60px #07111f35}
+.dos-arch-topline{border-color:#35434d;color:#b7c3c9}
+.dos-arch-tabs{border-color:#35434d}
+.dos-arch-tabs button{color:#c0cbd0}
+.dos-arch-tabs button:hover{background:#27343b;color:#fff}
+.dos-arch-tabs button.is-active{background:#1c514d;border-color:#5fc7b2;color:#f5fffc;box-shadow:inset 0 -2px #75dec8}
+.dos-arch-panel-head h3{color:#f5f7f6}
+.dos-arch-panel-head p{color:#c1cbd0}
+.dos-arch-index{color:#f0bd78}
+.dos-arch-canvas{border-color:#46535a;background:linear-gradient(135deg,#17242c,#111b24 68%,#17232a);box-shadow:inset 0 1px #ffffff08}
+.dos-arch-rail{color:#9aaeb1}.dos-arch-rail i{background:linear-gradient(90deg,#6ab7a9,transparent)}
+.dos-arch-node{border-color:#53616a;background:linear-gradient(110deg,#28343b,#202b32);box-shadow:0 5px 15px #050b1033}
+.dos-arch-node.is-entry{border-color:#62cbb6;background:linear-gradient(110deg,#174d47,#203c3b)}
+.dos-arch-node.is-terminal{border-color:#e3b36f;background:linear-gradient(110deg,#4b3827,#302a25)}
+.dos-arch-node-wrap:nth-of-type(2) .dos-arch-node{border-color:#9d8ad0;background:linear-gradient(110deg,#352c4b,#28283b)}
+.dos-arch-node-wrap:nth-of-type(3) .dos-arch-node{border-color:#d4ad69;background:linear-gradient(110deg,#4b3b25,#302c27)}
+.dos-arch-node-wrap:nth-of-type(4) .dos-arch-node{border-color:#d58e80;background:linear-gradient(110deg,#4a2e31,#30272d)}
+.dos-arch-node-no{border-color:#899a9b;color:#f0d4a7;background:#101b22}
+.dos-arch-node-main b{color:#9de1d2}.dos-arch-node-main strong{color:#fffaf3}.dos-arch-node-main small{color:#c3cdcf}
+.dos-arch-node-port span{border-color:#e4bd7d;background:#4b3929}
+.dos-arch-connector{color:#d1b58b}.dos-arch-connector:before{background:linear-gradient(#d2a96d,#65c9b3)}
+.dos-arch-connector i{border-color:#e4bd7d}
+.dos-arch-detail{border-color:#53616a;background:linear-gradient(110deg,#26353b,#1b2930)}
+.dos-arch-detail-mark{border-color:#6bc9b4;color:#8ee4d0;background:#173a37}
+.dos-arch-detail b{color:#f1c27d}.dos-arch-detail p{color:#d0d9d8}
+.dos-arch-legend{color:#c2cecf}
+.dos-arch-legend i.local{background:#62d1b7}.dos-arch-legend i.worker{background:#ad9ce2}.dos-arch-legend i.remote{background:#e9b76e}.dos-arch-legend i.data{background:#e18f80}
+
+/* Technology stack: a visual systems gallery rather than a row of similar blue cards. */
+.dos-arch-inventory{gap:10px;background:transparent;border:0;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0 30px}
+.dos-arch-inventory article{position:relative;isolation:isolate;overflow:hidden;min-height:205px;padding:22px 22px 19px;border:1px solid #d8e0e5;border-radius:11px;background:linear-gradient(145deg,#fff 0%,#f5f7f7 58%,#edf2f1 100%);box-shadow:0 8px 24px #172b3810;transition:transform .2s ease,box-shadow .2s ease}
+.dos-arch-inventory article:hover{transform:translateY(-3px);box-shadow:0 14px 30px #172b3820}
+.dos-arch-inventory article:before{content:'';position:absolute;z-index:-1;right:-35px;top:-52px;width:150px;height:150px;border-radius:50%;background:var(--stack-glow,#d8eee9);opacity:.65}
+.dos-arch-inventory article:after{content:attr(data-stack-mark);position:absolute;right:18px;top:17px;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--stack-mark-bg,#173c3a);color:var(--stack-mark-color,#b8f2e5);font:800 .85rem var(--font-mono);letter-spacing:-.06em;box-shadow:0 5px 13px #10202b22}
+.dos-arch-inventory article:nth-child(1){--stack-glow:#d7e8ff;--stack-mark-bg:#173d70;--stack-mark-color:#d5e8ff}
+.dos-arch-inventory article:nth-child(2){--stack-glow:#dff4e8;--stack-mark-bg:#176447;--stack-mark-color:#d9ffea}
+.dos-arch-inventory article:nth-child(3){--stack-glow:#eee3ff;--stack-mark-bg:#513c7b;--stack-mark-color:#f1e6ff}
+.dos-arch-inventory article:nth-child(4){--stack-glow:#ffe7d4;--stack-mark-bg:#854b28;--stack-mark-color:#fff0dc}
+.dos-arch-inventory article:nth-child(5){--stack-glow:#ffe1e2;--stack-mark-bg:#843d4a;--stack-mark-color:#ffe8ec}
+.dos-arch-inventory article:nth-child(6){--stack-glow:#fff0c9;--stack-mark-bg:#75521b;--stack-mark-color:#fff3d3}
+.dos-arch-inventory article>span{display:inline-flex;align-items:center;min-height:22px;padding:4px 8px;border-radius:4px;background:#e8efef;color:#315c59;font-size:.57rem}
+.dos-arch-inventory h3{max-width:calc(100% - 55px);font-size:1.15rem;line-height:1.22;color:#172536;margin:17px 0 9px}
+.dos-arch-inventory p{position:relative;z-index:1;color:#4b5b67;font-size:.85rem;line-height:1.65;max-width:58ch}
+.dos-arch-inventory code{position:relative;z-index:1;background:#e9eef1;border-color:#d5dfe3;color:#334b5a;font-size:.68rem;line-height:1.5}
+.dos-arch-summary>div{position:relative;overflow:hidden;background:linear-gradient(145deg,#f7faf9,#e9f1ef)}
+.dos-arch-summary>div:nth-child(1){border-top:3px solid #3274bd}.dos-arch-summary>div:nth-child(2){border-top:3px solid #8a70bd}.dos-arch-summary>div:nth-child(3){border-top:3px solid #d18c4f}.dos-arch-summary>div:nth-child(4){border-top:3px solid #4caa91}
+.dos-arch-summary span{color:#526c70}.dos-arch-summary b{color:#172536}.dos-arch-summary small{color:#566772}
+@media(max-width:640px){.dos-pdf-cta{max-width:100%;padding:10px 11px;gap:9px}.dos-pdf-cta b{font-size:.72rem}.dos-pdf-cta small{font-size:.51rem}.dos-arch-inventory{grid-template-columns:1fr;gap:9px}.dos-arch-inventory article{min-height:0;padding:19px}.dos-arch-inventory h3{font-size:1.08rem}.dos-arch-node-wrap:nth-of-type(2) .dos-arch-node,.dos-arch-node-wrap:nth-of-type(3) .dos-arch-node,.dos-arch-node-wrap:nth-of-type(4) .dos-arch-node{background:linear-gradient(110deg,#28343b,#202b32)}}
+@media(prefers-reduced-motion:reduce){.dos-pdf-cta,.dos-arch-inventory article{transition:none}}
