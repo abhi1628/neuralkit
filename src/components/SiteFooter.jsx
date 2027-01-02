@@ -1,5 +1,5 @@
 // src/components/SiteFooter.jsx: the same footer on every page, with the four groups of src/data/siteGroups.js and
-// About, Contact and Privacy. AdSense reviewers (and visitors) look for these on every page.
+// About, Contact and Privacy.
 // scripts/prerender.js writes the same links into the static HTML.
 import SiteLink from './SiteLink';
 import { GROUPS, SITE_LINKS } from '../data/siteGroups';

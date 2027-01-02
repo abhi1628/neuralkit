@@ -203,8 +203,6 @@ export default function BreakItChallenge({ theme }) {
   )}
 </div>
 
-        {/* No ad on challenge pages: they are short and interactive (buttons near the content). Ads stay on articles and tutorials. */}
-
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px", paddingTop: "32px", borderTop: `1px solid var(--border-medium)` }}>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
             {challenge.related.map(relSlug => {

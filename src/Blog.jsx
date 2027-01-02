@@ -8,7 +8,6 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import CodeBlock from "./components/CodeBlock";
 import ArticleSubscribe from "./components/ArticleSubscribe";
 import GoOn from './components/GoOn';
-import AdSlot from "./components/AdSlot";
 
 // Charts for the Doomsday forecast tracker; downloaded only by the article that uses them.
 const BoxOfficeTracker = lazy(() => import("./components/BoxOfficeTracker"));
@@ -674,15 +673,10 @@ export function BlogPost({ theme }) {
         {post.content.map((block, i) => (
           <Fragment key={i}>
             {renderContent(block, i, theme)}
-            {/* one ad inside long articles, after the 4th block — never inside a code block or list */}
-            {i === 3 && post.content.length >= 8 && <AdSlot placement="inArticle" />}
           </Fragment>
         ))}
 
         <p className="by-line">Written by <Link to="/about">Prof. Abhishek Singh</Link>, who teaches computer science in Jabalpur and answers here what his students ask in class. He also explains code on <a href="https://www.youtube.com/@pyofpython9668" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
-
-        {/* one ad after the article, before Share / tools / comments */}
-        <AdSlot placement="endOfArticle" />
 
         <p className="share-line"><span>Share:</span>{[["whatsapp", "WhatsApp"], ["linkedin", "LinkedIn"], ["twitter", "X"], ["copy", "Copy the link"]].map(([k, l]) => <button key={k} type="button" onClick={() => { shareText(k); if (k === "copy") { setCopied(true); setTimeout(() => setCopied(false), 1600); } }}>{k === "copy" && copied ? "Copied" : l}</button>)}</p>
 
