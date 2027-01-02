@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00.350 --> 00:04.142
+The Hall effect. It sounds difficult, but the idea is simple:
+
+00:04.142 --> 00:07.065
+a magnet pushes the moving charges to one side.
+
+00:07.515 --> 00:12.392
+Here is the crystal, and charges run through it. Now a magnet is switched on.
+
+00:12.392 --> 00:16.636
+It pushes them to one edge. One side becomes plus, the other minus.
+
+00:16.636 --> 00:18.030
+And that is a voltage.
+
+00:18.480 --> 00:22.619
+Now the experiment. We send four milliamperes through the crystal.
+
+00:22.619 --> 00:27.449
+The magnet is still off. And yet, the voltmeter shows about seven millivolts.
+
+00:27.449 --> 00:27.699
+Why?
+
+00:28.149 --> 00:31.699
+The two contacts don't stand exactly opposite each other.
+
+00:31.699 --> 00:36.057
+This error is always there. But there is a beautiful trick against it.
+
+00:36.507 --> 00:38.597
+First, the magnet: two amperes.
+
+00:38.597 --> 00:43.922
+The gaussmeter shows the field, zero point two one six tesla. We write it down.
+
+00:44.372 --> 00:47.488
+Now the voltage: forty-eight point five millivolts.
+
+00:47.938 --> 00:52.328
+And here is the trick. We turn the magnet around: minus two amperes.
+
+00:52.328 --> 00:55.492
+Now the voltage is minus thirty-four point seven.
+
+00:55.942 --> 00:59.702
+The Hall voltage has changed its sign, but the error has not.
+
+00:59.702 --> 01:04.078
+So we subtract one from the other and take half, and the error is gone.
+
+01:04.528 --> 01:06.132
+The lab calculates the same.
+
+01:06.132 --> 01:10.714
+Then we repeat it for other currents, and draw the graph: again a straight line.
+
+01:11.164 --> 01:13.208
+The slope gives the Hall coefficient.
+
+01:13.208 --> 01:16.745
+And from this you even know how many charges are in the crystal.
+
+01:16.745 --> 01:19.065
+You have counted them, without seeing one.
+
+01:19.515 --> 01:23.886
+In the same way, many phones find north, and a motor knows its position:
+
+01:23.886 --> 01:27.650
+with a small Hall sensor. Now turn the magnet around yourself.

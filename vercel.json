@@ -317,11 +317,20 @@
       ]
     },
     {
-      "source": "/((?!assets/|images/).*)",
+      "source": "/((?!assets/|images/|[a-z]+/videos/).*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/:lab([a-z]+)/videos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
         }
       ]
     },

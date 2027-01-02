@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00.350 --> 00:05.154
+This network worked yesterday. Today, the ping fails. One line is wrong.
+
+00:05.154 --> 00:07.623
+How do you find it, without guessing?
+
+00:08.073 --> 00:11.463
+Two routers connect two networks. Press Plant a fault.
+
+00:11.463 --> 00:16.234
+The lab changes one line in a router or a PC, and doesn't tell us which one.
+
+00:16.684 --> 00:21.055
+Step one: ping, and follow the packet. PC1 sends it to R1.
+
+00:21.055 --> 00:25.351
+R1 knows the way, and sends it to R2. And there it stops.
+
+00:25.801 --> 00:31.638
+R2 says: I have no route to this address. So the PC, the cables and R1 are fine.
+
+00:31.638 --> 00:33.025
+We look only at R2.
+
+00:33.475 --> 00:37.669
+Step two: look at the table of this router. Show ip route.
+
+00:37.669 --> 00:42.008
+PC2 is in network two. But R2 is connected to network three.
+
+00:42.458 --> 00:44.837
+Somebody typed a three instead of a two.
+
+00:44.837 --> 00:47.752
+One wrong digit, and the whole network is silent.
+
+00:48.202 --> 00:52.536
+If you are stuck, press Why did it fail. Then the lab gives you the reason.
+
+00:52.986 --> 00:54.675
+Step three: repair it.
+
+00:54.675 --> 00:59.129
+Configure terminal, interface g0/0, and the right address.
+
+00:59.578 --> 01:03.155
+Press Check. You found it. The ping works in both directions.
+
+01:03.605 --> 01:04.779
+Remember the order:
+
+01:04.779 --> 01:08.980
+ping, see where the packet stops, and read the table of that device.
+
+01:08.980 --> 01:10.956
+Change one line, and test again.
+
+01:11.406 --> 01:15.865
+Now it is your turn. Press Plant another, and the next fault will be different.

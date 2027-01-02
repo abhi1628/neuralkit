@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00.350 --> 00:02.962
+What happens when your phone joins a Wi-Fi?
+
+00:02.962 --> 00:07.578
+In this lab you build the wireless network yourself, and you see every step.
+
+00:08.028 --> 00:11.274
+We start with an access point, a laptop and a phone.
+
+00:11.274 --> 00:14.208
+Press Configure it yourself. The red dots show:
+
+00:14.208 --> 00:17.703
+nobody is connected, because the access point is silent.
+
+00:18.153 --> 00:21.191
+In the terminal, we give the network a name: CAMPUS.
+
+00:21.191 --> 00:25.281
+Guest mode sends this name out, so that every phone nearby can see it.
+
+00:25.731 --> 00:30.325
+Then we go to the radio, put the network on it, and type no shutdown.
+
+00:30.325 --> 00:33.920
+A circle appears. It shows how far the signal reaches.
+
+00:33.920 --> 00:35.918
+Laptop and phone join at once.
+
+00:36.368 --> 00:40.898
+Press Check. The laptop can reach the phone, and there is no cable between them.
+
+00:41.348 --> 00:44.808
+Now a network as you have it at home, with a password.
+
+00:44.808 --> 00:46.474
+The phone types wifi list.
+
+00:46.474 --> 00:50.126
+It hears the network HOME, and sees that it is protected.
+
+00:50.576 --> 00:54.435
+First, a wrong password. Phone and access point greet each other.
+
+00:54.435 --> 00:57.522
+Then both calculate a check value from the password.
+
+00:57.522 --> 01:00.372
+The values don't match, and the phone stays out.
+
+01:00.822 --> 01:04.631
+Now the right password. The values match, and the phone is in.
+
+01:04.631 --> 01:07.764
+The password itself was never sent through the air.
+
+01:08.214 --> 01:10.336
+The phone still has no address.
+
+01:10.336 --> 01:14.034
+It asks for one with ip dhcp, and the router gives it.
+
+01:14.034 --> 01:18.210
+Your phone at home does this every time, without telling you.
+
+01:18.660 --> 01:20.233
+Then it opens a web page.
+
+01:20.233 --> 01:24.136
+To the outside, the router puts its own address on the packet.
+
+01:24.136 --> 01:29.863
+This is called network address translation, and so the whole family needs only one address.
+
+01:30.313 --> 01:34.931
+Finally, walk away. Drag the phone out of the circle, and watch the signal.
+
+01:34.931 --> 01:37.148
+Too far, and the connection is gone.
+
+01:37.598 --> 01:39.657
+There are more wireless practicals:
+
+01:39.657 --> 01:44.657
+two access points for one big building, and a guest network that can't see the staff.
+
+01:44.657 --> 01:45.775
+Now build your own.

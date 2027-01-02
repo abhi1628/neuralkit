@@ -3605,7 +3605,7 @@ export const labs = [
   "calc": [
    "Slope of V_H against I = 6.653 V/A",
    "R_H = slope × t / B = 6.653 × 0.5 × 10⁻³ m / 0.206 T = 0.01615 m³/C",
-   "Carriers: n = 1 / (e R_H) = 3.87e+20 per m³"
+   "Carriers: n = 1 / (e R_H) = 3.87 × 10²⁰ per m³"
   ],
   "result": "Hall coefficient R_H = 16148 ± 44 cm³/C",
   "viva": [

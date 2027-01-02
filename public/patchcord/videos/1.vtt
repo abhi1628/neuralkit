@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00.350 --> 00:03.284
+PatchCord is a free lab for computer networks.
+
+00:03.284 --> 00:07.557
+You build a network, type router commands, and follow every packet.
+
+00:08.007 --> 00:12.084
+On the left is the network: two PCs, two switches and a router.
+
+00:12.084 --> 00:17.131
+On the right is the terminal. You type the same commands as on a Cisco router.
+
+00:17.581 --> 00:20.447
+Press Ping. Choose who sends, and who answers.
+
+00:20.447 --> 00:23.313
+Then follow the packet, from device to device.
+
+00:23.763 --> 00:27.102
+At every stop you read what the device decides, and why.
+
+00:27.102 --> 00:31.215
+Beside it stands the packet, and the marked fields have just changed.
+
+00:31.665 --> 00:35.646
+Type a command, and the lab explains the answer in plain words.
+
+00:35.646 --> 00:39.880
+This router knows two networks, because both are on its own cables.
+
+00:40.330 --> 00:45.478
+There are eighty-six experiments: VLANs, routing, addresses, Wi-Fi and security.
+
+00:45.478 --> 00:48.117
+You can also start with an empty network.
+
+00:48.567 --> 00:52.655
+Configure it yourself gives you devices without settings, and a goal.
+
+00:52.655 --> 00:56.210
+The lab tests your network, and shows what is still missing.
+
+00:56.660 --> 00:58.785
+Plant a fault hides one wrong line.
+
+00:58.785 --> 01:01.821
+You find it with ping, and with the show commands.
+
+01:02.271 --> 01:05.661
+In the security labs, there is an attacker in the network.
+
+01:05.661 --> 01:08.584
+You see how an attack works, and then you stop it.
+
+01:08.584 --> 01:11.272
+All of it happens only inside this simulation.
+
+01:11.722 --> 01:16.621
+Calculators take you through thirty-five kinds of exam questions, step by step.
+
+01:16.621 --> 01:18.482
+And Learn explains the theory.
+
+01:18.932 --> 01:21.752
+At the end, your lab record is ready to print:
+
+01:21.752 --> 01:25.370
+diagram, addresses, settings, and the result of every test.
+
+01:25.820 --> 01:31.136
+That is PatchCord. No login, and nothing to install. Now send your first packet.

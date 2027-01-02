@@ -1,5 +1,6 @@
 // The YouTube tutorials of each lab. After a change: node scripts/lab-videos/make.mjs, and raise the number in public/<lab>/sw.js.
-// v: [YouTube id, short title, what it shows, length, where to try it, places in the lab where it is offered]
+// A lab with a list shows its videos from YouTube. A lab without one plays public/<lab>/videos/1.mp4, 2.mp4 and so on, with the captions 1.vtt.
+// v: [YouTube id or '', short title, what it shows, length, where to try it, places in the lab where it is offered]
 export const INTRO = { id: '-bF7X_q1uPA', time: '2:40' };
 export const VIDEOS = {
   bigoak: { list: 'PLAEPXcixRK0g', v: [
@@ -26,4 +27,17 @@ export const VIDEOS = {
     ['y8gvnHSsjs4', 'Find the broken part', 'Look, suspect, measure, with oscilloscope and multimeter.', '1:23', 'run-filter', ['hunt']],
     ['eU4OaGfrk5A', 'Why did the LED burn?', 'One line of Ohm\'s law finds the resistor that saves it.', '1:31', 'run-leds', ['run-leds']],
     ['UbsgDxrmKX0', 'From the circuit to a real board', 'The 555 timer, from the drawing to tracks on paper.', '1:33', 'pcb-timer555', ['run-timer555']]] },
+  patchcord: { v: [
+    ['', 'The complete tour', 'Every part of the lab, from the first ping to the lab record.', '1:32', 'run-router', []],
+    ['', 'Connect two networks with a router', 'The full practical, from the empty router to the lab record.', '1:40', 'run-router', ['run-router']],
+    ['', 'The ping fails. Where is the fault?', 'See where the packet stops, read one table, and repair it.', '1:17', 'run-static', ['hunt', 'run-static']],
+    ['', 'Telnet or SSH?', 'Why one of them gives your password away.', '1:33', 'run-sec-telnet', ['run-sec-telnet']],
+    ['', 'Subnetting and CRC', 'Two exam questions, step by step.', '1:54', 'machine-subnet', ['machine-subnet', 'machine-crc']],
+    ['', 'Your phone joins the Wi-Fi', 'Access point, password, DHCP, and a web page.', '1:47', 'run-wifi-first', ['run-wifi-first', 'run-wifi-home']]] },
+  leastcount: { v: [
+    ['', 'The complete tour', 'Every part of the lab, from the first reading to the lab file.', '1:37', 'show-spring-constant', []],
+    ['', 'Read a vernier and a screw gauge', 'Two steps, every time. With the zero error.', '1:38', 'run-d-vernier', ['run-d-vernier', 'run-d-screw', 'run-d-zero', 'show-vernier-calipers', 'show-screw-gauge']],
+    ['', 'Newton\'s rings', 'The complete practical, from the first ring to the lab file.', '1:40', 'show-newton-rings', ['show-newton-rings']],
+    ['', 'Planck\'s constant', 'Five colours and one straight line.', '1:29', 'show-planck', ['show-planck']],
+    ['', 'The Hall effect', 'Why you turn the magnet around.', '1:29', 'show-hall-effect', ['show-hall-effect']]] },
 };
