@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00.350 --> 00:04.059
+Two computers in two different networks can't talk to each other.
+
+00:04.059 --> 00:08.167
+We connect them with a router, from the first command to the lab record.
+
+00:08.617 --> 00:13.352
+Open this experiment, and press Configure it yourself. The PCs are ready.
+
+00:13.352 --> 00:17.698
+Only the router is empty. Red dots mean: this port is switched off.
+
+00:18.148 --> 00:21.531
+PC1 is in network one, PC2 is in network two.
+
+00:21.531 --> 00:27.018
+So the router needs one address in each network. The Goal tab shows both.
+
+00:27.468 --> 00:29.120
+Go to the terminal of R1.
+
+00:29.120 --> 00:34.073
+Type enable for more rights, and configure terminal to change the settings.
+
+00:34.523 --> 00:38.940
+The first port: interface g0/0. Give it the address and the mask.
+
+00:38.940 --> 00:42.948
+Then comes the line that many students forget: no shutdown.
+
+00:42.948 --> 00:46.278
+It switches the port on, and the dots turn green.
+
+00:46.728 --> 00:50.650
+The second port is the same, with an address from the other network.
+
+00:51.100 --> 00:55.273
+Check your work with show ip interface brief. Two ports are up.
+
+00:55.273 --> 00:58.122
+The rest is switched off, and that is fine.
+
+00:58.572 --> 01:00.220
+Now ping PC2 from PC1.
+
+01:00.220 --> 01:05.164
+PC2 is in another network, so the packet goes to the router first.
+
+01:05.164 --> 01:08.835
+The router looks into its table, and sends it on.
+
+01:09.285 --> 01:13.260
+All four answers came back. TTL is one hundred twenty-seven.
+
+01:13.260 --> 01:17.499
+Every router takes one away, so there was one router on the way.
+
+01:17.949 --> 01:21.653
+Press Check. The lab tests both directions, and both work.
+
+01:22.103 --> 01:26.715
+Now the lab record: aim, diagram, addresses, settings and result.
+
+01:26.715 --> 01:28.844
+Print it, or save it as a PDF.
+
+01:29.294 --> 01:30.996
+And a viva question for you:
+
+01:30.996 --> 01:35.070
+why does a router port need no shutdown, but a switch port doesn't?
+
+01:35.070 --> 01:38.475
+Leave it out, send the ping again, and see what happens.

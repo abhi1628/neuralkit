@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00.350 --> 00:06.089
+Subnetting and CRC. Two questions for the computer networks exam, step by step.
+
+00:06.539 --> 00:12.111
+Question one. A PC has the address 192.168.1.70, slash 26.
+
+00:12.111 --> 00:17.586
+Which network is it in, and how many devices fit into it?
+
+00:18.036 --> 00:22.159
+Slash 26 means: the first twenty-six bits belong to the network.
+
+00:22.159 --> 00:27.247
+In the last number, that is two bits, one hundred twenty-eight plus sixty-four.
+
+00:27.247 --> 00:30.146
+So the mask ends with one hundred ninety-two.
+
+00:30.596 --> 00:34.731
+Two hundred fifty-six minus one hundred ninety-two is sixty-four.
+
+00:34.731 --> 00:39.884
+So a new network starts at zero, sixty-four, one hundred twenty-eight, and so on.
+
+00:39.884 --> 00:43.065
+Seventy lies in the one that starts at sixty-four.
+
+00:43.515 --> 00:46.730
+The next network starts at one hundred twenty-eight.
+
+00:46.730 --> 00:50.747
+One before it is the broadcast address: one hundred twenty-seven.
+
+00:51.197 --> 00:56.562
+The devices get the addresses in between, from sixty-five to one hundred twenty-six.
+
+00:56.562 --> 00:58.414
+That makes sixty-two devices.
+
+00:58.864 --> 01:04.415
+Question two: CRC. The data is one one zero one, zero one one, zero one one.
+
+01:04.415 --> 01:08.944
+The generator has five bits. So we add four zeros to the data.
+
+01:09.394 --> 01:11.738
+Now divide, but without carrying.
+
+01:11.738 --> 01:17.351
+If the first bit is one, XOR with the generator. If it is zero, XOR with zeros.
+
+01:17.801 --> 01:22.397
+Each time, the first bit goes away, and the next bit of the data comes down.
+
+01:22.847 --> 01:26.551
+No bit is left. The remainder is one, one, one, zero.
+
+01:26.551 --> 01:30.394
+This is the CRC, and it is sent at the end of the data.
+
+01:30.844 --> 01:35.614
+The receiver divides again. If the remainder is zero, no error was found.
+
+01:35.614 --> 01:38.423
+Change one bit, and the remainder shows it.
+
+01:38.873 --> 01:43.250
+Now you. Let me fill it in gives you empty boxes, and checks every step.
+
+01:43.250 --> 01:45.500
+New numbers gives you a new question.
+
+01:45.950 --> 01:48.777
+Thirty-three more calculators are waiting:
+
+01:48.777 --> 01:53.084
+sliding window, Dijkstra, TCP and others. Good luck in the exam.

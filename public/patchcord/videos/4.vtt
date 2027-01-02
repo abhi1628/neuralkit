@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00.350 --> 00:03.086
+This attacker will get the password of a router.
+
+00:03.086 --> 00:06.961
+He doesn't guess it, and he doesn't break anything. He only listens.
+
+00:07.411 --> 00:13.051
+Telnet or SSH: both control a router from far away. One of them is dangerous.
+
+00:13.051 --> 00:17.373
+We try both, in a network that exists only inside this lab.
+
+00:17.823 --> 00:21.230
+PC1, the attacker and the router hang on one hub.
+
+00:21.230 --> 00:24.012
+A hub repeats every signal to everybody.
+
+00:24.462 --> 00:28.699
+First, we allow Telnet on the router, as it was done in the old days.
+
+00:29.149 --> 00:32.438
+Now the administrator sits at PC1, and signs in:
+
+00:32.438 --> 00:35.726
+telnet, the address, his name, and his password.
+
+00:36.176 --> 00:39.594
+The attacker types: capture show. And there it is.
+
+00:39.594 --> 00:42.875
+The user admin, and the password, in plain text.
+
+00:43.325 --> 00:45.966
+Telnet sends every letter without protection.
+
+00:45.966 --> 00:49.547
+The hub carried it to the attacker, and he had nothing to do.
+
+00:49.997 --> 00:54.867
+Now the same with SSH. The administrator types ssh instead of telnet.
+
+00:54.867 --> 00:57.338
+For him, everything looks the same.
+
+00:57.788 --> 01:01.363
+The attacker looks again. He still sees who talks to whom.
+
+01:01.363 --> 01:04.937
+But instead of the password, there is one word: encrypted.
+
+01:05.387 --> 01:12.266
+So on a real router, allow only SSH: transport input ssh. Now try Telnet again.
+
+01:12.266 --> 01:13.920
+Connection refused.
+
+01:14.370 --> 01:17.795
+Try such things only in the lab, or in your own network.
+
+01:17.795 --> 01:21.831
+Reading the traffic of other people without permission is illegal.
+
+01:22.281 --> 01:23.717
+And a question for you:
+
+01:23.717 --> 01:28.024
+would the attack also work, if there was a switch instead of the hub?
+
+01:28.024 --> 01:32.081
+First say what you think. Then build it in the lab, and find out.
