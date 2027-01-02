@@ -20,7 +20,7 @@ export function openVideo(i) {
 }
 export function drawVideos(el) {
   el.replaceChildren(h('div', { class: 'wide vids' }, h('h1', {}, 'Videos'), h('p', {}, 'Short tutorials, less than three minutes each. Start with the tour. You can keep a video beside the lab and do every step yourself.'),
-    h('ul', { class: LIST ? null : 'own' }, V.map((v, i) => h('li', {}, h('button', { type: 'button', class: 'vpic', 'aria-label': `Play: ${v[1]}, ${words(v[3])}`, onclick: () => openVideo(i) }, h('img', { src: `videos/${i + 1}.jpg`, alt: '', width: 480, height: 270 }), h('i', { 'aria-hidden': 'true' }), h('span', { 'aria-hidden': 'true' }, v[3])), h('h2', {}, v[1]), h('p', {}, v[2]), h('a', { href: '#' + v[4] }, 'Open it in the lab')))),
+    h('ul', { class: LIST ? null : 'vown' }, V.map((v, i) => h('li', {}, h('button', { type: 'button', class: 'vpic', 'aria-label': `Play: ${v[1]}, ${words(v[3])}`, onclick: () => openVideo(i) }, h('img', { src: `videos/${i + 1}.jpg`, alt: '', width: 480, height: 270 }), h('i', { 'aria-hidden': 'true' }), h('span', { 'aria-hidden': 'true' }, v[3])), h('h2', {}, v[1]), h('p', {}, v[2]), h('a', { href: '#' + v[4] }, 'Open it in the lab')))),
     h('p', { class: 'vnote' }, !LIST ? 'The videos need internet. Each one is loaded only when you press it. With "Save the video" you can show it in a room without internet.' : h('a', { href: `https://www.youtube.com/playlist?list=${LIST}`, target: '_blank', rel: 'noopener' }, 'The whole playlist on YouTube'), LIST && ' The videos need internet and come from YouTube when you press one.'))); el.scrollTop = 0;
 }
 /** Offers the right video at the exercise, circuit or calculator that it explains */
