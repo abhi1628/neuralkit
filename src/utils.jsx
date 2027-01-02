@@ -93,9 +93,12 @@ export function loadGA(id, { sendPageView = true } = {}) {
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
+  // No advertising anywhere. In the EEA, the UK and Switzerland the visits are counted without cookies.
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+  gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'] });
   gtag('js', new Date());
   // RouteTracker sends page_view itself on every route change, so the automatic one is switched off there.
-  gtag('config', id, sendPageView ? {} : { send_page_view: false });
+  gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, ...(sendPageView ? {} : { send_page_view: false }) });
 }
 
 export function trackEvent(name, params = {}) {

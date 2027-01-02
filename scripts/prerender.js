@@ -2,8 +2,8 @@
 //
 // What it does
 //  • Writes every /learn article as a real HTML page with its FULL text, inside the site's own
-//    built index.html — so each page keeps the AdSense code, fonts, favicon, social image and
-//    analytics, and search engines / the AdSense reviewer can read the article without JavaScript.
+//    built index.html — so each page keeps the fonts, favicon, social image and
+//    analytics, and search engines can read the article without JavaScript.
 //  • Writes every /breakit challenge (setup, broken code, hints, fix, explanation) and the /breakit list.
 //  • Writes /learn (article list), /about, /privacy, /contact.
 //  • Writes the homepage, every /tools/<slug> page, /roadmaps + each roadmap, /playground, and every
@@ -302,7 +302,7 @@ if (PRIVACY?.SECTIONS) {
   const linkify = (t) => esc(t).replace(/(https:\/\/[^\s)<]+?)([.,;:!?]?)(?=\s|<|\)|$)/g, '<a href="$1" rel="noopener">$1</a>$2');
   write('/privacy', page({
     urlPath: '/privacy', title: 'Privacy Policy | ZeroAPI',
-    description: 'How ZeroAPI handles your data, cookies, Google Analytics and Google AdSense advertising, and how to opt out.',
+    description: 'How ZeroAPI handles your data, cookies and Google Analytics, and which choices you have. ZeroAPI shows no advertising.',
     body: `<main class="pr"><h1>Privacy Policy</h1><p class="meta">Last updated: ${esc(PRIVACY.UPDATED)}</p>
 <h2>In short</h2><ul>${PRIVACY.SUMMARY.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
 ${PRIVACY.SECTIONS.map((s) => `<h2>${esc(s.title)}</h2>${s.body.map((p) => `<p>${linkify(p)}</p>`).join('')}`).join('\n')}

@@ -7,7 +7,7 @@ import './index.css'
 import App from './App.jsx'
 
 // Pages arrive with their full text already in the HTML, written at build time by
-// scripts/prerender.js so search engines and the AdSense reviewer can read them. That HTML is
+// scripts/prerender.js so search engines can read them. That HTML is
 // plain markup, not React's, so we REPLACE it with createRoot rather than "hydrating" it.
 //
 // Pages are code-split (see lazyPages.jsx). We load the code for THIS page first and only then

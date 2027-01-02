@@ -193,9 +193,9 @@ grandfather's compass. In every place a little creature, the Glitch, has spoiled
 ZeroAPI does not store the text you paste into a tool or the files you upload. That input is sent to the AI
 provider (currently Groq) only to produce your answer. The sixteen virtual labs, Error Doctor and Drive Day run in your browser, and what you
 build or paste there stays in your browser. Anonymous, aggregated counters (visits, tool runs,
-article views) are kept in Redis with hashed identifiers. Google Analytics and Google AdSense use cookies as
-described in the [Privacy Policy](https://zeroapi.in/privacy). Consent for visitors from the EEA, UK and
-Switzerland is collected through Google's certified consent message, configured in AdSense.
+article views) are kept in Redis with hashed identifiers. ZeroAPI shows no advertising. Google Analytics
+counts visits as described in the [Privacy Policy](https://zeroapi.in/privacy), with its advertising features
+switched off, and without cookies for visitors from the EEA, the UK and Switzerland.
 
 ---
 
@@ -257,7 +257,7 @@ neuralkit/
 │   ├── blog-reactions.js     Article reactions
 │   ├── feedback.js           Feedback wall (Supabase)
 │   └── subscribe.js          Email subscriptions (Supabase)
-├── public/                   Static files: favicon, logo, og-image, ads.txt, robots.txt, images/
+├── public/                   Static files: favicon, logo, og-image, robots.txt, images/
 │   ├── regwire/              Verilog, SystemVerilog and VHDL lab
 │   ├── busstop/              8086, 8085, 8051 and computer organization lab
 │   ├── patchcord/            Computer networks lab
@@ -302,7 +302,7 @@ neuralkit/
 │   ├── posts/                Articles and tutorial chapters (one JS file each)
 │   ├── data/                 Tool pages, BreakIt challenges, roadmaps, indexes, privacy/about text
 │   └── lib/                  Shared logic (markdown parser, citation resolvers, …)
-├── index.html                App shell (meta tags, fonts, AdSense script)
+├── index.html                App shell (meta tags, fonts)
 └── vercel.json               Redirects, rewrites, headers, caching
 ```
 

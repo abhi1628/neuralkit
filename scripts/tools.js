@@ -1,10 +1,9 @@
-// scripts/tools.js: search and AdSense set-up for the sixteen lab tools (RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep, TapeHead, BigOak, LossCurve, ParseTree, LeastCount, LastDrop, SideLobe, ChainStitch).
+// scripts/tools.js: search set-up for the sixteen lab tools (RegWire, BusStop, PatchCord, ProbeTip, CaseTrail, RowCall, PullThread, LockStep, TapeHead, BigOak, LossCurve, ParseTree, LeastCount, LastDrop, SideLobe, ChainStitch).
 // They are plain folders in public/, so nothing else in the build touches them. prerender.js calls this after Vite has
 // copied them to dist/. The copies in public/ stay clean, because the same files also run on github.io.
 //
-//  • Tool page  → social preview, structured data. NO ad script: Auto ads could land on top of buttons, and Google
-//    doesn't allow ads on screens without content.
-//  • Chapters   → AdSense script, ad units (same switches as src/components/AdSlot.jsx), full descriptions,
+//  • Tool page  → social preview, structured data.
+//  • Chapters   → full descriptions,
 //    structured data, and a footer with About, Contact and Privacy.
 //  • <tool>/learn/ → a new page that lists every chapter and lab, so that crawlers reach all of them by links.
 import { VIDEOS } from '../src/data/labVideos.js';
@@ -18,7 +17,6 @@ import { publishSolvers, solverUrl } from './solvers.js';
 import { LAB_COUNTS } from '../src/data/labCounts.js';
 import { TEACHERS, FORM_JS } from './teacherPages.js';
 
-const CLIENT = 'ca-pub-5748273843361979';
 const TOOLS = [
   { id: 'regwire', name: 'RegWire', subject: 'Verilog and VHDL tutorial', data: 'programs.js', list: 'Verilog, SystemVerilog and VHDL: tutorial and programs', what: 'Verilog, SystemVerilog and VHDL programs', button: 'Lab' },
   { id: 'busstop', name: 'BusStop', subject: 'Computer organization, 8086, 8085 and 8051', data: 'programs.js', extra: 'lessons.js', list: 'Computer organization tutorial, 8086, 8085 and 8051 programs', what: 'assembly programs', extraName: 'Calculators with steps', hash: 'machine-' },
@@ -71,38 +69,20 @@ const access = (html) => html
 /** The exported list whose entries have an id and a name. */
 const rows = (m, f) => { const r = Object.values(m).find((v) => Array.isArray(v) && v[0]?.id && v[0]?.name); if (!r) throw new Error(`${f}: no list found`); return r; };
 
-/* ───────── ads ───────── */
-const on = process.env.VITE_ADS_ENABLED === '1';
-const SLOT = { mid: on && process.env.VITE_AD_SLOT_IN_ARTICLE, end: on && process.env.VITE_AD_SLOT_END_OF_ARTICLE };
-const unit = (slot) => (slot ? `<aside class="zx-ad" aria-label="Advertisement"><div>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="${CLIENT}" data-ad-slot="${esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>` : '');
-const HEAD = `<meta name="google-adsense-account" content="${CLIENT}">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}" crossorigin="anonymous"></script>
-<style>.zx-ad{margin:44px 0;text-align:center;clear:both}.zx-ad>div{font-size:.72rem;opacity:.7;margin-bottom:6px}.zx-ad:has(ins[data-ad-status="unfilled"]){display:none}.sitefoot{border-top:1px solid var(--rule,#ccc);margin-top:36px;padding:18px 0 8px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem}.sitefoot a{color:inherit}@media print{.zx-ad,.sitefoot{display:none}}</style>`;
-// Units are filled only on the real site: impressions on localhost or a Vercel preview count as invalid traffic.
-const PUSH = `<script>if(/^(www\\.)?zeroapi\\.in$/.test(location.hostname))document.querySelectorAll('ins.adsbygoogle').forEach(function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}});else document.querySelectorAll('.zx-ad').forEach(function(e){e.remove()})</script>`;
+const HEAD = `<style>.sitefoot{border-top:1px solid var(--rule,#ccc);margin-top:36px;padding:18px 0 8px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem}.sitefoot a{color:inherit}@media print{.sitefoot{display:none}}</style>`;
 export const LAB_FULL = {}; // { lab: [[group, [[name, id, note]]]] }
 export const LAB_ROWS = []; // every experiment, for the search box of the homepage
 const FOOT = '<nav class="sitefoot" aria-label="Site"><a href="./">All chapters and labs</a><a href="/">ZeroAPI</a><a href="/learn">Articles</a><a href="/virtual-labs">All virtual labs</a><a href="/virtual-labs/how-they-are-checked">How the labs are checked</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a></nav>';
 
-/** One unit before a heading near the middle, but only after plain text: never beside an "Open it" button or a clickable diagram. */
-function middle(article) {
-  if (!SLOT.mid || text(article.replace(/<svg[\s\S]*?<\/svg>/g, '')).split(' ').length < 350) return article;
-  const spots = [...article.matchAll(/(?:<\/p>|<\/ul>|<\/ol>|<\/table><\/div>)(?=<h2)/g)].map((m) => m.index + m[0].length).filter((i) => i > article.length * 0.25 && i < article.length * 0.8 && !/<\/details><\/div>$|class="runit"[^>]*>[^<]*<\/a>.{0,40}$/.test(article.slice(0, i)));
-  if (!spots.length) return article;
-  const i = spots.sort((a, b) => Math.abs(a - article.length / 2) - Math.abs(b - article.length / 2))[0];
-  return article.slice(0, i) + unit(SLOT.mid) + article.slice(i);
-}
-
 const subjectLink = (t) => { const s = SUBJECT_LABS[t.id]; return `<a href="/virtual-labs/${s.slug}">${esc(s.name)}</a>`; };
-function finish(html, t, { url, title, desc, article, jsonld, mid }) {
+function finish(html, t, { url, title, desc, article, jsonld }) {
   if (['leastcount', 'lastdrop', 'sidelobe'].includes(t.id)) article = article.replace(/(?<![\w\"-]|[A-Za-z.]\/)([A-Za-zμθΦωφλεηΓβ])_([A-Za-z0-9]{1,3})(?!\w)/g, '$1<sub>$2</sub>');
-  const body = (mid ? middle(article) : article).replace(/<\/article>\s*$/, `${unit(SLOT.end)}${article.includes('Free to use for learning and teaching') ? '' : '<p class="fineprint">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</p>'}${FOOT.replace('<a href="/">ZeroAPI</a>', `${subjectLink(t)}<a href="/">ZeroAPI</a>`)}</article>`);
+  const body = article.replace(/<\/article>\s*$/, `${article.includes('Free to use for learning and teaching') ? '' : '<p class="fineprint">Free to use for learning and teaching. © 2026 Abhishek Singh. All rights reserved.</p>'}${FOOT.replace('<a href="/">ZeroAPI</a>', `${subjectLink(t)}<a href="/">ZeroAPI</a>`)}</article>`);
   return access(html.replaceAll('https://zeroapi.in/lab-programs', 'https://zeroapi.in/virtual-labs')
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}">`)
     .replace(/<link rel="canonical"[^>]*>/, () => `<link rel="canonical" href="${url}">\n${social(t, title, desc, url)}\n${jsonld.map(ld).join('\n')}\n${HEAD}`)
-    .replace(/<article>[\s\S]*<\/article>/, () => body)
-    .replace('</body>', () => `${PUSH}\n</body>`));
+    .replace(/<article>[\s\S]*<\/article>/, () => body));
 }
 
 /* ───────── pages with complete code ───────── */
@@ -186,7 +166,6 @@ export async function publishTools(DIST, SITE) {
     const name = text(html.match(/<title>([\s\S]*?)<\/title>/)[1]), desc = text(html.match(/<meta name="description" content="([^"]*)"/)[1]);
     if (name === t.name) throw new Error(`${t.id}: the title says only the name`);
     html = html.replace(/<meta property="og:[^>]*>\n?/g, '').replace(/<link rel="canonical"[^>]*>/, (m) => `${m}\n${social(t, name, desc, base)}
-<meta name="google-adsense-account" content="${CLIENT}">
 ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, url: base, description: desc, applicationCategory: 'EducationalApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: person, image: `${SITE}/images/tools/${t.id}.jpg` })}`);
     html = html.replace(/<link rel="stylesheet"[^>]*>/, (m) => `${m}\n${preloads(dir, html)}`);
     html = html.replaceAll('https://zeroapi.in/lab-programs', 'https://zeroapi.in/virtual-labs');
@@ -199,7 +178,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name
     for (const l of lessons) {
       const f = path.join(dir, 'learn', `${l.id}.html`), src = fs.readFileSync(f, 'utf-8'), article = src.match(/<article>[\s\S]*<\/article>/)[0], url = `${base}learn/${l.id}.html`, d = describe(article);
       shell ||= src; list.push([l, d]);
-      fs.writeFileSync(f, finish(src, t, { url, title: `${l.title} | ${t.name}: ${t.subject}`, desc: d, article, mid: true, jsonld: [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: l.title, description: d, url, inLanguage: 'en', isAccessibleForFree: true, author: person, image: `${SITE}/images/tools/${t.id}.jpg`, isPartOf: { '@type': 'WebApplication', name: t.name, url: base } }, crumbs([[l.title, url]])] }));
+      fs.writeFileSync(f, finish(src, t, { url, title: `${l.title} | ${t.name}: ${t.subject}`, desc: d, article, jsonld: [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: l.title, description: d, url, inLanguage: 'en', isAccessibleForFree: true, author: person, image: `${SITE}/images/tools/${t.id}.jpg`, isPartOf: { '@type': 'WebApplication', name: t.name, url: base } }, crumbs([[l.title, url]])] }));
       urls.push({ loc: url, lastmod: null, priority: '0.7' });
     }
 
@@ -211,7 +190,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name
     for (const pg of pages) {
       const { title, desc: d, article } = cases ? casePage(cases, pg, pages, t) : programPage(t, pg, pages, labs, note.replace('%DB%', labs.some((l) => l.pg && [].concat(pg.group).includes(l.group)) ? 'The database is PostgreSQL, and it runs inside your browser.' : 'The database is SQLite. PL/SQL and the special forms of Oracle are understood as well.')), url = `${base}${pg.dir}/${pg.slug}.html`;
       const toc = `<nav class="toc" aria-label="Pages"><h2>${t.id === 'patchcord' ? 'Configurations' : t.id === 'rowcall' ? 'Queries' : t.id === 'sidelobe' ? 'Examples and practicals' : ['leastcount', 'lastdrop'].includes(t.id) ? 'Practicals' : t.cases ? 'Case studies' : 'Programs'}</h2>${pages.map((x, i) => `<a href="${x.slug}.html"${x === pg ? ' aria-current="page"' : ''}>${t.id === 'regwire' ? '' : `<i>${i + 1}</i>`}<span>${esc(x.label.replace(/^[^:]*: /, '').replace(/^./, (c) => c.toUpperCase()))}</span></a>`).join('')}</nav>`;
-      const html = finish(shell.replace(/<nav class="toc[\s\S]*?<\/nav>/, () => toc), t, { url, title: `${title} | ${t.name}`, desc: d, article, mid: true, jsonld: [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description: d, url, inLanguage: 'en', isAccessibleForFree: true, author: person, image: `${SITE}/images/tools/${t.id}.jpg` }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ZeroAPI', `${SITE}/`], [t.name, base], [title, url]].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) }] }).replace('<a href="./">All chapters and labs</a>', '<a href="../learn/">All chapters and labs</a>');
+      const html = finish(shell.replace(/<nav class="toc[\s\S]*?<\/nav>/, () => toc), t, { url, title: `${title} | ${t.name}`, desc: d, article, jsonld: [{ '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description: d, url, inLanguage: 'en', isAccessibleForFree: true, author: person, image: `${SITE}/images/tools/${t.id}.jpg` }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ZeroAPI', `${SITE}/`], [t.name, base], [title, url]].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) }] }).replace('<a href="./">All chapters and labs</a>', '<a href="../learn/">All chapters and labs</a>');
       fs.mkdirSync(path.join(dir, pg.dir), { recursive: true });
       fs.writeFileSync(path.join(dir, pg.dir, `${pg.slug}.html`), html);
       urls.push({ loc: url, lastmod: null, priority: '0.8' });
@@ -228,7 +207,7 @@ ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name
       const css = '<style>.tf{display:grid;gap:12px;max-width:560px}.tf label{display:grid;gap:4px;font-weight:600}.tf fieldset{border:1px solid var(--rule);border-radius:6px;display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 14px 12px}.tf fieldset label,.tf .ck{display:flex;gap:7px;align-items:center;font-weight:400;min-height:32px}.tf input:not([type=radio],[type=checkbox]),.tf textarea{font:inherit;padding:8px 10px;border:1.5px solid var(--soft);border-radius:6px;width:100%;background:var(--paper);color:inherit}.tf button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:600}.tf .hp{position:absolute;left:-9999px;width:1px!important}#said blockquote{margin:14px 0;padding:4px 16px;border-left:5px solid var(--rule)}</style>';
       fs.mkdirSync(path.join(dir, 'for-teachers'), { recursive: true });
       fs.writeFileSync(path.join(dir, 'for-teachers', 'form.js'), FORM_JS);
-      fs.writeFileSync(path.join(dir, 'for-teachers', 'index.html'), finish(shell.replace(/<nav class="toc[\s\S]*?<\/nav>/, '').replace(/class="(read2?)"/, 'class="$1" style="display:block;max-width:860px"').replace(' aria-current="page"', '').replace('</head>', () => `${css}</head>`).replace('</body>', '<script type="module" src="form.js"></script></body>'), t, { url, title: `${p.title} | ${t.name}`, desc: fill(p.desc), article, mid: false, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: p.title, description: fill(p.desc), url, inLanguage: 'en', audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' }, author: person }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ZeroAPI', `${SITE}/`], [t.name, base], ['For teachers', url]].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) }] }).replace('<a href="./">All chapters and labs</a>', '<a href="../learn/">All chapters and labs</a>'));
+      fs.writeFileSync(path.join(dir, 'for-teachers', 'index.html'), finish(shell.replace(/<nav class="toc[\s\S]*?<\/nav>/, '').replace(/class="(read2?)"/, 'class="$1" style="display:block;max-width:860px"').replace(' aria-current="page"', '').replace('</head>', () => `${css}</head>`).replace('</body>', '<script type="module" src="form.js"></script></body>'), t, { url, title: `${p.title} | ${t.name}`, desc: fill(p.desc), article, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: p.title, description: fill(p.desc), url, inLanguage: 'en', audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' }, author: person }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ZeroAPI', `${SITE}/`], [t.name, base], ['For teachers', url]].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) }] }).replace('<a href="./">All chapters and labs</a>', '<a href="../learn/">All chapters and labs</a>'));
       urls.push({ loc: url, lastmod: null, priority: '0.9' });
     }
 
@@ -236,10 +215,9 @@ ${ld({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name
     const groups = [...new Set(labs.map((x) => x.group))], li = (href, n, d) => `<li><a href="${esc(href)}">${esc(n)}</a>${d ? `: ${esc(d)}` : ''}</li>`;
     const article = `<article><h1>${esc(t.list)}</h1><p>${esc(desc)}</p><p><a href="../">Open ${t.name}</a></p><h2>Chapters</h2><ol>${list.map(([l, d]) => li(`${l.id}.html`, l.title, d)).join('')}</ol>${cases ? `<h2>Case studies</h2><ul>${cases.map((c) => li(`../cases/${c.slug}.html`, c.title, c.desc)).join('')}</ul>` : ''}${groups.map((g) => `<h2>${esc(g)}</h2>${pages.filter((x) => [].concat(x.group).includes(g)).map((x) => `<p><a href="../${x.dir}/${x.slug}.html">All of these with complete ${t.id === 'patchcord' ? 'commands' : t.id === 'rowcall' ? 'queries' : 'code'} on one page</a></p>`).join('')}<ul>${labs.filter((x) => x.group === g).map((x) => li(`../#run-${x.id}`, x.name, x.note)).join('')}</ul>`).join('')}${extra.length ? `<h2>${t.extraName}</h2><ul>${extra.map((x) => li(`../solve/${solverUrl(t.id, x.id)}`, x.name, x.note)).join('')}</ul>` : ''}</article>`;
     const url = `${base}learn/`, d = `${lessons.length} chapters and ${LAB_COUNTS[t.id].labs} ${t.what}, each with a short explanation. Free, in the browser, with nothing to install.`;
-    fs.writeFileSync(path.join(dir, 'learn', 'index.html'), finish(shell.replace(/(<nav class="toc[\s\S]*?) aria-current="page"/, '$1'), t, { url, title: `${t.list} | ${t.name}`, desc: d, article, mid: false, jsonld: [crumbs([])] }));
+    fs.writeFileSync(path.join(dir, 'learn', 'index.html'), finish(shell.replace(/(<nav class="toc[\s\S]*?) aria-current="page"/, '$1'), t, { url, title: `${t.list} | ${t.name}`, desc: d, article, jsonld: [crumbs([])] }));
     urls.push({ loc: url, lastmod: null, priority: '0.8' });
     console.log(`✓ /${t.id}: ${lessons.length} chapters, ${labs.length} labs, ${extra.length} more, ${pages.length} code pages`);
   }
-  console.log(`  ads on tool chapters: ${SLOT.mid || SLOT.end ? 'on' : 'off (VITE_ADS_ENABLED and the slot numbers are not set)'}`);
   return urls;
 }

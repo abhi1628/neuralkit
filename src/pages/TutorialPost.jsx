@@ -6,7 +6,6 @@ import pythonSeriesData from "../posts/python-unlocked-series";
 import oopCppSeriesData from "../posts/oop-cpp-mastery-series";
 import mlExamSeriesData from "../posts/ml-exam-mastery-series";
 import { calloutColor, checklistText } from "../lib/contentUi";
-import AdSlot from "../components/AdSlot";
 import PageFeedback from "../components/PageFeedback";
 import GoOn from "../components/GoOn";
 import { TILES } from "../data/catalog";
@@ -314,13 +313,8 @@ export default function TutorialPost({ theme }) {
         {post.content && post.content.map((block, i) => (
           <Fragment key={i}>
             {renderContent(block, i, theme, seriesColor)}
-            {/* one ad inside long tutorial parts, after the 4th block — never inside a code block or list */}
-            {i === 3 && post.content.length >= 8 && <AdSlot placement="inArticle" />}
           </Fragment>
         ))}
-
-        {/* one ad after the part, before the series navigation */}
-        <AdSlot placement="endOfArticle" />
 
         {/* Part Navigation */}
         <div style={{ marginTop: "64px", paddingTop: "32px", borderTop: `1px solid var(--border-medium)` }}>
